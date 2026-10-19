@@ -1,13 +1,12 @@
 //! The Windows integration: the overrides of desktop/common's extension points ([`platform`]), and what
-//! the views do not touch: `painter` (the Direct2D drawing surface), `clipboard` (the multi-format
-//! clipboard), `ime` (where the IME and the system caret think the caret is), `images` (WIC decoding and
-//! re-encoding) and `file_dialog` (the system's file dialogs).
+//! the views do not touch: `clipboard` (the multi-format clipboard), `ime` (where the IME and the system
+//! caret think the caret is) and `images` (WIC decoding into portable images, and re-encoding). The
+//! document body paints through the framework's `Canvas` (`doc::paint`), not through a device of its own.
+//! The system's file dialogs are the core's.
 
 pub mod clipboard;
-pub mod file_dialog;
 pub mod ime;
 pub mod images;
-pub mod painter;
 
 use kubuno_office_documents_common::platform::{LaunchRules, Platform};
 

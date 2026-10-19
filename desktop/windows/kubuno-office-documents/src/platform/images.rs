@@ -1,4 +1,4 @@
-//! Images through WIC: decoding the document's `data:` images into Direct2D bitmaps (cached), and
+//! Images through WIC: decoding the document's `data:` images into portable images (cached), and
 //! preparing an image for insertion - decoded, shrunk to the core's insert plan
 //! (`kubuno_office_docs_core::layout::images::plan_insert`: 1600 px long edge, PNG when the source has
 //! transparency, JPEG otherwise) and re-encoded as a `data:` URI, refused past the per-image
@@ -12,8 +12,8 @@ use std::collections::HashMap;
 
 use kubuno_office_docs_core::base64;
 use kubuno_office_docs_core::layout::images::{fits_insert_budget, plan_insert, Encoding};
+use kubuno_drive_desktop_app_controls::gfx::Image;
 use windows::core::{Interface, GUID};
-use windows::Win32::Graphics::Direct2D::{ID2D1Bitmap1, ID2D1DeviceContext};
 use windows::Win32::Graphics::Imaging::*;
 use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, IStream, CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, STATSTG, STREAM_SEEK_SET, STATFLAG_NONAME};
 use windows::Win32::UI::Shell::SHCreateMemStream;
@@ -69,13 +69,24 @@ fn converted(wic: &IWICImagingFactory, source: &IWICBitmapSource, format: &GUID)
     }
 }
 
-/// A Direct2D bitmap of `bytes` for `ctx`.
-pub fn to_bitmap(ctx: &ID2D1DeviceContext, bytes: &[u8]) -> Option<ID2D1Bitmap1> {
+/// The portable image of `bytes`: its first frame as premultiplied RGBA8, at the resolution the file
+/// declares (WIC's `GetResolution`, 96 dpi when it says nothing). No device involved: any canvas
+/// (Direct2D, the portable raster one) draws it.
+pub fn to_image(bytes: &[u8]) -> Option<Image> {
     let d = decode(bytes)?;
     let wic = wic()?;
     let src: IWICBitmapSource = d.frame.cast().ok()?;
-    let conv = converted(&wic, &src, &GUID_WICPixelFormat32bppPBGRA)?;
-    unsafe { ctx.CreateBitmapFromWicBitmap(&conv, None).ok() }
+    // The same premultiplication WIC applied when it fed Direct2D (32bppPBGRA), in RGBA order.
+    let conv = converted(&wic, &src, &GUID_WICPixelFormat32bppPRGBA)?;
+    let stride = d.width.checked_mul(4)?;
+    let len = (stride as usize).checked_mul(d.height as usize)?;
+    let mut pixels = vec![0u8; len];
+    unsafe { conv.CopyPixels(std::ptr::null(), stride, &mut pixels).ok()? };
+    let (mut dpi_x, mut dpi_y) = (96.0f64, 96.0f64);
+    if unsafe { d.frame.GetResolution(&mut dpi_x, &mut dpi_y) }.is_err() {
+        (dpi_x, dpi_y) = (96.0, 96.0);
+    }
+    Some(Image::from_premultiplied_rgba(d.width, d.height, pixels)?.with_dpi((dpi_x as f32, dpi_y as f32)))
 }
 
 /// What a decoded image becomes once prepared for insertion.
@@ -135,11 +146,12 @@ pub fn prepare_insert(bytes: &[u8]) -> Result<Prepared, String> {
     }
 }
 
-/// The document's images as Direct2D bitmaps, decoded once per source and device context.
+/// The document's images as portable [`Image`]s, decoded once per source. Keyed by the content (the
+/// `src` string), never by a device: a canvas that draws them keeps its own upload cache, keyed on
+/// the image's id, which stays the same for as long as this cache holds the image.
 #[derive(Default)]
 pub struct ImageCache {
-    ctx: usize,
-    map: RefCell<HashMap<u64, Option<ID2D1Bitmap1>>>,
+    map: RefCell<HashMap<u64, Option<Image>>>,
 }
 
 fn key(src: &str) -> u64 {
@@ -150,19 +162,14 @@ fn key(src: &str) -> u64 {
 }
 
 impl ImageCache {
-    /// The bitmap of `src` (`None` for a URL or undecodable bytes: the caller paints a placeholder).
-    pub fn bitmap(&mut self, ctx: &ID2D1DeviceContext, src: &str) -> Option<ID2D1Bitmap1> {
-        let id = ctx.as_raw() as usize;
-        if id != self.ctx {
-            self.ctx = id;
-            self.map.borrow_mut().clear();
-        }
+    /// The image of `src` (`None` for a URL or undecodable bytes: the caller paints a placeholder).
+    pub fn image(&mut self, src: &str) -> Option<Image> {
         let k = key(src);
         if let Some(found) = self.map.borrow().get(&k) {
             return found.clone();
         }
-        let bitmap = base64::data_uri(src).and_then(|(_, bytes)| to_bitmap(ctx, &bytes));
-        self.map.borrow_mut().insert(k, bitmap.clone());
-        bitmap
+        let image = base64::data_uri(src).and_then(|(_, bytes)| to_image(&bytes));
+        self.map.borrow_mut().insert(k, image.clone());
+        image
     }
 }

@@ -7,8 +7,8 @@ license.workspace = true
 
 # The library holds everything the Visual Studio designer must link to render the views: the main
 # form (`DocumentWindow`), the Backstage's user control (`BackstageInfo`) and the custom controls
-# (`PageCanvas`, `HorizontalRuler`, `VerticalRuler`, `RulerCorner`, `ZoomSlider`), with the Windows half
-# of the document engine they draw (DirectWrite measuring, Direct2D painting). The binary is the short
+# (`PageCanvas`, `HorizontalRuler`, `VerticalRuler`, `RulerCorner`), with the Windows half
+# of the document engine they draw (DirectWrite measuring, painting through the framework canvas). The binary is the short
 # `Program.cs` (`main.rs`): it registers the Windows platform and runs the app of desktop/common.
 [lib]
 name = "kubuno_office_documents"
@@ -32,11 +32,9 @@ kubuno-desktop = { workspace = true }
 # data: the account's apps and favourites through the shell's token broker.
 kubuno-desktop-shell-controls.workspace = true
 kubuno-desktop-header-data.workspace    = true
-# The canvas contract and the Direct2D `Renderer` the page painter draws through (the design
+# The canvas contract (Canvas v2) and the portable paint types the page painter draws with (the design
 # system's base, also re-exported by kubuno-desktop-ui).
 kubuno-drive-desktop-app-controls.workspace = true
-# The matrices the painter and the page transform hand to Direct2D.
-windows-numerics.workspace = true
 # The platform-neutral engine: the stored document, the layout and pagination engine ported from
 # the web editor, the caret geometry and the editing operations (vskubuno docs/DOCUMENTS-EDITING.md).
 kubuno-office-docs-core.workspace = true
@@ -49,8 +47,6 @@ version  = "0.62"
 features = [
     "Win32_Foundation",
     "Win32_UI_WindowsAndMessaging",
-    "Win32_Graphics_Direct2D",
-    "Win32_Graphics_Direct2D_Common",
     "Win32_Graphics_DirectWrite",
     "Win32_Graphics_Imaging",
     "Win32_Graphics_Gdi",

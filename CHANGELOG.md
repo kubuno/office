@@ -10,6 +10,14 @@ number at release time, and CI publishes that section as the GitHub Release note
 ## [Unreleased]
 
 ### Changed
+- **Documents desktop: the page is painted through the framework's portable drawing surface (Canvas v2), not
+  through Direct2D directly.** The document body, selection, caret, tables, images, page decorations and the
+  watermark are now drawn with device-neutral commands, so the very same painter produces the very same picture
+  whether the window is drawn by Direct2D on Windows or by the portable raster renderer. This is the step that lets
+  Documents render identically on Linux and macOS. On Windows nothing changes on screen: the window is pixel-for-pixel
+  what it was before (verified by comparing the raster and Direct2D renders of the same document). The app's own
+  Confirm and Prompt dialogs, the status-bar zoom slider and the file dialogs are dropped in favour of the ones the
+  desktop framework now provides for every app.
 - **The ribbon comes from the shared Kubuno UI library.** The module's own copy of the ribbon is replaced by the
   one of `@kubuno/ui` (0.1.18), shared by every module that has a ribbon. No visible change: the ribbon is the same one, now maintained once for every module.
 - **The Documents mobile app moves to Kubuno views (Rust), laid out like the desktop apps.** `mobile/` is now a Cargo

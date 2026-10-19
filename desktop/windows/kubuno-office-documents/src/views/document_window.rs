@@ -351,8 +351,8 @@ impl DocumentWindow {
                 if let Some(copy) = recovered {
                     // Closing the question restores too: the local copy is the work nothing else holds, and
                     // the server's copy stays the server's until a save (still digest-guarded).
-                    let answer = super::confirm_dialog::ConfirmDialog::choose(self, Resources::recover_title(), Resources::recover_text(), Resources::recover_yes(), Resources::recover_no());
-                    let restore = answer != super::confirm_dialog::Answer::Second;
+                    let answer = ConfirmBox::new(Resources::recover_title(), Resources::recover_text()).confirm(Resources::recover_yes()).decline(Resources::recover_no()).show_owned(self);
+                    let restore = answer != Answer::Second;
                     if restore && self.load_bytes(&copy, &title) {
                         // Not what the server holds: the title says « modifié » and Ctrl+S is enabled.
                         let revision = self.page.with(|p| {
@@ -427,12 +427,11 @@ impl DocumentWindow {
     /// session stays in conflict, saves nothing, keeps the journal; Ctrl+S asks again) - « take theirs »
     /// discards the local work, so it is never what a dismissal picks.
     fn ask_conflict(&mut self) {
-        use super::confirm_dialog::{Answer, ConfirmDialog};
         use crate::api::session::Resolution;
-        let choice = match ConfirmDialog::choose(self, Resources::conflict_title(), Resources::conflict_text(), Resources::conflict_mine(), Resources::conflict_theirs()) {
+        let choice = match ConfirmBox::new(Resources::conflict_title(), Resources::conflict_text()).confirm(Resources::conflict_mine()).decline(Resources::conflict_theirs()).show_owned(self) {
             Answer::First => Resolution::KeepMine,
             Answer::Second => Resolution::TakeTheirs,
-            Answer::Dismissed => return,
+            Answer::Other | Answer::Dismissed => return,
         };
         self.in_conflict = false;
         if let Some(live) = &self.live {
@@ -874,7 +873,12 @@ impl DocumentWindow {
     }
 
     fn img_execute(&mut self) {
-        let Some(path) = crate::platform::file_dialog::open_image() else { return };
+        let mut dialog = OpenFileDialog::new();
+        dialog.filter = "Images|*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.webp;*.tif;*.tiff|*.*|*.*".into();
+        if dialog.show_dialog_owned(self) != DialogResult::Ok {
+            return;
+        }
+        let Some(path) = dialog.file_name else { return };
         match std::fs::read(&path) {
             Ok(bytes) => {
                 self.page.with(|p| p.insert_image_bytes(&bytes));
@@ -1216,7 +1220,6 @@ impl DocumentWindow {
     }
 
     fn review_changes(&mut self) {
-        use super::confirm_dialog::{Answer, ConfirmDialog};
         use super::review_dialog::{ReviewAction, ReviewDialog};
         // Start on the first revision at or after the caret.
         let Some(mut index) = self.page.with(|p| {
@@ -1252,7 +1255,12 @@ impl DocumentWindow {
                     self.page.with(|p| p.decide_changes(None, true));
                 }
                 ReviewAction::RejectAll => {
-                    if ConfirmDialog::choose(self, Resources::review_reject_all_title(), Resources::review_reject_all_msg(), Resources::review_reject_all(), Resources::cancel()) == Answer::First {
+                    if ConfirmBox::new(Resources::review_reject_all_title(), Resources::review_reject_all_msg())
+                        .confirm(Resources::review_reject_all())
+                        .decline(Resources::cancel())
+                        .show_owned(self)
+                        == Answer::First
+                    {
                         self.page.with(|p| p.decide_changes(None, false));
                     }
                 }
@@ -1384,7 +1392,7 @@ impl DocumentWindow {
     }
 
     fn ask_mail_link(&mut self) {
-        if let Some(addr) = super::prompt_dialog::PromptDialog::ask(self, Resources::email_title(), Resources::email_hint(), Resources::prompt_apply()) {
+        if let Some(addr) = InputBox::new(Resources::email_title()).placeholder(Resources::email_hint()).confirm(Resources::prompt_apply()).cancel(Resources::cancel()).ask_owned(self) {
             let href = format!("mailto:{addr}");
             self.page.with(|p| p.run(|s| kubuno_office_docs_core::edit::commands::set_link(s, Some(&href))));
         }
@@ -1396,7 +1404,7 @@ impl DocumentWindow {
     }
 
     fn ask_bookmark(&mut self) {
-        if let Some(name) = super::prompt_dialog::PromptDialog::ask(self, Resources::bookmark_title(), Resources::bookmark_hint(), Resources::prompt_insert()) {
+        if let Some(name) = InputBox::new(Resources::bookmark_title()).placeholder(Resources::bookmark_hint()).confirm(Resources::prompt_insert()).cancel(Resources::cancel()).ask_owned(self) {
             self.page.with(|p| p.run(|s| kubuno_office_docs_core::edit::commands::set_bookmark(s, &name)));
         }
     }

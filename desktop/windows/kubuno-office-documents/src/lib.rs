@@ -6,7 +6,7 @@
 //! build compiles this crate): the main form [`DocumentWindow`] (`views/document_window.kbview` +
 //! `views/document_window.rs`) with its declarative ribbon, the Backstage's user control
 //! [`BackstageInfo`], and the custom controls [`PageCanvas`] (the paginated document),
-//! [`HorizontalRuler`], [`VerticalRuler`], [`RulerCorner`] and [`ZoomSlider`]. `main.rs` only
+//! [`HorizontalRuler`], [`VerticalRuler`] and [`RulerCorner`]. `main.rs` only
 //! registers [`platform::platform`] and [`WindowsUi`] and runs the common app.
 //!
 //! The sources are grouped by role (vskubuno `docs/DESKTOP-MIGRATION.md`, "Source layout"), each
@@ -14,11 +14,11 @@
 //!
 //! - `views/` - the top-level view: the document window (and the tests over the views);
 //! - `pages/` - the Backstage's user control (`backstage_info`);
-//! - `controls/` - the custom-drawn controls: `page_canvas`, `zoom_slider`, `ruler/`;
-//! - `doc/` - the Windows half of the document engine: DirectWrite measuring and Direct2D painting of the
+//! - `controls/` - the custom-drawn controls: `page_canvas`, `ruler/`;
+//! - `doc/` - the Windows half of the document engine: DirectWrite measuring and the painting (through `Canvas`) of the
 //!   pages the shared engine (`kubuno-office-docs-core`, common/core) lays out;
-//! - `platform/` - the Windows overrides of the common extension points, `painter` (the Direct2D drawing
-//!   surface), the clipboard, the IME, WIC images and the file dialogs;
+//! - `platform/` - the Windows overrides of the common extension points,
+//!   the clipboard, the IME and WIC images;
 //! - `resources/` - the strings and icons (`resources.kbres`, `resources.fr.kbres`).
 //!
 //! [`api`] and [`model`] are desktop/common's, re-exported at their former place.
@@ -34,7 +34,6 @@ mod windows_ui;
 
 pub use controls::page_canvas::PageCanvas;
 pub use controls::ruler::{HorizontalRuler, RulerCorner, VerticalRuler};
-pub use controls::zoom_slider::ZoomSlider;
 pub use pages::backstage_info::BackstageInfo;
 pub use views::document_window::{DocumentWindow, Options};
 pub use windows_ui::WindowsUi;

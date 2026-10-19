@@ -37,12 +37,21 @@ fn style(m: &TextMark) -> DWRITE_FONT_STYLE {
 }
 
 impl Fonts {
-    pub fn new(dwrite: IDWriteFactory) -> Self {
+    /// The measurer, on a DirectWrite factory of its own: measuring is needed outside painting
+    /// (layout, hit testing, the designer) and must not depend on the paint device - which may not
+    /// be a Direct2D one at all. `None` when DirectWrite is unavailable.
+    pub fn new() -> Option<Self> {
+        let dwrite: IDWriteFactory = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED).ok()? };
+        Some(Self::with_factory(dwrite))
+    }
+
+    fn with_factory(dwrite: IDWriteFactory) -> Self {
         Self { dwrite, formats: RefCell::new(HashMap::new()), widths: RefCell::new(HashMap::new()), metrics: RefCell::new(HashMap::new()) }
     }
 
-    /// The text format for a run's font (created once and reused).
-    pub fn format(&self, m: &TextMark) -> Option<IDWriteTextFormat> {
+    /// The measuring format for a run's font (created once and reused). Painting does not use it:
+    /// the canvas resolves the same font from a portable `TextFormat` (`doc::paint`).
+    fn format(&self, m: &TextMark) -> Option<IDWriteTextFormat> {
         let key = m.font_key();
         if let Some(found) = self.formats.borrow().get(&key) {
             return Some(found.clone());
@@ -158,8 +167,7 @@ mod tests {
     use kubuno_office_docs_core::layout::{paragraph, parity};
 
     fn fonts() -> Option<Fonts> {
-        let factory: IDWriteFactory = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED).ok()? };
-        Some(Fonts::new(factory))
+        Fonts::new()
     }
 
     /// The browser's lines are reproduced with the real fonts (the recording is in the core's
