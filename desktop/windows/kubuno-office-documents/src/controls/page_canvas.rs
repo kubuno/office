@@ -469,7 +469,7 @@ impl PageCanvas {
         self.invalidate();
     }
 
-    fn owner_window() -> windows::Win32::Foundation::HWND {
+    fn owner_window() -> crate::platform::OwnerWindow {
         ime::main_window().unwrap_or_default()
     }
 

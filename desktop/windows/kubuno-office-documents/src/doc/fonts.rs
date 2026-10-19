@@ -1,179 +1,252 @@
-//! The DirectWrite side of the layout engine: text formats, widths, and the font-global metrics
-//! the line box is built from - the core's `Measure` on Windows.
+//! The layout engine's measurer - the core's `Measure`, the one door to the platform's text system.
 //!
-//! Everything here is cached, because the breaker measures **per token** and a page of prose is a
-//! few hundred of them. The web caches the same things for the same reason
-//! (`canvas-engine.ts:599-642`), keyed by its CSS font string; this keys by the same string
-//! (`TextMark::font_key`), so "the same font" means the same thing on both sides.
+//! On Windows it is DirectWrite ([`windows_impl`]); off Windows it is the framework's portable text
+//! engine ([`portable_impl`]) - the very shaper the raster renderer paints the glyphs with, so a line
+//! laid out here is a line drawn there. Document families resolve against the system fonts of each OS
+//! (decision D2 of core/desktop/docs/PORTABLE-DESKTOP.md), so a font Windows has and Linux does not
+//! falls back and the pagination may differ by a few words; the layout, the chrome and every other
+//! pixel do not.
 //!
-//! Cache lifetime: the whole set is dropped when the font collection changes (stale fallback widths
-//! made text overlap on the web after a late `document.fonts.add()`).
+//! Everything is cached, because the breaker measures **per token** and a page of prose is a few
+//! hundred of them. The web caches the same things for the same reason (`canvas-engine.ts:599-642`),
+//! keyed by its CSS font string (`TextMark::font_key`), so "the same font" means the same thing on
+//! both sides.
 
-use std::cell::RefCell;
-use std::collections::HashMap;
+#[cfg(windows)]
+pub use windows_impl::Fonts;
 
-use kubuno_office_docs_core::marks::TextMark;
-use kubuno_office_docs_core::measure::{Measure, WIDTH_CACHE_MAX};
-use windows::core::HSTRING;
-use windows::Win32::Graphics::DirectWrite::*;
+#[cfg(not(windows))]
+pub use portable_impl::Fonts;
 
-/// The widest layout box used for measurement. Never `f32::MAX`: DirectWrite's intermediate
-/// arithmetic overflows there and returns NaN metrics for some fonts.
-const UNBOUNDED: f32 = 65536.0;
+// ── Windows: DirectWrite ─────────────────────────────────────────────────────────────────────────
+#[cfg(windows)]
+mod windows_impl {
+    use std::cell::RefCell;
+    use std::collections::HashMap;
 
-pub struct Fonts {
-    dwrite: IDWriteFactory,
-    formats: RefCell<HashMap<String, IDWriteTextFormat>>,
-    widths: RefCell<HashMap<(String, String), f32>>,
-    metrics: RefCell<HashMap<String, (f32, f32)>>,
-}
+    use kubuno_office_docs_core::marks::TextMark;
+    use kubuno_office_docs_core::measure::{Measure, WIDTH_CACHE_MAX};
+    use windows::core::HSTRING;
+    use windows::Win32::Graphics::DirectWrite::*;
 
-fn weight(m: &TextMark) -> DWRITE_FONT_WEIGHT {
-    if m.bold { DWRITE_FONT_WEIGHT_BOLD } else { DWRITE_FONT_WEIGHT_NORMAL }
-}
+    /// The widest layout box used for measurement. Never `f32::MAX`: DirectWrite's intermediate
+    /// arithmetic overflows there and returns NaN metrics for some fonts.
+    const UNBOUNDED: f32 = 65536.0;
 
-fn style(m: &TextMark) -> DWRITE_FONT_STYLE {
-    if m.italic { DWRITE_FONT_STYLE_ITALIC } else { DWRITE_FONT_STYLE_NORMAL }
-}
-
-impl Fonts {
-    /// The measurer, on a DirectWrite factory of its own: measuring is needed outside painting
-    /// (layout, hit testing, the designer) and must not depend on the paint device - which may not
-    /// be a Direct2D one at all. `None` when DirectWrite is unavailable.
-    pub fn new() -> Option<Self> {
-        let dwrite: IDWriteFactory = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED).ok()? };
-        Some(Self::with_factory(dwrite))
+    pub struct Fonts {
+        dwrite: IDWriteFactory,
+        formats: RefCell<HashMap<String, IDWriteTextFormat>>,
+        widths: RefCell<HashMap<(String, String), f32>>,
+        metrics: RefCell<HashMap<String, (f32, f32)>>,
     }
 
-    fn with_factory(dwrite: IDWriteFactory) -> Self {
-        Self { dwrite, formats: RefCell::new(HashMap::new()), widths: RefCell::new(HashMap::new()), metrics: RefCell::new(HashMap::new()) }
+    fn weight(m: &TextMark) -> DWRITE_FONT_WEIGHT {
+        if m.bold { DWRITE_FONT_WEIGHT_BOLD } else { DWRITE_FONT_WEIGHT_NORMAL }
     }
 
-    /// The measuring format for a run's font (created once and reused). Painting does not use it:
-    /// the canvas resolves the same font from a portable `TextFormat` (`doc::paint`).
-    fn format(&self, m: &TextMark) -> Option<IDWriteTextFormat> {
-        let key = m.font_key();
-        if let Some(found) = self.formats.borrow().get(&key) {
-            return Some(found.clone());
+    fn style(m: &TextMark) -> DWRITE_FONT_STYLE {
+        if m.italic { DWRITE_FONT_STYLE_ITALIC } else { DWRITE_FONT_STYLE_NORMAL }
+    }
+
+    impl Fonts {
+        /// The measurer, on a DirectWrite factory of its own: measuring is needed outside painting
+        /// (layout, hit testing, the designer) and must not depend on the paint device - which may not
+        /// be a Direct2D one at all. `None` when DirectWrite is unavailable.
+        pub fn new() -> Option<Self> {
+            let dwrite: IDWriteFactory = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED).ok()? };
+            Some(Self::with_factory(dwrite))
         }
-        let format = unsafe {
-            self.dwrite
-                .CreateTextFormat(&HSTRING::from(m.family()), None, weight(m), style(m), DWRITE_FONT_STRETCH_NORMAL, m.font_px(), &HSTRING::from("fr-FR"))
-                .ok()?
-        };
-        unsafe {
-            // The breaker owns every break decision; DirectWrite must not make one of its own.
-            let _ = format.SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
-            // The baseline exactly at the font's ascent (what the canvas draws at `fillText(x, baseline)`),
-            // whatever line gap DirectWrite's default spacing would add.
-            let (asc, desc) = self.font_metrics(m);
-            let _ = format.SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, asc + desc, asc);
+
+        fn with_factory(dwrite: IDWriteFactory) -> Self {
+            Self { dwrite, formats: RefCell::new(HashMap::new()), widths: RefCell::new(HashMap::new()), metrics: RefCell::new(HashMap::new()) }
         }
-        self.formats.borrow_mut().insert(key, format.clone());
-        Some(format)
-    }
 
-    /// Drops every cached format, width and metric (the fonts changed).
-    pub fn clear(&self) {
-        self.formats.borrow_mut().clear();
-        self.widths.borrow_mut().clear();
-        self.metrics.borrow_mut().clear();
-    }
-
-    /// The font's own ascent and descent, in document pixels - the browser's
-    /// `fontBoundingBoxAscent/Descent` (line gap excluded).
-    fn font_metrics(&self, m: &TextMark) -> (f32, f32) {
-        let fs = m.font_px();
-        let fallback = (fs * 0.92, fs * 0.28);
-        let Some(face) = self.font_face(m) else { return fallback };
-        let mut fm = DWRITE_FONT_METRICS::default();
-        unsafe { face.GetMetrics(&mut fm) };
-        if fm.designUnitsPerEm == 0 {
-            return fallback;
-        }
-        let per_em = fm.designUnitsPerEm as f32;
-        (fm.ascent as f32 / per_em * fs, fm.descent as f32 / per_em * fs)
-    }
-
-    fn font_face(&self, m: &TextMark) -> Option<IDWriteFontFace> {
-        unsafe {
-            let mut collection: Option<IDWriteFontCollection> = None;
-            self.dwrite.GetSystemFontCollection(&mut collection, false).ok()?;
-            let collection = collection?;
-            let mut index = 0u32;
-            let mut exists = windows::core::BOOL::default();
-            collection.FindFamilyName(&HSTRING::from(m.family()), &mut index, &mut exists).ok()?;
-            if !exists.as_bool() {
-                return None;
+        /// The measuring format for a run's font (created once and reused). Painting does not use it:
+        /// the canvas resolves the same font from a portable `TextFormat` (`doc::paint`).
+        fn format(&self, m: &TextMark) -> Option<IDWriteTextFormat> {
+            let key = m.font_key();
+            if let Some(found) = self.formats.borrow().get(&key) {
+                return Some(found.clone());
             }
-            let family = collection.GetFontFamily(index).ok()?;
-            let font = family.GetFirstMatchingFont(weight(m), DWRITE_FONT_STRETCH_NORMAL, style(m)).ok()?;
-            font.CreateFontFace().ok()
+            let format = unsafe {
+                self.dwrite
+                    .CreateTextFormat(&HSTRING::from(m.family()), None, weight(m), style(m), DWRITE_FONT_STRETCH_NORMAL, m.font_px(), &HSTRING::from("fr-FR"))
+                    .ok()?
+            };
+            unsafe {
+                // The breaker owns every break decision; DirectWrite must not make one of its own.
+                let _ = format.SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+                // The baseline exactly at the font's ascent (what the canvas draws at `fillText(x, baseline)`),
+                // whatever line gap DirectWrite's default spacing would add.
+                let (asc, desc) = self.font_metrics(m);
+                let _ = format.SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, asc + desc, asc);
+            }
+            self.formats.borrow_mut().insert(key, format.clone());
+            Some(format)
         }
-    }
-}
 
-impl Measure for Fonts {
-    fn width(&self, text: &str, m: &TextMark) -> f32 {
-        if text.is_empty() {
-            return 0.0;
+        /// Drops every cached format, width and metric (the fonts changed).
+        pub fn clear(&self) {
+            self.formats.borrow_mut().clear();
+            self.widths.borrow_mut().clear();
+            self.metrics.borrow_mut().clear();
         }
-        let key = (m.font_key(), text.to_string());
-        if let Some(&w) = self.widths.borrow().get(&key) {
-            return w;
+
+        /// The font's own ascent and descent, in document pixels - the browser's
+        /// `fontBoundingBoxAscent/Descent` (line gap excluded).
+        fn font_metrics(&self, m: &TextMark) -> (f32, f32) {
+            let fs = m.font_px();
+            let fallback = (fs * 0.92, fs * 0.28);
+            let Some(face) = self.font_face(m) else { return fallback };
+            let mut fm = DWRITE_FONT_METRICS::default();
+            unsafe { face.GetMetrics(&mut fm) };
+            if fm.designUnitsPerEm == 0 {
+                return fallback;
+            }
+            let per_em = fm.designUnitsPerEm as f32;
+            (fm.ascent as f32 / per_em * fs, fm.descent as f32 / per_em * fs)
         }
-        let Some(format) = self.format(m) else { return 0.0 };
-        let wide: Vec<u16> = text.encode_utf16().collect();
-        let mut width = unsafe {
-            match self.dwrite.CreateTextLayout(&wide, &format, UNBOUNDED, UNBOUNDED) {
-                Ok(layout) => {
-                    let mut tm = DWRITE_TEXT_METRICS::default();
-                    if layout.GetMetrics(&mut tm).is_ok() {
-                        // Trailing whitespace included: a whitespace token is measured whole.
-                        tm.widthIncludingTrailingWhitespace
-                    } else {
-                        0.0
-                    }
+
+        fn font_face(&self, m: &TextMark) -> Option<IDWriteFontFace> {
+            unsafe {
+                let mut collection: Option<IDWriteFontCollection> = None;
+                self.dwrite.GetSystemFontCollection(&mut collection, false).ok()?;
+                let collection = collection?;
+                let mut index = 0u32;
+                let mut exists = windows::core::BOOL::default();
+                collection.FindFamilyName(&HSTRING::from(m.family()), &mut index, &mut exists).ok()?;
+                if !exists.as_bool() {
+                    return None;
                 }
-                Err(_) => 0.0,
+                let family = collection.GetFontFamily(index).ok()?;
+                let font = family.GetFirstMatchingFont(weight(m), DWRITE_FONT_STRETCH_NORMAL, style(m)).ok()?;
+                font.CreateFontFace().ok()
             }
-        };
-        // Canvas `letterSpacing` adds after every character (the last one included).
-        if m.letter_spacing != 0.0 {
-            width += m.letter_spacing * text.chars().count() as f32;
         }
-        let mut cache = self.widths.borrow_mut();
-        if cache.len() >= WIDTH_CACHE_MAX {
-            cache.clear();
-        }
-        cache.insert(key, width);
-        width
     }
 
-    fn ascent_descent(&self, m: &TextMark) -> (f32, f32) {
-        let key = m.font_key();
-        if let Some(&v) = self.metrics.borrow().get(&key) {
-            return v;
+    impl Measure for Fonts {
+        fn width(&self, text: &str, m: &TextMark) -> f32 {
+            if text.is_empty() {
+                return 0.0;
+            }
+            let key = (m.font_key(), text.to_string());
+            if let Some(&w) = self.widths.borrow().get(&key) {
+                return w;
+            }
+            let Some(format) = self.format(m) else { return 0.0 };
+            let wide: Vec<u16> = text.encode_utf16().collect();
+            let mut width = unsafe {
+                match self.dwrite.CreateTextLayout(&wide, &format, UNBOUNDED, UNBOUNDED) {
+                    Ok(layout) => {
+                        let mut tm = DWRITE_TEXT_METRICS::default();
+                        if layout.GetMetrics(&mut tm).is_ok() {
+                            // Trailing whitespace included: a whitespace token is measured whole.
+                            tm.widthIncludingTrailingWhitespace
+                        } else {
+                            0.0
+                        }
+                    }
+                    Err(_) => 0.0,
+                }
+            };
+            // Canvas `letterSpacing` adds after every character (the last one included).
+            if m.letter_spacing != 0.0 {
+                width += m.letter_spacing * text.chars().count() as f32;
+            }
+            let mut cache = self.widths.borrow_mut();
+            if cache.len() >= WIDTH_CACHE_MAX {
+                cache.clear();
+            }
+            cache.insert(key, width);
+            width
         }
-        let v = self.font_metrics(m);
-        self.metrics.borrow_mut().insert(key, v);
-        v
+
+        fn ascent_descent(&self, m: &TextMark) -> (f32, f32) {
+            let key = m.font_key();
+            if let Some(&v) = self.metrics.borrow().get(&key) {
+                return v;
+            }
+            let v = self.font_metrics(m);
+            self.metrics.borrow_mut().insert(key, v);
+            v
+        }
+    }
+}
+
+// ── Off Windows: the framework's portable text engine ────────────────────────────────────────────
+#[cfg(not(windows))]
+mod portable_impl {
+    use std::cell::RefCell;
+
+    use kubuno_desktop_raster::TextEngine;
+    use kubuno_office_docs_core::marks::TextMark;
+    use kubuno_office_docs_core::measure::Measure;
+
+    use crate::doc::paint::text_format;
+
+    /// The document measurer off Windows: parley/fontique/skrifa behind the framework's [`TextEngine`],
+    /// the same shaper the raster renderer draws the glyphs with. `TextEngine` already caches its
+    /// measurements and metrics per `(text, format)`, so no cache is kept here.
+    pub struct Fonts {
+        engine: RefCell<TextEngine>,
+    }
+
+    impl Fonts {
+        /// Always available: the engine ships its UI font and indexes the system fonts on demand.
+        pub fn new() -> Option<Self> {
+            Some(Self { engine: RefCell::new(TextEngine::new()) })
+        }
+
+        /// Drops every cached measurement (the fonts changed) by rebuilding the engine.
+        pub fn clear(&self) {
+            *self.engine.borrow_mut() = TextEngine::new();
+        }
+    }
+
+    impl Measure for Fonts {
+        fn width(&self, text: &str, m: &TextMark) -> f32 {
+            if text.is_empty() {
+                return 0.0;
+            }
+            // The advance of the run, trailing whitespace included (`measure` == DirectWrite's
+            // `widthIncludingTrailingWhitespace`), in the same format the painter draws it with.
+            let format = text_format(m);
+            let mut width = self.engine.borrow_mut().measure(text, &format);
+            // Canvas `letterSpacing` adds after every character (the last one included).
+            if m.letter_spacing != 0.0 {
+                width += m.letter_spacing * text.chars().count() as f32;
+            }
+            width
+        }
+
+        fn ascent_descent(&self, m: &TextMark) -> (f32, f32) {
+            // The vertical metrics the engine reports are per unit of font size; scale to document px.
+            let format = text_format(m);
+            let vm = self.engine.borrow_mut().format_metrics(&format);
+            let fs = m.font_px();
+            (vm.ascent * fs, vm.descent * fs)
+        }
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kubuno_office_docs_core::layout::{paragraph, parity};
+    use kubuno_office_docs_core::marks::TextMark;
+    use kubuno_office_docs_core::measure::Measure;
 
     fn fonts() -> Option<Fonts> {
         Fonts::new()
     }
 
-    /// The browser's lines are reproduced with the real fonts (the recording is in the core's
-    /// fixtures; without DirectWrite or a recording the test says so and skips).
+    /// The browser's lines are reproduced with the real Windows fonts (the recording is in the core's
+    /// fixtures; without DirectWrite or a recording the test says so and skips). It is a DirectWrite
+    /// parity check, so it runs on Windows only - off Windows the fonts are the OS's own (decision D2).
+    #[cfg(windows)]
     #[test]
     fn the_browsers_lines_are_reproduced() {
+        use kubuno_office_docs_core::layout::{paragraph, parity};
         let Some(f) = fonts() else {
             eprintln!("parity: no DirectWrite factory, skipped");
             return;
@@ -207,7 +280,7 @@ mod tests {
         let bold = TextMark { bold: true, ..Default::default() };
         let w = f.width("Kubuno", &plain);
         assert!(w > 20.0);
-        assert!(f.width("Kubuno", &bold) > w);
+        assert!(f.width("Kubuno", &bold) >= w);
         let spaced = TextMark { letter_spacing: 2.0, ..Default::default() };
         assert!((f.width("Kubuno", &spaced) - (w + 12.0)).abs() < 0.01);
     }

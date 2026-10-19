@@ -42,7 +42,9 @@ kubuno-office-docs-core.workspace = true
 kubuno-desktop-sync.workspace = true
 serde_json.workspace = true
 
-[dependencies.windows]
+# Windows measures with DirectWrite, decodes images with WIC, reads the clipboard and drives the IME
+# through Win32, and formats dates with the Globalization API. None of this exists off Windows.
+[target.'cfg(windows)'.dependencies.windows]
 version  = "0.62"
 features = [
     "Win32_Foundation",
@@ -64,6 +66,13 @@ features = [
     "Win32_System_Time",
 ]
 
-[build-dependencies]
+# Off Windows (the portable Linux and macOS builds) the same page is measured with the framework's
+# portable text engine - the very shaper the raster renderer paints the glyphs with, so the layout and
+# the pixels agree - and images are decoded with the `image` crate instead of WIC.
+[target.'cfg(not(windows))'.dependencies]
+kubuno-desktop-raster = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.5-alpha" }
+image = { version = "0.25.5", default-features = false, features = ["png", "jpeg"] }
+
+[target.'cfg(windows)'.build-dependencies]
 embed-manifest = "1.4"
 winresource    = "0.1"

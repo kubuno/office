@@ -191,8 +191,9 @@ fn line(c: &dyn Canvas, x0: f32, y0: f32, x1: f32, y1: f32, color: &Color, width
 
 /// The portable text format of a run's font: what `Fonts` measures it with (family, px size,
 /// bold 700 / normal 400, italic, normal stretch, `fr-FR`, no wrapping - the breaker owns every
-/// break decision).
-fn text_format(m: &TextMark) -> TextFormat {
+/// break decision). `pub(crate)` so the off-Windows measurer (`doc::fonts`) measures a run with the
+/// very same format the painter resolves it from.
+pub(crate) fn text_format(m: &TextMark) -> TextFormat {
     let weight = if m.bold { gfx::weight::BOLD } else { gfx::weight::NORMAL };
     let format = TextFormat::new(m.family(), m.font_px(), weight);
     if m.italic {

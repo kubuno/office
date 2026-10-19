@@ -10,6 +10,15 @@ number at release time, and CI publishes that section as the GitHub Release note
 ## [Unreleased]
 
 ### Changed
+- **Documents desktop now builds and runs natively on Linux and macOS, not only Windows.** The parts of the app
+  that spoke to the operating system directly are now written per OS: text is measured with DirectWrite on Windows
+  and with the framework's portable text engine on Linux and macOS; pictures are decoded with WIC on Windows and
+  with a portable decoder elsewhere; the clipboard, the IME and the system caret are the Windows ones on Windows
+  and do nothing elsewhere for now; dates come from the Windows locale on Windows and from the system clock
+  elsewhere. On Linux and macOS the window, its ribbon and the document are drawn by the same portable renderer, so
+  Documents looks the same as on Windows - the one difference is that each system lays the text out with its own
+  installed fonts, so a line may wrap a word earlier or later. This is the Office half of the portable-desktop
+  effort; it needs the desktop framework's own portable build, which is not released yet.
 - **Documents desktop: the page is painted through the framework's portable drawing surface (Canvas v2), not
   through Direct2D directly.** The document body, selection, caret, tables, images, page decorations and the
   watermark are now drawn with device-neutral commands, so the very same painter produces the very same picture
