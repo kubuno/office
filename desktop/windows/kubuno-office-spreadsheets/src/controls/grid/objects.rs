@@ -201,8 +201,7 @@ impl ObjPaint<'_> {
     fn paint_image(&self, o: &Json, x: f32, y: f32, w: f32, h: f32, zoom: f64) {
         let g = self.g;
         let Some(src) = o.get("src").and_then(Json::as_str) else { return };
-        let Some(renderer) = g.renderer() else { return };
-        let Some((bm, nw, nh)) = crate::platform::images::bitmap(&renderer.d2d_context, src) else { return };
+        let Some((bm, nw, nh)) = crate::platform::images::bitmap(src) else { return };
         if o.get("shadow").and_then(Json::as_bool).unwrap_or(false) {
             // `drawImageShadow`: a soft halo offset (3, 4) × zoom, approximated by a few translucent layers.
             let (dx, dy) = (3.0 * zoom as f32, 4.0 * zoom as f32);

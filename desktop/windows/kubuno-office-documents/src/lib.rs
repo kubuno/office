@@ -15,10 +15,10 @@
 //! - `views/` - the top-level view: the document window (and the tests over the views);
 //! - `pages/` - the Backstage's user control (`backstage_info`);
 //! - `controls/` - the custom-drawn controls: `page_canvas`, `ruler/`;
-//! - `doc/` - the Windows half of the document engine: DirectWrite measuring and Direct2D painting of the
+//! - `doc/` - the Windows half of the document engine: DirectWrite measuring and the painting (through `Canvas`) of the
 //!   pages the shared engine (`kubuno-office-docs-core`, common/core) lays out;
-//! - `platform/` - the Windows overrides of the common extension points, `painter` (the Direct2D drawing
-//!   surface), the clipboard, the IME and WIC images;
+//! - `platform/` - the Windows overrides of the common extension points,
+//!   the clipboard, the IME and WIC images;
 //! - `resources/` - the strings and icons (`resources.kbres`, `resources.fr.kbres`).
 //!
 //! [`api`] and [`model`] are desktop/common's, re-exported at their former place.

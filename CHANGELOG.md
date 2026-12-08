@@ -11,8 +11,9 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ### Changed
 
-- **Desktop framework updated to `desktop-v0.1.6-alpha`**, which provides the shared dialogs, file dialogs, zoom
+- **Desktop framework updated to `desktop-v0.1.7-alpha`**, which adds the portable renderer and paint types (Canvas v2) and provides the shared dialogs, file dialogs, zoom
   control, start page and avatar stack the desktop apps now use.
+  The other Office desktop apps now name the framework's portable colour type in their controls, and the Spreadsheets pictures are decoded into device-independent images; nothing changes on screen.
 - **Office desktop apps: the questions, file pickers, status bar zoom, start page and presence avatars are the shared
   Kubuno controls.** Documents, Spreadsheets, Presentations, Diagrams, Projects, Maths and Whiteboard no longer carry
   their own copies: confirmations and one-line questions use the framework's `ConfirmBox` / `InputBox`, the Open/Save
@@ -25,6 +26,23 @@ number at release time, and CI publishes that section as the GitHub Release note
   lists the names it hides. Diagrams now behaves like the other editors when its recovery or conflict question is
   closed without an answer: the copy kept on this PC is restored, and a conflict stays unresolved (it used to discard
   the local copy and take the server's version).
+- **Documents desktop now builds and runs natively on Linux and macOS, not only Windows.** The parts of the app
+  that spoke to the operating system directly are now written per OS: text is measured with DirectWrite on Windows
+  and with the framework's portable text engine on Linux and macOS; pictures are decoded with WIC on Windows and
+  with a portable decoder elsewhere; the clipboard, the IME and the system caret are the Windows ones on Windows
+  and do nothing elsewhere for now; dates come from the Windows locale on Windows and from the system clock
+  elsewhere. On Linux and macOS the window, its ribbon and the document are drawn by the same portable renderer, so
+  Documents looks the same as on Windows - the one difference is that each system lays the text out with its own
+  installed fonts, so a line may wrap a word earlier or later. This is the Office half of the portable-desktop
+  effort; it needs the desktop framework's own portable build, which is not released yet.
+- **Documents desktop: the page is painted through the framework's portable drawing surface (Canvas v2), not
+  through Direct2D directly.** The document body, selection, caret, tables, images, page decorations and the
+  watermark are now drawn with device-neutral commands, so the very same painter produces the very same picture
+  whether the window is drawn by Direct2D on Windows or by the portable raster renderer. This is the step that lets
+  Documents render identically on Linux and macOS. On Windows nothing changes on screen: the window is pixel-for-pixel
+  what it was before (verified by comparing the raster and Direct2D renders of the same document). The app's own
+  Confirm and Prompt dialogs, the status-bar zoom slider and the file dialogs are dropped in favour of the ones the
+  desktop framework now provides for every app.
 - **The ribbon comes from the shared Kubuno UI library.** The module's own copy of the ribbon is replaced by the
   one of `@kubuno/ui` (0.1.18), shared by every module that has a ribbon. No visible change: the ribbon is the same one, now maintained once for every module.
 - **The Documents mobile app moves to Kubuno views (Rust), laid out like the desktop apps.** `mobile/` is now a Cargo

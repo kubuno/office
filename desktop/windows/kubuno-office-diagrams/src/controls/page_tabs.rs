@@ -8,7 +8,7 @@ use kubuno_desktop::prelude::*;
 use kubuno_desktop::ui::{Canvas, Rect, Size};
 use kubuno_desktop::views::component::{AccessiblePart, Control, ControlCore, EventCx, PaintEventCx};
 use kubuno_desktop::views::events::Event;
-use windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F;
+use kubuno_drive_desktop_app_controls::Color;
 
 /// A page of the bar: its index and name.
 #[derive(kubuno_desktop::views::events::EventArgs, Debug, Clone, Default, PartialEq)]
@@ -117,8 +117,8 @@ fn hit(l: &Layout, x: f32, y: f32) -> Option<Hit> {
     l.add.contains(x, y).then_some(Hit::Add)
 }
 
-fn with_alpha(c: D2D1_COLOR_F, a: f32) -> D2D1_COLOR_F {
-    D2D1_COLOR_F { a: c.a * a, ..c }
+fn with_alpha(c: Color, a: f32) -> Color {
+    Color { a: c.a * a, ..c }
 }
 
 impl PageTabs {

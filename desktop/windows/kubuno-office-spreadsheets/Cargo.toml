@@ -26,6 +26,8 @@ kubuno-office-math-core.workspace = true
 # The Kubuno desktop programming model (Application::run, #[kubuno_desktop::view], custom and user controls,
 # resources). Written `= { workspace = true }`: the views macros read this manifest to find the facade.
 kubuno-desktop = { workspace = true }
+# The portable image type the pictures are decoded into (Canvas v2).
+kubuno-drive-desktop-app-controls.workspace = true
 # The title bar's waffle and avatar, and their data.
 kubuno-desktop-shell-controls.workspace = true
 kubuno-desktop-header-data.workspace    = true

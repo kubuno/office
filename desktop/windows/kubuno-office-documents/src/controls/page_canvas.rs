@@ -3,7 +3,7 @@
 //!
 //! The document, its selection, its history and its layout are the platform-neutral core's
 //! (`kubuno_office_docs_core::editor::Editor`, a port of the web editor's engine and editing semantics);
-//! this control is the Windows half: it measures with DirectWrite, paints with Direct2D, and turns
+//! this control is the Windows half: it measures with DirectWrite, paints through the canvas it receives, and turns
 //! the input into the core's calls -
 //!
 //! * the pointer: click (caret), Shift+click (extend), double click (word), triple click
@@ -23,6 +23,7 @@
 //! `set_indents`, `set_tab_stops` - written to the document, undoable, a drag previewed live and
 //! recorded once on release.
 
+use kubuno_drive_desktop_app_controls::gfx::Color as GfxColor;
 use std::rc::Rc;
 
 use kubuno_desktop::prelude::*;
@@ -44,7 +45,6 @@ use crate::doc::fonts::Fonts;
 use crate::doc::paint;
 use crate::model::state::App;
 use crate::platform::images::ImageCache;
-use crate::platform::painter::Painter;
 use crate::platform::{clipboard, ime};
 
 /// One wheel notch, in DIP.
@@ -62,7 +62,7 @@ const BLINK_HALF_MS: u64 = 500;
 
 /// The ground around the sheets and their edge: Word's grey in the light theme, the web's viewer
 /// backdrop and the `Border` token in the dark one. The paper stays white in both, as on the web.
-pub fn page_ground(t: &kubuno_desktop::ui::Theme) -> (windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F, windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F) {
+pub fn page_ground(t: &kubuno_desktop::ui::Theme) -> (GfxColor, GfxColor) {
     if t.mode == kubuno_desktop::ui::ThemeMode::Dark {
         (t.layer_background, t.card_stroke)
     } else {
@@ -188,7 +188,7 @@ pub struct PageCanvas {
     /// A note reference clicked since the last paint (raised there, like the other events).
     clicked_note: Option<usize>,
     state: App,
-    fonts: Option<(usize, Rc<Fonts>)>,
+    fonts: Option<Rc<Fonts>>,
     images: ImageCache,
     guide: Option<DragGuide>,
     hscroll_hot: bool,
@@ -319,7 +319,7 @@ impl PageCanvas {
     /// The measurer: DirectWrite once painted, the fixed test measurer before (designer, tests).
     fn measure(&self) -> Rc<dyn Measure> {
         match &self.fonts {
-            Some((_, f)) => f.clone(),
+            Some(f) => f.clone(),
             None => Rc::new(FixedMeasure),
         }
     }
@@ -469,7 +469,7 @@ impl PageCanvas {
         self.invalidate();
     }
 
-    fn owner_window() -> windows::Win32::Foundation::HWND {
+    fn owner_window() -> crate::platform::OwnerWindow {
         ime::main_window().unwrap_or_default()
     }
 
@@ -994,10 +994,7 @@ impl PageCanvas {
     fn paint_pages(&mut self, c: &dyn kubuno_desktop::controls::ControlCanvas) {
         let (backdrop, edge) = page_ground(c.theme());
         c.fill_rounded(&self.viewport, 0.0, &backdrop);
-        let Some(renderer) = c.renderer() else { return };
-        let Ok(painter) = Painter::new(renderer, c.theme()) else { return };
-        painter.set_scale(c.scale());
-        let Some((_, fonts)) = self.fonts.clone() else { return };
+        let Some(fonts) = self.fonts.clone() else { return };
         let m: &dyn Measure = &*fonts;
         let sel_rects = self.state.editor.selection_on_pages(m);
         let caret = if self.caret_visible() { self.state.editor.caret_on_page(m) } else { None };
@@ -1005,7 +1002,9 @@ impl PageCanvas {
         c.push_clip(&self.viewport);
         // What the pages' decorations read (header, footer, page number…), once per paint.
         let decor_ctx = self.state.editor.decor_context(&self.state.title, &crate::platform::today());
-        let mut frame = paint::Frame { p: &painter, fonts: &fonts, images: &mut self.images, zoom: self.state.zoom, scale: c.scale(), edge, focused: self.has_focus, show_marks: self.show_marks, show_bounds: self.show_bounds };
+        // The document body goes through the canvas the control received, like every other control.
+        let canvas: &dyn Canvas = c;
+        let mut frame = paint::Frame { c: canvas, fonts: &fonts, images: &mut self.images, zoom: self.state.zoom, scale: c.scale(), edge, focused: self.has_focus, show_marks: self.show_marks, show_bounds: self.show_bounds, line_gaps: Default::default() };
         let vtop = self.viewport.top;
         let vbottom = self.viewport.bottom;
         for (i, page) in self.state.editor.pages().iter().enumerate() {
@@ -1188,12 +1187,12 @@ impl Control for PageCanvas {
         self.viewport = Rect::new(b.left, top, b.right, b.bottom);
         let c = e.canvas();
         self.scale = c.scale();
-        // The DirectWrite measurer, rebuilt with the factory it was made from.
-        if let Some(renderer) = c.renderer() {
-            let key = windows::core::Interface::as_raw(&renderer.dwrite) as usize;
-            if self.fonts.as_ref().is_none_or(|(k, _)| *k != key) {
-                self.fonts = Some((key, Rc::new(Fonts::new(renderer.dwrite.clone()))));
-                // Measured with another measurer before: lay out again.
+        // The DirectWrite measurer (its own factory, independent of the paint device), made at the
+        // first paint like before.
+        if self.fonts.is_none() {
+            if let Some(fonts) = Fonts::new() {
+                self.fonts = Some(Rc::new(fonts));
+                // Measured with the fixed measurer before: lay out again.
                 self.state.editor.mark_measure_changed();
             }
         }

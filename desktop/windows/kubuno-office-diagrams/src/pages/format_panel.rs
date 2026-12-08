@@ -666,17 +666,17 @@ mod parts {
     use kubuno_desktop::ui::{Canvas, Rect, Size};
     use kubuno_desktop::views::component::{Control, ControlCore, EventCx, PaintEventCx};
     use kubuno_desktop::views::events::{ChangeSource, EmptyEventArgs, Event, ItemEventArgs};
-    use windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F;
+    use kubuno_drive_desktop_app_controls::Color as GfxColor;
 
     use super::STYLE_PRESETS;
     use crate::Resources;
 
-    fn hex(s: &str) -> Option<D2D1_COLOR_F> {
+    fn hex(s: &str) -> Option<GfxColor> {
         Color::from_hex(s).map(|c| c.to_d2d())
     }
 
-    fn with_alpha(c: D2D1_COLOR_F, a: f32) -> D2D1_COLOR_F {
-        D2D1_COLOR_F { a: c.a * a, ..c }
+    fn with_alpha(c: GfxColor, a: f32) -> GfxColor {
+        GfxColor { a: c.a * a, ..c }
     }
 
     fn offset(r: &Rect, b: &Rect) -> Rect {
@@ -733,7 +733,7 @@ mod parts {
             let c: &dyn Canvas = e.graphics;
             let t = c.theme();
             let red = hex("#d93025").unwrap_or(t.danger);
-            let white = D2D1_COLOR_F { r: 1.0, g: 1.0, b: 1.0, a: 1.0 };
+            let white = GfxColor { r: 1.0, g: 1.0, b: 1.0, a: 1.0 };
             for (i, cell) in preset_cells(b.right - b.left).iter().enumerate() {
                 let r = offset(cell, &b);
                 let (fill, stroke) = STYLE_PRESETS[i];

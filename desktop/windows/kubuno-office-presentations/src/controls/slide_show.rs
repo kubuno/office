@@ -15,7 +15,8 @@ use kubuno_office_slides_core::model::{SLIDE_H, SLIDE_W};
 use kubuno_office_slides_core::render::{Mode, Options, Renderer};
 use kubuno_office_slides_core::show::{transition_look, Show};
 use kubuno_office_slides_core::surface::Matrix;
-use windows::Win32::Graphics::Direct2D::Common::{D2D_RECT_F, D2D1_COLOR_F};
+use windows::Win32::Graphics::Direct2D::Common::D2D_RECT_F;
+use kubuno_drive_desktop_app_controls::Color;
 use windows::Win32::Graphics::Direct2D::{D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_LAYER_OPTIONS1_NONE, D2D1_LAYER_PARAMETERS1};
 
 use crate::model::{now_ms, Shared};
@@ -51,12 +52,12 @@ pub struct SlideShow {
     hover: Option<usize>,
 }
 
-fn white(a: f32) -> D2D1_COLOR_F {
-    D2D1_COLOR_F { r: 1.0, g: 1.0, b: 1.0, a }
+fn white(a: f32) -> Color {
+    Color { r: 1.0, g: 1.0, b: 1.0, a }
 }
 
-fn black(a: f32) -> D2D1_COLOR_F {
-    D2D1_COLOR_F { r: 0.0, g: 0.0, b: 0.0, a }
+fn black(a: f32) -> Color {
+    Color { r: 0.0, g: 0.0, b: 0.0, a }
 }
 
 impl SlideShow {

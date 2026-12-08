@@ -13,6 +13,7 @@ mod corner;
 mod horizontal;
 mod vertical;
 
+use kubuno_drive_desktop_app_controls::gfx::Color as GfxColor;
 pub use corner::RulerCorner;
 pub use horizontal::HorizontalRuler;
 pub use vertical::VerticalRuler;
@@ -71,7 +72,7 @@ pub struct RulerColors {
 impl RulerColors {
     pub fn of(t: &kubuno_desktop::ui::Theme) -> Self {
         let dark = t.mode == kubuno_desktop::ui::ThemeMode::Dark;
-        let c = |v: windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F| Color::from(v);
+        let c = |v: GfxColor| Color::from(v);
         let (band, column) = if dark { (c(t.card_background), c(t.surface_2)) } else { (c(t.surface_2), c(t.layer_background)) };
         Self {
             band,

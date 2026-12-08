@@ -17,7 +17,7 @@ use kubuno_desktop::views::events::{DataObject, DragDropEffects, Event};
 use kubuno_office_diagrams_core::canvas::{Ctx2D, Matrix};
 use kubuno_office_diagrams_core::render;
 use kubuno_office_diagrams_core::stencils::{self, StencilDef};
-use windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F;
+use kubuno_drive_desktop_app_controls::Color;
 
 use crate::platform::surface::{D2DSurface, SurfaceCache};
 use crate::views::diagram_window::stencil_label;
@@ -156,8 +156,8 @@ fn build_sections(query: &str) -> Vec<Section> {
     }
 }
 
-fn with_alpha(c: D2D1_COLOR_F, a: f32) -> D2D1_COLOR_F {
-    D2D1_COLOR_F { a: c.a * a, ..c }
+fn with_alpha(c: Color, a: f32) -> Color {
+    Color { a: c.a * a, ..c }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]

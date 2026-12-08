@@ -1,4 +1,4 @@
-//! Pictures through WIC: the sheet's `data:` images decoded into Direct2D bitmaps (cached per device and
+//! Pictures through WIC: the sheet's `data:` images decoded into portable images (cached per
 //! source), their natural size, and a local file read as the `data:` URL the web's picker produces
 //! (`FileReader.readAsDataURL`: the file's bytes as they are, typed by their extension).
 //!
@@ -9,7 +9,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 
 use windows::core::Interface;
-use windows::Win32::Graphics::Direct2D::{ID2D1Bitmap1, ID2D1DeviceContext};
+use kubuno_drive_desktop_app_controls::gfx::Image;
 use windows::Win32::Graphics::Imaging::*;
 use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, IStream, CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED};
 use windows::Win32::UI::Shell::SHCreateMemStream;
@@ -104,21 +104,28 @@ pub fn natural_size(bytes: &[u8]) -> Option<(u32, u32)> {
     }
 }
 
-fn to_bitmap(ctx: &ID2D1DeviceContext, bytes: &[u8]) -> Option<ID2D1Bitmap1> {
+/// The portable image of encoded bytes: the first frame as premultiplied RGBA8 (the pixels WIC fed
+/// Direct2D before). No device is involved, so any canvas can draw it.
+fn to_image(bytes: &[u8]) -> Option<Image> {
     let wic = wic()?;
-    // SAFETY: as above; the converter feeds Direct2D a premultiplied BGRA copy.
+    // SAFETY: as above; the converter yields a premultiplied RGBA copy that is read back into a Vec.
     unsafe {
         let stream: IStream = SHCreateMemStream(Some(bytes))?;
         let decoder = wic.CreateDecoderFromStream(&stream, std::ptr::null(), WICDecodeMetadataCacheOnDemand).ok()?;
         let frame = decoder.GetFrame(0).ok()?;
         let src: IWICBitmapSource = frame.cast().ok()?;
         let conv = wic.CreateFormatConverter().ok()?;
-        conv.Initialize(&src, &GUID_WICPixelFormat32bppPBGRA, WICBitmapDitherTypeNone, None, 0.0, WICBitmapPaletteTypeCustom).ok()?;
-        ctx.CreateBitmapFromWicBitmap(&conv, None).ok()
+        conv.Initialize(&src, &GUID_WICPixelFormat32bppPRGBA, WICBitmapDitherTypeNone, None, 0.0, WICBitmapPaletteTypeCustom).ok()?;
+        let (mut w, mut h) = (0u32, 0u32);
+        conv.GetSize(&mut w, &mut h).ok()?;
+        let stride = w.checked_mul(4)?;
+        let mut pixels = vec![0u8; (stride as usize).checked_mul(h as usize)?];
+        conv.CopyPixels(std::ptr::null(), stride, &mut pixels).ok()?;
+        Image::from_premultiplied_rgba(w, h, pixels)
     }
 }
 
-type Cache = HashMap<(usize, u64), Option<(ID2D1Bitmap1, f32, f32)>>;
+type Cache = HashMap<u64, Option<(Image, f32, f32)>>;
 
 thread_local! {
     static CACHE: RefCell<Cache> = RefCell::new(HashMap::new());
@@ -131,17 +138,16 @@ fn key_of(src: &str) -> u64 {
     h.finish()
 }
 
-/// The bitmap of a picture's `src` for `ctx`'s device and its pixel size, decoded once.
-pub fn bitmap(ctx: &ID2D1DeviceContext, src: &str) -> Option<(ID2D1Bitmap1, f32, f32)> {
-    let key = (ctx.as_raw() as usize, key_of(src));
+/// The image of a picture's `src` and its pixel size, decoded once (device-independent).
+pub fn bitmap(src: &str) -> Option<(Image, f32, f32)> {
+    let key = key_of(src);
     if let Some(v) = CACHE.with(|c| c.borrow().get(&key).cloned()) {
         return v;
     }
     let v = data_url_bytes(src).and_then(|b| {
-        let bm = to_bitmap(ctx, &b)?;
-        // SAFETY: a plain COM getter on a live bitmap.
-        let s = unsafe { bm.GetPixelSize() };
-        Some((bm, s.width as f32, s.height as f32))
+        let img = to_image(&b)?;
+        let (w, h) = (img.width() as f32, img.height() as f32);
+        Some((img, w, h))
     });
     CACHE.with(|c| c.borrow_mut().insert(key, v.clone()));
     v

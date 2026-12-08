@@ -7,10 +7,10 @@ use kubuno_desktop::prelude::*;
 use kubuno_desktop::ui::{Canvas, Rect, Size};
 use kubuno_desktop::views::component::{AccessiblePart, Control, ControlCore, EventCx, PaintEventCx};
 use kubuno_desktop::views::events::Event;
-use windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F;
+use kubuno_drive_desktop_app_controls::Color;
 
-fn with_alpha(c: D2D1_COLOR_F, a: f32) -> D2D1_COLOR_F {
-    D2D1_COLOR_F { a: c.a * a, ..c }
+fn with_alpha(c: Color, a: f32) -> Color {
+    Color { a: c.a * a, ..c }
 }
 
 /// One element as the Calques list shows it.

@@ -8,7 +8,7 @@ use kubuno_desktop::prelude::*;
 use kubuno_desktop::ui::{Canvas, Rect, Size};
 use kubuno_desktop::views::component::{AccessiblePart, Control, ControlCore, EventCx, PaintEventCx};
 use kubuno_desktop::views::events::Event;
-use windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F;
+use kubuno_drive_desktop_app_controls::Color;
 
 /// Whether a row's button acts, row `i` of `n` (top first): the top layer cannot go up, the bottom one
 /// cannot go down, the last layer cannot be deleted (the web dims them to 30 %).
@@ -126,8 +126,8 @@ fn hit(rows: usize, has_selection: bool, w: f32, x: f32, y: f32) -> Option<Hit> 
     (has_selection && footer_rect(rows, w).contains(x, y)).then_some(Hit::MoveHere)
 }
 
-fn with_alpha(c: D2D1_COLOR_F, a: f32) -> D2D1_COLOR_F {
-    D2D1_COLOR_F { a: c.a * a, ..c }
+fn with_alpha(c: Color, a: f32) -> Color {
+    Color { a: c.a * a, ..c }
 }
 
 /// The layers list (see the module doc).
@@ -206,7 +206,7 @@ impl Control for LayerList {
         let t = c.theme();
         let w = b.right - b.left;
         let at = |r: Rect| Rect::new(b.left + r.left, b.top + r.top, b.left + r.right, b.top + r.bottom);
-        let icon = |name: &'static str, r: Rect, ink: &D2D1_COLOR_F| {
+        let icon = |name: &'static str, r: Rect, ink: &Color| {
             let (cx, cy) = ((r.left + r.right) / 2.0, (r.top + r.bottom) / 2.0);
             c.vector_icon(name, &Rect::new(cx - 6.5, cy - 6.5, cx + 6.5, cy + 6.5), 13.0, ink);
         };
