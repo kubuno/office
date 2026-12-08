@@ -67,6 +67,8 @@ number at release time, and CI publishes that section as the GitHub Release note
   backstage tab yet, so its tabs are unchanged.)
 
 ### Fixed
+
+- **Kubuno Documents no longer opens stuck on the « Fichier » backstage.** With no file and no `--doc` it showed only the backstage (no tabs, no page, Escape and typing did nothing, and no way out); it now opens on a blank editable page with the full ribbon.
 - **Kubuno Documents opens from a whole-workspace build (e.g. Visual Studio) again.** Its three platform entry points (windows/linux/macos) share the `kubuno-documents` binary name, so building the whole desktop workspace at once overwrote the real Windows binary with a portable one that exits with no window. The workspace now declares `default-members` limited to the Windows and common crates; the Linux/macOS entry points are built on their own OS with `-p`.
 
 ### Changed

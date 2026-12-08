@@ -221,9 +221,10 @@ pub struct DocumentWindow {
 
 impl DocumentWindow {
     pub fn new(options: Options, document: App) -> Self {
-        // No file and no `--doc` = the empty default placeholder: the ribbon shows only « Fichier »
-        // and lands on it, like the web's `ModuleHome`.
-        let has_document = options.file.is_some() || options.doc.is_some();
+        // The word processor always opens on an editable page: with no file and no `--doc` it is the blank
+        // placeholder document. (Hiding the content tabs until a document was open left the window stuck on
+        // the Backstage, which has no "New" entry and no start page to leave it by.)
+        let has_document = true;
         let tabs = kubuno_office_desktop_shared::ribbon::DocumentTabs::for_document(has_document, "tab_home", "backstage");
         let mut window = Self {
             window_title: format!("{} - {}", document.title, Resources::app_title()),
