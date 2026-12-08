@@ -325,8 +325,8 @@ impl SpreadsheetWindow {
                 self.load_bytes(&content, &title);
                 if let Some(copy) = recovered {
                     // Closing the question restores too (the local copy is the work nothing else holds).
-                    let answer = super::confirm_dialog::ConfirmDialog::choose(self, Resources::recover_title(), Resources::recover_text(), Resources::recover_yes(), Resources::recover_no());
-                    let restore = answer != super::confirm_dialog::Answer::Second;
+                    let answer = ConfirmBox::new(Resources::recover_title(), Resources::recover_text()).confirm(Resources::recover_yes()).decline(Resources::recover_no()).show_owned(self);
+                    let restore = answer != Answer::Second;
                     if restore && self.load_bytes(&copy, &title) {
                         // Not what the server holds: the title says « modifié » and Ctrl+S is enabled.
                         self.grid.with(|g| g.with_editor(|ed| ed.touch()));
@@ -391,10 +391,10 @@ impl SpreadsheetWindow {
                     return;
                 }
                 // Closing the question decides nothing: « take theirs » discards local work.
-                let resolution = match super::confirm_dialog::ConfirmDialog::choose(self, Resources::conflict_title(), Resources::conflict_text(), Resources::conflict_mine(), Resources::conflict_theirs()) {
-                    super::confirm_dialog::Answer::First => Resolution::KeepMine,
-                    super::confirm_dialog::Answer::Second => Resolution::TakeTheirs,
-                    super::confirm_dialog::Answer::Dismissed => return,
+                let resolution = match ConfirmBox::new(Resources::conflict_title(), Resources::conflict_text()).confirm(Resources::conflict_mine()).decline(Resources::conflict_theirs()).show_owned(self) {
+                    Answer::First => Resolution::KeepMine,
+                    Answer::Second => Resolution::TakeTheirs,
+                    Answer::Other | Answer::Dismissed => return,
                 };
                 if let Some(live) = &self.live {
                     live.resolve(resolution);
@@ -956,7 +956,7 @@ impl SpreadsheetWindow {
             Some(x) => x,
             None => return,
         };
-        if let Some(text) = super::prompt_dialog::PromptDialog::ask(self, Resources::cmd_comment(), Resources::cmd_comment(), &current) {
+        if let Some(text) = InputBox::new(Resources::cmd_comment()).message(Resources::cmd_comment()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
             self.cmd(|ed| ed.set_comment(at, Some(&text)));
         }
     }
@@ -1238,7 +1238,7 @@ impl SpreadsheetWindow {
     fn tabs_tab_double_click(&mut self, e: &SheetTabEventArgs) {
         let i = e.index.max(0) as usize;
         let current = self.grid.with(|g| g.editor().and_then(|ed| ed.wb.sheets.get(i).map(|s| s.meta.name.clone()))).flatten().unwrap_or_default();
-        if let Some(name) = super::prompt_dialog::PromptDialog::ask(self, Resources::sheet_rename_title(), Resources::sheet_rename_label(), &current) {
+        if let Some(name) = InputBox::new(Resources::sheet_rename_title()).message(Resources::sheet_rename_label()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
             self.grid.with(|g| g.with_editor(|ed| ed.rename_sheet(i, &name)));
         }
     }

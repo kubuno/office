@@ -59,6 +59,10 @@
   <String Name="props_text">Text</String>
   <!-- Accessible names. -->
   <String Name="acc_zoom">Zoom</String>
+  <String Name="zoom_out">Zoom out</String>
+  <String Name="zoom_in">Zoom in</String>
+  <String Name="zoom_reset">Reset to 100%</String>
+  <String Name="zoom_label">Zoom</String>
   <String Name="acc_canvas">Board</String>
   <String Name="acc_props">Properties</String>
   <String Name="acc_layers">Layers</String>

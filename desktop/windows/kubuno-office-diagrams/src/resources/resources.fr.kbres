@@ -223,6 +223,10 @@
   <String Name="apply">Appliquer</String>
   <String Name="templates_blank">Vierge</String>
   <String Name="acc_zoom">Zoom</String>
+  <String Name="zoom_out">Zoom arrière</String>
+  <String Name="zoom_in">Zoom avant</String>
+  <String Name="zoom_reset">Rétablir à 100 %</String>
+  <String Name="zoom_label">Zoom</String>
   <String Name="acc_pages">Pages</String>
   <String Name="acc_palette">Formes</String>
   <String Name="acc_format">Propriétés</String>

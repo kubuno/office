@@ -95,7 +95,7 @@
   <!-- The status bar: the element and stroke counts, the zoom on the right. -->
   <Panel x:Name="status_band" Dock="Bottom" Height="28" BackColor="Surface1">
     <Panel x:Name="status_rule" Dock="Top" Height="1" BackColor="Border"/>
-    <StatusZoom x:Name="status_zoom" AccessibleName="{Res acc_zoom}" Dock="Right" Width="230" Zoom="{Binding ZoomPercent}" OnZoomChanged="status_zoom_changed"/>
+    <ZoomControl x:Name="status_zoom" AccessibleName="{Res acc_zoom}" Dock="Right" Width="230" Value="{Binding ZoomPercent}" OnValueChanged="status_zoom_changed" ZoomOutText="{Res zoom_out}" ZoomInText="{Res zoom_in}" ZoomResetText="{Res zoom_reset}" ZoomLabelText="{Res zoom_label}"/>
     <StatusBar x:Name="status_bar" Dock="Fill">
       <StatusLabel x:Name="status_elements" Text="{Binding ElementsStatus}"/>
       <StatusLabel x:Name="status_strokes" Text="{Binding StrokesStatus}"/>

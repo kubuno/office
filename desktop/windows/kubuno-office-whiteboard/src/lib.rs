@@ -7,7 +7,7 @@
 //!
 //! - `views/` - the window (`whiteboard_window`);
 //! - `pages/` - the user controls: the Backstage's « Informations »;
-//! - `controls/` - the custom-drawn controls: the board canvas and the status bar's zoom;
+//! - `controls/` - the custom-drawn controls: the board canvas and the Calques list;
 //! - `platform/` - the Windows overrides of the common extension points and the Direct2D surface the board's
 //!   renderer draws on;
 //! - `resources/` - the strings (`resources.kbres`, `resources.fr.kbres`).
@@ -20,7 +20,6 @@ mod windows_ui;
 
 pub use controls::board_canvas::BoardCanvas;
 pub use controls::layer_list::LayerList;
-pub use controls::status_zoom::StatusZoom;
 pub use pages::backstage_info::BackstageInfo;
 pub use pages::properties_panel::{PropRow, PropertiesPanel};
 pub use views::whiteboard_window::{Options, WhiteboardWindow};

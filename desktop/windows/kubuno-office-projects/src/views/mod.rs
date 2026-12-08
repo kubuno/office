@@ -1,5 +1,4 @@
-//! The views (`.kbview`): the project window and its dialogs, each next to its code-behind.
+//! The views (`.kbview`): the project window, next to its code-behind (its questions are
+//! the core's `ConfirmBox` and `InputBox`).
 
-pub mod confirm_dialog;
 pub mod project_window;
-pub mod prompt_dialog;

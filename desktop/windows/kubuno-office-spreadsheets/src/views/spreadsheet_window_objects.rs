@@ -55,7 +55,13 @@ impl SpreadsheetWindow {
 
     /// Insertion › Images (`insertImageFromFile`): a local file, embedded as a `data:` URL.
     pub(super) fn images_execute(&mut self) {
-        let Some(path) = crate::platform::file_dialog::open_image(Resources::sheet_insert_image()) else { return };
+        let mut dialog = OpenFileDialog::new();
+        dialog.title = Resources::sheet_insert_image().to_string();
+        dialog.filter = "Images|*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.webp;*.svg;*.tif;*.tiff;*.ico|*.*|*.*".into();
+        if dialog.show_dialog_owned(self) != DialogResult::Ok {
+            return;
+        }
+        let Some(path) = dialog.file_name else { return };
         let src = match crate::platform::images::file_data_url(&path) {
             Ok(s) => s,
             Err(why) => {
@@ -281,7 +287,7 @@ impl SpreadsheetWindow {
             return;
         }
         let current = o.get("text").and_then(Json::as_str).unwrap_or("").to_string();
-        if let Some(text) = crate::views::prompt_dialog::PromptDialog::ask(self, Resources::sheet_obj_shape_edit_text(), Resources::sheet_obj_shape_edit_text(), &current) {
+        if let Some(text) = InputBox::new(Resources::sheet_obj_shape_edit_text()).message(Resources::sheet_obj_shape_edit_text()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
             let mut m = Map::new();
             m.insert("text".into(), if text.is_empty() { Json::Null } else { json!(text) });
             self.grid.with(|g| g.patch_active_object(&m));
@@ -292,7 +298,7 @@ impl SpreadsheetWindow {
     pub(super) fn obj_alt_text_execute(&mut self) {
         let Some((_, o)) = self.grid.with(|g| g.active_object()).flatten() else { return };
         let current = o.get("altText").and_then(Json::as_str).unwrap_or("").to_string();
-        if let Some(text) = crate::views::prompt_dialog::PromptDialog::ask(self, Resources::sheet_obj_alt_title(), Resources::sheet_obj_alt_help(), &current) {
+        if let Some(text) = InputBox::new(Resources::sheet_obj_alt_title()).message(Resources::sheet_obj_alt_help()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
             let mut m = Map::new();
             m.insert("altText".into(), if text.trim().is_empty() { Json::Null } else { json!(text.trim()) });
             self.grid.with(|g| g.patch_active_object(&m));

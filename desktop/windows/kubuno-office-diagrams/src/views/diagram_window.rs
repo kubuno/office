@@ -17,11 +17,11 @@ use kubuno_office_diagrams_core::layout::LayoutKind;
 use kubuno_office_diagrams_core::model::{js_number, Routing};
 use serde_json::Value;
 use kubuno_desktop::views::binding::Value as BValue;
+use kubuno_desktop::forms::{StartCommandEventArgs, StartItem};
 
 use crate::controls::diagram_canvas::{DiagramCanvas, DiagramContextEventArgs, DiagramStateEventArgs};
 use crate::controls::layer_list::{LayerList, LayersCommandEventArgs};
 use crate::controls::page_tabs::{PageTabEventArgs, PageTabs};
-use crate::controls::start_page::{StartCommandEventArgs, StartItem, StartPage};
 use crate::controls::stencil_palette::{StencilClickedEventArgs, StencilPalette};
 use crate::Resources;
 
@@ -46,8 +46,6 @@ pub struct DiagramWindow {
     palette: Custom<StencilPalette>,
     #[control]
     format_panel: Custom<crate::FormatPanel>,
-    #[control]
-    start_page: Custom<StartPage>,
     #[bind]
     window_title: String,
     /// Whether the ribbon's content tabs are shown: hidden until a diagram is open, like the web's
@@ -284,7 +282,12 @@ impl DiagramWindow {
             LiveEvent::Opened { title, content, recovered, protection, offline } => {
                 self.load_canonical(&content, &title);
                 if let Some(copy) = recovered {
-                    let restore = super::confirm_dialog::ConfirmDialog::ask(self, Resources::recover_title(), Resources::recover_text(), Resources::recover_yes(), Resources::recover_no());
+                    // Closing the question is not « discard »: only the second answer drops the copy.
+                    let answer = ConfirmBox::new(Resources::recover_title(), Resources::recover_text())
+                        .confirm(Resources::recover_yes())
+                        .decline(Resources::recover_no())
+                        .show_owned(self);
+                    let restore = answer != Answer::Second;
                     if restore && self.load_canonical(&copy, &title) {
                         if let Some(live) = &self.live {
                             live.recovered(true);
@@ -335,9 +338,18 @@ impl DiagramWindow {
     }
 
     fn ask_conflict(&mut self) {
-        let mine = super::confirm_dialog::ConfirmDialog::ask(self, Resources::conflict_title(), Resources::conflict_text(), Resources::conflict_mine(), Resources::conflict_theirs());
+        let choice = match ConfirmBox::new(Resources::conflict_title(), Resources::conflict_text())
+            .confirm(Resources::conflict_mine())
+            .decline(Resources::conflict_theirs())
+            .show_owned(self)
+        {
+            Answer::First => Resolution::KeepMine,
+            Answer::Second => Resolution::TakeTheirs,
+            // Closed unanswered: never take the server's version (it would drop the local edits).
+            _ => return,
+        };
         if let Some(live) = &self.live {
-            live.resolve(if mine { Resolution::KeepMine } else { Resolution::TakeTheirs });
+            live.resolve(choice);
         }
     }
 
@@ -363,15 +375,14 @@ impl DiagramWindow {
         // A local file or the sample has no autosave: unsaved changes are asked about, never dropped.
         let dirty = self.canvas.with(|c| c.editor().is_dirty()).unwrap_or(false);
         if must_ask_before_close(self.live.is_some(), dirty) {
-            match super::confirm_dialog::ConfirmDialog::ask3(
-                self,
-                Resources::close_title(),
-                &Resources::close_text().replace("{name}", &self.doc_title),
-                Resources::close_save(),
-                Resources::close_discard(),
-                Resources::cancel(),
-            ) {
-                Some(true) => {
+            // Save, « Don't save » (the third answer) or Cancel; closing the question cancels too.
+            let answer = ConfirmBox::new(Resources::close_title(), Resources::close_text().replace("{name}", &self.doc_title))
+                .confirm(Resources::close_save())
+                .other(Resources::close_discard())
+                .decline(Resources::cancel())
+                .show_owned(self);
+            match answer {
+                Answer::First => {
                     self.save_execute();
                     if self.canvas.with(|c| c.editor().is_dirty()).unwrap_or(false) {
                         // « Enregistrer sous » cancelled or the write failed: stay open.
@@ -379,8 +390,8 @@ impl DiagramWindow {
                         return;
                     }
                 }
-                Some(false) => {}
-                None => {
+                Answer::Other => {}
+                Answer::Second | Answer::Dismissed => {
                     e.cancel = true;
                     return;
                 }
@@ -587,7 +598,7 @@ impl DiagramWindow {
         }
         let path = match &self.source {
             Source::File(p) => Some(p.clone()),
-            _ => crate::platform::file_dialog::save_as(&self.doc_title, "kbdia"),
+            _ => self.save_dialog("kbdia"),
         };
         let Some(path) = path else { return };
         let bytes = self.canvas.with(|c| OpenDiagram::to_kbdia(c.editor().pages())).unwrap_or_default();
@@ -624,7 +635,7 @@ impl DiagramWindow {
 
     fn trash_execute(&mut self) {
         let Source::Server(id) = self.source.clone() else { return };
-        if !super::confirm_dialog::ConfirmDialog::ask(self, Resources::trash_title(), Resources::trash_text(), Resources::cmd_delete(), Resources::cancel()) {
+        if !confirmed(self, Resources::trash_title(), Resources::trash_text(), Resources::cmd_delete(), Resources::cancel()) {
             return;
         }
         if let Ok(Some(account)) = kubuno_desktop_sync::current_account() {
@@ -671,7 +682,7 @@ impl DiagramWindow {
                 _ => (None, None),
             };
             drop(dispatcher.begin_invoke(move |w: &mut DiagramWindow| {
-                w.start_page.with(|p| p.set_lists(lists.0, lists.1));
+                w.start_page.set_lists(lists.0, lists.1);
             }));
         });
     }
@@ -682,8 +693,8 @@ impl DiagramWindow {
             "new" => self.start_new(),
             "menu" => {
                 self.start_target = e.id.clone();
-                // The menu opens at the pointer, in the control's coordinates (the Backstage view's origin).
-                kubuno_desktop::views::window::show_context_menu("start_menu", kubuno_desktop::views::window::MenuAnchor::Point(e.x, e.y));
+                // The menu opens at the pointer (window client coordinates).
+                kubuno_desktop::views::window::show_context_menu("start_menu", kubuno_desktop::views::window::MenuAnchor::Point(e.client_x, e.client_y));
             }
             _ => {}
         }
@@ -736,7 +747,7 @@ impl DiagramWindow {
 
     fn start_trash_execute(&mut self) {
         let id = self.start_target.clone();
-        if !super::confirm_dialog::ConfirmDialog::ask(self, Resources::trash_title(), Resources::trash_text(), Resources::cmd_delete(), Resources::cancel()) {
+        if !confirmed(self, Resources::trash_title(), Resources::trash_text(), Resources::cmd_delete(), Resources::cancel()) {
             return;
         }
         if let Ok(Some(account)) = kubuno_desktop_sync::current_account() {
@@ -755,12 +766,12 @@ impl DiagramWindow {
         let Some(pages) = self.canvas.with(|c| c.editor().pages().to_vec()) else { return };
         let title = self.doc_title.clone();
         if let Err(e) = crate::platform::print::print_pages(self, &title, &pages) {
-            super::confirm_dialog::ConfirmDialog::ask(self, Resources::print_failed_title(), &e, "OK", Resources::cancel());
+            confirmed(self, Resources::print_failed_title(), &e, "OK", Resources::cancel());
         }
     }
 
     fn import_execute(&mut self) {
-        let Some(path) = crate::platform::file_dialog::open_import() else { return };
+        let Some(path) = self.import_dialog() else { return };
         let Ok(text) = std::fs::read_to_string(&path) else { return };
         let is_csv = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("csv"));
         let io = if is_csv {
@@ -772,7 +783,7 @@ impl DiagramWindow {
         match io.filter(|io| !io.shapes.is_empty()) {
             Some(io) => self.edit(|e| e.import(&io.shapes, &io.connectors)),
             None => {
-                super::confirm_dialog::ConfirmDialog::ask(self, Resources::import_failed_title(), Resources::import_failed_text(), "OK", Resources::cancel());
+                confirmed(self, Resources::import_failed_title(), Resources::import_failed_text(), "OK", Resources::cancel());
             }
         }
     }
@@ -788,14 +799,14 @@ impl DiagramWindow {
 
     fn exp_png_execute(&mut self) {
         let Some((bytes, _, _)) = self.export_raster(false) else { return };
-        if let Some(path) = crate::platform::file_dialog::save_as(&self.doc_title, "png") {
+        if let Some(path) = self.save_dialog("png") {
             let _ = std::fs::write(path, bytes);
         }
     }
 
     fn exp_jpg_execute(&mut self) {
         let Some((bytes, _, _)) = self.export_raster(true) else { return };
-        if let Some(path) = crate::platform::file_dialog::save_as(&self.doc_title, "jpg") {
+        if let Some(path) = self.save_dialog("jpg") {
             let _ = std::fs::write(path, bytes);
         }
     }
@@ -803,7 +814,7 @@ impl DiagramWindow {
     fn exp_pdf_execute(&mut self) {
         let Some((jpeg, w, h)) = self.export_raster(true) else { return };
         let pdf = kubuno_office_diagrams_core::pdf::build_jpeg_pdf(&jpeg, w, h);
-        if let Some(path) = crate::platform::file_dialog::save_as(&self.doc_title, "pdf") {
+        if let Some(path) = self.save_dialog("pdf") {
             let _ = std::fs::write(path, pdf);
         }
     }
@@ -811,7 +822,7 @@ impl DiagramWindow {
     fn exp_drawio_execute(&mut self) {
         let Some((shapes, connectors)) = self.canvas.with(|c| c.editor().visible_data()) else { return };
         let xml = kubuno_office_diagrams_core::io::to_drawio_xml(&kubuno_office_diagrams_core::io::IoData { shapes, connectors }, &self.doc_title);
-        if let Some(path) = crate::platform::file_dialog::save_as(&self.doc_title, "drawio") {
+        if let Some(path) = self.save_dialog("drawio") {
             let _ = std::fs::write(path, xml);
         }
     }
@@ -826,7 +837,7 @@ impl DiagramWindow {
             .map(|(i, p)| serde_json::json!({ "id": p.id, "name": p.name, "position": i, "bg_color": p.bg_color, "data": p.data.to_value() }))
             .collect();
         let v = serde_json::json!({ "format": "kubuno-diagram/v1", "diagram": { "title": self.doc_title }, "pages": list });
-        if let Some(path) = crate::platform::file_dialog::save_as(&self.doc_title, "json") {
+        if let Some(path) = self.save_dialog("json") {
             let _ = std::fs::write(path, serde_json::to_vec_pretty(&v).unwrap_or_default());
         }
     }
@@ -1171,7 +1182,7 @@ impl DiagramWindow {
 
     fn page_renamed(&mut self, e: &PageTabEventArgs) {
         let (i, current) = (e.index, e.name.clone());
-        let Some(name) = super::prompt_dialog::PromptDialog::ask(self, Resources::rename_page_title(), &current) else { return };
+        let Some(name) = InputBox::new(Resources::rename_page_title()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) else { return };
         let name = name.trim().to_string();
         if name.is_empty() {
             return;
@@ -1188,7 +1199,7 @@ impl DiagramWindow {
     fn page_deleted(&mut self, e: &PageTabEventArgs) {
         let (i, name) = (e.index, e.name.clone());
         let title = Resources::delete_page_title().replace("{name}", &name);
-        if !super::confirm_dialog::ConfirmDialog::ask(self, &title, Resources::delete_page_text(), Resources::cmd_delete(), Resources::cancel()) {
+        if !confirmed(self, &title, Resources::delete_page_text(), Resources::cmd_delete(), Resources::cancel()) {
             return;
         }
         self.edit(|ed| {
@@ -1215,7 +1226,7 @@ impl DiagramWindow {
             "move_here" => self.edit(|ed| ed.move_selection_to_layer(&id)),
             "rename" => {
                 let current = e.name.clone();
-                if let Some(name) = super::prompt_dialog::PromptDialog::ask(self, Resources::rename_layer_title(), &current) {
+                if let Some(name) = InputBox::new(Resources::rename_layer_title()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
                     let name = if name.trim().is_empty() { current } else { name.trim().to_string() };
                     self.edit(|ed| ed.rename_layer(&id, &name));
                 }
@@ -1239,6 +1250,53 @@ mod close_tests {
         assert!(super::must_ask_before_close(false, true));
         assert!(!super::must_ask_before_close(false, false));
         assert!(!super::must_ask_before_close(true, true));
+    }
+}
+
+/// A two-answer question over `owner`: `true` only when the first answer was chosen (the second one and a
+/// dismissal both decline).
+fn confirmed(owner: &dyn AsForm, title: &str, message: &str, confirm: &str, decline: &str) -> bool {
+    ConfirmBox::new(title, message).confirm(confirm).decline(decline).show_owned(owner) == Answer::First
+}
+
+/// The file type offered to save a file of extension `ext`, in the Windows Forms filter syntax.
+fn save_filter(ext: &str) -> String {
+    let label = match ext {
+        "kbdia" => "Diagramme Kubuno (*.kbdia)",
+        "png" => "Image PNG (*.png)",
+        "jpg" => "Image JPEG (*.jpg)",
+        "pdf" => "PDF (*.pdf)",
+        "drawio" => "draw.io (*.drawio)",
+        "json" => "JSON (*.json)",
+        _ => "*.*",
+    };
+    format!("{label}|*.{ext}")
+}
+
+impl DiagramWindow {
+    /// Asks where to save the diagram as a file of extension `ext`, proposing its title; `None` when cancelled.
+    fn save_dialog(&self, ext: &str) -> Option<std::path::PathBuf> {
+        let mut dialog = SaveFileDialog::new();
+        dialog.filter = save_filter(ext);
+        dialog.default_ext = ext.to_string();
+        dialog.file_name = Some(format!("{}.{ext}", kubuno_desktop::safe_file_name(&self.doc_title, "diagramme")).into());
+        (dialog.show_dialog_owned(self) == DialogResult::Ok).then_some(dialog.file_name).flatten()
+    }
+
+    /// « Importer »: a draw.io / mxGraph file or a CSV (`.drawio,.xml,.csv`); `None` when cancelled.
+    fn import_dialog(&self) -> Option<std::path::PathBuf> {
+        let mut dialog = OpenFileDialog::new();
+        dialog.filter = "draw.io, XML, CSV|*.drawio;*.xml;*.csv|*.*|*.*".into();
+        (dialog.show_dialog_owned(self) == DialogResult::Ok).then_some(dialog.file_name).flatten()
+    }
+}
+
+#[cfg(test)]
+mod dialog_tests {
+    #[test]
+    fn each_export_offers_its_own_file_type() {
+        assert_eq!(super::save_filter("kbdia"), "Diagramme Kubuno (*.kbdia)|*.kbdia");
+        assert_eq!(super::save_filter("png"), "Image PNG (*.png)|*.png");
     }
 }
 

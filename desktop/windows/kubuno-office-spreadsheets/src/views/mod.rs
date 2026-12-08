@@ -3,7 +3,6 @@
 pub mod chart_wizard;
 pub mod alert_dialog;
 pub mod cf_dialog;
-pub mod confirm_dialog;
 pub mod object_format_dialog;
 pub mod equation_dialog;
 pub mod print_dialog;
@@ -12,7 +11,6 @@ pub mod goalseek_dialog;
 pub mod names_dialog;
 pub mod password_dialog;
 pub mod pivot_dialog;
-pub mod prompt_dialog;
 pub mod sort_dialog;
 pub mod spreadsheet_window;
 

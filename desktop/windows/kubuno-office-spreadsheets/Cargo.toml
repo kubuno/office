@@ -6,9 +6,8 @@ edition.workspace = true
 license.workspace = true
 
 # The library holds everything the Visual Studio designer must link to render the views: the main form
-# (`SpreadsheetWindow`), its dialogs and user controls, and the custom controls (`GridCanvas`, `SheetTabs`,
-# `StatusZoom`). The binary is the short `Program.cs` (`main.rs`): it registers the Windows platform and runs
-# the app of desktop/common.
+# (`SpreadsheetWindow`), its dialogs and user controls, and the custom controls (`GridCanvas`, `SheetTabs`). The
+# binary is the short `Program.cs` (`main.rs`): it registers the Windows platform and runs the app of desktop/common.
 [lib]
 name = "kubuno_office_spreadsheets"
 path = "src/lib.rs"

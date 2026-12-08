@@ -12,8 +12,8 @@
 //! - `views/` - the windows and dialogs, each next to its code-behind;
 //! - `pages/` - the Backstage's user control;
 //! - `controls/` - the custom-drawn controls;
-//! - `platform/` - Direct2D drawing and DirectWrite measuring of the shared renderer, WIC images, exports,
-//!   the clipboard and the file dialogs;
+//! - `platform/` - Direct2D drawing and DirectWrite measuring of the shared renderer, WIC images, exports
+//!   and the clipboard;
 //! - `resources/` - the strings and the icon (`resources.kbres`, `resources.fr.kbres`).
 
 pub mod controls;
@@ -26,7 +26,6 @@ mod windows_ui;
 pub use controls::slide_canvas::SlideCanvas;
 pub use controls::slide_panel::SlidePanel;
 pub use controls::slide_show::SlideShow;
-pub use controls::start_page::StartPage;
 pub use pages::presentation_info::PresentationInfo;
 pub use views::presentation_window::PresentationWindow;
 pub use windows_ui::WindowsUi;

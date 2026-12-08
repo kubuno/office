@@ -225,6 +225,10 @@
   <String Name="apply">Apply</String>
   <String Name="templates_blank">Blank</String>
   <String Name="acc_zoom">Zoom</String>
+  <String Name="zoom_out">Zoom out</String>
+  <String Name="zoom_in">Zoom in</String>
+  <String Name="zoom_reset">Reset to 100%</String>
+  <String Name="zoom_label">Zoom</String>
   <String Name="acc_pages">Pages</String>
   <String Name="acc_palette">Shapes</String>
   <String Name="acc_format">Properties</String>

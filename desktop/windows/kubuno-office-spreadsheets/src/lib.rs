@@ -8,7 +8,8 @@
 //!
 //! - `views/` - the main form [`SpreadsheetWindow`] with its declarative ribbon, and its dialogs;
 //! - `pages/` - the Backstage's user control [`BackstageInfo`];
-//! - `controls/` - the custom-drawn controls [`GridCanvas`], [`SheetTabs`] and [`StatusZoom`];
+//! - `controls/` - the custom-drawn controls [`GridCanvas`] and [`SheetTabs`] (the status bar's zoom and
+//!   the people present are the core's `<ZoomControl>` and `<AvatarStack>`);
 //! - `platform/` - the Windows overrides of the common extension points (the local clock, the clipboard);
 //! - `resources/` - the strings and the icon (`resources.kbres`, `resources.fr.kbres`).
 
@@ -20,9 +21,7 @@ mod windows_ui;
 
 pub use controls::equation_view::EquationView;
 pub use controls::grid::GridCanvas;
-pub use controls::presence_avatars::PresenceAvatars;
 pub use controls::sheet_tabs::SheetTabs;
-pub use controls::status_zoom::StatusZoom;
 pub use controls::swatch::Swatch;
 pub use controls::value_list::ValueList;
 pub use pages::filter_popup::FilterPopup;

@@ -5,13 +5,13 @@
 //!
 //! The library holds everything the Visual Studio designer links to render the views:
 //!
-//! - `views/` - the window (`diagram_window`) and its dialogs (confirm, prompt, templates);
+//! - `views/` - the window (`diagram_window`) and its dialogs (templates, styles; the questions are the core's `ConfirmBox` and `InputBox`);
 //! - `pages/` - the user controls: the Backstage's « Informations », the Format panel;
 //! - `controls/` - the custom-drawn controls: the canvas, the stencil palette, the layers list, the page bar,
-//!   the shape gallery and the status bar's zoom;
+//!   the shape gallery;
 //! - `platform/` - the Windows overrides of the common extension points and what the views do not touch:
-//!   the Direct2D surface of the shared Canvas 2D context, raster exports through WIC, the clipboard, the
-//!   file dialogs, launching another window;
+//!   the Direct2D surface of the shared Canvas 2D context, raster exports through WIC, the clipboard,
+//!   launching another window (the file dialogs are the core's);
 //! - `resources/` - the strings (`resources.kbres`, `resources.fr.kbres`) and the stencils' names.
 
 pub mod controls;
@@ -24,8 +24,6 @@ pub use controls::diagram_canvas::DiagramCanvas;
 pub use controls::layer_list::LayerList;
 pub use controls::page_tabs::PageTabs;
 pub use controls::shape_gallery::ShapeGallery;
-pub use controls::status_zoom::StatusZoom;
-pub use controls::start_page::StartPage;
 pub use controls::stencil_palette::StencilPalette;
 pub use pages::backstage_info::BackstageInfo;
 pub use pages::format_panel::FormatPanel;

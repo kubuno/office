@@ -8,8 +8,6 @@ use kubuno_desktop::views::syntax::parse;
 const WINDOW: &str = include_str!("diagram_window.kbview");
 const VIEWS: &[(&str, &str)] = &[
     ("diagram_window", include_str!("diagram_window.kbview")),
-    ("confirm_dialog", include_str!("confirm_dialog.kbview")),
-    ("prompt_dialog", include_str!("prompt_dialog.kbview")),
     ("templates_dialog", include_str!("templates_dialog.kbview")),
     ("style_dialog", include_str!("style_dialog.kbview")),
     ("backstage_info", include_str!("../pages/backstage_info.kbcontrol")),
@@ -35,7 +33,7 @@ fn resource_keys(text: &str) -> Vec<String> {
 #[test]
 fn the_window_view_compiles() {
     // The view's own controls register when the library is linked (this test binary).
-    let _ = (crate::DiagramCanvas::default(), crate::StencilPalette::default(), crate::LayerList::default(), crate::PageTabs::default(), crate::StatusZoom::default(), crate::StartPage::default());
+    let _ = (crate::DiagramCanvas::default(), crate::StencilPalette::default(), crate::LayerList::default(), crate::PageTabs::default());
     let mut rt = kubuno_desktop::views::runtime::Runtime::new();
     let ok = rt.reload_from_text(WINDOW);
     assert!(ok, "{:#?}", rt.diagnostics());

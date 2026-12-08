@@ -6,6 +6,8 @@
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+use kubuno_desktop::forms::{AsForm, DialogResult};
+use kubuno_desktop::SaveFileDialog;
 use kubuno_office_presentations_common::pdf::{pages_to_pdf, Page};
 use kubuno_office_slides_core::model::{Background, SlideData, Theme};
 use kubuno_office_slides_core::render::{Mode, Options, Renderer};
@@ -34,7 +36,7 @@ const W: u32 = 1920;
 const H: u32 = 1080;
 
 /// Asks where, renders and writes. `Ok(None)`: cancelled.
-pub fn run(kind: Kind, doc: &Doc, fonts: Option<Rc<Fonts>>) -> Result<Option<PathBuf>, String> {
+pub fn run(owner: &dyn AsForm, kind: Kind, doc: &Doc, fonts: Option<Rc<Fonts>>) -> Result<Option<PathBuf>, String> {
     let (title, active, slides) = {
         let ws = doc.ws.borrow();
         let title = if ws.deck.title.is_empty() { "presentation".to_string() } else { ws.deck.title.clone() };
@@ -53,7 +55,7 @@ pub fn run(kind: Kind, doc: &Doc, fonts: Option<Rc<Fonts>>) -> Result<Option<Pat
             let png = kind == Kind::Png;
             let ext = if png { "png" } else { "jpg" };
             let name = format!("{safe}-{}.{ext}", i + 1);
-            let Some(path) = super::file_dialog::save_as(&name, if png { "Image PNG" } else { "Image JPEG" }, ext) else { return Ok(None) };
+            let Some(path) = save_as(owner, &name, if png { "Image PNG" } else { "Image JPEG" }, ext) else { return Ok(None) };
             let data = &slides[i].2;
             preload(doc, data);
             let bytes = render(doc, &fonts, &theme, data, png)?;
@@ -61,7 +63,7 @@ pub fn run(kind: Kind, doc: &Doc, fonts: Option<Rc<Fonts>>) -> Result<Option<Pat
             Ok(Some(path))
         }
         Kind::AllPng => {
-            let Some(first) = super::file_dialog::save_as(&format!("{safe}-1.png"), "Image PNG", "png") else { return Ok(None) };
+            let Some(first) = save_as(owner, &format!("{safe}-1.png"), "Image PNG", "png") else { return Ok(None) };
             let dir = first.parent().map(Path::to_path_buf).unwrap_or_default();
             let stem = first.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
             let base = stem.strip_suffix("-1").unwrap_or(&stem).to_string();
@@ -76,7 +78,7 @@ pub fn run(kind: Kind, doc: &Doc, fonts: Option<Rc<Fonts>>) -> Result<Option<Pat
             Ok(Some(dir))
         }
         Kind::Pdf => {
-            let Some(path) = super::file_dialog::save_as(&format!("{safe}.pdf"), "PDF", "pdf") else { return Ok(None) };
+            let Some(path) = save_as(owner, &format!("{safe}.pdf"), "PDF", "pdf") else { return Ok(None) };
             let mut pages = Vec::new();
             for (_, hidden, data) in &slides {
                 if *hidden {
@@ -93,6 +95,16 @@ pub fn run(kind: Kind, doc: &Doc, fonts: Option<Rc<Fonts>>) -> Result<Option<Pat
             Ok(Some(path))
         }
     }
+}
+
+/// Asks over `owner` where to save a file of type `ext` (`pdf`, `png`, `jpg`), described by `label` and proposing
+/// `name`; `None` when cancelled.
+fn save_as(owner: &dyn AsForm, name: &str, label: &str, ext: &str) -> Option<PathBuf> {
+    let mut dialog = SaveFileDialog::new();
+    dialog.filter = format!("{label}|*.{ext}");
+    dialog.default_ext = ext.to_string();
+    dialog.file_name = Some(PathBuf::from(name));
+    (dialog.show_dialog_owned(owner) == DialogResult::Ok).then_some(dialog.file_name).flatten()
 }
 
 fn sanitize(name: &str) -> String {

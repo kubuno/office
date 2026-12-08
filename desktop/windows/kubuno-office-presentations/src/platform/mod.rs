@@ -1,11 +1,10 @@
 //! The Windows integration: the overrides of desktop/common's extension points ([`platform`]), and what the
-//! views do not touch: `d2d` (the slide renderer's Direct2D surface and DirectWrite measuring), `images` (image
-//! bytes and WIC bitmaps), `file_dialog` (the system's file dialogs).
+//! views do not touch: `d2d` (the slide renderer's Direct2D surface and DirectWrite measuring) and `images` (image
+//! bytes and WIC bitmaps). The system's file dialogs are the core's.
 
 pub mod clipboard;
 pub mod d2d;
 pub mod export;
-pub mod file_dialog;
 pub mod fullscreen;
 pub mod images;
 pub mod launch;

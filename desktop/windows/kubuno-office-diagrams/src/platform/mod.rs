@@ -1,9 +1,8 @@
 //! The Windows integration: the overrides of desktop/common's extension points ([`platform`]) and what the
 //! views do not touch: `surface` (the Direct2D surface of the shared Canvas 2D context), `raster` (exports
-//! through WIC), `clipboard`, `file_dialog` and `launch` (another window of the app).
+//! through WIC), `clipboard` and `launch` (another window of the app).
 
 pub mod clipboard;
-pub mod file_dialog;
 pub mod launch;
 pub mod print;
 pub mod raster;

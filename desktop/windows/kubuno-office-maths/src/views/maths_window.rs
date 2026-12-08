@@ -15,7 +15,6 @@ use kubuno_office_maths_common::model::MathsDoc;
 
 use crate::controls::maths_canvas::{MathsCanvas, MathsStateEventArgs};
 use crate::controls::panels::{ObjectsPanel, PanelCmdEventArgs, PropertiesPanel, StructuresBar, SymbolsPanel};
-use crate::views::prompt_dialog::PromptDialog;
 use crate::Resources;
 
 /// How the window starts: desktop/common's launch options.
@@ -278,7 +277,7 @@ impl MathsWindow {
 
     /// Prompts for a number (comma or dot accepted).
     fn ask_num(&mut self, title: &str, default: f64) -> Option<f64> {
-        let s = PromptDialog::ask(self, title, &fnum(default))?;
+        let s = InputBox::new(title).value(fnum(default)).cancel(Resources::cancel()).allow_empty(true).ask_owned(self)?;
         let s = s.trim().replace(',', ".");
         match s.as_str() {
             "inf" | "+inf" | "∞" | "+∞" => Some(f64::INFINITY),
@@ -320,7 +319,7 @@ impl MathsWindow {
             self.set_status("Sélectionnez une formule.");
             return;
         };
-        if let Some(latex) = PromptDialog::ask(self, "Formule (LaTeX)", &cur) {
+        if let Some(latex) = InputBox::new("Formule (LaTeX)").value(cur.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
             self.canvas.with(|c| c.set_active_formula_latex(latex));
         }
     }

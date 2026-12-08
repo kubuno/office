@@ -1,10 +1,9 @@
 //! The Windows integration: the overrides of desktop/common's extension points ([`platform`]), and what
 //! the views do not touch: `painter` (the Direct2D drawing surface), `clipboard` (the multi-format
-//! clipboard), `ime` (where the IME and the system caret think the caret is), `images` (WIC decoding and
-//! re-encoding) and `file_dialog` (the system's file dialogs).
+//! clipboard), `ime` (where the IME and the system caret think the caret is) and `images` (WIC decoding and
+//! re-encoding). The system's file dialogs are the core's.
 
 pub mod clipboard;
-pub mod file_dialog;
 pub mod ime;
 pub mod images;
 pub mod painter;

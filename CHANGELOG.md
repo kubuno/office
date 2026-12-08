@@ -10,6 +10,21 @@ number at release time, and CI publishes that section as the GitHub Release note
 ## [Unreleased]
 
 ### Changed
+
+- **Desktop framework updated to `desktop-v0.1.6-alpha`**, which provides the shared dialogs, file dialogs, zoom
+  control, start page and avatar stack the desktop apps now use.
+- **Office desktop apps: the questions, file pickers, status bar zoom, start page and presence avatars are the shared
+  Kubuno controls.** Documents, Spreadsheets, Presentations, Diagrams, Projects, Maths and Whiteboard no longer carry
+  their own copies: confirmations and one-line questions use the framework's `ConfirmBox` / `InputBox`, the Open/Save
+  dialogs its `OpenFileDialog` / `SaveFileDialog`, the status bar its `<ZoomControl>`, the Diagrams and Presentations
+  backstage home its `<StartPage>`, and the people editing with you its `<AvatarStack>`. Visible differences: in a
+  question every answer now sits on the right of the button bar (Diagrams' « Don't save » used to be on the left);
+  answers typed in a one-line question are trimmed of surrounding spaces; the Diagrams and Whiteboard zoom tooltips are
+  now translated (they were always in French); avatar initials take the first letters of the first two words (« Jean
+  Paul Sartre » shows « JP », not « JS ») and also split on « . », « @ », « - » and « _ »; hovering the « +N » chip
+  lists the names it hides. Diagrams now behaves like the other editors when its recovery or conflict question is
+  closed without an answer: the copy kept on this PC is restored, and a conflict stays unresolved (it used to discard
+  the local copy and take the server's version).
 - **The ribbon comes from the shared Kubuno UI library.** The module's own copy of the ribbon is replaced by the
   one of `@kubuno/ui` (0.1.18), shared by every module that has a ribbon. No visible change: the ribbon is the same one, now maintained once for every module.
 - **The Documents mobile app moves to Kubuno views (Rust), laid out like the desktop apps.** `mobile/` is now a Cargo

@@ -1,15 +1,13 @@
-//! The custom-drawn controls: the grid (`grid`), the sheet tabs (`sheet_tabs`), the status bar's zoom
-//! (`status_zoom`), the chart preview, type picker and gallery (`chart_view`) and the shape gallery
-//! (`shape_gallery`).
+//! The custom-drawn controls: the grid (`grid`), the sheet tabs (`sheet_tabs`), the chart preview, type
+//! picker and gallery (`chart_view`) and the shape gallery (`shape_gallery`). The status bar's zoom and the
+//! people present are the core's `<ZoomControl>` and `<AvatarStack>`.
 
 pub mod chart_view;
 pub mod equation_view;
 pub mod grid;
-pub mod presence_avatars;
 pub mod print_paint;
 pub mod shape_gallery;
 pub mod sheet_tabs;
-pub mod status_zoom;
 
 use kubuno_desktop::ui::Rect;
 

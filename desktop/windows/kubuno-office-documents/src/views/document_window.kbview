@@ -704,7 +704,7 @@
   <!-- The status bar: the page and what is not drawn on the left, the zoom on the right. -->
   <Panel x:Name="status_band" Dock="Bottom" Height="22" BackColor="Surface1">
     <Panel x:Name="status_rule" Dock="Top" Height="1" BackColor="Border"/>
-    <ZoomSlider x:Name="zoom_slider" Dock="Right" Width="228" Value="{Binding ZoomPercent}" OnValueChanged="zoom_slider_value_changed"/>
+    <ZoomControl x:Name="zoom_slider" Dock="Right" Width="228" Value="{Binding ZoomPercent}" Scale="Centered100" SliderMinimum="10" SliderMaximum="500" SliderStep="1" Minimum="10" Maximum="500" ButtonSnap="true" PreferredHeight="22" ZoomOutText="{Res zoom_out}" ZoomInText="{Res zoom_in}" ZoomResetText="{Res zoom_reset}" ZoomLabelText="{Res zoom_label}" OnValueChanged="zoom_slider_value_changed"/>
     <StatusBar x:Name="status_bar" Dock="Fill">
       <StatusLabel x:Name="status_page" Text="{Binding PageText}"/>
       <StatusLabel x:Name="status_hidden" Text="{Binding HiddenStatus}" ForeColor="Caution" Visible="{Binding HasHidden}"/>

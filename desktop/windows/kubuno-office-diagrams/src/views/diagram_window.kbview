@@ -223,7 +223,7 @@
     <!-- `moduleBackstageSections`: Accueil (the start page), then Informations and Imprimer, then Fermer. -->
     <RibbonBackstage x:Name="backstage" Header="{Res tab_file}" KeyTip="F">
       <BackstageTab x:Name="bs_home" Header="{Res bs_home}" Icon="Home">
-        <StartPage x:Name="start_page" AccessibleName="{Res bs_home}" OnStartCommand="start_command"/>
+        <StartPage x:Name="start_page" AccessibleName="{Res bs_home}" ItemIcon="Network" NewText="{Res start_new}" RecentText="{Res start_recent}" RecentEmptyText="{Res start_recent_empty}" BrowseText="{Res start_browse}" BrowseTitle="{Res start_browse_title}" EmptyTitle="{Res start_empty_title}" EmptyCreate="{Res start_empty_create}" SignedOutText="{Res start_signed_out}" UntitledText="{Res untitled}" MonthsShort="{Res months_short}" DateShort="{Res date_short}" OnStartCommand="start_command"/>
       </BackstageTab>
       <BackstageSeparator/>
       <BackstageTab x:Name="bs_info" Header="{Res bs_info}" Icon="Info">
@@ -384,7 +384,7 @@
   <!-- The status bar (`StatusBar`, h-7, #f8f9fa): shapes, connectors, the selection; the zoom on the right. -->
   <Panel x:Name="status_band" Dock="Bottom" Height="28" BackColor="Surface1">
     <Panel x:Name="status_rule" Dock="Top" Height="1" BackColor="Border"/>
-    <StatusZoom x:Name="status_zoom" AccessibleName="{Res acc_zoom}" Dock="Right" Width="230" Zoom="{Binding ZoomPercent}" OnZoomChanged="status_zoom_changed"/>
+    <ZoomControl x:Name="status_zoom" AccessibleName="{Res acc_zoom}" Dock="Right" Width="230" Value="{Binding ZoomPercent}" OnValueChanged="status_zoom_changed" ZoomOutText="{Res zoom_out}" ZoomInText="{Res zoom_in}" ZoomResetText="{Res zoom_reset}" ZoomLabelText="{Res zoom_label}"/>
     <StatusBar x:Name="status_bar" Dock="Fill">
       <StatusLabel x:Name="status_shapes" Text="{Binding ShapesStatus}"/>
       <StatusLabel x:Name="status_conns" Text="{Binding ConnectorsStatus}"/>

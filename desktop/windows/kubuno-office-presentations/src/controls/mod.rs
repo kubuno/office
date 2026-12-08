@@ -1,10 +1,9 @@
-//! The custom-drawn controls: the slide canvas (editing), the slide list, the slideshow stage.
+//! The custom-drawn controls: the slide canvas (editing), the slide list, the slideshow stage. The
+//! start page and the people present are the core's `<StartPage>` and `<AvatarStack>`.
 
-pub mod presence_avatars;
 pub mod slide_canvas;
 pub mod slide_panel;
 pub mod slide_show;
-pub mod start_page;
 
 use windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F;
 

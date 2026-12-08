@@ -5,7 +5,7 @@
 //!
 //! The library holds everything the Visual Studio designer links to render the views:
 //!
-//! - `views/` - the main form [`ProjectWindow`] with its declarative ribbon, and its dialogs;
+//! - `views/` - the main form [`ProjectWindow`] with its declarative ribbon;
 //! - `pages/` - the user controls [`BackstageInfo`], [`ProjectProperties`] and [`TaskInspector`];
 //! - `controls/` - the custom-drawn controls [`GanttView`], [`TimelineBand`], [`PlanTabs`], [`BoardView`],
 //!   [`MonthView`], [`LoadView`], [`CheckList`], [`PredecessorList`];

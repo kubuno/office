@@ -614,8 +614,8 @@
   <!-- The status bar: the cell, the selection's size and aggregates, the sheet, the zoom. -->
   <Panel x:Name="status_band" Dock="Bottom" Height="28" BackColor="Surface1">
     <Panel x:Name="status_rule" Dock="Top" Height="1" BackColor="Border"/>
-    <StatusZoom x:Name="status_zoom" AccessibleName="{Res zoom_label}" Dock="Right" Width="214" Value="{Binding ZoomPercent}" OnValueChanged="status_zoom_value_changed"/>
-    <PresenceAvatars x:Name="presence" AccessibleName="{Res collab_people}" Dock="Right" Width="132" Users="{Binding PresenceUsers}" Visible="{Binding HasPresence}"/>
+    <ZoomControl x:Name="status_zoom" AccessibleName="{Res zoom_label}" Dock="Right" Width="214" Value="{Binding ZoomPercent}" SliderWidth="110" PercentWidth="52" PreferredHeight="22" HoverRadius="4" ZoomOutText="{Res zoom_out}" ZoomInText="{Res zoom_in}" ZoomResetText="{Res zoom_reset}" ZoomLabelText="{Res zoom_label}" OnValueChanged="status_zoom_value_changed"/>
+    <AvatarStack x:Name="presence" AccessibleName="{Res collab_people}" Dock="Right" Width="132" Users="{Binding PresenceUsers}" Visible="{Binding HasPresence}"/>
     <StatusBar x:Name="status_bar" Dock="Fill">
       <StatusLabel x:Name="status_ref_label" Text="{Binding StatusRef}"/>
       <StatusLabel x:Name="status_size_label" Text="{Binding StatusSize}" Visible="{Binding HasSize}"/>

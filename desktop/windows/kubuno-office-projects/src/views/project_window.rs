@@ -458,11 +458,11 @@ impl ProjectWindow {
         }
         if let Some(names) = out.conflict {
             let text = Resources::conflict_text().replace("{names}", &names.join(", "));
-            let answer = super::confirm_dialog::ConfirmDialog::choose(self, Resources::conflict_title(), &text, Resources::conflict_mine(), Resources::conflict_theirs());
+            let answer = ConfirmBox::new(Resources::conflict_title(), text.as_str()).confirm(Resources::conflict_mine()).decline(Resources::conflict_theirs()).show_owned(self);
             let keep = match answer {
-                super::confirm_dialog::Answer::First => Some(true),
-                super::confirm_dialog::Answer::Second => Some(false),
-                super::confirm_dialog::Answer::Dismissed => None,
+                Answer::First => Some(true),
+                Answer::Second => Some(false),
+                Answer::Other | Answer::Dismissed => None,
             };
             if let (Some(keep), Some(s)) = (keep, self.session.as_mut()) {
                 let out = {
@@ -599,8 +599,8 @@ impl ProjectWindow {
             }
             "delete" => {
                 let name = self.model.borrow().data().and_then(|d| d.resources.iter().find(|r| r.id == e.key).map(|r| r.name.clone())).unwrap_or_default();
-                let answer = super::confirm_dialog::ConfirmDialog::choose(self, Resources::res_delete_title(), &Resources::res_delete_msg().replace("{name}", &name), Resources::res_delete(), Resources::cancel());
-                if answer == super::confirm_dialog::Answer::First {
+                let answer = ConfirmBox::new(Resources::res_delete_title(), Resources::res_delete_msg().replace("{name}", &name)).confirm(Resources::res_delete()).decline(Resources::cancel()).show_owned(self);
+                if answer == Answer::First {
                     let id = e.key.clone();
                     self.cmd(|ed| ed.delete_resource(&id));
                 }
@@ -667,14 +667,14 @@ impl ProjectWindow {
             }
             "rename" => {
                 let current = self.version_name(&e.id);
-                if let Some(name) = super::prompt_dialog::PromptDialog::ask(self, Resources::version_name(), Resources::version_rename_prompt(), &current) {
+                if let Some(name) = InputBox::new(Resources::version_name()).message(Resources::version_rename_prompt()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
                     let id = e.id.clone();
                     self.cmd(|ed| ed.update_version(&id, Map::from_iter([("name".to_string(), json!(name))])));
                 }
             }
             "due" => {
                 let current = self.version_due(&e.id);
-                if let Some(text) = super::prompt_dialog::PromptDialog::ask(self, Resources::version_due(), Resources::version_due_prompt(), &current) {
+                if let Some(text) = InputBox::new(Resources::version_due()).message(Resources::version_due_prompt()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
                     // `e.target.value || null`: an empty field sends null, which the server's COALESCE ignores.
                     let value = match parse_day(text.trim()) {
                         Some(iso) => json!(iso),
@@ -878,7 +878,7 @@ impl ProjectWindow {
     fn bl_rename_execute(&mut self) {
         let Some(id) = self.model.borrow().view.baseline_id.clone() else { return };
         let current = self.model.borrow().ed.as_ref().and_then(|e| e.baselines.iter().find(|b| b.id == id).map(|b| b.name.clone())).unwrap_or_default();
-        if let Some(name) = super::prompt_dialog::PromptDialog::ask(self, Resources::cmd_bl_rename(), Resources::bl_rename_msg(), &current) {
+        if let Some(name) = InputBox::new(Resources::cmd_bl_rename()).message(Resources::bl_rename_msg()).value(current.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
             if !name.trim().is_empty() {
                 let mut p = Map::new();
                 p.insert("name".into(), json!(name.trim()));
@@ -1183,7 +1183,7 @@ impl ProjectWindow {
                 let Some(dep) = value.as_str().map(str::to_string) else { return };
                 let cur = self.model.borrow().data().and_then(|d| d.dependencies.iter().find(|x| x.id == dep).cloned());
                 if let Some(d) = cur {
-                    if let Some(text) = super::prompt_dialog::PromptDialog::ask(self, Resources::lag_title(), Resources::lag_label(), &d.lag_days.to_string()) {
+                    if let Some(text) = InputBox::new(Resources::lag_title()).message(Resources::lag_label()).value(d.lag_days.to_string()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
                         if let Ok(lag) = text.trim().replace('−', "-").parse::<i32>() {
                             self.cmd(|ed| ed.set_dependency(&d.from_task_id, &d.to_task_id, &d.dep_type, lag));
                         }
@@ -1274,7 +1274,7 @@ impl ProjectWindow {
         let Some(dep) = self.ctx_dep.clone() else { return };
         let cur = self.model.borrow().data().and_then(|d| d.dependencies.iter().find(|x| x.id == dep).cloned());
         let Some(d) = cur else { return };
-        if let Some(text) = super::prompt_dialog::PromptDialog::ask(self, Resources::lag_title(), Resources::net_dep_lag_msg(), &d.lag_days.to_string()) {
+        if let Some(text) = InputBox::new(Resources::lag_title()).message(Resources::net_dep_lag_msg()).value(d.lag_days.to_string()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) {
             if let Ok(lag) = text.trim().replace('−', "-").parse::<i32>() {
                 if lag != d.lag_days {
                     self.cmd(|ed| ed.set_dependency(&d.from_task_id, &d.to_task_id, &d.dep_type, lag));

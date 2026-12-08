@@ -219,7 +219,7 @@ impl SheetPrintDialog {
         if self.system_print.show_dialog(self) == DialogResult::Ok {
             if let Err(e) = self.print_doc.print() {
                 kubuno_desktop::tracing::warn!("[spreadsheets] print: {e}");
-                let _ = super::confirm_dialog::ConfirmDialog::choose(self, Resources::pr_title(), &Resources::pr_failed().replace("{why}", &e.to_string()), "OK", Resources::cancel());
+                let _ = ConfirmBox::new(Resources::pr_title(), Resources::pr_failed().replace("{why}", &e.to_string())).confirm("OK").decline(Resources::cancel()).show_owned(self);
                 return;
             }
             self.set_dialog_result(DialogResult::Ok);

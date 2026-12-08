@@ -7,7 +7,7 @@ license.workspace = true
 
 # The library holds everything the Visual Studio designer must link to render the views: the main
 # form (`DocumentWindow`), the Backstage's user control (`BackstageInfo`) and the custom controls
-# (`PageCanvas`, `HorizontalRuler`, `VerticalRuler`, `RulerCorner`, `ZoomSlider`), with the Windows half
+# (`PageCanvas`, `HorizontalRuler`, `VerticalRuler`, `RulerCorner`), with the Windows half
 # of the document engine they draw (DirectWrite measuring, Direct2D painting). The binary is the short
 # `Program.cs` (`main.rs`): it registers the Windows platform and runs the app of desktop/common.
 [lib]

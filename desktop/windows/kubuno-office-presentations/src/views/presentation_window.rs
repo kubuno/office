@@ -22,13 +22,11 @@ use kubuno_office_slides_core::format;
 use kubuno_office_slides_core::insert::{self, TextBoxOpts};
 use kubuno_office_slides_core::model::{Background, Deck, Element};
 use kubuno_office_slides_core::smartart::SmartArtKind;
+use kubuno_desktop::forms::{StartCommandEventArgs, StartItem};
 use serde_json::{json, Value as Json};
 
-use super::confirm_dialog::{Answer, ConfirmDialog};
-use super::prompt_dialog::PromptDialog;
 use crate::controls::slide_canvas::{CanvasMenuEventArgs, CanvasStateEventArgs, ImageActionEventArgs, SlideCanvas};
 use crate::controls::slide_panel::{PanelEventArgs, SlidePanel};
-use crate::controls::start_page::{StartCommandEventArgs, StartItem, StartPage};
 use crate::model::{now_ms, Doc, Shared};
 use crate::platform::images::ImageStore;
 use crate::Resources;
@@ -50,8 +48,6 @@ pub struct PresentationWindow {
     canvas: Custom<SlideCanvas>,
     #[control]
     slides: Custom<SlidePanel>,
-    #[control]
-    start_page: Custom<StartPage>,
     #[bind]
     window_title: String,
     /// Whether the ribbon's content tabs are shown: hidden until a deck is open, like the web's
@@ -424,7 +420,7 @@ impl PresentationWindow {
             LiveEvent::Opened { deck, recovered, offline } => {
                 self.open_deck(*deck);
                 if let Some(copy) = recovered {
-                    let restore = ConfirmDialog::choose(self, Resources::recover_title(), Resources::recover_text(), Resources::recover_yes(), Resources::recover_no()) != Answer::Second;
+                    let restore = ConfirmBox::new(Resources::recover_title(), Resources::recover_text()).confirm(Resources::recover_yes()).decline(Resources::recover_no()).show_owned(self) != Answer::Second;
                     if restore {
                         self.open_deck(*copy);
                         if let Some(doc) = &self.doc {
@@ -498,10 +494,10 @@ impl PresentationWindow {
             return;
         }
         let text = Resources::conflict_text().replace("{n}", &self.in_conflict.len().to_string());
-        let choice = match ConfirmDialog::choose(self, Resources::conflict_title(), &text, Resources::conflict_mine(), Resources::conflict_theirs()) {
+        let choice = match ConfirmBox::new(Resources::conflict_title(), text.as_str()).confirm(Resources::conflict_mine()).decline(Resources::conflict_theirs()).show_owned(self) {
             Answer::First => Resolution::KeepMine,
             Answer::Second => Resolution::TakeTheirs,
-            Answer::Dismissed => return,
+            Answer::Other | Answer::Dismissed => return,
         };
         let slides = std::mem::take(&mut self.in_conflict);
         if let Some(l) = &self.live {
@@ -779,7 +775,14 @@ impl PresentationWindow {
 
     fn save_copy_execute(&mut self) {
         let name = self.doc.as_ref().map(|d| d.ws.borrow().deck.title.clone()).unwrap_or_default();
-        let Some(path) = crate::platform::file_dialog::save_presentation(&name) else { return };
+        let mut dialog = SaveFileDialog::new();
+        dialog.filter = "Présentation Kubuno|*.kbsld".into();
+        dialog.default_ext = "kbsld".into();
+        dialog.file_name = Some(kubuno_desktop::safe_file_name(&name, "presentation").into());
+        if dialog.show_dialog_owned(self) != DialogResult::Ok {
+            return;
+        }
+        let Some(path) = dialog.file_name else { return };
         self.write_to(&path);
         if self.live.is_none() {
             self.file = Some(path);
@@ -788,7 +791,12 @@ impl PresentationWindow {
     }
 
     fn open_file_execute(&mut self) {
-        let Some(path) = crate::platform::file_dialog::open_presentation() else { return };
+        let mut dialog = OpenFileDialog::new();
+        dialog.filter = "Présentation Kubuno|*.kbsld;*.json|*.*|*.*".into();
+        if dialog.show_dialog_owned(self) != DialogResult::Ok {
+            return;
+        }
+        let Some(path) = dialog.file_name else { return };
         match app::read_file(&path) {
             Ok(deck) => {
                 if let Some(live) = self.live.take() {
@@ -830,7 +838,7 @@ impl PresentationWindow {
     fn export(&mut self, kind: crate::platform::export::Kind) {
         let Some(doc) = self.doc.clone() else { return };
         let fonts = self.canvas.with(|c| c.fonts()).flatten();
-        let result = crate::platform::export::run(kind, &doc, fonts);
+        let result = crate::platform::export::run(self, kind, &doc, fonts);
         match result {
             Ok(Some(path)) => self.sync_status = Resources::exported_to().replace("{path}", &path.display().to_string()),
             Ok(None) => return,
@@ -1223,7 +1231,7 @@ impl PresentationWindow {
 
     fn alt_execute(&mut self) {
         let Some((id, cur)) = self.with_ws(|ws| ws.editor.single(ws.active_elements()).map(|e| (e.id().to_string(), e.s("alt").unwrap_or("").to_string()))).flatten() else { return };
-        let Some(v) = PromptDialog::ask(self, Resources::cmd_alt(), Resources::alt_msg(), &cur, "", true) else { return };
+        let Some(v) = InputBox::new(Resources::cmd_alt()).message(Resources::alt_msg()).value(cur.as_str()).cancel(Resources::cancel()).allow_empty(true).ask_owned(self) else { return };
         self.edit(move |els, _, _| {
             let Some(e) = els.iter_mut().find(|e| e.id() == id) else { return Outcome::default() };
             e.set_s("alt", &v);
@@ -1233,7 +1241,7 @@ impl PresentationWindow {
 
     fn link_execute(&mut self) {
         let Some((id, cur)) = self.with_ws(|ws| ws.editor.single(ws.active_elements()).map(|e| (e.id().to_string(), e.s("link").unwrap_or("").to_string()))).flatten() else { return };
-        let Some(v) = PromptDialog::ask(self, Resources::cmd_link(), Resources::link_msg(), &cur, "https://exemple.com", true) else { return };
+        let Some(v) = InputBox::new(Resources::cmd_link()).message(Resources::link_msg()).value(cur.as_str()).placeholder("https://exemple.com").cancel(Resources::cancel()).allow_empty(true).ask_owned(self) else { return };
         self.edit(move |els, _, _| {
             let Some(e) = els.iter_mut().find(|e| e.id() == id) else { return Outcome::default() };
             if v.is_empty() {
@@ -1367,7 +1375,12 @@ impl PresentationWindow {
     /// [`Self::use_image`]: uploaded first as an asset of a server presentation (`uploadImageRef`, `kbfile:`), so
     /// it never weighs on the slide's 2 MiB; a `data:` URL for a local file, or when the upload fails.
     fn pick_image(&mut self, usage: ImageUse) {
-        let Some(path) = crate::platform::file_dialog::open_image() else { return };
+        let mut dialog = OpenFileDialog::new();
+        dialog.filter = "Images|*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.webp;*.tif;*.tiff|*.*|*.*".into();
+        if dialog.show_dialog_owned(self) != DialogResult::Ok {
+            return;
+        }
+        let Some(path) = dialog.file_name else { return };
         let bytes = match std::fs::read(&path) {
             Ok(b) => b,
             Err(e) => {
@@ -1936,7 +1949,7 @@ impl PresentationWindow {
 
     /// The other people editing the presentation (the session's `editors`), as the web's presence avatars.
     fn set_presence(&mut self, editors: &[String]) {
-        self.presence_users = editors.iter().map(|n| format!("{n}|{}", crate::controls::presence_avatars::color_for(n))).collect::<Vec<_>>().join("\n");
+        self.presence_users = editors.iter().map(|n| format!("{n}|{}", color_for(n))).collect::<Vec<_>>().join("\n");
         self.has_presence = !editors.is_empty();
     }
 
@@ -2116,7 +2129,7 @@ impl PresentationWindow {
                 _ => (None, None),
             };
             drop(dispatcher.begin_invoke(move |w: &mut PresentationWindow| {
-                w.start_page.with(|p| p.set_lists(lists.0, lists.1));
+                w.start_page.set_lists(lists.0, lists.1);
             }));
         });
         if let Err(e) = spawned {
@@ -2130,7 +2143,7 @@ impl PresentationWindow {
             "new" => self.start_new(),
             "menu" => {
                 self.start_target = e.id.clone();
-                kubuno_desktop::views::window::show_context_menu("start_menu", kubuno_desktop::views::window::MenuAnchor::Point(e.x, e.y));
+                kubuno_desktop::views::window::show_context_menu("start_menu", kubuno_desktop::views::window::MenuAnchor::Point(e.client_x, e.client_y));
             }
             _ => {}
         }
@@ -2178,7 +2191,7 @@ impl PresentationWindow {
 
     fn start_trash_execute(&mut self) {
         let id = self.start_target.clone();
-        if ConfirmDialog::choose(self, Resources::trash_title(), Resources::trash_text(), Resources::start_trash(), Resources::cancel()) != Answer::First {
+        if ConfirmBox::new(Resources::trash_title(), Resources::trash_text()).confirm(Resources::start_trash()).decline(Resources::cancel()).show_owned(self) != Answer::First {
             return;
         }
         if let Ok(Some(account)) = kubuno_desktop_sync::current_account() {
@@ -2197,10 +2210,10 @@ impl PresentationWindow {
         match crate::platform::print::print_slides(self, &doc, fonts) {
             Ok(true) => {}
             Ok(false) => {
-                ConfirmDialog::choose(self, Resources::bs_print(), Resources::print_empty(), "OK", Resources::cancel());
+                ConfirmBox::new(Resources::bs_print(), Resources::print_empty()).confirm("OK").decline(Resources::cancel()).show_owned(self);
             }
             Err(e) => {
-                ConfirmDialog::choose(self, Resources::print_failed_title(), &e, "OK", Resources::cancel());
+                ConfirmBox::new(Resources::print_failed_title(), e.as_str()).confirm("OK").decline(Resources::cancel()).show_owned(self);
             }
         }
     }
@@ -2465,5 +2478,26 @@ mod tests {
         // The background used to be written under `storagePath` (the element key): nothing was drawn.
         let v: Json = serde_json::from_str(&background_image_json("kbfile:abc")).unwrap_or_default();
         assert_eq!(Background::parse(Some(&v)), Background::Image("kbfile:abc".into()));
+    }
+}
+
+/// `colorFor(id)` of `CollaboratorsDialog.tsx`: a stable colour of the palette per user (the colour of each
+/// person's circle in the title bar's `<AvatarStack>`).
+pub fn color_for(id: &str) -> &'static str {
+    const PALETTE: [&str; 8] = ["#1a73e8", "#d93025", "#1e8e3e", "#f9ab00", "#9334e6", "#e8710a", "#12b5cb", "#d01884"];
+    let mut h: u32 = 0;
+    for c in id.encode_utf16() {
+        h = h.wrapping_mul(31).wrapping_add(c as u32);
+    }
+    PALETTE[(h as usize) % PALETTE.len()]
+}
+
+#[cfg(test)]
+mod color_tests {
+    #[test]
+    fn colours_are_stable_and_from_the_palette() {
+        assert_eq!(super::color_for("a"), super::color_for("a"));
+        // "a" = 97 -> 97 % 8 = 1.
+        assert_eq!(super::color_for("a"), "#d93025");
     }
 }
