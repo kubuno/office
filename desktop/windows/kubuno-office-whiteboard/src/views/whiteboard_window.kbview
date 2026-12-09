@@ -47,7 +47,7 @@
     </RibbonQuickAccessToolbar>
     <RibbonBackstage x:Name="backstage" Header="{Res tab_file}" KeyTip="F">
       <BackstageTab x:Name="bs_info" Header="{Res bs_info}" Icon="Info">
-        <BackstageInfo x:Name="backstage_info" DocumentTitle="{Binding DocTitle}" Background="{Binding Background}" Elements="{Binding ElementsText}" Strokes="{Binding StrokesText}"/>
+        <BackstageInfo x:Name="backstage_info" DocumentTitle="{Binding DocTitle}" Background="{Binding BackgroundLabel}" Elements="{Binding ElementsText}" Strokes="{Binding StrokesText}"/>
       </BackstageTab>
       <BackstageSeparator/>
       <BackstageButton x:Name="bs_close" Label="{Res bs_close}" SmallIcon="X" OnClick="bs_close_click"/>

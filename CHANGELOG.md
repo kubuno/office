@@ -69,6 +69,10 @@ number at release time, and CI publishes that section as the GitHub Release note
 ### Fixed
 
 - **Kubuno Documents no longer opens stuck on the « Fichier » backstage.** With no file and no `--doc` it showed only the backstage (no tabs, no page, Escape and typing did nothing, and no way out); it now opens on a blank editable page with the full ribbon.
+- **Kubuno Spreadsheets, Projects, Maths and Whiteboard no longer open stuck on the « Fichier » backstage.** With no file and no `--doc` they showed only the backstage with no tabs and no way out; they now open on the working view (grid, Gantt, maths page, canvas) with the full ribbon.
+- **Kubuno Presentations: the « Diaporama » title-bar button is no longer truncated.**
+- **Kubuno Projects: « Export CSV » is translated in French, and « Propriétés » has its own backstage icon.**
+- **Kubuno Whiteboard: the window title no longer repeats the app name** (« Tableau blanc - Kubuno Tableau blanc »), and the backstage shows the localised background name instead of the raw « dots ».
 - **Kubuno Documents opens from a whole-workspace build (e.g. Visual Studio) again.** Its three platform entry points (windows/linux/macos) share the `kubuno-documents` binary name, so building the whole desktop workspace at once overwrote the real Windows binary with a portable one that exits with no window. The workspace now declares `default-members` limited to the Windows and common crates; the Linux/macOS entry points are built on their own OS with `-p`.
 
 ### Changed

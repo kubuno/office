@@ -208,8 +208,9 @@ pub struct SpreadsheetWindow {
 impl SpreadsheetWindow {
     pub fn new(options: Options, workbook: Workbook) -> Self {
         let lang = options.culture.clone().unwrap_or_else(|| kubuno_desktop::resources::culture().split('-').next().unwrap_or("fr").to_string());
-        // No file and no `--doc` = the empty default placeholder: the ribbon shows only « Fichier ».
-        let has_document = options.file.is_some() || options.doc.is_some();
+        // Always open on the working view: with no file and no `--doc` it is the blank placeholder document
+        // (showing only the File backstage left the window stuck there with no way out).
+        let has_document = true;
         let tabs = kubuno_office_desktop_shared::ribbon::DocumentTabs::for_document(has_document, "tab_home", "backstage");
         let mut window = Self {
             window_title: format!("{} - {}", workbook.title, Resources::app_title()),

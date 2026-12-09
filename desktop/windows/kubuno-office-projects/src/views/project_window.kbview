@@ -253,7 +253,7 @@
       <BackstageTab x:Name="bs_info" Header="{Res bs_info}" Icon="Info">
         <BackstageInfo x:Name="backstage_info" ProjectTitle="{Binding ProjectTitle}" Modified="{Binding ModifiedText}" Tasks="{Binding TaskCountText}" ResourceCount="{Binding ResourceCountText}" Estimated="{Binding EstimatedText}" Spent="{Binding SpentText}"/>
       </BackstageTab>
-      <BackstageTab x:Name="bs_props" Header="{Res bs_props}" Icon="Info">
+      <BackstageTab x:Name="bs_props" Header="{Res bs_props}" Icon="Settings">
         <ProjectProperties x:Name="properties" OnPropertiesEdited="properties_edited"/>
       </BackstageTab>
       <BackstageButton x:Name="bs_export_csv" Label="{Res cmd_export_csv}" SmallIcon="Download" OnClick="export_csv_execute"/>

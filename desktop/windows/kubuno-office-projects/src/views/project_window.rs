@@ -339,8 +339,9 @@ impl ProjectWindow {
         }
         // `--view resources:cost` opens a sub-view of the resources workspace.
         let view = options.view.as_deref().map(|v| v.split(':').next().unwrap_or(v).to_string()).filter(|v| PLAN_VIEWS.iter().any(|p| p.0 == v) || v == "load").unwrap_or_else(|| "gantt".into());
-        // No file and no `--doc` = the empty default placeholder: the ribbon shows only « Fichier ».
-        let has_document = options.file.is_some() || options.doc.is_some();
+        // Always open on the working view: with no file and no `--doc` it is the blank placeholder document
+        // (showing only the File backstage left the window stuck there with no way out).
+        let has_document = true;
         let tabs = kubuno_office_desktop_shared::ribbon::DocumentTabs::for_document(has_document, "tab_home", "backstage");
         let mut window = Self {
             window_title: Resources::app_title().to_string(),

@@ -45,7 +45,7 @@
   <String Name="cmd_cliphist">Historique</String>
   <String Name="cmd_new">Nouveau</String>
   <String Name="cmd_duplicate">Dupliquer</String>
-  <String Name="cmd_export_csv">Export CSV</String>
+  <String Name="cmd_export_csv">Exporter en CSV</String>
   <String Name="cmd_export_png">Export PNG</String>
   <String Name="cmd_insert_task">Tâche</String>
   <String Name="type_task">Tâche</String>

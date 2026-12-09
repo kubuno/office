@@ -87,8 +87,10 @@ pub struct WhiteboardWindow {
     // ── The Backstage and the status bar ──
     #[bind]
     doc_title: String,
-    #[bind]
     background: String,
+    /// The localised name of the background, shown in the Backstage.
+    #[bind]
+    background_label: String,
     #[bind]
     elements_text: String,
     #[bind]
@@ -118,11 +120,14 @@ impl WhiteboardWindow {
             }
         };
         let background = board.background.clone();
-        // No file and no `--doc` = the empty default placeholder: the ribbon shows only « Fichier ».
-        let has_document = options.file.is_some() || options.doc.is_some();
+        // Always open on the working view: with no file and no `--doc` it is the blank placeholder document
+        // (showing only the File backstage left the window stuck there with no way out).
+        let has_document = true;
         let tabs = kubuno_office_desktop_shared::ribbon::DocumentTabs::for_document(has_document, "tab_home", "backstage");
         let mut window = Self {
-            window_title: format!("{} - {}", board.title, Resources::app_title()),
+            // The blank sample board has no document name of its own: show just the app name (its default
+            // title would otherwise repeat in "Tableau blanc - Kubuno Tableau blanc").
+            window_title: if matches!(source, Source::Sample) { Resources::app_title().to_string() } else { format!("{} - {}", board.title, Resources::app_title()) },
             doc_title: board.title.clone(),
             background: background.clone(),
             show_content_tabs: tabs.show_content,
@@ -321,6 +326,14 @@ impl WhiteboardWindow {
         self.bg_grid = bg == "grid";
         self.bg_dots = bg == "dots";
         self.bg_lines = bg == "lines";
+        self.background_label = match bg {
+            "white" => Resources::bg_white(),
+            "grid" => Resources::bg_grid(),
+            "dots" => Resources::bg_dots(),
+            "lines" => Resources::bg_lines(),
+            other => other,
+        }
+        .to_string();
     }
 
     fn bs_close_click(&mut self) {
