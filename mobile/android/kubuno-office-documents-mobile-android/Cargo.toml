@@ -32,3 +32,12 @@ target_sdk_version = 35
 [package.metadata.android.application]
 label = "Kubuno Documents"
 icon  = "@mipmap/ic_launcher"
+
+# The Java glue (KubunoActivity): a tiny NativeActivity subclass that gives the file picker (document import) its
+# result. Build the APK with
+# `bash mobile/android/build-apk.sh --target aarch64-linux-android`, which also adds the glue's classes.dex.
+has_code = true
+
+[package.metadata.android.application.activity]
+name        = "com.kubuno.mobile.KubunoActivity"
+launch_mode = "singleTop"

@@ -35,12 +35,17 @@ kubuno-office-documents-mobile-common = { path = "common/kubuno-office-documents
 # The shells are libraries here (`default-features = false`): this app provides its own entry
 # points instead of the shells' standalone demo.
 kubuno-mobile-render        = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha" }
+# The account / network base and the shared sign-in screens (core/mobile/common).
+kubuno-mobile-account       = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha" }
+kubuno-mobile-signin        = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha" }
+# The platform services (file picker, save / share, clipboard, private storage) the shells implement.
+kubuno-mobile-platform      = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha" }
 kubuno-mobile-shell-android = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha", default-features = false }
 kubuno-mobile-shell-ios     = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha", default-features = false }
 
 # Same versions/features as the core mobile workspace (core/mobile/Cargo.toml), so the types match.
 android-activity = { version = "0.6", features = ["native-activity"] }
-tiny-skia        = { version = "0.11", default-features = false, features = ["std", "simd"] }
+tiny-skia        = { version = "0.12", default-features = false, features = ["std", "simd"] }
 
 # The views are rasterised on the CPU: keep it fast even in debug builds (cargo-apk builds the dev profile).
 [profile.dev.package."*"]

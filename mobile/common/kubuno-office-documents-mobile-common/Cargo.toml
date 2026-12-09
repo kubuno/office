@@ -9,8 +9,29 @@ publish              = false
 
 [dependencies]
 # The shared mobile renderer (core repository, core/mobile): lays out and paints the .kbview screens.
-kubuno-mobile-render = { workspace = true }
+kubuno-mobile-render  = { workspace = true }
+# The signed-in session (token owner + API client) and the shared sign-in screens (core, core/mobile/common).
+kubuno-mobile-account = { workspace = true }
+kubuno-mobile-signin  = { workspace = true }
+# The platform services (picker, save / share, clipboard, private storage) the shells install; the app only calls
+# their facade.
+kubuno-mobile-platform = { workspace = true }
+log                   = "0.4"
+# Parsing the Office server's JSON and the documents' ProseMirror content. Same versions as the account crate's,
+# already in the mobile lockfile.
+serde                 = { version = "1", features = ["derive"] }
+serde_json            = "1"
+uuid                  = { version = "1", features = ["v4"] }
 
 [dev-dependencies]
-# The example writes the rendered screens as PNG files (same tiny-skia as the renderer, plus its PNG encoder).
+# The examples write the rendered screens as PNG files (same tiny-skia as the renderer, plus its PNG encoder).
 tiny-skia = { workspace = true, features = ["png-format"] }
+
+[features]
+# Sample data for the screenshot example (`examples/render_scenes.rs`): puts the app in a given screen with made-up
+# documents, without a server. Off by default; never part of the app.
+preview = []
+
+[[example]]
+name              = "render_scenes"
+required-features = ["preview"]
