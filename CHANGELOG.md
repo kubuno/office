@@ -71,6 +71,7 @@ number at release time, and CI publishes that section as the GitHub Release note
   `ModuleHome`; the content tabs appear as soon as a real document is opened (a local file or `--doc`). Applies to
   Documents, Spreadsheets, Presentations, Diagrams, Projects, Maths and Whiteboard. (Data has no « Fichier »
   backstage tab yet, so its tabs are unchanged.)
+- **Desktop: emoji in colour.** Desktop app built on kubuno-desktop 0.1.8-alpha: emoji are drawn in colour.
 
 ### Fixed
 
