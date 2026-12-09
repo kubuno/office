@@ -1,4 +1,7 @@
-# Kubuno Documents for Windows
+# Kubuno Office for Windows
+
+The Windows apps of the Office module. This page describes **Documents**; the other apps (Spreadsheets, Presentations,
+Diagrams, Whiteboard, Projects, Maths, Data) follow the same layout in the sibling crates `kubuno-office-<app>`.
 
 `kubuno-documents.exe`: the app of [`../common`](../common/README.md) with the Windows platform registered. This
 folder holds ONLY what Windows does differently:

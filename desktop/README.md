@@ -1,7 +1,12 @@
-# Kubuno Documents - desktop app
+# Kubuno Office - desktop apps
 
-The native desktop word processor of the Office module, one Cargo workspace for every operating system
-(`Cargo.toml` here), independent of the server's (`../server`). It opens, edits and saves the module's documents
+The native desktop apps of the Office module - **Documents** (the word processor, described below in detail), plus
+**Spreadsheets**, **Presentations**, **Diagrams**, **Whiteboard**, **Projects**, **Maths** and **Data**, whose Windows
+crates sit next to it in `windows/` (binaries `kubuno-spreadsheets`, `kubuno-presentations`, `kubuno-diagrams`,
+`kubuno-whiteboard`, `kubuno-projects`, `kubuno-maths`, `kubuno-data`) on the shared `*-common` crates of `common/`,
+the save session of `kubuno-office-desktop-shared` and the painting helpers of `kubuno-office-desktop-surface`.
+One Cargo workspace for every operating system (`Cargo.toml` here), independent of the server's (`../server`).
+Documents opens, edits and saves the module's documents
 (the stored ProseMirror JSON, kept losslessly) with the same layout and pagination as the web editor.
 
 ```
@@ -55,7 +60,7 @@ password or a refresh token.
 
 | What | Why it is Windows-bound today | Way out |
 |---|---|---|
-| The window, its views and controls (`views/`, `pages/`, `controls/`) | Drawn with the Kubuno desktop framework (`kubuno-desktop`), which paints with Direct2D/DirectWrite into a Win32 window | A portable rendering backend in the framework (core repository, `desktop/`), then the views move to `common/` and each OS supplies a `UiHost` |
+| The window, its views and controls (`views/`, `pages/`, `controls/`) | Drawn with the Kubuno desktop framework (`kubuno-desktop`) into a Win32 window (portable raster renderer by default, Direct2D optional) | The framework's portable raster renderer (the default, `KUBUNO_RENDERER=d2d` selects Direct2D) lets Linux and macOS render later; the views then move to `common/` and each OS supplies a `UiHost` |
 | Text measuring and page painting (`doc/fonts.rs`, `doc/paint.rs`, `platform/painter.rs`) | DirectWrite and Direct2D | A `Measure` and a painter extension point here, with the framework's portable backend |
 | Clipboard, IME, images, file dialogs (`platform/`) | Win32 clipboard formats, IMM, WIC, `IFileOpenDialog` | Extension points with portable defaults (in-process clipboard, no IME placement, the image bytes as stored, no dialog) when a second native interface needs them |
 
@@ -88,7 +93,7 @@ Windows, Linux, macOS), and the engine under **Common**.
 
 ## History
 
-The app was developed in `kubuno/desktop` (`windows/src/documents`), merged into the core repository
+The app was developed in the former `kubuno/desktop` repository (`windows/src/documents`), merged into the core repository
 (`desktop/windows/kubuno-office-documents`) on 2026-10-06, and moved here with its history the same day, with its
 engine (`desktop/common/kubuno-office-docs-core`, formerly `kubuno-docs-core`, now `../common/core`), when every
 module repository started to hold all its clients; it was then split into the portable `common/` app and the

@@ -127,18 +127,20 @@ core (kubuno/core)  ──proxy──►  kubuno-office (this repo, :3105)
 - **Backend** - `server/`: Axum + SQLx (PostgreSQL, schema `office`); migrations in `server/migrations/`.
 - **Web** - `web/`: a React bundle built to `entry.js`, consuming `@kubuno/sdk`, `@kubuno/ui` and `@kubuno/drive` from npm (provided by the host at runtime via the import map).
 - **Document engine** - `common/core` (`kubuno-office-docs-core`): the stored document held losslessly, the layout and pagination engine ported from the web editor, the caret geometry and the editing operations; platform-neutral (it builds for WebAssembly too), shared by the desktop app and meant for the other clients.
-- **Desktop** - `desktop/`: Kubuno Documents, the native word processor; `desktop/common` is the complete portable app, `desktop/windows` only the Windows overrides (see [Desktop app](#desktop-app)).
-- **Mobile** - `mobile/`: the mobile apps - Documents today, the other Office apps to come (see `mobile/README.md`).
+- **Desktop** - `desktop/`: the native desktop apps (Documents, Spreadsheets, Presentations, Diagrams, Whiteboard, Projects, Maths and Data); `desktop/common` holds the portable apps, `desktop/windows` only the Windows overrides (see [Desktop app](#desktop-app)).
+- **Mobile** - `mobile/`: the Rust Android and iOS apps - Documents today, the other Office apps to come (see `mobile/README.md` for what is ported).
 
 ### Desktop app
 
-The native word processor, **Kubuno Documents** (`kubuno-documents`), is one Cargo workspace in [`desktop/`](desktop/README.md):
-`desktop/common` holds the complete portable app (launch options, the open document's view state, the server session
-with its save rules and crash journal, start-up) and its platform extension points (traits with portable defaults);
-`desktop/windows` holds only the Windows overrides - the Win32 window painted with Direct2D through the Kubuno desktop
-framework (`kubuno/core`, by git tag, linked statically) - and `kubuno-documents.exe`, the entry point that registers
-them; `desktop/linux` and `desktop/macos` are thin entry points running the portable app. In Visual Studio,
-`Kubuno.Office.slnx` lists it under **Desktop** (Common, Windows, Linux, macOS) and the engine under **Common**.
+The native apps are one Cargo workspace in [`desktop/`](desktop/README.md): **Kubuno Documents** (`kubuno-documents.exe`, the
+word processor), **Spreadsheets**, **Presentations**, **Diagrams**, **Whiteboard**, **Projects**, **Maths** and **Data**,
+each with its own entry point. `desktop/common` holds the portable part of each app (launch options, view state, the
+server session with its save rules and crash journal, start-up) and its platform extension points (traits with portable
+defaults); `desktop/windows` holds only the Windows overrides - the Win32 windows built on the Kubuno desktop framework
+(the `desktop/` folder of `kubuno/core`, by git tag, linked statically), painted by its portable raster renderer by
+default (`KUBUNO_RENDERER=d2d` selects Direct2D) - and the entry points that register them; `desktop/linux` and
+`desktop/macos` are thin entry points running the portable Documents app (text interface). In Visual Studio,
+`Kubuno.Office.slnx` lists them under **Desktop** (Common, Windows, Linux, macOS) and the engine under **Common**.
 
 ```powershell
 cd desktop; cargo build --release -p kubuno-office-documents   # → target\release\kubuno-documents.exe (Windows)
@@ -179,6 +181,10 @@ bash build_kbpkg.sh                         # → dist/office-<version>-<os>-<ar
 > Shared dependencies come from Kubuno - no `kubuno/core` checkout required:
 > - **Rust** - shared crates via tagged git dependencies on `kubuno/core`.
 > - **Frontend** - `@kubuno/sdk`, `@kubuno/ui`, `@kubuno/drive` from the `@kubuno` npm scope. They are `external` at runtime (the host provides the singletons via its import map); the npm packages supply the build-time type surface.
+
+### Visual Studio
+
+`Kubuno.Office.slnx` opens the whole repository in Visual Studio Community: the engines, the server (`.rsproj`, built through the Kubuno Rust SDK), the web bundle (`.esproj`), and the desktop and mobile projects. The Kubuno Visual Studio extension (Rust project system and views designer) lives in the `vskubuno` repository.
 
 ## Configuration
 
