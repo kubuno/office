@@ -21,6 +21,7 @@ number at release time, and CI publishes that section as the GitHub Release note
 - Diagrams and Presentations (Windows): « Nouveau diagramme » / « Nouvelle présentation » on the start page (and « Nouveau » in the File menu) did nothing visible without a signed-in account. The new window it spawned was launched with no arguments, so it landed on the start page again. It is now launched with `--new` and opens a blank diagram (or a new presentation) straight in the editor.
 
 ### Changed
+- Visual Studio web projects (`.esproj`) now reference `Kubuno.Web.Sdk` 1.0.2, the version shipped with the Kubuno Visual Studio extension, which removes the MSB4240 conflicting-version warning when building a solution.
 - Rust projects now build with `Kubuno.Rust.Sdk` 1.1.2, which fixes the workspace build arguments being passed to cargo as a single argument.
 - Mobile app built on the Kubuno mobile crates 0.1.6-alpha.
 - Desktop app built on kubuno-desktop 0.1.10-alpha: the ribbon's inline galleries (e.g. Styles in Documents) now shrink to as few as three items before their group folds into a drop-down, and colour glyphs are drawn by the shared renderer. The splash screen is centred on the screen.
