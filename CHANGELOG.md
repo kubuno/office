@@ -14,7 +14,7 @@ number at release time, and CI publishes that section as the GitHub Release note
 - Diagrams and Presentations (Windows): « Nouveau diagramme » / « Nouvelle présentation » on the start page (and « Nouveau » in the File menu) did nothing visible without a signed-in account. The new window it spawned was launched with no arguments, so it landed on the start page again. It is now launched with `--new` and opens a blank diagram (or a new presentation) straight in the editor.
 
 ### Changed
-- Mobile app built on the Kubuno mobile crates 0.1.3-alpha: on Android the file / photo picker, the camera and notification taps now work.
+- Mobile app built on the Kubuno mobile crates 0.1.3-alpha (no behaviour change yet: this app does not use the picker, the camera or notifications).
 - Desktop app built on kubuno-desktop 0.1.10-alpha: the ribbon's inline galleries (e.g. Styles in Documents) now shrink to as few as three items before their group folds into a drop-down, and colour glyphs are drawn by the shared renderer. The splash screen is centred on the screen.
 - Mobile client now depends on core's mobile crates through the published `mobile-v0.1.1-alpha` tag, so the repository builds on its own.
 - Mobile app: the shared-renderer app descriptor sets the new optional `on_event` / `view_index` hooks explicitly, so it compiles against the published renderer.
