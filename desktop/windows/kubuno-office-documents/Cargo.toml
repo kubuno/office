@@ -70,7 +70,7 @@ features = [
 # portable text engine - the very shaper the raster renderer paints the glyphs with, so the layout and
 # the pixels agree - and images are decoded with the `image` crate instead of WIC.
 [target.'cfg(not(windows))'.dependencies]
-kubuno-desktop-raster = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.8-alpha" }
+kubuno-desktop-raster = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.9-alpha" }
 image = { version = "0.25.5", default-features = false, features = ["png", "jpeg"] }
 
 [target.'cfg(windows)'.build-dependencies]
