@@ -2288,6 +2288,7 @@ dependencies = [
  "kubuno-office-shapes-core",
  "kubuno-office-whiteboard-common",
  "kubuno-office-whiteboard-core",
+ "kurbo",
  "serde_json",
  "windows",
  "windows-numerics",

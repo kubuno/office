@@ -37,9 +37,9 @@ enum El {
 
 /// A colour, plus whether it paints at all (`none`/`transparent` do not).
 #[derive(Clone, Copy)]
-struct Paint {
-    color: D2D1_COLOR_F,
-    visible: bool,
+pub(crate) struct Paint {
+    pub(crate) color: D2D1_COLOR_F,
+    pub(crate) visible: bool,
 }
 
 impl Paint {
@@ -466,7 +466,7 @@ pub fn compose(a: &Matrix3x2, b: &Matrix3x2) -> Matrix3x2 {
 }
 
 /// The first family of a CSS list, generics mapped to a Windows face (Arial for sans-serif).
-fn first_family(css: &str) -> String {
+pub(crate) fn first_family(css: &str) -> String {
     for part in css.split(',') {
         let f = part.trim().trim_matches('"').trim_matches('\'').trim();
         if f.is_empty() {
@@ -485,7 +485,7 @@ fn first_family(css: &str) -> String {
 
 /// Parses a CSS colour the board writes: `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb(...)`, `rgba(...)`, and
 /// `none`/`transparent` (which do not paint). A black opaque fallback keeps a shape visible.
-fn parse_paint(css: &str) -> Paint {
+pub(crate) fn parse_paint(css: &str) -> Paint {
     let s = css.trim();
     if s.eq_ignore_ascii_case("none") || s.eq_ignore_ascii_case("transparent") {
         return Paint { color: D2D1_COLOR_F { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }, visible: false };

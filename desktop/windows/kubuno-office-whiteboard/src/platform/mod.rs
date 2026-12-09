@@ -1,6 +1,7 @@
 //! The Windows integration: the override of desktop/common's launch rules and the Direct2D [`surface`] the
 //! board's renderer draws on.
 
+pub mod canvas_surface;
 pub mod launch;
 pub mod surface;
 

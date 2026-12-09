@@ -68,6 +68,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ### Fixed
 
+- **Whiteboard desktop: the board canvas was blank** (no dots, no elements) with the default portable renderer; it only painted with `KUBUNO_RENDERER=d2d`. The board now draws through the framework canvas, so the background and all elements appear. The Calques list also shows localised names for shapes (« Ellipse », « Rectangle arrondi »; "Ellipse", "Rounded rectangle") instead of raw type names.
+
 - **Kubuno Documents no longer opens stuck on the « Fichier » backstage.** With no file and no `--doc` it showed only the backstage (no tabs, no page, Escape and typing did nothing, and no way out); it now opens on a blank editable page with the full ribbon.
 - **Kubuno Spreadsheets, Projects, Maths and Whiteboard no longer open stuck on the « Fichier » backstage.** With no file and no `--doc` they showed only the backstage with no tabs and no way out; they now open on the working view (grid, Gantt, maths page, canvas) with the full ribbon.
 - **Kubuno Presentations: the « Diaporama » title-bar button is no longer truncated.**

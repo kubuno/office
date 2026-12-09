@@ -32,6 +32,8 @@ kubuno-desktop-header-data.workspace    = true
 kubuno-drive-desktop-app-controls.workspace = true
 kubuno-desktop-sync.workspace = true
 windows-numerics.workspace = true
+# Path construction for the portable (Canvas v2) surface: SVG arcs to Bézier curves.
+kurbo = "0.13"
 serde_json.workspace = true
 
 [dependencies.windows]

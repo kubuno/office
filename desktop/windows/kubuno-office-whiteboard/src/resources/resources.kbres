@@ -31,6 +31,15 @@
   <String Name="tool_pen">Pen</String>
   <String Name="tool_eraser">Eraser</String>
   <String Name="tool_frame">Frame</String>
+<String Name="layer_shape">Shape</String>
+<String Name="layer_callout">Callout</String>
+<String Name="layer_plus">Plus</String>
+<String Name="layer_star">Star</String>
+<String Name="layer_diamond">Diamond</String>
+<String Name="layer_triangle">Triangle</String>
+<String Name="layer_round_rect">Rounded rectangle</String>
+<String Name="layer_rect">Rectangle</String>
+<String Name="layer_ellipse">Ellipse</String>
   <!-- Editing / arrange. -->
   <String Name="cmd_undo">Undo</String>
   <String Name="cmd_redo">Redo</String>

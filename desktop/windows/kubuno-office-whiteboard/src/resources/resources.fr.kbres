@@ -26,6 +26,15 @@
   <String Name="tool_pen">Stylo</String>
   <String Name="tool_eraser">Gomme</String>
   <String Name="tool_frame">Cadre</String>
+<String Name="layer_shape">Forme</String>
+<String Name="layer_callout">Bulle</String>
+<String Name="layer_plus">Croix</String>
+<String Name="layer_star">Étoile</String>
+<String Name="layer_diamond">Losange</String>
+<String Name="layer_triangle">Triangle</String>
+<String Name="layer_round_rect">Rectangle arrondi</String>
+<String Name="layer_rect">Rectangle</String>
+<String Name="layer_ellipse">Ellipse</String>
   <String Name="cmd_undo">Annuler</String>
   <String Name="cmd_redo">Rétablir</String>
   <String Name="cmd_delete">Supprimer</String>

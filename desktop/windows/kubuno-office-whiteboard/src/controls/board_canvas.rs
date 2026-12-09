@@ -15,11 +15,13 @@ use kubuno_office_desktop_shared::ids::fresh_uuid_v4;
 use kubuno_office_whiteboard_common::doc::OpenBoard;
 use kubuno_office_whiteboard_core::engine::{self, ResizeHandle};
 use kubuno_office_whiteboard_core::model::Rect;
-use kubuno_office_whiteboard_core::render::{self, Surface as _};
+use kubuno_office_whiteboard_core::render;
 use kubuno_office_whiteboard_core::undo::Undo;
 use serde_json::{json, Value as Json};
 use windows_numerics::Matrix3x2;
 
+use crate::platform::canvas_surface::CanvasSurface;
+use crate::Resources;
 use crate::platform::surface::{D2DSurface, SurfaceCache};
 
 /// What the ribbon, the backstage and the status bar show of the board.
@@ -269,7 +271,7 @@ impl BoardCanvas {
                 let (kind, name) = match e {
                     E::Sticky(s) => ("sticky", first_line(&s.text, "Post-it")),
                     E::Text(t) => ("text", first_line(&t.text, "Texte")),
-                    E::Shape(s) => ("shape", s.kind.clone()),
+                    E::Shape(s) => ("shape", shape_name(&s.kind)),
                     E::Arrow(_) => ("arrow", "Flèche".to_string()),
                     E::Frame(f) => ("frame", if f.title.is_empty() { "Cadre".into() } else { f.title.clone() }),
                     E::Image(_) => ("image", "Image".to_string()),
@@ -435,7 +437,7 @@ impl BoardCanvas {
 
     /// Draws the inline-edit caret over the element being edited (content space, after the viewport
     /// transform is applied).
-    fn paint_caret(&self, surface: &mut D2DSurface, scene: &kubuno_office_whiteboard_core::Scene) {
+    fn paint_caret(&self, surface: &mut dyn render::Surface, scene: &kubuno_office_whiteboard_core::Scene) {
         use kubuno_office_whiteboard_core::WbElement as E;
         let Some((id, caret)) = &self.editing else { return };
         let Some(el) = scene.elements.iter().find(|e| e.id() == id) else { return };
@@ -510,9 +512,21 @@ impl BoardCanvas {
     // ── Painting ──────────────────────────────────────────────────────────────
 
     fn paint_scene(&mut self, c: &dyn kubuno_desktop::controls::ControlCanvas) {
-        let Some(renderer) = c.renderer() else { return };
-        let base = Matrix3x2 { M11: 1.0, M12: 0.0, M21: 0.0, M22: 1.0, M31: self.bounds.left, M32: self.bounds.top };
-        let Ok(mut surface) = D2DSurface::new(&renderer.d2d_context, &renderer.d2d_factory, &renderer.dwrite, &self.cache, base) else { return };
+        // The portable renderer (the default) lends no Direct2D device: the board draws through Canvas v2.
+        // `KUBUNO_RENDERER=d2d` lends one, and the Direct2D surface paints the same frame.
+        #[cfg(windows)]
+        if let Some(renderer) = c.renderer() {
+            let base = Matrix3x2 { M11: 1.0, M12: 0.0, M21: 0.0, M22: 1.0, M31: self.bounds.left, M32: self.bounds.top };
+            let Ok(mut surface) = D2DSurface::new(&renderer.d2d_context, &renderer.d2d_factory, &renderer.dwrite, &self.cache, base) else { return };
+            self.paint_board(c, &mut surface);
+            return;
+        }
+        let mut surface = CanvasSurface::new(c, self.bounds.left as f64, self.bounds.top as f64);
+        self.paint_board(c, &mut surface);
+    }
+
+    /// Paints the board on `surface` (whichever backend it draws on).
+    fn paint_board(&self, c: &dyn kubuno_desktop::controls::ControlCanvas, surface: &mut dyn render::Surface) {
         let (w, h) = self.size();
         let scene = self.board.scene();
         let vp = self.board.viewport;
@@ -520,28 +534,28 @@ impl BoardCanvas {
         // The board is a LIGHT canvas, as on the web - even when the shell is in dark mode.
         surface.set_fill("#ffffff");
         surface.fill_rect(0.0, 0.0, w, h);
-        render::render_background(&mut surface, &scene.background, &vp, w, h);
+        render::render_background(surface, &scene.background, &vp, w, h);
         surface.set_transform(vp.scale(), 0.0, 0.0, vp.scale(), vp.tx(), vp.ty());
         for e in scene.z_ordered() {
-            render::render_element(&mut surface, e, &scene.elements, vp.scale());
+            render::render_element(surface, e, &scene.elements, vp.scale());
         }
         for s in &scene.strokes {
-            render::render_stroke(&mut surface, s);
+            render::render_stroke(surface, s);
         }
         // The live preview of a gesture.
-        self.paint_preview(&mut surface);
+        self.paint_preview(surface);
         // Selection handles.
         for id in &self.selection {
             if let Some(el) = scene.elements.iter().find(|e| e.id() == id) {
-                render::render_selection_handles(&mut surface, el, vp.scale());
+                render::render_selection_handles(surface, el, vp.scale());
             }
         }
         // The inline-edit caret.
-        self.paint_caret(&mut surface, &scene);
+        self.paint_caret(surface, &scene);
         c.pop_clip();
     }
 
-    fn paint_preview(&self, surface: &mut D2DSurface) {
+    fn paint_preview(&self, surface: &mut dyn render::Surface) {
         match &self.drag {
             Drag::DrawBox { tool, start, cur } => {
                 let b = engine::gesture_box(&gesture(*start, *cur), |v| v);
@@ -581,6 +595,36 @@ impl BoardCanvas {
                 surface.restore();
             }
             _ => {}
+        }
+    }
+}
+
+/// The localised name of a shape kind for the Calques list (a catalogue kind without a string of its own
+/// shows its identifier split into words: `rightArrow` -> « Right arrow »).
+fn shape_name(kind: &str) -> String {
+    match kind {
+        "ellipse" | "circle" => Resources::layer_ellipse().to_string(),
+        "rect" | "rectangle" => Resources::layer_rect().to_string(),
+        "roundRect" => Resources::layer_round_rect().to_string(),
+        "triangle" => Resources::layer_triangle().to_string(),
+        "diamond" => Resources::layer_diamond().to_string(),
+        "star" => Resources::layer_star().to_string(),
+        "plus" => Resources::layer_plus().to_string(),
+        "callout" => Resources::layer_callout().to_string(),
+        "" => Resources::layer_shape().to_string(),
+        other => {
+            let mut words = String::new();
+            for (i, ch) in other.chars().enumerate() {
+                if ch.is_uppercase() && i > 0 {
+                    words.push(' ');
+                    words.extend(ch.to_lowercase());
+                } else if i == 0 {
+                    words.extend(ch.to_uppercase());
+                } else {
+                    words.push(ch);
+                }
+            }
+            words
         }
     }
 }
