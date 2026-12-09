@@ -1,110 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Documents · List - the home list (DocListScreen.kt), Browse tab: the top bar, the Récents / Parcourir /
-  Modèles tabs, the browse toolbar (new-document button, sort, view toggle), the filter chips and a 2-column
-  document grid (preview + title + meta). Light theme, logical px (~390 wide). Screen root is a Panel.
+  Documents · List - the home list (DocListScreen.kt): the top bar (title, search, refresh, import, account), the
+  Récents / Parcourir / Modèles tabs, the "Nouveau document" button and the sort chip, the filter chips (Browse
+  only) and the document rows. Light theme, logical px (~390 wide).
+
+  Data (lib.rs publishes it; flags are "1" or empty, see Visible="{Bind flag}"):
+    avatar_initials, search_open / search_closed (the top bar shows the search field instead of the title),
+    tab_recents / tab_browse / tab_templates and their _off twins (the active tab), show_docs / show_templates,
+    show_filters + f_all / f_starred / f_shared / f_trash (+ _off twins), sort_label,
+    has_note + note (a tap hides it), has_offline + offline_text (the list is the offline copy; a tap reloads),
+    has_status + status (loading / empty / error line; a tap reloads),
+    docs: title, meta, badge (+ has_badge), is_starred, is_trashed / is_live,
+    templates: name, desc (+ has_desc).
+  A tap on a row runs open_doc with the row's index; the "more" button runs doc_menu; in the trash the row buttons run
+  row_restore / row_delete; a template runs use_template.
 -->
 <Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
        Layout="Dock" BackColor="#FFFFFF">
 
   <Stack Dock="Top" Gap="0">
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="4" Padding="16, 6, 4, 6">
+    <!-- Title bar -->
+    <Stack Visible="{Bind search_closed}" Direction="LeftToRight" CrossAlign="Center" Gap="4" Height="56" Padding="16, 0, 4, 0">
       <Label Stack.Fill="true" Text="Documents" Role="Title" FontWeight="SemiBold" ForeColor="#202124"/>
-      <IconButton Icon="Search" Diameter="40" IconSize="20" IconColor="#5F6368"/>
-      <IconButton Icon="RefreshCw" Diameter="40" IconSize="18" IconColor="#5F6368"/>
-      <Avatar DisplayName="Camille Martin" AvatarSize="34" Tint="Accent"/>
+      <IconButton x:Name="open_search" OnClick="open_search" Icon="Search" Diameter="40" IconSize="20" IconColor="#5F6368"/>
+      <IconButton x:Name="refresh_button" OnClick="refresh" Icon="RefreshCw" Diameter="40" IconSize="18" IconColor="#5F6368"/>
+      <IconButton x:Name="import_button" OnClick="import_doc" Icon="Upload" Diameter="40" IconSize="20" IconColor="#5F6368"/>
+      <Stack x:Name="account_button" OnClick="open_account" CrossAlign="Center" Justify="Center" BackColor="#1557B0" CornerRadius="9999" Width="32" Height="32" Margin="0, 0, 8, 0">
+        <Label Text="{Bind avatar_initials}" Role="Caption" FontWeight="Bold" ForeColor="#FFFFFF"/>
+      </Stack>
     </Stack>
+    <!-- Search bar -->
+    <Stack Visible="{Bind search_open}" Direction="LeftToRight" CrossAlign="Center" Gap="4" Height="56" Padding="4, 0, 12, 0">
+      <IconButton x:Name="close_search" OnClick="close_search" Icon="ArrowLeft" Diameter="40" IconSize="22" IconColor="#5F6368"/>
+      <Stack Stack.Fill="true">
+        <SearchField x:Name="search_field" Placeholder="Rechercher un document" OnSearch="search_submit"/>
+      </Stack>
+    </Stack>
+
     <!-- Tabs -->
     <Stack Direction="LeftToRight" Padding="12, 0, 12, 0">
-      <Stack CrossAlign="Center" Gap="6" Padding="14, 8, 14, 0">
-        <Label Text="Récents" Role="Body" ForeColor="#5F6368"/>
-        <Stack Height="3" BackColor="#FFFFFF"/>
+      <Stack x:Name="tab_recents" OnClick="show_recents" CrossAlign="Center" Gap="6" Padding="14, 8, 14, 0">
+        <Label Visible="{Bind tab_recents}" Text="Récents" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"/>
+        <Label Visible="{Bind tab_recents_off}" Text="Récents" Role="Body" ForeColor="#5F6368"/>
+        <Stack Visible="{Bind tab_recents}" Height="3" BackColor="#1557B0"/>
+        <Stack Visible="{Bind tab_recents_off}" Height="3" BackColor="#FFFFFF"/>
       </Stack>
-      <Stack CrossAlign="Center" Gap="6" Padding="14, 8, 14, 0">
-        <Label Text="Parcourir" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"/>
-        <Stack Height="3" BackColor="#1557B0"/>
+      <Stack x:Name="tab_browse" OnClick="show_browse" CrossAlign="Center" Gap="6" Padding="14, 8, 14, 0">
+        <Label Visible="{Bind tab_browse}" Text="Parcourir" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"/>
+        <Label Visible="{Bind tab_browse_off}" Text="Parcourir" Role="Body" ForeColor="#5F6368"/>
+        <Stack Visible="{Bind tab_browse}" Height="3" BackColor="#1557B0"/>
+        <Stack Visible="{Bind tab_browse_off}" Height="3" BackColor="#FFFFFF"/>
       </Stack>
-      <Stack CrossAlign="Center" Gap="6" Padding="14, 8, 14, 0">
-        <Label Text="Modèles" Role="Body" ForeColor="#5F6368"/>
-        <Stack Height="3" BackColor="#FFFFFF"/>
+      <Stack x:Name="tab_templates" OnClick="show_templates" CrossAlign="Center" Gap="6" Padding="14, 8, 14, 0">
+        <Label Visible="{Bind tab_templates}" Text="Modèles" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"/>
+        <Label Visible="{Bind tab_templates_off}" Text="Modèles" Role="Body" ForeColor="#5F6368"/>
+        <Stack Visible="{Bind tab_templates}" Height="3" BackColor="#1557B0"/>
+        <Stack Visible="{Bind tab_templates_off}" Height="3" BackColor="#FFFFFF"/>
       </Stack>
-    </Stack>
-    <Separator/>
-    <!-- Browse toolbar -->
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="8" Padding="16, 10, 8, 4">
-      <Stack Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#1A73E8" CornerRadius="8" Padding="12, 8, 14, 8">
-        <Icon Name="Plus" Size="16" ForeColor="#FFFFFF"/>
-        <Label Text="Nouveau document" Role="Caption" FontWeight="SemiBold" ForeColor="#FFFFFF"/>
-      </Stack>
-      <Stack Stack.Fill="true"/>
-      <IconButton Icon="ArrowDownUp" Diameter="40" IconSize="20" IconColor="#5F6368"/>
-      <IconButton Icon="LayoutGrid" Diameter="40" IconSize="20" IconColor="#1557B0"/>
-    </Stack>
-    <!-- Filter chips -->
-    <Stack Direction="LeftToRight" Gap="8" Padding="16, 4, 16, 10">
-      <Label Text="Tous" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="14, 6, 14, 6"/>
-      <Label Text="Favoris" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="14, 6, 14, 6"/>
-      <Label Text="Partagés" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="14, 6, 14, 6"/>
-      <Label Text="Corbeille" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="14, 6, 14, 6"/>
     </Stack>
     <Separator/>
   </Stack>
 
-  <ScrollArea Dock="Fill">
-    <Stack Gap="12" Padding="12, 12, 12, 24">
+  <ScrollArea x:Name="list_scroll" Dock="Fill">
+    <Stack Gap="8" Padding="12, 10, 12, 24">
 
-      <Stack Direction="LeftToRight" Gap="12">
-        <Stack Stack.Fill="true" BackColor="#FFFFFF" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
-          <Stack Height="112" BackColor="#F8F9FA" CornerRadius="8" CrossAlign="Center" Justify="Center">
-            <Icon Name="FileText" Size="36" ForeColor="#1557B0"/>
-          </Stack>
-          <Stack Direction="LeftToRight" CrossAlign="Center" Gap="6" Padding="12, 8, 6, 8">
-            <Stack Stack.Fill="true" Gap="1">
-              <Label Text="Rapport annuel" Role="Body" FontWeight="Medium" ForeColor="#444444" Overflow="Ellipsis"/>
-              <Label Text="12 oct. · 1 240 mots" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
-            </Stack>
-            <Icon Name="MoreVertical" Size="18" ForeColor="#5F6368"/>
-          </Stack>
+      <Label x:Name="note_line" Visible="{Bind has_note}" OnClick="dismiss_note" Text="{Bind note}" Role="Meta" ForeColor="#1557B0"
+             BackColor="#E8F0FE" CornerRadius="8" Overflow="Wrap" Padding="12, 8, 12, 8"/>
+      <Label x:Name="offline_line" Visible="{Bind has_offline}" OnClick="refresh" Text="{Bind offline_text}" Role="Meta" ForeColor="#8A5A00"
+             BackColor="#FEF3C7" CornerRadius="8" Overflow="Wrap" Padding="12, 8, 12, 8"/>
+
+      <!-- Toolbar: new document, sort -->
+      <Stack Visible="{Bind show_docs}" Direction="LeftToRight" CrossAlign="Center" Gap="8" Padding="4, 2, 0, 2">
+        <Stack x:Name="new_doc" OnClick="new_doc" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#1A73E8" CornerRadius="8" Padding="12, 8, 14, 8">
+          <Icon Name="Plus" Size="16" ForeColor="#FFFFFF"/>
+          <Label Text="Nouveau document" Role="Caption" FontWeight="SemiBold" ForeColor="#FFFFFF"/>
         </Stack>
-        <Stack Stack.Fill="true" BackColor="#FFFFFF" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
-          <Stack Height="112" BackColor="#F8F9FA" CornerRadius="8" CrossAlign="Center" Justify="Center">
-            <Icon Name="FileText" Size="36" ForeColor="#1557B0"/>
-          </Stack>
-          <Stack Direction="LeftToRight" CrossAlign="Center" Gap="6" Padding="12, 8, 6, 8">
-            <Stack Stack.Fill="true" Gap="1">
-              <Label Text="Notes de réunion" Role="Body" FontWeight="Medium" ForeColor="#444444" Overflow="Ellipsis"/>
-              <Label Text="hier · 320 mots" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
-            </Stack>
-            <Icon Name="MoreVertical" Size="18" ForeColor="#5F6368"/>
-          </Stack>
+        <Stack Stack.Fill="true"/>
+        <Stack x:Name="sort_chip" OnClick="cycle_sort" Direction="LeftToRight" CrossAlign="Center" Gap="4" Padding="8, 6, 8, 6">
+          <Icon Name="ArrowDownUp" Size="16" ForeColor="#5F6368"/>
+          <Label Text="{Bind sort_label}" Role="Caption" ForeColor="#5F6368"/>
         </Stack>
       </Stack>
 
-      <Stack Direction="LeftToRight" Gap="12">
-        <Stack Stack.Fill="true" BackColor="#FFFFFF" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
-          <Stack Height="112" BackColor="#F8F9FA" CornerRadius="8" CrossAlign="Center" Justify="Center">
-            <Icon Name="FileText" Size="36" ForeColor="#1557B0"/>
-          </Stack>
-          <Stack Direction="LeftToRight" CrossAlign="Center" Gap="6" Padding="12, 8, 6, 8">
-            <Stack Stack.Fill="true" Gap="1">
-              <Label Text="Proposition commerciale" Role="Body" FontWeight="Medium" ForeColor="#444444" Overflow="Ellipsis"/>
-              <Label Text="8 oct. · 2 100 mots" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
-            </Stack>
-            <Icon Name="MoreVertical" Size="18" ForeColor="#5F6368"/>
-          </Stack>
+      <!-- Filter chips (Browse) -->
+      <Stack Visible="{Bind show_filters}" Direction="LeftToRight" Gap="8" Padding="4, 0, 4, 4">
+        <Stack x:Name="chip_all" OnClick="filter_all">
+          <Label Visible="{Bind f_all}" Text="Tous" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="14, 6, 14, 6"/>
+          <Label Visible="{Bind f_all_off}" Text="Tous" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="14, 6, 14, 6"/>
         </Stack>
-        <Stack Stack.Fill="true" BackColor="#FFFFFF" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
-          <Stack Height="112" BackColor="#F8F9FA" CornerRadius="8" CrossAlign="Center" Justify="Center">
-            <Icon Name="FileText" Size="36" ForeColor="#1557B0"/>
-          </Stack>
-          <Stack Direction="LeftToRight" CrossAlign="Center" Gap="6" Padding="12, 8, 6, 8">
-            <Stack Stack.Fill="true" Gap="1">
-              <Label Text="Lettre de motivation" Role="Body" FontWeight="Medium" ForeColor="#444444" Overflow="Ellipsis"/>
-              <Label Text="2 oct. · 480 mots" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
-            </Stack>
-            <Icon Name="MoreVertical" Size="18" ForeColor="#5F6368"/>
-          </Stack>
+        <Stack x:Name="chip_starred" OnClick="filter_starred">
+          <Label Visible="{Bind f_starred}" Text="Favoris" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="14, 6, 14, 6"/>
+          <Label Visible="{Bind f_starred_off}" Text="Favoris" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="14, 6, 14, 6"/>
         </Stack>
+        <Stack x:Name="chip_shared" OnClick="filter_shared">
+          <Label Visible="{Bind f_shared}" Text="Partagés" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="14, 6, 14, 6"/>
+          <Label Visible="{Bind f_shared_off}" Text="Partagés" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="14, 6, 14, 6"/>
+        </Stack>
+        <Stack x:Name="chip_trash" OnClick="filter_trash">
+          <Label Visible="{Bind f_trash}" Text="Corbeille" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="14, 6, 14, 6"/>
+          <Label Visible="{Bind f_trash_off}" Text="Corbeille" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="14, 6, 14, 6"/>
+        </Stack>
+      </Stack>
+
+      <Label x:Name="status_line" Visible="{Bind has_status}" OnClick="refresh" Text="{Bind status}" Role="Body" ForeColor="#5F6368"
+             Overflow="Wrap" TextAlign="TopCenter" Padding="24, 24, 24, 8"/>
+
+      <!-- Documents -->
+      <Stack Visible="{Bind show_docs}" Gap="0">
+        <Repeater Items="docs">
+          <Stack Direction="LeftToRight" CrossAlign="Center" Gap="4" BorderBrush="#F1F3F4" BorderThickness="1">
+            <Stack x:Name="doc_row" OnClick="open_doc" Stack.Fill="true" Direction="LeftToRight" CrossAlign="Center" Gap="12" Padding="8, 12, 4, 12">
+              <Stack CrossAlign="Center" Justify="Center" BackColor="#E8F0FE" CornerRadius="8" Width="40" Height="40">
+                <Icon Name="FileText" Size="22" ForeColor="#1557B0"/>
+              </Stack>
+              <Stack Stack.Fill="true" Gap="2">
+                <Label Text="{Bind title}" Role="Body" FontWeight="Medium" ForeColor="#202124" Overflow="Ellipsis"/>
+                <Label Text="{Bind meta}" Role="Meta" ForeColor="#80868B" Overflow="Ellipsis"/>
+              </Stack>
+              <Label Visible="{Bind has_badge}" Text="{Bind badge}" Role="Caption" ForeColor="#5F6368" BackColor="#E8EAED" CornerRadius="6" Padding="6, 2, 6, 2"/>
+              <Icon Visible="{Bind is_starred}" Name="Star" Size="14" ForeColor="#FACC15"/>
+            </Stack>
+            <IconButton x:Name="doc_restore" Visible="{Bind is_trashed}" OnClick="row_restore" Icon="Undo2" Diameter="40" IconSize="18" IconColor="#1557B0"/>
+            <IconButton x:Name="doc_delete" Visible="{Bind is_trashed}" OnClick="row_delete" Icon="Trash2" Diameter="40" IconSize="18" IconColor="#D93025"/>
+            <IconButton x:Name="doc_more" Visible="{Bind is_live}" OnClick="doc_menu" Icon="MoreVertical" Diameter="40" IconSize="16" IconColor="#5F6368"/>
+          </Stack>
+        </Repeater>
+      </Stack>
+
+      <!-- Templates -->
+      <Stack Visible="{Bind show_templates}" Gap="8">
+        <Repeater Items="templates">
+          <Stack x:Name="template_row" OnClick="use_template" Direction="LeftToRight" CrossAlign="Center" Gap="12" BackColor="#FFFFFF" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1" Padding="12, 12, 12, 12">
+            <Stack CrossAlign="Center" Justify="Center" BackColor="#F8F9FA" CornerRadius="8" Width="44" Height="44">
+              <Icon Name="FilePen" Size="24" ForeColor="#1557B0"/>
+            </Stack>
+            <Stack Stack.Fill="true" Gap="2">
+              <Label Text="{Bind name}" Role="Body" FontWeight="Medium" ForeColor="#202124" Overflow="Ellipsis"/>
+              <Label Visible="{Bind has_desc}" Text="{Bind desc}" Role="Meta" ForeColor="#80868B" Overflow="Ellipsis"/>
+            </Stack>
+            <Icon Name="ChevronRight" Size="18" ForeColor="#5F6368"/>
+          </Stack>
+        </Repeater>
       </Stack>
 
     </Stack>

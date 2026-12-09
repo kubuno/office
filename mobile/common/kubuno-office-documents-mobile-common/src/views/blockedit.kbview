@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Documents · Block editor - one block of the body (the legacy editor's per-block text field and toolbar): the text field
+  (a single line: the renderer's text field has no multi-line mode; the whole text shows below), the bold / italic /
+  underline toggles, the heading level and the list type (top-level blocks), and the structure actions (insert a
+  paragraph below, delete the block). "OK" writes the typed text into the document in memory (it is saved with the
+  save button of the editor).
+
+  Data: be_preview (the block's text as it stands), be_bold / be_italic / be_underline (+ _off twins), be_struct (a
+  top-level block: styles and structure actions apply), be_in_list, be_h0..be_h3 (+ _off twins).
+  Field: block_text. Events: be_apply, be_cancel, be_bold, be_italic, be_underline, be_h0..be_h3, be_ul, be_ol,
+  be_insert, be_delete.
+-->
+<Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
+       Layout="Dock" BackColor="#FFFFFF">
+
+  <Stack Dock="Top" Gap="0">
+    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="4" Height="56" Padding="4, 0, 12, 0" BackColor="#1557B0">
+      <IconButton x:Name="be_cancel_button" OnClick="be_cancel" Icon="X" Diameter="40" IconSize="22" IconColor="#FFFFFF"/>
+      <Label Stack.Fill="true" Text="Modifier le bloc" Role="Subtitle" FontWeight="SemiBold" ForeColor="#FFFFFF" Padding="4, 0, 0, 0"/>
+      <Stack x:Name="be_ok" OnClick="be_apply" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#FFFFFF" CornerRadius="8" Padding="12, 8, 14, 8">
+        <Icon Name="Check" Size="16" ForeColor="#1557B0"/>
+        <Label Text="OK" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0"/>
+      </Stack>
+    </Stack>
+  </Stack>
+
+  <ScrollArea Dock="Fill">
+    <Stack Gap="14" Padding="16, 16, 16, 24">
+
+      <Stack Gap="6">
+        <Label Text="TEXTE" Role="Meta" FontWeight="SemiBold" ForeColor="#80868B"/>
+        <TextField x:Name="block_text" Placeholder="Saisissez le texte du bloc" OnKeyDown="be_apply"/>
+        <Label Text="{Bind be_preview}" Role="Meta" ForeColor="#5F6368" BackColor="#F8F9FA" CornerRadius="6" Overflow="Wrap" Padding="10, 8, 10, 8"/>
+        <Label Visible="{Bind be_in_list}" Text="Élément de liste" Role="Caption" ForeColor="#1557B0"/>
+      </Stack>
+
+      <Stack Gap="8">
+        <Label Text="MISE EN FORME" Role="Meta" FontWeight="SemiBold" ForeColor="#80868B"/>
+        <Stack Direction="LeftToRight" Gap="8">
+          <Stack x:Name="be_bold_button" OnClick="be_bold">
+            <Stack Visible="{Bind be_bold}" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#E8F0FE" CornerRadius="6" Padding="12, 8, 12, 8">
+              <Icon Name="Bold" Size="16" ForeColor="#1557B0"/><Label Text="Gras" Role="Caption" ForeColor="#1557B0"/>
+            </Stack>
+            <Stack Visible="{Bind be_bold_off}" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8">
+              <Icon Name="Bold" Size="16" ForeColor="#5F6368"/><Label Text="Gras" Role="Caption" ForeColor="#5F6368"/>
+            </Stack>
+          </Stack>
+          <Stack x:Name="be_italic_button" OnClick="be_italic">
+            <Stack Visible="{Bind be_italic}" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#E8F0FE" CornerRadius="6" Padding="12, 8, 12, 8">
+              <Icon Name="Italic" Size="16" ForeColor="#1557B0"/><Label Text="Italique" Role="Caption" ForeColor="#1557B0"/>
+            </Stack>
+            <Stack Visible="{Bind be_italic_off}" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8">
+              <Icon Name="Italic" Size="16" ForeColor="#5F6368"/><Label Text="Italique" Role="Caption" ForeColor="#5F6368"/>
+            </Stack>
+          </Stack>
+          <Stack x:Name="be_underline_button" OnClick="be_underline">
+            <Stack Visible="{Bind be_underline}" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#E8F0FE" CornerRadius="6" Padding="12, 8, 12, 8">
+              <Icon Name="Underline" Size="16" ForeColor="#1557B0"/><Label Text="Souligné" Role="Caption" ForeColor="#1557B0"/>
+            </Stack>
+            <Stack Visible="{Bind be_underline_off}" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8">
+              <Icon Name="Underline" Size="16" ForeColor="#5F6368"/><Label Text="Souligné" Role="Caption" ForeColor="#5F6368"/>
+            </Stack>
+          </Stack>
+        </Stack>
+      </Stack>
+
+      <Stack Visible="{Bind be_struct}" Gap="14">
+        <Stack Gap="8">
+          <Label Text="STYLE" Role="Meta" FontWeight="SemiBold" ForeColor="#80868B"/>
+          <Stack Direction="LeftToRight" Gap="8">
+            <Stack x:Name="be_h0_button" OnClick="be_h0">
+              <Label Visible="{Bind be_h0}" Text="Normal" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="6" Padding="12, 8, 12, 8"/>
+              <Label Visible="{Bind be_h0_off}" Text="Normal" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8"/>
+            </Stack>
+            <Stack x:Name="be_h1_button" OnClick="be_h1">
+              <Label Visible="{Bind be_h1}" Text="Titre 1" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="6" Padding="12, 8, 12, 8"/>
+              <Label Visible="{Bind be_h1_off}" Text="Titre 1" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8"/>
+            </Stack>
+            <Stack x:Name="be_h2_button" OnClick="be_h2">
+              <Label Visible="{Bind be_h2}" Text="Titre 2" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="6" Padding="12, 8, 12, 8"/>
+              <Label Visible="{Bind be_h2_off}" Text="Titre 2" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8"/>
+            </Stack>
+            <Stack x:Name="be_h3_button" OnClick="be_h3">
+              <Label Visible="{Bind be_h3}" Text="Titre 3" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="6" Padding="12, 8, 12, 8"/>
+              <Label Visible="{Bind be_h3_off}" Text="Titre 3" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8"/>
+            </Stack>
+          </Stack>
+        </Stack>
+        <Stack Gap="8">
+          <Label Text="LISTE" Role="Meta" FontWeight="SemiBold" ForeColor="#80868B"/>
+          <Stack Direction="LeftToRight" Gap="8">
+            <Stack x:Name="be_ul_button" OnClick="be_ul" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8">
+              <Icon Name="List" Size="16" ForeColor="#5F6368"/><Label Text="À puces" Role="Caption" ForeColor="#5F6368"/>
+            </Stack>
+            <Stack x:Name="be_ol_button" OnClick="be_ol" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#F1F3F4" CornerRadius="6" Padding="12, 8, 12, 8">
+              <Icon Name="ListOrdered" Size="16" ForeColor="#5F6368"/><Label Text="Numérotée" Role="Caption" ForeColor="#5F6368"/>
+            </Stack>
+          </Stack>
+        </Stack>
+        <Separator/>
+        <Stack x:Name="be_insert_button" OnClick="be_insert" Direction="LeftToRight" CrossAlign="Center" Gap="14" Height="48">
+          <Icon Name="CirclePlus" Size="20" ForeColor="#5F6368"/>
+          <Label Stack.Fill="true" Text="Insérer un paragraphe dessous" Role="Body" ForeColor="#202124"/>
+        </Stack>
+        <Stack x:Name="be_delete_button" OnClick="be_delete" Direction="LeftToRight" CrossAlign="Center" Gap="14" Height="48">
+          <Icon Name="Trash2" Size="20" ForeColor="#D93025"/>
+          <Label Stack.Fill="true" Text="Supprimer ce bloc" Role="Body" ForeColor="#D93025"/>
+        </Stack>
+      </Stack>
+
+    </Stack>
+  </ScrollArea>
+
+</Panel>

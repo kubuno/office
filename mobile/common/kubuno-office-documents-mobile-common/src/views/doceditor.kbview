@@ -1,57 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Documents · Editor - the editor (DocEditorScreen.kt): the tonal bar with the save status, the editable body
-  (a native engine; static preview here) and the formatting toolbar docked above the keyboard (bold / italic /
-  underline / lists, then the heading chips). Light theme, logical px (~390 wide). Screen root is a Panel.
+  Documents · Editor - the editor (DocEditorScreen.kt): the tonal bar with the save state and the save button, and the
+  body as tappable blocks. A tap on a block opens the block editor (blockedit.kbview); a lock marks a block that holds
+  something this editor cannot rewrite (an image, a note, a field, a line break). "Ajouter un paragraphe" appends one.
+
+  Data: r_title, e_state (À jour / Modifications non enregistrées / Enregistrement… / Enregistré), e_can_save,
+  e_saving, has_e_note + e_note (why a tapped block did not open), blocks (same as the reader, plus locked),
+  r_more + r_more_label.
+  Events: editor_back, save_doc, edit_block (the block's index), add_paragraph, more_blocks.
 -->
 <Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
-       Layout="Dock" BackColor="#FFFFFF">
+       Layout="Dock" BackColor="#F1F3F4">
 
-  <Stack Dock="Top" Direction="LeftToRight" CrossAlign="Center" Gap="4" Height="56" Padding="4, 0, 12, 0" BackColor="#1557B0">
-    <IconButton Icon="ArrowLeft" Diameter="40" IconSize="22" IconColor="#FFFFFF"/>
-    <Label Stack.Fill="true" Text="Rapport annuel" Role="Subtitle" FontWeight="SemiBold" ForeColor="#FFFFFF" Overflow="Ellipsis" Padding="4, 0, 0, 0"/>
-    <Icon Name="Check" Size="18" ForeColor="#FFFFFF"/>
-    <Label Text="À jour" Role="Caption" ForeColor="#FFFFFF" Padding="6, 0, 0, 0"/>
+  <Stack Dock="Top" Direction="LeftToRight" CrossAlign="Center" Gap="4" Height="56" Padding="4, 0, 8, 0" BackColor="#1557B0">
+    <IconButton x:Name="editor_back" OnClick="editor_back" Icon="ArrowLeft" Diameter="40" IconSize="22" IconColor="#FFFFFF"/>
+    <Stack Stack.Fill="true" Gap="0">
+      <Label Text="{Bind r_title}" Role="Body" FontWeight="SemiBold" ForeColor="#FFFFFF" Overflow="Ellipsis"/>
+      <Label Text="{Bind e_state}" Role="Caption" ForeColor="#D2E3FC" Overflow="Ellipsis"/>
+    </Stack>
+    <Stack x:Name="editor_save" Visible="{Bind e_can_save}" OnClick="save_doc" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#FFFFFF" CornerRadius="8" Padding="12, 8, 14, 8">
+      <Icon Name="Check" Size="16" ForeColor="#1557B0"/>
+      <Label Text="Enregistrer" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0"/>
+    </Stack>
   </Stack>
 
-  <!-- Formatting toolbar -->
   <Stack Dock="Bottom" Gap="0" BackColor="#FFFFFF">
     <Separator/>
-    <Stack Direction="LeftToRight" Gap="8" Padding="12, 8, 12, 8">
-      <Stack Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#E8F0FE" CornerRadius="4" Padding="10, 6, 10, 6">
-        <Icon Name="Bold" Size="16" ForeColor="#1557B0"/>
-        <Label Text="Gras" Role="Caption" ForeColor="#1557B0"/>
+    <Stack Direction="LeftToRight" Padding="12, 8, 12, 8">
+      <Stack x:Name="editor_add" OnClick="add_paragraph" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#E8F0FE" CornerRadius="8" Padding="12, 8, 14, 8">
+        <Icon Name="Plus" Size="16" ForeColor="#1557B0"/>
+        <Label Text="Ajouter un paragraphe" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0"/>
       </Stack>
-      <Stack Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#F1F3F4" CornerRadius="4" Padding="10, 6, 10, 6">
-        <Icon Name="Italic" Size="16" ForeColor="#5F6368"/>
-        <Label Text="Italique" Role="Caption" ForeColor="#5F6368"/>
-      </Stack>
-      <Stack Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#F1F3F4" CornerRadius="4" Padding="10, 6, 10, 6">
-        <Icon Name="Underline" Size="16" ForeColor="#5F6368"/>
-        <Label Text="Souligné" Role="Caption" ForeColor="#5F6368"/>
-      </Stack>
-      <Stack CrossAlign="Center" Justify="Center" BackColor="#F1F3F4" CornerRadius="4" Padding="10, 8, 10, 8">
-        <Icon Name="List" Size="16" ForeColor="#5F6368"/>
-      </Stack>
-      <Stack CrossAlign="Center" Justify="Center" BackColor="#F1F3F4" CornerRadius="4" Padding="10, 8, 10, 8">
-        <Icon Name="ListOrdered" Size="16" ForeColor="#5F6368"/>
-      </Stack>
-    </Stack>
-    <Stack Direction="LeftToRight" Gap="8" Padding="12, 0, 12, 10">
-      <Label Text="Normal" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="4" Padding="12, 6, 12, 6"/>
-      <Label Text="Titre 1" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="4" Padding="12, 6, 12, 6"/>
-      <Label Text="Titre 2" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="4" Padding="12, 6, 12, 6"/>
-      <Label Text="Titre 3" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="4" Padding="12, 6, 12, 6"/>
     </Stack>
   </Stack>
 
-  <ScrollArea Dock="Fill">
-    <Stack BackColor="#FFFFFF" Padding="16, 16, 16, 16" CrossAlign="Stretch" Gap="10">
-      <Label Text="Rapport annuel 2026" Role="Display" FontWeight="Bold" ForeColor="#000000" Overflow="Wrap"/>
-      <Label Text="Ce document présente les résultats de l'exercice écoulé et les perspectives pour l'année à venir." Role="Body" ForeColor="#000000" Overflow="Wrap"/>
-      <Label Text="Introduction" Role="Subtitle" FontWeight="Bold" ForeColor="#000000" Padding="0, 8, 0, 0"/>
-      <Label Text="L'année 2026 a été marquée par une forte croissance de nos activités et l'ouverture de deux nouveaux marchés." Role="Body" ForeColor="#000000" Overflow="Wrap"/>
-      <Label Text="Les résultats détaillés sont présentés dans les sections suivantes." Role="Body" ForeColor="#000000" Overflow="Wrap"/>
+  <ScrollArea x:Name="editor_scroll" Dock="Fill">
+    <Stack Padding="12, 8, 12, 24" Gap="8">
+      <Label Visible="{Bind has_e_note}" Text="{Bind e_note}" Role="Meta" ForeColor="#8A5A00" BackColor="#FEF3C7" CornerRadius="8" Overflow="Wrap" Padding="12, 8, 12, 8"/>
+      <Stack BackColor="#FFFFFF" CornerRadius="8" Elevation="Sm" Padding="12, 12, 12, 20" CrossAlign="Stretch" Gap="0">
+        <Repeater Items="blocks">
+          <Stack x:Name="editor_block" OnClick="edit_block" Direction="LeftToRight" CrossAlign="Center" Gap="4" Padding="8, 0, 4, 0" BorderBrush="#F8F9FA" BorderThickness="1">
+            <Stack Stack.Fill="true">
+          <Stack Gap="0">
+            <Label Visible="{Bind k_h1}" Text="{Bind text}" Role="Display" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 10, 0, 4"/>
+            <Label Visible="{Bind k_h2}" Text="{Bind text}" Role="Title" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 8, 0, 3"/>
+            <Label Visible="{Bind k_h3}" Text="{Bind text}" Role="Subtitle" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 6, 0, 2"/>
+            <Label Visible="{Bind k_h4}" Text="{Bind text}" Role="Heading" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 4, 0, 2"/>
+            <Label Visible="{Bind k_p}" Text="{Bind text}" Role="Body" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 3, 0, 3"/>
+            <Label Visible="{Bind k_pb}" Text="{Bind text}" Role="Body" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 3, 0, 3"/>
+            <Stack Visible="{Bind k_li}" Direction="LeftToRight" Gap="6" Padding="0, 2, 0, 2">
+              <Stack Visible="{Bind d1}" Width="20"/>
+              <Stack Visible="{Bind d2}" Width="40"/>
+              <Label Text="{Bind marker}" Role="Body" ForeColor="#5F6368" Width="26" TextAlign="TopRight"/>
+              <Label Stack.Fill="true" Text="{Bind text}" Role="Body" ForeColor="{Bind fg}" Overflow="Wrap"/>
+            </Stack>
+            <Stack Visible="{Bind k_quote}" Direction="LeftToRight" Gap="12" Padding="8, 4, 0, 4">
+              <Stack Width="3" BackColor="#3F7DD0" CornerRadius="9999"/>
+              <Label Stack.Fill="true" Text="{Bind text}" Role="Body" ForeColor="{Bind fg}" Overflow="Wrap"/>
+            </Stack>
+            <Stack Visible="{Bind k_code}" BackColor="#F1F3F4" CornerRadius="6" Padding="10, 8, 10, 8">
+              <Label Text="{Bind text}" Role="Meta" ForeColor="#202124" Overflow="Wrap"/>
+            </Stack>
+            <Stack Visible="{Bind k_rule}" Padding="0, 8, 0, 8"><Separator/></Stack>
+            <Stack Visible="{Bind k_pbreak}" Gap="4" Padding="0, 10, 0, 10">
+              <Separator/>
+              <Label Text="Saut de page" Role="Micro" ForeColor="#9AA0A6" TextAlign="TopCenter"/>
+            </Stack>
+            <Stack Visible="{Bind k_table}" BorderBrush="#DADCE0" BorderThickness="1" CornerRadius="4" Margin="0, 4, 0, 4">
+              <Repeater Items="rows">
+                <Stack BorderBrush="#E8EAED" BorderThickness="1" Padding="8, 6, 8, 6">
+                  <Label Text="{Bind line}" Role="Meta" ForeColor="#202124" Overflow="Wrap"/>
+                </Stack>
+              </Repeater>
+            </Stack>
+            <Stack Visible="{Bind k_image}" Gap="4" Padding="0, 4, 0, 4">
+              <Stack Visible="{Bind img_ready}" Image="{Bind img_key}" BackColor="#F1F3F4" CornerRadius="4" Height="200"/>
+              <Stack Visible="{Bind img_missing}" Direction="LeftToRight" CrossAlign="Center" Gap="8" BackColor="#F8F9FA" CornerRadius="6" Padding="10, 10, 10, 10">
+                <Icon Name="Image" Size="20" ForeColor="#9AA0A6"/>
+                <Label Stack.Fill="true" Text="{Bind alt}" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+              </Stack>
+            </Stack>
+            <Label Visible="{Bind k_note}" Text="{Bind text}" Role="Meta" ForeColor="#80868B" BackColor="#F8F9FA" CornerRadius="6" Overflow="Wrap" Padding="10, 8, 10, 8"/>
+          </Stack>
+            </Stack>
+            <Icon Visible="{Bind locked}" Name="Lock" Size="14" ForeColor="#BDC1C6"/>
+          </Stack>
+        </Repeater>
+      </Stack>
+      <Label x:Name="editor_more" Visible="{Bind r_more}" OnClick="more_blocks" Text="{Bind r_more_label}" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"
+             TextAlign="TopCenter" Padding="16, 12, 16, 12"/>
     </Stack>
   </ScrollArea>
 

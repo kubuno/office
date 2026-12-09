@@ -1,49 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Documents · Actions sheet - a document's action menu (DocActions.kt → DocActionsSheet): handle, the document
-  title and the action rows (Ouvrir, Renommer, Favoris, Partager, Dupliquer, Exporter, then Corbeille in the
-  danger colour). Light theme, logical px. Root is a Panel; the dimmed list is the backdrop.
+  title and the action rows. A live document: Ouvrir, Renommer, Favoris, Partager, Dupliquer, Exporter, then Corbeille
+  in the danger colour; a trashed one: Restaurer and Supprimer définitivement. Light theme, logical px.
+  Data: sheet_title, star_label, a_live / a_trashed. A tap on the dimmed top closes it (close_sheet).
 -->
 <Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
-       Layout="Dock" BackColor="#5F6368">
+       Layout="Dock" BackColor="#73202124">
 
+  <Stack Dock="Top" Height="120" OnClick="close_sheet"/>
   <Stack Dock="Bottom" BackColor="#FFFFFF" CornerRadius="16" Padding="0, 10, 0, 12" CrossAlign="Stretch" Gap="0">
     <Stack CrossAlign="Center" Padding="0, 0, 0, 6">
       <Stack Width="36" Height="4" BackColor="#DADCE0" CornerRadius="9999"/>
     </Stack>
-    <Label Text="Rapport annuel" Role="Subtitle" FontWeight="SemiBold" ForeColor="#202124" Overflow="Ellipsis" Padding="16, 4, 16, 8"/>
+    <Label Text="{Bind sheet_title}" Role="Subtitle" FontWeight="SemiBold" ForeColor="#202124" Overflow="Ellipsis" Padding="16, 4, 16, 8"/>
 
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="18" Padding="16, 12, 16, 12">
-      <Icon Name="SquarePen" Size="22" ForeColor="#5F6368"/>
-      <Label Stack.Fill="true" Text="Ouvrir" Role="Body" ForeColor="#202124"/>
+    <Stack Visible="{Bind a_live}" Gap="0">
+      <Stack x:Name="act_open" OnClick="sheet_open" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="SquarePen" Size="22" ForeColor="#5F6368"/>
+        <Label Stack.Fill="true" Text="Ouvrir" Role="Body" ForeColor="#202124"/>
+      </Stack>
+      <Stack x:Name="act_rename" OnClick="sheet_rename" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="Pencil" Size="22" ForeColor="#5F6368"/>
+        <Label Stack.Fill="true" Text="Renommer" Role="Body" ForeColor="#202124"/>
+      </Stack>
+      <Stack x:Name="act_star" OnClick="sheet_star" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="Star" Size="22" ForeColor="#1557B0"/>
+        <Label Stack.Fill="true" Text="{Bind star_label}" Role="Body" ForeColor="#202124"/>
+      </Stack>
+      <Stack x:Name="act_share" OnClick="sheet_share" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="Share" Size="22" ForeColor="#5F6368"/>
+        <Label Stack.Fill="true" Text="Partager" Role="Body" ForeColor="#202124"/>
+      </Stack>
+      <Stack x:Name="act_duplicate" OnClick="sheet_duplicate" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="Copy" Size="22" ForeColor="#5F6368"/>
+        <Label Stack.Fill="true" Text="Dupliquer" Role="Body" ForeColor="#202124"/>
+      </Stack>
+      <Stack x:Name="act_export" OnClick="sheet_export" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="Download" Size="22" ForeColor="#5F6368"/>
+        <Label Stack.Fill="true" Text="Exporter" Role="Body" ForeColor="#202124"/>
+      </Stack>
+      <Separator/>
+      <Stack x:Name="act_trash" OnClick="sheet_trash" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="Trash2" Size="22" ForeColor="#D93025"/>
+        <Label Stack.Fill="true" Text="Mettre à la corbeille" Role="Body" ForeColor="#D93025"/>
+      </Stack>
     </Stack>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="18" Padding="16, 12, 16, 12">
-      <Icon Name="Pencil" Size="22" ForeColor="#5F6368"/>
-      <Label Stack.Fill="true" Text="Renommer" Role="Body" ForeColor="#202124"/>
-    </Stack>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="18" Padding="16, 12, 16, 12">
-      <Icon Name="Star" Size="22" ForeColor="#1557B0"/>
-      <Label Stack.Fill="true" Text="Ajouter aux favoris" Role="Body" ForeColor="#202124"/>
-    </Stack>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="18" Padding="16, 12, 16, 12">
-      <Icon Name="Share" Size="22" ForeColor="#5F6368"/>
-      <Label Stack.Fill="true" Text="Partager" Role="Body" ForeColor="#202124"/>
-    </Stack>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="18" Padding="16, 12, 16, 12">
-      <Icon Name="Copy" Size="22" ForeColor="#5F6368"/>
-      <Label Stack.Fill="true" Text="Dupliquer" Role="Body" ForeColor="#202124"/>
-    </Stack>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="18" Padding="16, 12, 16, 12">
-      <Icon Name="Download" Size="22" ForeColor="#5F6368"/>
-      <Label Stack.Fill="true" Text="Exporter" Role="Body" ForeColor="#202124"/>
-    </Stack>
-    <Separator/>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="18" Padding="16, 12, 16, 12">
-      <Icon Name="Trash2" Size="22" ForeColor="#D93025"/>
-      <Label Stack.Fill="true" Text="Mettre à la corbeille" Role="Body" ForeColor="#D93025"/>
+
+    <Stack Visible="{Bind a_trashed}" Gap="0">
+      <Stack x:Name="act_restore" OnClick="sheet_restore" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="Undo2" Size="22" ForeColor="#1557B0"/>
+        <Label Stack.Fill="true" Text="Restaurer" Role="Body" ForeColor="#202124"/>
+      </Stack>
+      <Separator/>
+      <Stack x:Name="act_delete" OnClick="sheet_delete" Direction="LeftToRight" CrossAlign="Center" Gap="18" Height="52" Padding="16, 0, 16, 0">
+        <Icon Name="Trash2" Size="22" ForeColor="#D93025"/>
+        <Label Stack.Fill="true" Text="Supprimer définitivement" Role="Body" ForeColor="#D93025"/>
+      </Stack>
     </Stack>
   </Stack>
-
-  <Stack Dock="Fill" BackColor="#5F6368"/>
 
 </Panel>

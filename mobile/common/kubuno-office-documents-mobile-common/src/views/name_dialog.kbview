@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Documents · Name dialog: a centred card over a dimmed backdrop asking for a title - the new title of a document, or the
+  title of a new one. The field is dialog_name (Enter confirms). Data: dialog_title, ok_rename / ok_create (which confirm
+  button shows), dialog_error (+ has_dialog_error). Events: dialog_ok, close_sheet (cancel).
+-->
+<Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
+       Layout="Dock" BackColor="#73202124">
+  <Stack Dock="Fill" Justify="Center" CrossAlign="Center" Padding="24, 0, 24, 0">
+    <Stack BackColor="#FFFFFF" CornerRadius="12" Elevation="Lg" Width="320" Padding="20, 20, 20, 16" Gap="16">
+      <Label Text="{Bind dialog_title}" Role="Subtitle" FontWeight="SemiBold" ForeColor="#202124"/>
+      <TextField x:Name="dialog_name" Placeholder="Titre" MaxLength="200" OnKeyDown="dialog_ok"/>
+      <Label Visible="{Bind has_dialog_error}" Text="{Bind dialog_error}" Role="Meta" ForeColor="#D93025" Overflow="Wrap"/>
+      <Stack Direction="LeftToRight" Justify="End" CrossAlign="Center" Gap="8">
+        <Button x:Name="dialog_cancel" Text="Annuler" Variant="Ghost" Size="Sm" OnClick="close_sheet"/>
+        <Button x:Name="dialog_confirm_rename" Visible="{Bind ok_rename}" Text="Renommer" Variant="Primary" Size="Sm" OnClick="dialog_ok"/>
+        <Button x:Name="dialog_confirm_create" Visible="{Bind ok_create}" Text="Créer" Variant="Primary" Size="Sm" OnClick="dialog_ok"/>
+      </Stack>
+    </Stack>
+  </Stack>
+</Panel>

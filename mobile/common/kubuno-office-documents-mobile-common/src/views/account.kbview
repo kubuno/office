@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Documents · Account (account/AccountScreen.kt, reduced to what the shared session offers): the signed-in identity and
+  sign-out. Data: account_name, account_initials, account_handle, account_email, account_server. Back runs close_account;
+  "Se déconnecter" runs sign_out (the session is forgotten on this phone).
+-->
+<Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
+       Layout="Dock" BackColor="#FFFFFF">
+  <Stack Dock="Top">
+    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="8" Height="56" Padding="8, 0, 12, 0" BackColor="#FFFFFF">
+      <IconButton x:Name="account_back" OnClick="close_account" Icon="ArrowLeft" Diameter="40" IconSize="22" IconColor="#5F6368"/>
+      <Label Stack.Fill="true" Text="Compte" Role="Subtitle" FontWeight="SemiBold" ForeColor="#202124"/>
+    </Stack>
+    <Separator/>
+  </Stack>
+  <ScrollArea Dock="Fill">
+    <Stack Gap="16" Padding="24, 24, 24, 24">
+      <Stack Direction="LeftToRight" CrossAlign="Center" Gap="16" Padding="4, 4, 4, 4">
+        <Stack CrossAlign="Center" Justify="Center" BackColor="#1557B0" CornerRadius="9999" Width="64" Height="64">
+          <Label Text="{Bind account_initials}" Role="Title" FontWeight="Bold" ForeColor="#FFFFFF"/>
+        </Stack>
+        <Stack Stack.Fill="true" Gap="2">
+          <Label Text="{Bind account_name}" Role="Subtitle" FontWeight="SemiBold" ForeColor="#202124" Overflow="Ellipsis"/>
+          <Label Text="{Bind account_handle}" Role="Meta" ForeColor="#80868B" Overflow="Ellipsis"/>
+          <Label Text="{Bind account_email}" Role="Meta" ForeColor="#80868B" Overflow="Ellipsis"/>
+        </Stack>
+      </Stack>
+      <Separator/>
+      <Label Text="SERVEUR" Role="Meta" FontWeight="SemiBold" ForeColor="#80868B"/>
+      <Label Text="{Bind account_server}" Role="Body" ForeColor="#202124" Overflow="Ellipsis"/>
+      <Button x:Name="sign_out_button" Text="Se déconnecter" Variant="Danger" Size="Lg" OnClick="sign_out"/>
+    </Stack>
+  </ScrollArea>
+</Panel>

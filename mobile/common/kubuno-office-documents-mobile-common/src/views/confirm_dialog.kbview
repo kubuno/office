@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Documents · Confirmation dialog: a centred card over a dimmed backdrop asking the user to confirm a destructive action
+  or to settle a save conflict (never a browser-style dialog). Data: cf_title, cf_message, and which buttons show:
+  ok_plain + ok_trash / ok_delete (Annuler + the action), ok_conflict (keep mine / take the server's), ok_discard
+  (Continuer / Abandonner). Events: confirm_yes, close_sheet, conflict_mine, conflict_theirs, discard_yes.
+-->
+<Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
+       Layout="Dock" BackColor="#73202124">
+  <Stack Dock="Fill" Justify="Center" CrossAlign="Center" Padding="24, 0, 24, 0">
+    <Stack BackColor="#FFFFFF" CornerRadius="12" Elevation="Lg" Width="320" Padding="20, 20, 20, 16" Gap="16">
+      <Label Text="{Bind cf_title}" Role="Subtitle" FontWeight="SemiBold" ForeColor="#202124"/>
+      <Label Text="{Bind cf_message}" Role="Body" ForeColor="#5F6368" Overflow="Wrap"/>
+
+      <Stack Visible="{Bind ok_plain}" Direction="LeftToRight" Justify="End" CrossAlign="Center" Gap="8">
+        <Button x:Name="confirm_cancel" Text="Annuler" Variant="Ghost" Size="Sm" OnClick="close_sheet"/>
+        <Button x:Name="confirm_ok_trash" Visible="{Bind ok_trash}" Text="Mettre à la corbeille" Variant="Danger" Size="Sm" OnClick="confirm_yes"/>
+        <Button x:Name="confirm_ok_delete" Visible="{Bind ok_delete}" Text="Supprimer" Variant="Danger" Size="Sm" OnClick="confirm_yes"/>
+      </Stack>
+
+      <Stack Visible="{Bind ok_conflict}" Gap="8">
+        <Button x:Name="conflict_keep_mine" Text="Garder ma version" Variant="Primary" Size="Md" OnClick="conflict_mine"/>
+        <Button x:Name="conflict_take_theirs" Text="Charger la version du serveur" Variant="Ghost" Size="Md" OnClick="conflict_theirs"/>
+      </Stack>
+
+      <Stack Visible="{Bind ok_discard}" Direction="LeftToRight" Justify="End" CrossAlign="Center" Gap="8">
+        <Button x:Name="discard_continue" Text="Continuer" Variant="Ghost" Size="Sm" OnClick="close_sheet"/>
+        <Button x:Name="discard_ok" Text="Abandonner" Variant="Danger" Size="Sm" OnClick="discard_yes"/>
+      </Stack>
+    </Stack>
+  </Stack>
+</Panel>

@@ -9,6 +9,11 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+### Added
+- Mobile: Kubuno Documents is now a working Rust app (it was a layout stub). It signs in through the core's shared screens and talks to the Office module: the document list (Recents, Browse with All / Starred / Shared / Trash, Templates), search and sorting; creating a document (blank or from a template) or importing a Word / OpenDocument file; renaming, starring, duplicating, trashing, restoring and deleting for good; a reader for the body (headings, paragraphs, nested lists, quotes, code, tables, images); an editor working block by block (text, bold, italic, underline, headings, bullet and numbered lists, insert and delete a block) with the editing session, guarded saving and the "your version or the server's" choice on a conflict; export to DOCX / ODT (saved or sent through the system share sheet) and writing back to the original file; sharing by public link and with people; and an offline copy of the lists and of the last opened documents.
+- Mobile: `mobile/android/build-apk.sh` builds the APK with the Java glue the file picker needs, and the Android crate declares it (`has_code`, `KubunoActivity`, `singleTop`).
+- Mobile: a `render_scenes` example (feature `preview`) renders the main screens with sample documents, without a server or a device.
+
 ### Fixed
 - Desktop: Building a desktop `.rsproj` with MSBuild / Visual Studio on Windows no longer fails with an output filename collision: a `desktop/Directory.Build.props` passes `--exclude` to the workspace-wide cargo build so the Linux and macOS entry points, which share the Windows binary name, are not compiled there.
 - Diagrams and Presentations (Windows): « Nouveau diagramme » / « Nouvelle présentation » on the start page (and « Nouveau » in the File menu) did nothing visible without a signed-in account. The new window it spawned was launched with no arguments, so it landed on the start page again. It is now launched with `--new` and opens a blank diagram (or a new presentation) straight in the editor.

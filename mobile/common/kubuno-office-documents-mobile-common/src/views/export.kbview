@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Documents · Export sheet - the export surface (DocExportSheet.kt): header, the document title, the "save to
-  original" row and the offered formats (Word DOCX, OpenDocument ODT), then a close button. Light theme,
-  logical px. Root is a Panel; the dimmed reader is the backdrop.
+  Documents · Export sheet - the export surface (DocExportSheet.kt): the document title, the "save to original" row
+  (documents imported from a .docx / .odt) and the offered formats (Word DOCX, OpenDocument ODT): a tap on the row
+  saves the file on the phone, the share button next to it sends it through the system share sheet.
+  Data: x_title, x_source, has_x_status + x_status. Events: export_docx, export_odt, send_docx, send_odt, save_source,
+  close_sheet.
 -->
 <Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
-       Layout="Dock" BackColor="#5F6368">
+       Layout="Dock" BackColor="#73202124">
 
+  <Stack Dock="Top" Height="160" OnClick="close_sheet"/>
   <Stack Dock="Bottom" BackColor="#FFFFFF" CornerRadius="16" Padding="20, 10, 20, 20" CrossAlign="Stretch" Gap="0">
     <Stack CrossAlign="Center" Padding="0, 0, 0, 8">
       <Stack Width="36" Height="4" BackColor="#DADCE0" CornerRadius="9999"/>
@@ -16,37 +19,45 @@
       <Icon Name="Download" Size="22" ForeColor="#1557B0"/>
       <Label Text="Exporter" Role="Title" FontWeight="SemiBold" ForeColor="#202124"/>
     </Stack>
-    <Label Text="Rapport annuel" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis" Padding="0, 2, 0, 12"/>
+    <Label Text="{Bind x_title}" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis" Padding="0, 2, 0, 12"/>
 
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="16" Padding="0, 12, 0, 12">
-      <Icon Name="Download" Size="20" ForeColor="#5F6368"/>
-      <Stack Stack.Fill="true" Gap="1">
-        <Label Text="Enregistrer (DOCX)" Role="Body" ForeColor="#202124"/>
-        <Label Text="Met à jour le fichier d'origine" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+    <Stack Visible="{Bind x_source}" Gap="0">
+      <Stack x:Name="export_source" OnClick="save_source" Direction="LeftToRight" CrossAlign="Center" Gap="16" Padding="0, 12, 0, 12">
+        <Icon Name="CloudUpload" Size="20" ForeColor="#5F6368"/>
+        <Stack Stack.Fill="true" Gap="1">
+          <Label Text="Enregistrer dans le fichier d'origine" Role="Body" ForeColor="#202124"/>
+          <Label Text="Met à jour le fichier importé" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+        </Stack>
       </Stack>
+      <Separator/>
     </Stack>
-    <Separator/>
 
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="16" Padding="0, 12, 0, 12">
-      <Icon Name="FileText" Size="20" ForeColor="#5F6368"/>
-      <Stack Stack.Fill="true" Gap="1">
-        <Label Text="Word (DOCX)" Role="Body" ForeColor="#202124"/>
-        <Label Text="Format Microsoft Word" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="4">
+      <Stack x:Name="export_docx" OnClick="export_docx" Stack.Fill="true" Direction="LeftToRight" CrossAlign="Center" Gap="16" Padding="0, 12, 0, 12">
+        <Icon Name="FileText" Size="20" ForeColor="#5F6368"/>
+        <Stack Stack.Fill="true" Gap="1">
+          <Label Text="Word (DOCX)" Role="Body" ForeColor="#202124"/>
+          <Label Text="Enregistrer sur le téléphone" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+        </Stack>
       </Stack>
+      <IconButton x:Name="send_docx" OnClick="send_docx" Icon="Share2" Diameter="40" IconSize="18" IconColor="#1557B0"/>
     </Stack>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="16" Padding="0, 12, 0, 12">
-      <Icon Name="FileText" Size="20" ForeColor="#5F6368"/>
-      <Stack Stack.Fill="true" Gap="1">
-        <Label Text="OpenDocument (ODT)" Role="Body" ForeColor="#202124"/>
-        <Label Text="Format ouvert OpenDocument" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="4">
+      <Stack x:Name="export_odt" OnClick="export_odt" Stack.Fill="true" Direction="LeftToRight" CrossAlign="Center" Gap="16" Padding="0, 12, 0, 12">
+        <Icon Name="FileText" Size="20" ForeColor="#5F6368"/>
+        <Stack Stack.Fill="true" Gap="1">
+          <Label Text="OpenDocument (ODT)" Role="Body" ForeColor="#202124"/>
+          <Label Text="Enregistrer sur le téléphone" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+        </Stack>
       </Stack>
+      <IconButton x:Name="send_odt" OnClick="send_odt" Icon="Share2" Diameter="40" IconSize="18" IconColor="#1557B0"/>
     </Stack>
+
+    <Label Visible="{Bind has_x_status}" Text="{Bind x_status}" Role="Meta" ForeColor="#1557B0" Overflow="Wrap" Padding="0, 8, 0, 0"/>
 
     <Stack Direction="LeftToRight" Justify="End" Padding="0, 12, 0, 0">
-      <Button Text="Fermer" Variant="Ghost" Size="Sm"/>
+      <Button x:Name="export_close" Text="Fermer" Variant="Ghost" Size="Sm" OnClick="close_sheet"/>
     </Stack>
   </Stack>
-
-  <Stack Dock="Fill" BackColor="#5F6368"/>
 
 </Panel>

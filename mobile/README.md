@@ -2,16 +2,19 @@
 
 The Android and iOS apps of Kubuno Office, written in Rust with Kubuno views (`.kbview`), and laid out like the
 desktop apps (`../desktop`): one Cargo workspace (`Cargo.toml`), one folder per role, and - Office being one module
-with several apps - three crates per app, named after it (`kubuno-office-<app>-mobile-…`). Today: **Documents**;
-the other Office apps (spreadsheets, presentations, …) join the same way.
+with several apps - three crates per app, named after it (`kubuno-office-<app>-mobile-...`). Today: **Documents**;
+the other Office apps (spreadsheets, presentations, ...) join the same way.
 
 ```
 mobile/
 ├── Cargo.toml                                          the mobile Cargo workspace
 ├── common/kubuno-office-documents-mobile-common/       Documents, complete and portable
 │   ├── src/views/*.kbview                              its screens, edited in Visual Studio
-│   └── examples/render_views.rs                        render the screens to PNG, no device needed
+│   ├── src/pm.rs                                       the document body (ProseMirror JSON) to blocks, and the edits
+│   ├── src/net.rs, cache.rs, reader.rs, sharing.rs     server calls, offline cache, reader / editor, export / share
+│   └── examples/                                       render the screens to PNG, no device needed
 ├── android/kubuno-office-documents-mobile-android/     its APK's entry point (com.kubuno.documents, launcher icon)
+├── android/build-apk.sh                                builds the APK with the Java glue (file picker)
 └── ios/kubuno-office-documents-mobile-ios/             its iOS app's entry point
 ```
 
@@ -22,23 +25,56 @@ apps only.
 In Visual Studio the projects are in the module's solution, under `Mobile/Common`, `Mobile/Android` and
 `Mobile/iOS`.
 
-## Migration status
+## Kubuno Documents
 
-This app is the Visual Studio (Kubuno views) migration of the module's Kotlin/Jetpack Compose app, which lived in
-`mobile/` before this layout and stays in the git history as the functional reference. The screens are converted;
-the behaviour (data, server calls, offline, notifications…) is still to be migrated from it.
+This app is the Rust port of the module's Kotlin / Jetpack Compose app, which stays in the git history as the
+functional reference. It talks to the Office module through the core (`/api/v1/office/documents/...`) with the
+session of the shared sign-in.
+
+Ported from the Kotlin app:
+
+- Sign-in (server, login, two-factor) and sign-out through the core's shared screens and session.
+- The home list: Recents, Browse (All, Starred, Shared with me, Trash) and Templates tabs, search, three sort orders,
+  create (blank or from a template), import of a Word / OpenDocument file (system file picker), rename, star,
+  duplicate, trash, restore, delete for good (after a confirmation).
+- The reader: headings, paragraphs (whole-block bold, links), lists with nesting and numbering, task lists, quotes,
+  code, tables (one text line per row), images (server images and embedded `data:` images), page breaks. Long bodies
+  are shown in slices.
+- The editor: the editing session (join, keep-alive, leave), a block editor (text, bold, italic, underline, heading
+  level, bullet / numbered list, insert a paragraph, delete a block, add a paragraph at the end), saving with
+  `If-Match` and `Idempotency-Key`, promotion of the draft, and the choice between your version and the server's
+  when someone else saved in between.
+- Export as Word (DOCX) or OpenDocument (ODT), saved on the phone or sent through the system share sheet, and
+  "save to the original file" for imported documents.
+- Sharing: public links (create with a permission, copy, send, revoke) and people (search, add with a permission,
+  remove).
+- Offline: the lists and the last 30 opened documents are kept in the app's private cache and shown when the server
+  cannot be reached (read-only, flagged "Hors connexion"); signing out clears them.
+
+Not ported yet (see the changelog for the reasons):
+
+- Inline formatting inside a paragraph (mixed bold / italic runs, colours, underline, links as links) is drawn per
+  block, and tables as text rows: the renderer's label has one style and there is no grid or rich-text control.
+- Editing a paragraph that holds a line break, an image, a note or a field (it is shown, with a lock, and kept intact
+  when the rest is edited); editing cells of a table; inserting images, tables or links.
+- Multi-line text editing in one field (the renderer's text field is a single line).
+- Comments and version history, multi-selection, grid view, push notifications, offline editing.
+- The other Office apps: Spreadsheets, Presentations and the rest have no mobile app yet (the legacy Kotlin app was
+  Documents only).
 
 ## Build
 
 The shared mobile crates come from `kubuno/core` by git tag (`mobile-v*`), so this repository builds on its own.
 
 ```bash
-# Portable app: tests, and the screens rendered to PNG files (any OS).
+# Portable app: tests (a fake Office server runs in-process), and the screens rendered to PNG files (any OS).
 cargo test -p kubuno-office-documents-mobile-common
 cargo run  -p kubuno-office-documents-mobile-common --example render_views -- <font.ttf> <out-dir>
+# The same screens filled with sample documents (no server): the screenshots.
+cargo run  -p kubuno-office-documents-mobile-common --features preview --example render_scenes -- <font.ttf> <out-dir>
 
-# Android APK (needs the Android SDK + NDK and cargo-apk).
-cd android/kubuno-office-documents-mobile-android && cargo apk build --target x86_64-linux-android
+# Android APK (needs the Android SDK + NDK, JDK 17+ and cargo-apk). The file picker needs the Java glue, so use the script.
+bash android/build-apk.sh --target aarch64-linux-android          # add --release for a release build
 
 # iOS (on a Mac with the iOS SDK).
 cargo build -p kubuno-office-documents-mobile-ios --target aarch64-apple-ios-sim

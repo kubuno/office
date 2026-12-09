@@ -1,61 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Documents · Share sheet - the sharing surface (DocActions.kt → DocShareSheet), People tab: header, the
-  Personnes / Liens tabs, the recipient field with permission chips, and the people-with-access list (the owner
-  plus a collaborator). Light theme, logical px. Root is a Panel; the dimmed list is the backdrop.
+  Documents · Share - the sharing surface (DocActions.kt → DocShareSheet): the Liens / Personnes tabs and the permission
+  chips (Lecture / Commentaire / Modification, for a new link or a new person). Links: create, copy, send, revoke.
+  People: search a user, add them, and the owner plus the collaborators (remove). Light theme, logical px.
+
+  Data: sh_title, sh_links / sh_people (+ _off twins: the active tab), p_view / p_comment / p_edit (+ _off twins),
+  sh_loading, has_links / no_links, links (url, perm), people (name, email, role, can_remove), has_results + results
+  (name, email), has_sh_status + sh_status.
+  Fields: people_field (OnSearch people_search). Events: share_links, share_people, perm_view, perm_comment, perm_edit,
+  create_link, copy_link, send_link, revoke_link, add_person, remove_person, close_sheet.
 -->
 <Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
-       Layout="Dock" BackColor="#5F6368">
+       Layout="Dock" BackColor="#FFFFFF">
 
-  <Stack Dock="Bottom" BackColor="#FFFFFF" CornerRadius="16" Padding="16, 10, 16, 16" CrossAlign="Stretch" Gap="12">
-    <Stack CrossAlign="Center">
-      <Stack Width="36" Height="4" BackColor="#DADCE0" CornerRadius="9999"/>
-    </Stack>
-
-    <Stack Gap="2">
-      <Label Text="Partager" Role="Title" FontWeight="SemiBold" ForeColor="#202124"/>
-      <Label Text="Rapport annuel" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
-    </Stack>
-
-    <Stack Direction="LeftToRight">
-      <Stack Stack.Fill="true" CrossAlign="Center" Gap="6" Padding="0, 6, 0, 0">
-        <Label Text="Personnes" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"/>
-        <Stack Height="3" BackColor="#1557B0"/>
+  <Stack Dock="Top" Gap="0">
+    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="4" Height="56" Padding="4, 0, 12, 0">
+      <IconButton x:Name="share_back" OnClick="close_sheet" Icon="ArrowLeft" Diameter="40" IconSize="22" IconColor="#5F6368"/>
+      <Stack Stack.Fill="true" Gap="0">
+        <Label Text="Partager" Role="Subtitle" FontWeight="SemiBold" ForeColor="#202124"/>
+        <Label Text="{Bind sh_title}" Role="Caption" ForeColor="#5F6368" Overflow="Ellipsis"/>
       </Stack>
-      <Stack Stack.Fill="true" CrossAlign="Center" Gap="6" Padding="0, 6, 0, 0">
-        <Label Text="Liens" Role="Body" ForeColor="#5F6368"/>
-        <Stack Height="3" BackColor="#FFFFFF"/>
+    </Stack>
+    <Stack Direction="LeftToRight">
+      <Stack x:Name="tab_links" OnClick="share_links" Stack.Fill="true" CrossAlign="Center" Gap="6" Padding="0, 6, 0, 0">
+        <Label Visible="{Bind sh_links}" Text="Liens" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"/>
+        <Label Visible="{Bind sh_links_off}" Text="Liens" Role="Body" ForeColor="#5F6368"/>
+        <Stack Visible="{Bind sh_links}" Height="3" BackColor="#1557B0" Width="120"/>
+        <Stack Visible="{Bind sh_links_off}" Height="3" BackColor="#FFFFFF"/>
+      </Stack>
+      <Stack x:Name="tab_people" OnClick="share_people" Stack.Fill="true" CrossAlign="Center" Gap="6" Padding="0, 6, 0, 0">
+        <Label Visible="{Bind sh_people}" Text="Personnes" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"/>
+        <Label Visible="{Bind sh_people_off}" Text="Personnes" Role="Body" ForeColor="#5F6368"/>
+        <Stack Visible="{Bind sh_people}" Height="3" BackColor="#1557B0" Width="120"/>
+        <Stack Visible="{Bind sh_people_off}" Height="3" BackColor="#FFFFFF"/>
       </Stack>
     </Stack>
     <Separator/>
-
-    <SearchField Placeholder="Ajouter par nom ou adresse"/>
-
-    <Stack Direction="LeftToRight" Gap="6">
-      <Label Text="Lecture" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="12, 6, 12, 6"/>
-      <Label Text="Commentaire" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="12, 6, 12, 6"/>
-      <Label Text="Modification" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="12, 6, 12, 6"/>
-    </Stack>
-
-    <Label Text="Personnes ayant accès" Role="Meta" FontWeight="SemiBold" ForeColor="#5F6368" Padding="0, 4, 0, 0"/>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="12">
-      <Avatar DisplayName="Camille Martin" AvatarSize="36" Tint="Accent"/>
-      <Stack Stack.Fill="true" Gap="1">
-        <Label Text="Camille Martin (vous)" Role="Body" ForeColor="#202124" Overflow="Ellipsis"/>
-        <Label Text="camille@kubuno.com" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
-      </Stack>
-      <Label Text="Propriétaire" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="10, 4, 10, 4"/>
-    </Stack>
-    <Stack Direction="LeftToRight" CrossAlign="Center" Gap="12">
-      <Avatar DisplayName="Marc Dupont" AvatarSize="36"/>
-      <Stack Stack.Fill="true" Gap="1">
-        <Label Text="Marc Dupont" Role="Body" ForeColor="#202124" Overflow="Ellipsis"/>
-        <Label Text="marc@kubuno.com" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
-      </Stack>
-      <Label Text="Modification" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="10, 4, 10, 4"/>
-    </Stack>
   </Stack>
 
-  <Stack Dock="Fill" BackColor="#5F6368"/>
+  <ScrollArea Dock="Fill">
+    <Stack Gap="12" Padding="16, 12, 16, 24">
+
+      <Label Visible="{Bind sh_loading}" Text="Chargement…" Role="Body" ForeColor="#5F6368" TextAlign="TopCenter" Padding="0, 16, 0, 16"/>
+      <Label Visible="{Bind has_sh_status}" Text="{Bind sh_status}" Role="Meta" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="8" Overflow="Wrap" Padding="12, 8, 12, 8"/>
+
+      <!-- Permission of what is added next -->
+      <Stack Direction="LeftToRight" Gap="6" CrossAlign="Center">
+        <Label Text="Droits :" Role="Caption" ForeColor="#5F6368"/>
+        <Stack x:Name="perm_view" OnClick="perm_view">
+          <Label Visible="{Bind p_view}" Text="Lecture" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="12, 6, 12, 6"/>
+          <Label Visible="{Bind p_view_off}" Text="Lecture" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="12, 6, 12, 6"/>
+        </Stack>
+        <Stack x:Name="perm_comment" OnClick="perm_comment">
+          <Label Visible="{Bind p_comment}" Text="Commentaire" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="12, 6, 12, 6"/>
+          <Label Visible="{Bind p_comment_off}" Text="Commentaire" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="12, 6, 12, 6"/>
+        </Stack>
+        <Stack x:Name="perm_edit" OnClick="perm_edit">
+          <Label Visible="{Bind p_edit}" Text="Modification" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0" BackColor="#E8F0FE" CornerRadius="9999" Padding="12, 6, 12, 6"/>
+          <Label Visible="{Bind p_edit_off}" Text="Modification" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="12, 6, 12, 6"/>
+        </Stack>
+      </Stack>
+
+      <!-- Links -->
+      <Stack Visible="{Bind sh_links}" Gap="12">
+        <Button x:Name="create_link_button" Text="Créer un lien public" Variant="Primary" Size="Md" OnClick="create_link"/>
+        <Label Visible="{Bind no_links}" Text="Aucun lien public pour ce document." Role="Body" ForeColor="#80868B" Padding="0, 8, 0, 8"/>
+        <Stack Visible="{Bind has_links}" Gap="8">
+          <Repeater Items="links">
+            <Stack Direction="LeftToRight" CrossAlign="Center" Gap="4" BackColor="#F8F9FA" CornerRadius="8" Padding="12, 8, 4, 8">
+              <Stack Stack.Fill="true" Gap="2">
+                <Label Text="{Bind perm}" Role="Caption" FontWeight="SemiBold" ForeColor="#1557B0"/>
+                <Label Text="{Bind url}" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+              </Stack>
+              <IconButton x:Name="link_copy" OnClick="copy_link" Icon="Copy" Diameter="40" IconSize="18" IconColor="#5F6368"/>
+              <IconButton x:Name="link_send" OnClick="send_link" Icon="Share2" Diameter="40" IconSize="18" IconColor="#5F6368"/>
+              <IconButton x:Name="link_revoke" OnClick="revoke_link" Icon="X" Diameter="40" IconSize="18" IconColor="#D93025"/>
+            </Stack>
+          </Repeater>
+        </Stack>
+      </Stack>
+
+      <!-- People -->
+      <Stack Visible="{Bind sh_people}" Gap="12">
+        <SearchField x:Name="people_field" Placeholder="Ajouter par nom ou adresse" OnSearch="people_search"/>
+        <Stack Visible="{Bind has_results}" Gap="4">
+          <Repeater Items="results">
+            <Stack x:Name="result_row" OnClick="add_person" Direction="LeftToRight" CrossAlign="Center" Gap="12" BackColor="#E8F0FE" CornerRadius="8" Padding="12, 8, 12, 8">
+              <Icon Name="UserPlus" Size="20" ForeColor="#1557B0"/>
+              <Stack Stack.Fill="true" Gap="1">
+                <Label Text="{Bind name}" Role="Body" ForeColor="#202124" Overflow="Ellipsis"/>
+                <Label Text="{Bind email}" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+              </Stack>
+            </Stack>
+          </Repeater>
+        </Stack>
+        <Label Text="Personnes ayant accès" Role="Meta" FontWeight="SemiBold" ForeColor="#5F6368" Padding="0, 4, 0, 0"/>
+        <Repeater Items="people">
+          <Stack Direction="LeftToRight" CrossAlign="Center" Gap="12" Padding="0, 6, 0, 6">
+            <Icon Name="User" Size="22" ForeColor="#5F6368"/>
+            <Stack Stack.Fill="true" Gap="1">
+              <Label Text="{Bind name}" Role="Body" ForeColor="#202124" Overflow="Ellipsis"/>
+              <Label Text="{Bind email}" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+            </Stack>
+            <Label Text="{Bind role}" Role="Caption" ForeColor="#5F6368" BackColor="#F1F3F4" CornerRadius="9999" Padding="10, 4, 10, 4"/>
+            <IconButton x:Name="person_remove" Visible="{Bind can_remove}" OnClick="remove_person" Icon="X" Diameter="36" IconSize="16" IconColor="#D93025"/>
+          </Stack>
+        </Repeater>
+      </Stack>
+
+    </Stack>
+  </ScrollArea>
 
 </Panel>

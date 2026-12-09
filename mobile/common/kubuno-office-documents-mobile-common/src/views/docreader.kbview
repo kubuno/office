@@ -1,56 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Documents · Reader - the reader (DocReaderScreen.kt): the tonal bar (#1557B0), the facts band and the page
-  body. The rich body is a native engine; here it is a static block preview (H1, paragraphs, a bullet list and
-  a blockquote) on the page surface over the page backdrop. Light theme, logical px (~390 wide).
+  Documents · Reader - the reader (DocReaderScreen.kt): the tonal bar (#1557B0) with close, star, edit and menu, the facts
+  band (words, format, date, offline) and the page body: the document's blocks (headings, paragraphs, lists, quotes,
+  code, tables as text rows, images) on the page surface over the page backdrop. Light theme, logical px.
+
+  Data: r_title, r_meta, r_star / r_star_off, r_can_edit, r_offline, has_r_status + r_status (loading / error; a tap
+  retries), r_empty, r_more + r_more_label, and blocks: text, marker, fg, one kind flag per block (k_h1..k_h4, k_p,
+  k_pb, k_li, k_quote, k_code, k_rule, k_pbreak, k_table, k_image, k_note), list depth flags d1 / d2, table rows
+  (line), image (img_ready + img_key, img_missing + alt).
+  Events: close_doc, doc_toggle_star, start_edit, doc_menu_open, retry_open, more_blocks.
 -->
 <Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
        Layout="Dock" BackColor="#F1F3F4">
 
   <Stack Dock="Top" Gap="0">
     <Stack Direction="LeftToRight" CrossAlign="Center" Gap="2" Height="56" Padding="4, 0, 4, 0" BackColor="#1557B0">
-      <IconButton Icon="X" Diameter="40" IconSize="22" IconColor="#FFFFFF"/>
-      <Label Stack.Fill="true" Text="Rapport annuel" Role="Subtitle" FontWeight="SemiBold" ForeColor="#FFFFFF" Overflow="Ellipsis" Padding="4, 0, 0, 0"/>
-      <IconButton Icon="Star" Diameter="40" IconSize="20" IconColor="#FFFFFF"/>
-      <IconButton Icon="Pencil" Diameter="40" IconSize="20" IconColor="#FFFFFF"/>
-      <IconButton Icon="MoreVertical" Diameter="40" IconSize="20" IconColor="#FFFFFF"/>
+      <IconButton x:Name="reader_close" OnClick="close_doc" Icon="X" Diameter="40" IconSize="22" IconColor="#FFFFFF"/>
+      <Label Stack.Fill="true" Text="{Bind r_title}" Role="Subtitle" FontWeight="SemiBold" ForeColor="#FFFFFF" Overflow="Ellipsis" Padding="4, 0, 0, 0"/>
+      <IconButton x:Name="reader_star_on" Visible="{Bind r_star}" OnClick="doc_toggle_star" Icon="Star" Diameter="40" IconSize="20" IconColor="#FACC15"/>
+      <IconButton x:Name="reader_star_off" Visible="{Bind r_star_off}" OnClick="doc_toggle_star" Icon="Star" Diameter="40" IconSize="20" IconColor="#FFFFFF"/>
+      <IconButton x:Name="reader_edit" Visible="{Bind r_can_edit}" OnClick="start_edit" Icon="Pencil" Diameter="40" IconSize="20" IconColor="#FFFFFF"/>
+      <IconButton x:Name="reader_menu" OnClick="doc_menu_open" Icon="MoreVertical" Diameter="40" IconSize="20" IconColor="#FFFFFF"/>
     </Stack>
-    <!-- Facts band -->
     <Stack Direction="LeftToRight" CrossAlign="Center" Gap="8" Padding="16, 6, 16, 6" BackColor="#F1F3F4">
-      <Label Text="1 240 mots" Role="Meta" ForeColor="#5F6368"/>
-      <Label Text=".docx" Role="Caption" ForeColor="#5F6368" BackColor="#E8EAED" CornerRadius="6" Padding="8, 2, 8, 2"/>
+      <Label Stack.Fill="true" Text="{Bind r_meta}" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+      <Label Visible="{Bind r_offline}" Text="Hors connexion" Role="Caption" ForeColor="#8A5A00" BackColor="#FEF3C7" CornerRadius="6" Padding="8, 2, 8, 2"/>
     </Stack>
   </Stack>
 
-  <ScrollArea Dock="Fill">
-    <Stack Padding="12, 12, 12, 24">
-      <Stack BackColor="#FFFFFF" CornerRadius="8" Elevation="Sm" Padding="20, 20, 20, 24" CrossAlign="Stretch" Gap="10">
-
-        <Label Text="Rapport annuel 2026" Role="Display" FontWeight="Bold" ForeColor="#000000" Overflow="Wrap"/>
-        <Label Text="Ce document présente les résultats de l'exercice écoulé et les perspectives pour l'année à venir." Role="Body" ForeColor="#000000" Overflow="Wrap"/>
-
-        <Label Text="Introduction" Role="Subtitle" FontWeight="Bold" ForeColor="#000000" Padding="0, 8, 0, 0"/>
-        <Label Text="L'année 2026 a été marquée par une forte croissance de nos activités et l'ouverture de deux nouveaux marchés." Role="Body" ForeColor="#000000" Overflow="Wrap"/>
-
-        <Stack Direction="LeftToRight" Gap="8" Padding="12, 2, 0, 0">
-          <Label Text="•" Role="Body" ForeColor="#000000"/>
-          <Label Stack.Fill="true" Text="Chiffre d'affaires en hausse de 24 %" Role="Body" ForeColor="#000000" Overflow="Wrap"/>
-        </Stack>
-        <Stack Direction="LeftToRight" Gap="8" Padding="12, 0, 0, 0">
-          <Label Text="•" Role="Body" ForeColor="#000000"/>
-          <Label Stack.Fill="true" Text="Trois nouveaux partenariats stratégiques" Role="Body" ForeColor="#000000" Overflow="Wrap"/>
-        </Stack>
-        <Stack Direction="LeftToRight" Gap="8" Padding="12, 0, 0, 8">
-          <Label Text="•" Role="Body" ForeColor="#000000"/>
-          <Label Stack.Fill="true" Text="Effectif porté à 48 collaborateurs" Role="Body" ForeColor="#000000" Overflow="Wrap"/>
-        </Stack>
-
-        <Stack Direction="LeftToRight" Gap="12" Padding="0, 4, 0, 4">
-          <Stack Width="3" BackColor="#3F7DD0" CornerRadius="9999"/>
-          <Label Stack.Fill="true" Text="« Notre priorité reste la satisfaction de nos clients et la qualité de nos services. »" Role="Body" ForeColor="#5F6368" Overflow="Wrap"/>
-        </Stack>
-
+  <ScrollArea x:Name="reader_scroll" Dock="Fill">
+    <Stack Padding="12, 4, 12, 24" Gap="8">
+      <Label x:Name="reader_status" Visible="{Bind has_r_status}" OnClick="retry_open" Text="{Bind r_status}" Role="Body" ForeColor="#5F6368"
+             Overflow="Wrap" TextAlign="TopCenter" Padding="16, 32, 16, 8"/>
+      <Stack BackColor="#FFFFFF" CornerRadius="8" Elevation="Sm" Padding="20, 16, 20, 24" CrossAlign="Stretch" Gap="0">
+        <Label Visible="{Bind r_empty}" Text="Ce document est vide." Role="Body" ForeColor="#9AA0A6" Padding="0, 8, 0, 8"/>
+        <Repeater Items="blocks">
+          <Stack Gap="0">
+            <Label Visible="{Bind k_h1}" Text="{Bind text}" Role="Display" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 10, 0, 4"/>
+            <Label Visible="{Bind k_h2}" Text="{Bind text}" Role="Title" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 8, 0, 3"/>
+            <Label Visible="{Bind k_h3}" Text="{Bind text}" Role="Subtitle" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 6, 0, 2"/>
+            <Label Visible="{Bind k_h4}" Text="{Bind text}" Role="Heading" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 4, 0, 2"/>
+            <Label Visible="{Bind k_p}" Text="{Bind text}" Role="Body" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 3, 0, 3"/>
+            <Label Visible="{Bind k_pb}" Text="{Bind text}" Role="Body" FontWeight="Bold" ForeColor="{Bind fg}" Overflow="Wrap" Padding="0, 3, 0, 3"/>
+            <Stack Visible="{Bind k_li}" Direction="LeftToRight" Gap="6" Padding="0, 2, 0, 2">
+              <Stack Visible="{Bind d1}" Width="20"/>
+              <Stack Visible="{Bind d2}" Width="40"/>
+              <Label Text="{Bind marker}" Role="Body" ForeColor="#5F6368" Width="26" TextAlign="TopRight"/>
+              <Label Stack.Fill="true" Text="{Bind text}" Role="Body" ForeColor="{Bind fg}" Overflow="Wrap"/>
+            </Stack>
+            <Stack Visible="{Bind k_quote}" Direction="LeftToRight" Gap="12" Padding="8, 4, 0, 4">
+              <Stack Width="3" BackColor="#3F7DD0" CornerRadius="9999"/>
+              <Label Stack.Fill="true" Text="{Bind text}" Role="Body" ForeColor="{Bind fg}" Overflow="Wrap"/>
+            </Stack>
+            <Stack Visible="{Bind k_code}" BackColor="#F1F3F4" CornerRadius="6" Padding="10, 8, 10, 8">
+              <Label Text="{Bind text}" Role="Meta" ForeColor="#202124" Overflow="Wrap"/>
+            </Stack>
+            <Stack Visible="{Bind k_rule}" Padding="0, 8, 0, 8"><Separator/></Stack>
+            <Stack Visible="{Bind k_pbreak}" Gap="4" Padding="0, 10, 0, 10">
+              <Separator/>
+              <Label Text="Saut de page" Role="Micro" ForeColor="#9AA0A6" TextAlign="TopCenter"/>
+            </Stack>
+            <Stack Visible="{Bind k_table}" BorderBrush="#DADCE0" BorderThickness="1" CornerRadius="4" Margin="0, 4, 0, 4">
+              <Repeater Items="rows">
+                <Stack BorderBrush="#E8EAED" BorderThickness="1" Padding="8, 6, 8, 6">
+                  <Label Text="{Bind line}" Role="Meta" ForeColor="#202124" Overflow="Wrap"/>
+                </Stack>
+              </Repeater>
+            </Stack>
+            <Stack Visible="{Bind k_image}" Gap="4" Padding="0, 4, 0, 4">
+              <Stack Visible="{Bind img_ready}" Image="{Bind img_key}" BackColor="#F1F3F4" CornerRadius="4" Height="200"/>
+              <Stack Visible="{Bind img_missing}" Direction="LeftToRight" CrossAlign="Center" Gap="8" BackColor="#F8F9FA" CornerRadius="6" Padding="10, 10, 10, 10">
+                <Icon Name="Image" Size="20" ForeColor="#9AA0A6"/>
+                <Label Stack.Fill="true" Text="{Bind alt}" Role="Meta" ForeColor="#5F6368" Overflow="Ellipsis"/>
+              </Stack>
+            </Stack>
+            <Label Visible="{Bind k_note}" Text="{Bind text}" Role="Meta" ForeColor="#80868B" BackColor="#F8F9FA" CornerRadius="6" Overflow="Wrap" Padding="10, 8, 10, 8"/>
+          </Stack>
+        </Repeater>
       </Stack>
+      <Label x:Name="reader_more" Visible="{Bind r_more}" OnClick="more_blocks" Text="{Bind r_more_label}" Role="Body" FontWeight="SemiBold" ForeColor="#1557B0"
+             TextAlign="TopCenter" Padding="16, 12, 16, 12"/>
     </Stack>
   </ScrollArea>
 
