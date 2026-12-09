@@ -10,6 +10,7 @@ number at release time, and CI publishes that section as the GitHub Release note
 ## [Unreleased]
 
 ### Fixed
+- Desktop: Building a desktop `.rsproj` with MSBuild / Visual Studio on Windows no longer fails with an output filename collision: a `desktop/Directory.Build.props` passes `--exclude` to the workspace-wide cargo build so the Linux and macOS entry points, which share the Windows binary name, are not compiled there.
 - Diagrams and Presentations (Windows): « Nouveau diagramme » / « Nouvelle présentation » on the start page (and « Nouveau » in the File menu) did nothing visible without a signed-in account. The new window it spawned was launched with no arguments, so it landed on the start page again. It is now launched with `--new` and opens a blank diagram (or a new presentation) straight in the editor.
 
 ### Changed
