@@ -597,16 +597,20 @@ function renderConnector(
     }
   }
 
-  // Label (milieu du segment central + décalage repositionnable par glisser-déposer)
-  if (conn.label) {
-    const mid = connectorLabelCenter(conn, shapes)
-    ctx.font = '12px Inter, sans-serif'
-    const fm = ctx.measureText(conn.label)
-    ctx.fillStyle = '#ffffff'
-    ctx.fillRect(mid.x - fm.width / 2 - 4, mid.y - 9, fm.width + 8, 18)
-    drawLabel(ctx, conn.label, mid.x - 40, mid.y - 10, 80, 20, DEFAULT_LABEL_STYLE)
-  }
+  ctx.restore()
+}
 
+// Connector label (middle of the central segment + draggable offset). Drawn in a pass of its own
+// after the shapes so that no shape covers it.
+function renderConnectorLabel(ctx: CanvasRenderingContext2D, conn: DiagramConnector, shapes: DiagramShape[]) {
+  if (!conn.label) return
+  const mid = connectorLabelCenter(conn, shapes)
+  ctx.save()
+  ctx.font = '12px Inter, sans-serif'
+  const fm = ctx.measureText(conn.label)
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(mid.x - fm.width / 2 - 4, mid.y - 9, fm.width + 8, 18)
+  drawLabel(ctx, conn.label, mid.x - 40, mid.y - 10, 80, 20, DEFAULT_LABEL_STYLE)
   ctx.restore()
 }
 
@@ -744,11 +748,28 @@ function renderCanvas(
       ctx.scale(shape.flipH ? -1 : 1, shape.flipV ? -1 : 1)
       ctx.translate(-cx, -cy)
     }
+    // A mirrored shape keeps its text readable: the generic label is drawn after the flip transform ends.
+    const flipped = !!(shape.flipH || shape.flipV)
+    const ownText = ['uml_class', 'uml_interface', 'uml_abstract', 'container', 'swimlane_v', 'swimlane_h'].includes(shape.type)
+    const splitLabel = flipped && !ownText && !!shape.label
+    const labelStyle = { ...DEFAULT_LABEL_STYLE, ...shape.labelStyle }
     renderShape(
       ctx, shape.type, shape.x, shape.y, shape.w, shape.h,
-      drawStyle, shape.label, { ...DEFAULT_LABEL_STYLE, ...shape.labelStyle }, shape.adj,
+      drawStyle, splitLabel ? '' : shape.label, labelStyle, shape.adj,
     )
     if (transformed) ctx.restore()
+    if (splitLabel) {
+      ctx.save()
+      if (drawStyle.opacity < 100) ctx.globalAlpha = drawStyle.opacity / 100
+      if (rot) {
+        const cx = shape.x + shape.w / 2, cy = shape.y + shape.h / 2
+        ctx.translate(cx, cy)
+        ctx.rotate((rot * Math.PI) / 180)
+        ctx.translate(-cx, -cy)
+      }
+      drawLabel(ctx, shape.label, shape.x, shape.y, shape.w, shape.h, labelStyle)
+      ctx.restore()
+    }
 
     // Selection handles - boîte décalée vers l'extérieur (HANDLE_MARGIN) pour ne pas
     // recouvrir les points d'ancrage situés sur le bord.
@@ -790,6 +811,9 @@ function renderCanvas(
       ctx.restore()
     }
   }
+
+  // Connector labels last, so no shape covers them.
+  for (const conn of data.connectors) renderConnectorLabel(ctx, conn, data.shapes)
 
   // Shape being DRAWN: the real geometry, live under the cursor. Painted AFTER the
   // existing shapes so the preview is never hidden by what it overlaps.

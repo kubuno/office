@@ -68,6 +68,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ### Fixed
 
+- **Diagrams (desktop and web): the label of a flipped shape was drawn mirrored, and shapes covered connector labels** (a « oui » / « non » label showed as « i » / « no »). A flipped shape now draws its text outside the mirroring transform (still rotated with the shape), and connector labels are drawn in a pass after all the shapes.
+
 - **Diagrams and Presentations desktop: the diagram canvas, the shape palettes, the template previews, the slide canvas, the slide thumbnails and the slideshow were blank** with the default portable renderer (they only painted with `KUBUNO_RENDERER=d2d`). They now draw through Canvas v2 as well, using the same shared painting helpers as the Whiteboard (new `kubuno-office-desktop-surface` crate); the Direct2D paths are unchanged. With the portable renderer, text shadows are unblurred, and image filters, the text outline and the image tint are not drawn (as with Direct2D).
 - **Whiteboard desktop: the board canvas was blank** (no dots, no elements) with the default portable renderer; it only painted with `KUBUNO_RENDERER=d2d`. The board now draws through the framework canvas, so the background and all elements appear. The Calques list also shows localised names for shapes (« Ellipse », « Rectangle arrondi »; "Ellipse", "Rounded rectangle") instead of raw type names.
 

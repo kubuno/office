@@ -48,7 +48,7 @@ fn or_one(v: f64) -> f64 {
 pub const SELECT_BLUE: &str = "#1a73e8";
 
 /// `renderConnector`: routing, corner rounding (radius 8), line hops (radius 5) over older connectors,
-/// green magnet segments, arrow heads, the label on its white box.
+/// green magnet segments, arrow heads (the label is `render_connector_label`).
 pub fn render_connector(ctx: &mut Ctx2D, conn: &Connector, shapes: &[Shape], selected: bool, green: Option<&[usize]>, hops: &[Vec<Point>]) {
     let pts = display_points(conn, shapes);
     let st = conn.style();
@@ -130,15 +130,23 @@ pub fn render_connector(ctx: &mut Ctx2D, conn: &Connector, shapes: &[Shape], sel
         }
     }
 
+    ctx.restore();
+}
+
+/// The connector's label on its white box. Drawn in a pass of its own after the shapes so that no shape
+/// covers it.
+pub fn render_connector_label(ctx: &mut Ctx2D, conn: &Connector, shapes: &[Shape]) {
     let label = conn.label();
-    if !label.is_empty() {
-        let mid = connector_label_center(conn, shapes);
-        ctx.set_font("12px Inter, sans-serif");
-        let fm = ctx.measure_text(label);
-        ctx.set_fill_style("#ffffff");
-        ctx.fill_rect(mid.x - fm.width / 2.0 - 4.0, mid.y - 9.0, fm.width + 8.0, 18.0);
-        stencils::draw_label(ctx, label, mid.x - 40.0, mid.y - 10.0, 80.0, 20.0, &LabelStyle::default());
+    if label.is_empty() {
+        return;
     }
+    ctx.save();
+    let mid = connector_label_center(conn, shapes);
+    ctx.set_font("12px Inter, sans-serif");
+    let fm = ctx.measure_text(label);
+    ctx.set_fill_style("#ffffff");
+    ctx.fill_rect(mid.x - fm.width / 2.0 - 4.0, mid.y - 9.0, fm.width + 8.0, 18.0);
+    stencils::draw_label(ctx, label, mid.x - 40.0, mid.y - 10.0, 80.0, 20.0, &LabelStyle::default());
     ctx.restore();
 }
 
@@ -287,8 +295,27 @@ pub fn render_canvas(ctx: &mut Ctx2D, sc: &Scene) {
             ctx.translate(-c.x, -c.y);
         }
         let adj = shape.adj();
-        stencils::render_shape(ctx, shape.kind(), shape.x(), shape.y(), shape.w(), shape.h(), &draw_style, shape.label(), &shape.label_style(), adj.as_deref());
+        // A mirrored shape keeps its text readable: the generic label is drawn after the flip transform ends.
+        let flipped = shape.flip_h() || shape.flip_v();
+        let own_text = matches!(shape.kind(), "uml_class" | "uml_interface" | "uml_abstract" | "container" | "swimlane_v" | "swimlane_h");
+        let split_label = flipped && !own_text && !shape.label().is_empty();
+        let inner_label = if split_label { "" } else { shape.label() };
+        stencils::render_shape(ctx, shape.kind(), shape.x(), shape.y(), shape.w(), shape.h(), &draw_style, inner_label, &shape.label_style(), adj.as_deref());
         if transformed {
+            ctx.restore();
+        }
+        if split_label {
+            let c = shape.center();
+            ctx.save();
+            if draw_style.opacity < 100.0 {
+                ctx.set_global_alpha(draw_style.opacity / 100.0);
+            }
+            if rot != 0.0 {
+                ctx.translate(c.x, c.y);
+                ctx.rotate(rot.to_radians());
+                ctx.translate(-c.x, -c.y);
+            }
+            stencils::draw_label(ctx, shape.label(), shape.x(), shape.y(), shape.w(), shape.h(), &shape.label_style());
             ctx.restore();
         }
 
@@ -327,6 +354,11 @@ pub fn render_canvas(ctx: &mut Ctx2D, sc: &Scene) {
             }
             ctx.restore();
         }
+    }
+
+    // Connector labels last among the diagram content, so no shape covers them.
+    for conn in sc.connectors {
+        render_connector_label(ctx, conn, sc.shapes);
     }
 
     if let Some(d) = sc.drawing_shape {

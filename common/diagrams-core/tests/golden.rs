@@ -102,3 +102,43 @@ fn an_edit_changes_only_what_it_touches() {
     e.undo();
     assert_eq!(e.data().to_value(), before);
 }
+
+fn is_mirrored(m: &kubuno_office_diagrams_core::canvas::Matrix) -> bool {
+    // Mirroring flips the sign of the determinant.
+    m.a * m.d - m.b * m.c < 0.0
+}
+
+#[test]
+fn flipped_shape_labels_are_not_mirrored() {
+    let mut e = editor();
+    let (id, label) = e
+        .data()
+        .shapes
+        .iter()
+        .find(|s| !s.label().is_empty() && !s.flip_h() && !s.flip_v() && s.kind() != "container" && !s.kind().starts_with("swimlane") && !s.kind().starts_with("uml_"))
+        .map(|s| (s.id().to_string(), s.label().to_string()))
+        .expect("a labelled shape");
+    e.set_selection(vec![id], vec![]);
+    e.flip(true);
+    let mut r = Recorder::default();
+    let mut ctx = Ctx2D::new(&mut r);
+    e.render(&mut ctx);
+    let texts: Vec<(String, kubuno_office_diagrams_core::canvas::Matrix)> =
+        r.ops.iter().filter_map(|o| if let Op::Text { text, transform, .. } = o { Some((text.clone(), *transform)) } else { None }).collect();
+    assert!(texts.iter().any(|(t, _)| *t == label), "the label is drawn");
+    for (t, m) in &texts {
+        assert!(!is_mirrored(m), "text {t:?} drawn under a mirroring transform");
+    }
+}
+
+#[test]
+fn connector_labels_are_drawn_after_the_shapes() {
+    let mut e = editor();
+    let mut r = Recorder::default();
+    let mut ctx = Ctx2D::new(&mut r);
+    e.render(&mut ctx);
+    let pos = |t: &str| r.ops.iter().rposition(|o| matches!(o, Op::Text { text, .. } if text == t));
+    let conn_label = e.data().connectors.iter().map(|c| c.label().to_string()).find(|l| !l.is_empty()).expect("a connector label");
+    let last_shape_text = e.data().shapes.iter().filter(|s| !s.label().is_empty()).filter_map(|s| pos(s.label())).max().expect("shape text");
+    assert!(pos(&conn_label).expect("connector label") > last_shape_text);
+}
