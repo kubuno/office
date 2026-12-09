@@ -1,7 +1,7 @@
 //! Opening a document: the reader, the editor, the images and the save.
 //!
 //! The body of a document is ProseMirror JSON ([`crate::pm`]). The reader shows it as blocks. The editor works block by
-//! block, because the renderer's text field is a single line: a tap on a block opens the block editor (its text, bold /
+//! block: a tap on a block opens the block editor (its text in a multiline field, bold /
 //! italic / underline, heading level, list, insert, delete), and the change is written into the JSON in memory. Saving
 //! follows the web editor's contract (the legacy Kotlin app's): join the editing session, `PATCH` the body with
 //! `If-Match` (the tag the edit started from) and an `Idempotency-Key`, promote the draft with `editing/save`, and on a
@@ -59,6 +59,8 @@ pub(crate) struct OpenDoc {
     pub images: HashMap<usize, String>,
     /// The block the block editor is on (its JSON pointer).
     pub edit_ptr: Option<String>,
+    /// The text the block editor opened with (what "Rétablir" and the close button put back).
+    pub edit_origin: Option<String>,
     /// Why the block editor cannot rewrite the tapped block.
     pub block_note: String,
     /// The server's version, when a save hit a conflict.
@@ -93,6 +95,7 @@ impl OpenDoc {
             shown: PAGE_BLOCKS,
             images: HashMap::new(),
             edit_ptr: None,
+            edit_origin: None,
             block_note: String::new(),
             conflict: None,
             last_ping: None,
@@ -147,7 +150,9 @@ fn block_scope(i: usize, b: &Block, o: &OpenDoc) -> Scope {
     };
     let img_key = o.images.get(&i).cloned().unwrap_or_default();
     let is_text = matches!(b.kind, Kind::Heading(_) | Kind::Paragraph | Kind::ListItem | Kind::Quote);
-    Scope::new()
+    // Inline runs for a paragraph, list item or quote whose runs look different from each other.
+    let rich = b.is_rich() && matches!(b.kind, Kind::Paragraph | Kind::ListItem | Kind::Quote);
+    let mut scope = Scope::new()
         .set("text", text)
         .set("marker", b.marker.clone())
         .set("fg", fg)
@@ -155,10 +160,13 @@ fn block_scope(i: usize, b: &Block, o: &OpenDoc) -> Scope {
         .set("k_h2", flag(h2))
         .set("k_h3", flag(h3))
         .set("k_h4", flag(h4))
-        .set("k_p", flag(plain && !b.bold))
-        .set("k_pb", flag(plain && b.bold))
-        .set("k_li", flag(matches!(b.kind, Kind::ListItem)))
-        .set("k_quote", flag(matches!(b.kind, Kind::Quote)))
+        .set("k_p", flag(plain && !b.bold && !rich))
+        .set("k_pb", flag(plain && b.bold && !rich))
+        .set("k_li", flag(matches!(b.kind, Kind::ListItem) && !rich))
+        .set("k_quote", flag(matches!(b.kind, Kind::Quote) && !rich))
+        .set("k_rp", flag(rich && plain))
+        .set("k_rli", flag(rich && matches!(b.kind, Kind::ListItem)))
+        .set("k_rquote", flag(rich && matches!(b.kind, Kind::Quote)))
         .set("k_code", flag(matches!(b.kind, Kind::Code)))
         .set("k_rule", flag(matches!(b.kind, Kind::Rule)))
         .set("k_pbreak", flag(matches!(b.kind, Kind::PageBreak)))
@@ -173,7 +181,62 @@ fn block_scope(i: usize, b: &Block, o: &OpenDoc) -> Scope {
         .set("img_ready", flag(!img_key.is_empty()))
         .set("img_missing", flag(img_key.is_empty() && !image_src.is_empty()))
         .set("alt", if alt.is_empty() { "Image".to_string() } else { alt })
-        .list("rows", rows)
+        .list("rows", rows);
+    if rich {
+        scope = run_slots(scope, &b.spans, fg);
+    }
+    scope
+}
+
+/// How many inline runs a rich block can show: the renderer's `TextBlock` has fixed `Run` children (it cannot repeat
+/// them), so the views declare this many slots (`s1t`..`s10t`) and the last one takes the text of any further run.
+pub(crate) const RUN_SLOTS: usize = 10;
+
+/// The weight, style, decoration and colours of one run, as the values the views bind (`FontWeight`, `FontStyle`,
+/// `TextDecorations`, `ForeColor`, `Background`). An empty colour means "none" (the block's own colour / no background).
+fn run_look(s: &pm::Span, own_color: &str) -> [(&'static str, String); 5] {
+    let mut deco = Vec::new();
+    // A link shows as one: blue and underlined, unless the run has a colour of its own.
+    if s.underline || s.link {
+        deco.push("Underline");
+    }
+    if s.strike {
+        deco.push("Strikethrough");
+    }
+    let color = match (&s.color, s.link) {
+        (Some(c), _) => c.clone(),
+        (None, true) => "#1A0DAB".to_string(),
+        (None, false) => own_color.to_string(),
+    };
+    [
+        ("w", if s.bold { "Bold" } else { "Normal" }.to_string()),
+        ("s", if s.italic { "Italic" } else { "Normal" }.to_string()),
+        ("d", if deco.is_empty() { "None".to_string() } else { deco.join(" ") }),
+        ("c", color),
+        ("b", s.background.clone().unwrap_or_default()),
+    ]
+}
+
+/// Bind the runs of a rich block to the slots of the views: `s<n>t` (text), `s<n>w`, `s<n>s`, `s<n>d`, `s<n>c`, `s<n>b`.
+/// Unused slots get an empty text, which the renderer drops; runs past [`RUN_SLOTS`] are appended to the last slot.
+fn run_slots(mut scope: Scope, spans: &[pm::Span], own_color: &str) -> Scope {
+    for n in 0..RUN_SLOTS {
+        let Some(span) = spans.get(n) else {
+            scope = scope.set(format!("s{}t", n + 1), "");
+            continue;
+        };
+        let mut text = span.text.clone();
+        if n + 1 == RUN_SLOTS {
+            for rest in &spans[RUN_SLOTS..] {
+                text.push_str(&rest.text);
+            }
+        }
+        scope = scope.set(format!("s{}t", n + 1), text);
+        for (key, value) in run_look(span, own_color) {
+            scope = scope.set(format!("s{}{key}", n + 1), value);
+        }
+    }
+    scope
 }
 
 /// The data of the reader, the editor and the block editor.
@@ -240,8 +303,7 @@ fn block_edit_scope(scope: Scope, o: &OpenDoc) -> Scope {
         Some(Kind::Heading(l)) => *l,
         _ => 0,
     };
-    let preview = pm::block_text(&o.content, ptr).filter(|t| !t.is_empty()).unwrap_or_else(|| "(bloc vide)".to_string());
-    let mut scope = scope.set("be_preview", preview).set("be_struct", flag(top)).set("be_in_list", flag(block.is_some_and(|b| matches!(b.kind, Kind::ListItem))));
+    let mut scope = scope.set("be_struct", flag(top)).set("be_in_list", flag(block.is_some_and(|b| matches!(b.kind, Kind::ListItem))));
     for (key, mark) in [("be_bold", "bold"), ("be_italic", "italic"), ("be_underline", "underline")] {
         scope = onoff(scope, key, pm::has_mark_everywhere(&o.content, ptr, mark));
     }
@@ -431,6 +493,8 @@ pub(crate) fn on_event(ev: &TapEvent) -> bool {
         "edit_block" => edit_block(ev.item),
         "add_paragraph" => add_paragraph(),
         "be_apply" => be_apply(),
+        "be_text" => be_text(ev.text.as_deref()),
+        "be_revert" => be_revert(),
         "be_cancel" => be_cancel(),
         "be_bold" => be_mark("bold"),
         "be_italic" => be_mark("italic"),
@@ -677,11 +741,12 @@ fn edit_block(item: Option<usize>) {
                 o.block_note.clear();
                 o.edit_ptr = Some(ptr.clone());
                 let text = pm::block_text(&o.content, &ptr).unwrap_or_default();
+                o.edit_origin = Some(text.clone());
                 s.screen = Screen::BlockEdit;
                 Some(text)
             }
             (Kind::Heading(_) | Kind::Paragraph | Kind::ListItem | Kind::Quote, None) => {
-                o.block_note = "Ce bloc contient des éléments (saut de ligne, image, note, champ) qui ne se modifient pas ici.".into();
+                o.block_note = "Ce bloc contient des éléments (image, note, champ) qui ne se modifient pas ici.".into();
                 None
             }
             _ => {
@@ -719,6 +784,7 @@ fn open_block(ptr: &str) {
         let o = s.open.as_mut()?;
         o.edit_ptr = Some(ptr.to_string());
         let text = pm::block_text(&o.content, ptr).unwrap_or_default();
+        o.edit_origin = Some(text.clone());
         s.screen = Screen::BlockEdit;
         Some(text)
     });
@@ -755,6 +821,9 @@ fn back_to_editor() {
         let mut s = s.borrow_mut();
         if let Some(o) = s.open.as_mut() {
             o.edit_ptr = None;
+            o.edit_origin = None;
+            // The text was written while typing; the blocks are re-read once.
+            o.refresh();
         }
         s.screen = Screen::Editor;
     });
@@ -767,7 +836,38 @@ fn be_apply() {
     back_to_editor();
 }
 
+/// The block editor's field changed: write the whole text into the paragraph at once (two-way binding). The blocks
+/// are re-read when the block editor closes, not on every key.
+fn be_text(typed: Option<&str>) {
+    let Some(typed) = typed else { return };
+    STATE.with(|s| {
+        let mut s = s.borrow_mut();
+        let Some(o) = s.open.as_mut() else { return };
+        let Some(ptr) = o.edit_ptr.clone() else { return };
+        if pm::block_text(&o.content, &ptr).as_deref() != Some(typed) && pm::edit_text(&mut o.content, &ptr, typed) {
+            o.dirty = true;
+            o.save_note.clear();
+            o.save_key = None;
+        }
+    });
+}
+
+/// Put the text the block editor opened with back into the field and the paragraph.
+fn revert_text() {
+    let origin = STATE.with(|s| s.borrow().open.as_ref().and_then(|o| o.edit_origin.clone()));
+    let Some(origin) = origin else { return };
+    input_set_value(BLOCK_FIELD, &origin);
+    be_text(Some(&origin));
+}
+
+fn be_revert() {
+    revert_text();
+    publish();
+}
+
 fn be_cancel() {
+    // The text is written while typing, so closing without "OK" puts the original back.
+    revert_text();
     back_to_editor();
 }
 
@@ -993,10 +1093,74 @@ mod tests {
         assert_eq!(t.items("rows").map(|r| r[0].text("line")), Some(Some("c")));
     }
 
+
+    #[test]
+    fn a_rich_block_binds_its_runs_to_slots() {
+        let o = doc_with(json!({ "type": "doc", "content": [ { "type": "paragraph", "content": [
+            { "type": "text", "text": "Hello " },
+            { "type": "text", "text": "world", "marks": [ { "type": "bold" }, { "type": "italic" }, { "type": "strike" }, { "type": "textStyle", "attrs": { "color": "#ff0000" } } ] },
+            { "type": "text", "text": " link", "marks": [ { "type": "link", "attrs": { "href": "x" } }, { "type": "highlight", "attrs": { "color": "#00ff00" } } ] } ] },
+            { "type": "paragraph", "content": [ { "type": "text", "text": "plain" } ] } ] }));
+        let p = block_scope(0, &o.blocks[0], &o);
+        assert_eq!((p.text("k_rp"), p.text("k_p"), p.text("k_pb")), (Some("1"), Some(""), Some("")));
+        assert_eq!(p.text("s1t"), Some("Hello "));
+        assert_eq!((p.text("s1w"), p.text("s1s"), p.text("s1d"), p.text("s1c")), (Some("Normal"), Some("Normal"), Some("None"), Some("#202124")));
+        assert_eq!((p.text("s2t"), p.text("s2w"), p.text("s2s"), p.text("s2d"), p.text("s2c")), (Some("world"), Some("Bold"), Some("Italic"), Some("Strikethrough"), Some("#ff0000")));
+        assert_eq!((p.text("s3d"), p.text("s3c"), p.text("s3b")), (Some("Underline"), Some("#1A0DAB"), Some("#00ff00")));
+        assert_eq!(p.text("s4t"), Some(""), "an unused slot is empty");
+        let plain = block_scope(1, &o.blocks[1], &o);
+        assert_eq!((plain.text("k_p"), plain.text("k_rp")), (Some("1"), Some("")));
+        assert_eq!(plain.text("s1t"), None);
+    }
+
+    #[test]
+    fn runs_past_the_last_slot_are_appended_to_it() {
+        let runs: Vec<Value> = (0..RUN_SLOTS + 3)
+            .map(|i| json!({ "type": "text", "text": format!("{i};"), "marks": if i % 2 == 0 { json!([ { "type": "italic" } ]) } else { json!([]) } }))
+            .collect();
+        let o = doc_with(json!({ "type": "doc", "content": [ { "type": "paragraph", "content": runs } ] }));
+        let p = block_scope(0, &o.blocks[0], &o);
+        assert_eq!(p.text("s9t"), Some("8;"));
+        assert_eq!(p.text("s10t"), Some("9;10;11;12;"), "the text is never lost");
+        let all: String = (1..=RUN_SLOTS).filter_map(|n| p.text(&format!("s{n}t"))).collect();
+        assert_eq!(all, o.blocks[0].text);
+    }
+
+    #[test]
+    fn the_block_editor_writes_while_typing_and_reverts() {
+        let _ui = crate::testing::ui_lock();
+        let content = json!({ "type": "doc", "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "one" } ] } ] });
+        STATE.with(|s| {
+            let mut s = s.borrow_mut();
+            *s = State::new();
+            let mut o = doc_with(content);
+            o.editing = true;
+            o.edit_ptr = Some("/content/0".into());
+            o.edit_origin = Some("one".into());
+            s.open = Some(o);
+            s.screen = Screen::BlockEdit;
+        });
+        let text = || STATE.with(|s| s.borrow().open.as_ref().and_then(|o| pm::block_text(&o.content, "/content/0")));
+        let ev = |handler: &str, text: Option<&str>| TapEvent { name: None, handler: handler.into(), x: 0.0, y: 0.0, text: text.map(Into::into), key: None, item: None };
+
+        assert!(on_event(&ev("be_text", Some("one\ntwo"))));
+        assert_eq!(text().as_deref(), Some("one\ntwo"), "the multiline text goes into the paragraph at once");
+        assert!(STATE.with(|s| s.borrow().open.as_ref().is_some_and(|o| o.dirty)));
+        assert!(on_event(&ev("be_revert", None)));
+        assert_eq!(text().as_deref(), Some("one"));
+
+        // A real keystroke changes the field and then raises the event.
+        input_set_value(BLOCK_FIELD, "three");
+        on_event(&ev("be_text", Some("three")));
+        on_event(&ev("be_apply", None));
+        assert_eq!(text().as_deref(), Some("three"));
+        assert_eq!(STATE.with(|s| s.borrow().open.as_ref().map(|o| o.blocks[0].text.clone())).as_deref(), Some("three"), "the blocks are re-read when it closes");
+        assert_eq!(STATE.with(|s| s.borrow().screen), Screen::Editor);
+    }
     #[test]
     fn the_image_sources_are_capped() {
         let blocks: Vec<Block> = (0..30)
-            .map(|i| Block { kind: Kind::Image { src: format!("/api/v1/x/{i}"), alt: String::new() }, text: String::new(), marker: String::new(), depth: 0, bold: false, link: false, editable: None, top: None })
+            .map(|i| Block { kind: Kind::Image { src: format!("/api/v1/x/{i}"), alt: String::new() }, text: String::new(), marker: String::new(), depth: 0, bold: false, link: false, spans: Vec::new(), editable: None, top: None })
             .collect();
         assert_eq!(image_sources(&blocks).len(), MAX_IMAGES);
     }

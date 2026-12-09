@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Documents · Block editor - one block of the body (the legacy editor's per-block text field and toolbar): the text field
-  (a single line: the renderer's text field has no multi-line mode; the whole text shows below), the bold / italic /
+  (a multiline TextArea: Enter inserts a line break, the text is written into the paragraph as it is typed), the bold / italic /
   underline toggles, the heading level and the list type (top-level blocks), and the structure actions (insert a
-  paragraph below, delete the block). "OK" writes the typed text into the document in memory (it is saved with the
+  paragraph below, delete the block). "OK" closes (the document is saved with the
   save button of the editor).
 
-  Data: be_preview (the block's text as it stands), be_bold / be_italic / be_underline (+ _off twins), be_struct (a
+  "Rétablir" (RotateCcw) puts back the text the block was opened with.
+
+  Data: be_bold / be_italic / be_underline (+ _off twins), be_struct (a
   top-level block: styles and structure actions apply), be_in_list, be_h0..be_h3 (+ _off twins).
-  Field: block_text. Events: be_apply, be_cancel, be_bold, be_italic, be_underline, be_h0..be_h3, be_ul, be_ol,
+  Field: block_text. Events: be_apply, be_text, be_revert, be_cancel, be_bold, be_italic, be_underline, be_h0..be_h3, be_ul, be_ol,
   be_insert, be_delete.
 -->
 <Panel xmlns="https://kubuno.com/views" xmlns:x="https://kubuno.com/views/x"
@@ -29,9 +31,13 @@
     <Stack Gap="14" Padding="16, 16, 16, 24">
 
       <Stack Gap="6">
-        <Label Text="TEXTE" Role="Meta" FontWeight="SemiBold" ForeColor="#80868B"/>
-        <TextField x:Name="block_text" Placeholder="Saisissez le texte du bloc" OnKeyDown="be_apply"/>
-        <Label Text="{Bind be_preview}" Role="Meta" ForeColor="#5F6368" BackColor="#F8F9FA" CornerRadius="6" Overflow="Wrap" Padding="10, 8, 10, 8"/>
+        <Stack Direction="LeftToRight" CrossAlign="Center" Gap="8">
+          <Label Stack.Fill="true" Text="TEXTE" Role="Meta" FontWeight="SemiBold" ForeColor="#80868B"/>
+          <Stack x:Name="be_revert_button" OnClick="be_revert" Direction="LeftToRight" CrossAlign="Center" Gap="6" BackColor="#F1F3F4" CornerRadius="6" Padding="10, 6, 12, 6">
+            <Icon Name="RotateCcw" Size="14" ForeColor="#5F6368"/><Label Text="Rétablir" Role="Caption" ForeColor="#5F6368"/>
+          </Stack>
+        </Stack>
+        <TextArea x:Name="block_text" Placeholder="Saisissez le texte du bloc" MinLines="4" MaxLines="12" OnTextChanged="be_text"/>
         <Label Visible="{Bind be_in_list}" Text="Élément de liste" Role="Caption" ForeColor="#1557B0"/>
       </Stack>
 

@@ -38,6 +38,28 @@ pub enum Kind {
     Note,
 }
 
+/// A stretch of text of one block with the same look: what the reader draws as one inline run.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Span {
+    pub text: String,
+    pub bold: bool,
+    pub italic: bool,
+    pub underline: bool,
+    pub strike: bool,
+    /// Text colour as `#rrggbb` / `#rrggbbaa` (the `textStyle` mark's `color`), when the run has one.
+    pub color: Option<String>,
+    /// Background colour as `#rrggbb` / `#rrggbbaa` (the `highlight` mark; the web editor's default yellow when it has none).
+    pub background: Option<String>,
+    pub link: bool,
+}
+
+impl Span {
+    /// Whether `other` has the same look (their texts can then be joined).
+    fn same_look(&self, other: &Span) -> bool {
+        Span { text: String::new(), ..self.clone() } == Span { text: String::new(), ..other.clone() }
+    }
+}
+
 /// One displayed block of the body.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Block {
@@ -52,8 +74,10 @@ pub struct Block {
     pub bold: bool,
     /// Every text run is a link.
     pub link: bool,
+    /// The text as styled runs (adjacent runs with the same look joined). Empty for blocks that have no text runs.
+    pub spans: Vec<Span>,
     /// The JSON pointer of the node (paragraph or heading) the text belongs to, when the block can be rewritten
-    /// here: it holds text runs and nothing else (no image, note, field or line break).
+    /// here: it holds text runs and line breaks and nothing else (no image, note or field).
     pub editable: Option<String>,
     /// The JSON pointer of the node when it is a top-level block of the body (the structure edits - heading, list,
     /// insert, delete - work on those).
@@ -62,7 +86,19 @@ pub struct Block {
 
 impl Block {
     fn new(kind: Kind, text: String) -> Self {
-        Block { kind, text, marker: String::new(), depth: 0, bold: false, link: false, editable: None, top: None }
+        Block { kind, text, marker: String::new(), depth: 0, bold: false, link: false, spans: Vec::new(), editable: None, top: None }
+    }
+
+    /// Whether the reader needs inline runs for this block: some run looks different from the block as a whole (the
+    /// block's own bold / link look is already drawn by the plain path). A forced line break keeps the plain path (the
+    /// inline layout has no bound line break).
+    pub fn is_rich(&self) -> bool {
+        if self.spans.is_empty() || self.text.contains('\n') {
+            return false;
+        }
+        let first = &self.spans[0];
+        self.spans.iter().any(|s| s.italic || s.underline || s.strike || s.color.is_some() || s.background.is_some())
+            || self.spans.iter().any(|s| s.bold != first.bold || s.link != first.link)
     }
 }
 
@@ -253,19 +289,23 @@ fn list_item(item: &Value, ptr: &str, marker: &str, depth: usize, out: &mut Vec<
 fn text_block(node: &Value, ptr: &str) -> Block {
     let children = node.get("content").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
     let mut text = String::new();
+    let mut spans: Vec<Span> = Vec::new();
     let mut plain_runs_only = true;
     let (mut all_bold, mut all_link, mut runs) = (true, true, 0usize);
     for c in children {
         match type_of(c) {
             "text" => {
-                text.push_str(c.get("text").and_then(Value::as_str).unwrap_or(""));
+                let t = c.get("text").and_then(Value::as_str).unwrap_or("");
+                text.push_str(t);
                 runs += 1;
                 all_bold &= has_mark(c, "bold");
                 all_link &= has_mark(c, "link");
+                push_span(&mut spans, span_of(c, t));
             }
             "hardBreak" => {
+                // The block editor rewrites a line break as `\n`, so it does not lock the block.
                 text.push('\n');
-                plain_runs_only = false;
+                push_span(&mut spans, Span { text: "\n".into(), ..Span::default() });
             }
             "footnote" | "endnote" => {
                 text.push_str("[note]");
@@ -289,10 +329,58 @@ fn text_block(node: &Value, ptr: &str) -> Block {
     let mut b = Block::new(Kind::Paragraph, text);
     b.bold = runs > 0 && all_bold;
     b.link = runs > 0 && all_link;
+    b.spans = spans;
     if plain_runs_only {
         b.editable = Some(ptr.to_string());
     }
     b
+}
+
+/// Append a run, joining it to the previous one when they look the same.
+fn push_span(spans: &mut Vec<Span>, span: Span) {
+    if span.text.is_empty() {
+        return;
+    }
+    match spans.last_mut() {
+        Some(last) if last.same_look(&span) => last.text.push_str(&span.text),
+        _ => spans.push(span),
+    }
+}
+
+/// The look of one text run, from its marks (the web editor's schema: `bold`, `italic`, `underline`, `strike`,
+/// `highlight`, `textStyle.color`, `link`).
+fn span_of(run: &Value, text: &str) -> Span {
+    let mut span = Span { text: text.to_string(), ..Span::default() };
+    for mark in run.get("marks").and_then(Value::as_array).map_or(&[][..], Vec::as_slice) {
+        match type_of(mark) {
+            "bold" => span.bold = true,
+            "italic" => span.italic = true,
+            "underline" => span.underline = true,
+            "strike" => span.strike = true,
+            "link" => span.link = true,
+            "highlight" => span.background = Some(attr(mark, "color").and_then(Value::as_str).and_then(hex_color).unwrap_or_else(|| "#FFF176".into())),
+            "textStyle" => {
+                if let Some(c) = attr(mark, "color").and_then(Value::as_str).and_then(hex_color) {
+                    span.color = Some(c);
+                }
+            }
+            _ => {}
+        }
+    }
+    span
+}
+
+/// A CSS hex colour (`#rgb`, `#rrggbb`, `#rrggbbaa`) as `#rrggbb[aa]`; anything else (names, `rgb()`) is not drawn.
+fn hex_color(raw: &str) -> Option<String> {
+    let hex = raw.trim().strip_prefix('#')?;
+    if !hex.chars().all(|c| c.is_ascii_hexdigit()) {
+        return None;
+    }
+    match hex.len() {
+        3 => Some(format!("#{}", hex.chars().flat_map(|c| [c, c]).collect::<String>())),
+        6 | 8 => Some(format!("#{hex}")),
+        _ => None,
+    }
 }
 
 fn has_mark(run: &Value, mark: &str) -> bool {
@@ -369,9 +457,11 @@ pub fn block_text(content: &Value, ptr: &str) -> Option<String> {
     }
     match node.get("content") {
         None => Some(String::new()),
-        Some(Value::Array(runs)) if runs.iter().all(|r| type_of(r) == "text") => {
-            Some(runs.iter().filter_map(|r| r.get("text").and_then(Value::as_str)).collect())
-        }
+        Some(Value::Array(runs)) if runs.iter().all(|r| matches!(type_of(r), "text" | "hardBreak")) => Some(
+            runs.iter()
+                .map(|r| if type_of(r) == "hardBreak" { "\n" } else { r.get("text").and_then(Value::as_str).unwrap_or("") })
+                .collect(),
+        ),
         _ => None,
     }
 }
@@ -381,18 +471,29 @@ pub fn edit_text(content: &mut Value, ptr: &str, text: &str) -> bool {
     if block_text(content, ptr).is_none() {
         return false;
     }
-    let marks = runs_of(content, ptr).and_then(|r| r.first()).and_then(|r| r.get("marks")).cloned();
+    let marks = runs_of(content, ptr).and_then(|r| r.iter().find(|r| type_of(r) == "text")).and_then(|r| r.get("marks")).cloned();
     let Some(node) = content.pointer_mut(ptr).and_then(Value::as_object_mut) else { return false };
     if text.is_empty() {
         node.remove("content");
     } else {
-        let mut run = Map::new();
-        run.insert("type".into(), json!("text"));
-        run.insert("text".into(), json!(text));
-        if let Some(m) = marks {
-            run.insert("marks".into(), m);
+        // One run per line with a `hardBreak` between them; every run takes the marks of the first one.
+        let mut nodes = Vec::new();
+        for (n, line) in text.split('\n').enumerate() {
+            if n > 0 {
+                nodes.push(json!({ "type": "hardBreak" }));
+            }
+            if line.is_empty() {
+                continue;
+            }
+            let mut run = Map::new();
+            run.insert("type".into(), json!("text"));
+            run.insert("text".into(), json!(line));
+            if let Some(m) = &marks {
+                run.insert("marks".into(), m.clone());
+            }
+            nodes.push(Value::Object(run));
         }
-        node.insert("content".into(), Value::Array(vec![Value::Object(run)]));
+        node.insert("content".into(), Value::Array(nodes));
     }
     true
 }
@@ -612,7 +713,9 @@ mod tests {
         assert_eq!((blocks[2].kind.clone(), blocks[2].marker.as_str(), blocks[2].depth), (Kind::ListItem, "•", 0));
         assert_eq!((blocks[3].text.as_str(), blocks[3].marker.as_str()), ("deux", "•"));
         assert_eq!((blocks[4].text.as_str(), blocks[4].marker.as_str(), blocks[4].depth), ("sous", "1.", 1));
-        assert!(blocks[5].editable.is_none(), "a line break makes the block read-only here");
+        assert_eq!(blocks[5].text, "a
+b");
+        assert_eq!(blocks[5].editable.as_deref(), Some("/content/3"), "a line break is edited as \n");
         assert_eq!(blocks[6].kind, Kind::Table(vec![vec!["A1".into(), "B1".into()]]));
         assert!(matches!(&blocks[7].kind, Kind::Image { alt, .. } if alt == "logo"));
         assert_eq!(blocks[8].kind, Kind::Note);
@@ -644,7 +747,7 @@ mod tests {
         assert!(!has_mark_everywhere(&doc, "/content/1", "bold"));
         assert!(toggle_mark(&mut doc, "/content/1", "italic"));
         assert!(has_mark_everywhere(&doc, "/content/1", "italic"));
-        assert!(!edit_text(&mut doc, "/content/3", "x"), "a block with a line break is not rewritten");
+        assert!(!edit_text(&mut doc, "/content/5", "x"), "an image is not rewritten");
         assert!(edit_text(&mut doc, "/content/1", ""));
         assert!(doc.pointer("/content/1/content").is_none());
         assert_eq!(doc.pointer("/content/5/attrs/alt").and_then(Value::as_str), Some("logo"));
@@ -673,6 +776,71 @@ mod tests {
         assert_eq!(doc["content"].as_array().map_or(0, Vec::len), n);
         assert!(append_paragraph(&mut doc).is_some());
         assert!(!delete_block(&mut doc, "/content/99"));
+    }
+
+    fn rich() -> Value {
+        json!({ "type": "doc", "content": [ { "type": "paragraph", "content": [
+            { "type": "text", "text": "Plain " },
+            { "type": "text", "text": "bold", "marks": [ { "type": "bold" } ] },
+            { "type": "text", "text": " and ", "marks": [] },
+            { "type": "text", "text": "red", "marks": [ { "type": "italic" }, { "type": "underline" }, { "type": "strike" },
+                { "type": "textStyle", "attrs": { "color": "#d93" } } ] },
+            { "type": "text", "text": "marked", "marks": [ { "type": "highlight", "attrs": {} } ] },
+            { "type": "text", "text": "named", "marks": [ { "type": "textStyle", "attrs": { "color": "red" } } ] }
+        ] } ] })
+    }
+
+    #[test]
+    fn runs_carry_the_formatting_of_the_marks() {
+        let b = &render(&rich())[0];
+        assert!(b.is_rich());
+        assert_eq!(b.spans.len(), 6, "runs with the same look join, the others stay apart");
+        assert_eq!((b.spans[0].text.as_str(), b.spans[0].bold), ("Plain ", false));
+        assert!(b.spans[1].bold && b.spans[1].text == "bold");
+        let red = &b.spans[3];
+        assert!(red.italic && red.underline && red.strike && !red.bold);
+        assert_eq!(red.color.as_deref(), Some("#dd9933"), "a short hex colour is expanded");
+        assert_eq!(b.spans[3].background, None);
+        assert_eq!((b.spans[4].text.as_str(), b.spans[5].text.as_str(), b.spans[5].color.clone()), ("marked", "named", None));
+        assert_eq!(b.spans[4].background.as_deref(), Some("#FFF176"), "a highlight without colour is yellow");
+    }
+
+    #[test]
+    fn colour_names_and_functions_are_not_drawn() {
+        let doc = json!({ "type": "doc", "content": [ { "type": "paragraph", "content": [
+            { "type": "text", "text": "x", "marks": [ { "type": "textStyle", "attrs": { "color": "red" } } ] } ] } ] });
+        assert_eq!(render(&doc)[0].spans[0].color, None);
+        assert!(!render(&doc)[0].is_rich(), "nothing visible differs");
+        assert_eq!(hex_color("#12345"), None);
+        assert_eq!(hex_color("rgb(1,2,3)"), None);
+        assert_eq!(hex_color("#11223344").as_deref(), Some("#11223344"));
+    }
+
+    #[test]
+    fn a_uniform_block_is_not_rich() {
+        let all_bold = json!({ "type": "doc", "content": [ { "type": "paragraph", "content": [
+            { "type": "text", "text": "a", "marks": [ { "type": "bold" } ] }, { "type": "text", "text": "b", "marks": [ { "type": "bold" } ] } ] } ] });
+        let b = &render(&all_bold)[0];
+        assert!(b.bold && !b.is_rich());
+        let link = json!({ "type": "doc", "content": [ { "type": "paragraph", "content": [
+            { "type": "text", "text": "a", "marks": [ { "type": "link", "attrs": { "href": "x" } } ] }, { "type": "text", "text": " b" } ] } ] });
+        assert!(render(&link)[0].is_rich(), "half a link needs runs");
+        assert!(!render(&sample())[1].is_rich());
+    }
+
+    #[test]
+    fn a_line_break_is_edited_as_a_newline() {
+        let mut doc = sample();
+        assert_eq!(block_text(&doc, "/content/3").as_deref(), Some("a\nb"));
+        assert!(!render(&doc)[5].is_rich(), "a line break keeps the plain path");
+        assert!(edit_text(&mut doc, "/content/3", "x\n\ny"));
+        let kinds: Vec<&str> = doc["content"][3]["content"].as_array().map_or(vec![], |a| a.iter().map(type_of).collect());
+        assert_eq!(kinds, ["text", "hardBreak", "hardBreak", "text"]);
+        assert_eq!(block_text(&doc, "/content/3").as_deref(), Some("x\n\ny"));
+        assert!(edit_text(&mut doc, "/content/1", "l1\nl2"));
+        assert!(has_mark_everywhere(&doc, "/content/1", "bold"), "each line keeps the marks");
+        assert!(edit_text(&mut doc, "/content/1", "\n"));
+        assert_eq!(block_text(&doc, "/content/1").as_deref(), Some("\n"));
     }
 
     #[test]

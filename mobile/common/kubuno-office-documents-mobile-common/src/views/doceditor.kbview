@@ -58,6 +58,50 @@
               <Stack Width="3" BackColor="#3F7DD0" CornerRadius="9999"/>
               <Label Stack.Fill="true" Text="{Bind text}" Role="Body" ForeColor="{Bind fg}" Overflow="Wrap"/>
             </Stack>
+            <TextBlock Visible="{Bind k_rp}" Role="Body" ForeColor="{Bind fg}" TextWrapping="Wrap" Padding="0, 3, 0, 3">
+              <Run Text="{Bind s1t}" FontWeight="{Bind s1w}" FontStyle="{Bind s1s}" TextDecorations="{Bind s1d}" ForeColor="{Bind s1c}" Background="{Bind s1b}"/>
+              <Run Text="{Bind s2t}" FontWeight="{Bind s2w}" FontStyle="{Bind s2s}" TextDecorations="{Bind s2d}" ForeColor="{Bind s2c}" Background="{Bind s2b}"/>
+              <Run Text="{Bind s3t}" FontWeight="{Bind s3w}" FontStyle="{Bind s3s}" TextDecorations="{Bind s3d}" ForeColor="{Bind s3c}" Background="{Bind s3b}"/>
+              <Run Text="{Bind s4t}" FontWeight="{Bind s4w}" FontStyle="{Bind s4s}" TextDecorations="{Bind s4d}" ForeColor="{Bind s4c}" Background="{Bind s4b}"/>
+              <Run Text="{Bind s5t}" FontWeight="{Bind s5w}" FontStyle="{Bind s5s}" TextDecorations="{Bind s5d}" ForeColor="{Bind s5c}" Background="{Bind s5b}"/>
+              <Run Text="{Bind s6t}" FontWeight="{Bind s6w}" FontStyle="{Bind s6s}" TextDecorations="{Bind s6d}" ForeColor="{Bind s6c}" Background="{Bind s6b}"/>
+              <Run Text="{Bind s7t}" FontWeight="{Bind s7w}" FontStyle="{Bind s7s}" TextDecorations="{Bind s7d}" ForeColor="{Bind s7c}" Background="{Bind s7b}"/>
+              <Run Text="{Bind s8t}" FontWeight="{Bind s8w}" FontStyle="{Bind s8s}" TextDecorations="{Bind s8d}" ForeColor="{Bind s8c}" Background="{Bind s8b}"/>
+              <Run Text="{Bind s9t}" FontWeight="{Bind s9w}" FontStyle="{Bind s9s}" TextDecorations="{Bind s9d}" ForeColor="{Bind s9c}" Background="{Bind s9b}"/>
+              <Run Text="{Bind s10t}" FontWeight="{Bind s10w}" FontStyle="{Bind s10s}" TextDecorations="{Bind s10d}" ForeColor="{Bind s10c}" Background="{Bind s10b}"/>
+            </TextBlock>
+            <Stack Visible="{Bind k_rli}" Direction="LeftToRight" Gap="6" Padding="0, 2, 0, 2">
+              <Stack Visible="{Bind d1}" Width="20"/>
+              <Stack Visible="{Bind d2}" Width="40"/>
+              <Label Text="{Bind marker}" Role="Body" ForeColor="#5F6368" Width="26" TextAlign="TopRight"/>
+              <TextBlock Stack.Fill="true" Role="Body" ForeColor="{Bind fg}" TextWrapping="Wrap">
+                <Run Text="{Bind s1t}" FontWeight="{Bind s1w}" FontStyle="{Bind s1s}" TextDecorations="{Bind s1d}" ForeColor="{Bind s1c}" Background="{Bind s1b}"/>
+                <Run Text="{Bind s2t}" FontWeight="{Bind s2w}" FontStyle="{Bind s2s}" TextDecorations="{Bind s2d}" ForeColor="{Bind s2c}" Background="{Bind s2b}"/>
+                <Run Text="{Bind s3t}" FontWeight="{Bind s3w}" FontStyle="{Bind s3s}" TextDecorations="{Bind s3d}" ForeColor="{Bind s3c}" Background="{Bind s3b}"/>
+                <Run Text="{Bind s4t}" FontWeight="{Bind s4w}" FontStyle="{Bind s4s}" TextDecorations="{Bind s4d}" ForeColor="{Bind s4c}" Background="{Bind s4b}"/>
+                <Run Text="{Bind s5t}" FontWeight="{Bind s5w}" FontStyle="{Bind s5s}" TextDecorations="{Bind s5d}" ForeColor="{Bind s5c}" Background="{Bind s5b}"/>
+                <Run Text="{Bind s6t}" FontWeight="{Bind s6w}" FontStyle="{Bind s6s}" TextDecorations="{Bind s6d}" ForeColor="{Bind s6c}" Background="{Bind s6b}"/>
+                <Run Text="{Bind s7t}" FontWeight="{Bind s7w}" FontStyle="{Bind s7s}" TextDecorations="{Bind s7d}" ForeColor="{Bind s7c}" Background="{Bind s7b}"/>
+                <Run Text="{Bind s8t}" FontWeight="{Bind s8w}" FontStyle="{Bind s8s}" TextDecorations="{Bind s8d}" ForeColor="{Bind s8c}" Background="{Bind s8b}"/>
+                <Run Text="{Bind s9t}" FontWeight="{Bind s9w}" FontStyle="{Bind s9s}" TextDecorations="{Bind s9d}" ForeColor="{Bind s9c}" Background="{Bind s9b}"/>
+                <Run Text="{Bind s10t}" FontWeight="{Bind s10w}" FontStyle="{Bind s10s}" TextDecorations="{Bind s10d}" ForeColor="{Bind s10c}" Background="{Bind s10b}"/>
+              </TextBlock>
+            </Stack>
+            <Stack Visible="{Bind k_rquote}" Direction="LeftToRight" Gap="12" Padding="8, 4, 0, 4">
+              <Stack Width="3" BackColor="#3F7DD0" CornerRadius="9999"/>
+              <TextBlock Stack.Fill="true" Role="Body" ForeColor="{Bind fg}" TextWrapping="Wrap">
+                <Run Text="{Bind s1t}" FontWeight="{Bind s1w}" FontStyle="{Bind s1s}" TextDecorations="{Bind s1d}" ForeColor="{Bind s1c}" Background="{Bind s1b}"/>
+                <Run Text="{Bind s2t}" FontWeight="{Bind s2w}" FontStyle="{Bind s2s}" TextDecorations="{Bind s2d}" ForeColor="{Bind s2c}" Background="{Bind s2b}"/>
+                <Run Text="{Bind s3t}" FontWeight="{Bind s3w}" FontStyle="{Bind s3s}" TextDecorations="{Bind s3d}" ForeColor="{Bind s3c}" Background="{Bind s3b}"/>
+                <Run Text="{Bind s4t}" FontWeight="{Bind s4w}" FontStyle="{Bind s4s}" TextDecorations="{Bind s4d}" ForeColor="{Bind s4c}" Background="{Bind s4b}"/>
+                <Run Text="{Bind s5t}" FontWeight="{Bind s5w}" FontStyle="{Bind s5s}" TextDecorations="{Bind s5d}" ForeColor="{Bind s5c}" Background="{Bind s5b}"/>
+                <Run Text="{Bind s6t}" FontWeight="{Bind s6w}" FontStyle="{Bind s6s}" TextDecorations="{Bind s6d}" ForeColor="{Bind s6c}" Background="{Bind s6b}"/>
+                <Run Text="{Bind s7t}" FontWeight="{Bind s7w}" FontStyle="{Bind s7s}" TextDecorations="{Bind s7d}" ForeColor="{Bind s7c}" Background="{Bind s7b}"/>
+                <Run Text="{Bind s8t}" FontWeight="{Bind s8w}" FontStyle="{Bind s8s}" TextDecorations="{Bind s8d}" ForeColor="{Bind s8c}" Background="{Bind s8b}"/>
+                <Run Text="{Bind s9t}" FontWeight="{Bind s9w}" FontStyle="{Bind s9s}" TextDecorations="{Bind s9d}" ForeColor="{Bind s9c}" Background="{Bind s9b}"/>
+                <Run Text="{Bind s10t}" FontWeight="{Bind s10w}" FontStyle="{Bind s10s}" TextDecorations="{Bind s10d}" ForeColor="{Bind s10c}" Background="{Bind s10b}"/>
+              </TextBlock>
+            </Stack>
             <Stack Visible="{Bind k_code}" BackColor="#F1F3F4" CornerRadius="6" Padding="10, 8, 10, 8">
               <Label Text="{Bind text}" Role="Meta" ForeColor="#202124" Overflow="Wrap"/>
             </Stack>

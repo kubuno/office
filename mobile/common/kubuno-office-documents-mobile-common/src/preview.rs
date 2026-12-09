@@ -53,6 +53,16 @@ fn sample_body() -> Value {
         { "type": "heading", "attrs": { "level": 2 }, "content": [ run("Introduction") ] },
         { "type": "paragraph", "content": [
             { "type": "text", "text": "L'année 2026 a été marquée par une forte croissance de nos activités.", "marks": [ { "type": "bold" } ] } ] },
+        { "type": "paragraph", "content": [
+            run("Le résultat net est "),
+            { "type": "text", "text": "en hausse", "marks": [ { "type": "bold" }, { "type": "textStyle", "attrs": { "color": "#188038" } } ] },
+            run(", les coûts "),
+            { "type": "text", "text": "restent stables", "marks": [ { "type": "italic" }, { "type": "underline" } ] },
+            run(" et l'objectif "),
+            { "type": "text", "text": "initial", "marks": [ { "type": "strike" } ] },
+            run(" a été "),
+            { "type": "text", "text": "dépassé", "marks": [ { "type": "highlight", "attrs": { "color": "#FFF475" } } ] },
+            run(".") ] },
         { "type": "bulletList", "content": [
             { "type": "listItem", "content": [ { "type": "paragraph", "content": [ run("Chiffre d'affaires en hausse de 24 %") ] } ] },
             { "type": "listItem", "content": [ { "type": "paragraph", "content": [ run("Trois nouveaux partenariats stratégiques") ] },
@@ -143,7 +153,7 @@ pub fn scene(name: &str) {
             o.dirty = true;
             o.edit_ptr = Some("/content/3".into());
             s.open = Some(o);
-            input_set_value("block_text", "L'année 2026 a été marquée par une forte croissance de nos activités.");
+            input_set_value("block_text", "L'année 2026 a été marquée par une forte croissance de nos activités.\n\nDeuxième ligne du même paragraphe.");
         }
         "actions" => s.screen = Screen::Actions,
         "export" => {

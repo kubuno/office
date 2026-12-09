@@ -34,14 +34,14 @@ kubuno-office-documents-mobile-common = { path = "common/kubuno-office-documents
 # The shared mobile renderer and shells (core repository, core/mobile). Pinned to core's published mobile tag (published mode: never linked locally).
 # The shells are libraries here (`default-features = false`): this app provides its own entry
 # points instead of the shells' standalone demo.
-kubuno-mobile-render        = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha" }
+kubuno-mobile-render        = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.6-alpha" }
 # The account / network base and the shared sign-in screens (core/mobile/common).
-kubuno-mobile-account       = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha" }
-kubuno-mobile-signin        = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha" }
+kubuno-mobile-account       = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.6-alpha" }
+kubuno-mobile-signin        = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.6-alpha" }
 # The platform services (file picker, save / share, clipboard, private storage) the shells implement.
-kubuno-mobile-platform      = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha" }
-kubuno-mobile-shell-android = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha", default-features = false }
-kubuno-mobile-shell-ios     = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.5-alpha", default-features = false }
+kubuno-mobile-platform      = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.6-alpha" }
+kubuno-mobile-shell-android = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.6-alpha", default-features = false }
+kubuno-mobile-shell-ios     = { git = "https://github.com/kubuno/core", tag = "mobile-v0.1.6-alpha", default-features = false }
 
 # Same versions/features as the core mobile workspace (core/mobile/Cargo.toml), so the types match.
 android-activity = { version = "0.6", features = ["native-activity"] }

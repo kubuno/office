@@ -10,6 +10,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 ## [Unreleased]
 
 ### Added
+- Mobile: the reader and the editor now draw the formatting inside a paragraph (bold, italic, underline, strikethrough, text colour, highlight, links) as inline runs, in paragraphs, list items and quotes, instead of one look per block. Up to 10 runs per block keep their own look; the text of any further run is appended to the tenth.
+- Mobile: the block editor's text is a multiline field (it was a single line with a preview below): Enter inserts a line break, the text is written into the paragraph as you type, and a "Rétablir" button (with the new RotateCcw icon) puts back the text the block was opened with. Paragraphs that hold line breaks can now be edited.
 - Mobile: Kubuno Documents is now a working Rust app (it was a layout stub). It signs in through the core's shared screens and talks to the Office module: the document list (Recents, Browse with All / Starred / Shared / Trash, Templates), search and sorting; creating a document (blank or from a template) or importing a Word / OpenDocument file; renaming, starring, duplicating, trashing, restoring and deleting for good; a reader for the body (headings, paragraphs, nested lists, quotes, code, tables, images); an editor working block by block (text, bold, italic, underline, headings, bullet and numbered lists, insert and delete a block) with the editing session, guarded saving and the "your version or the server's" choice on a conflict; export to DOCX / ODT (saved or sent through the system share sheet) and writing back to the original file; sharing by public link and with people; and an offline copy of the lists and of the last opened documents.
 - Mobile: `mobile/android/build-apk.sh` builds the APK with the Java glue the file picker needs, and the Android crate declares it (`has_code`, `KubunoActivity`, `singleTop`).
 - Mobile: a `render_scenes` example (feature `preview`) renders the main screens with sample documents, without a server or a device.
@@ -19,7 +21,7 @@ number at release time, and CI publishes that section as the GitHub Release note
 - Diagrams and Presentations (Windows): « Nouveau diagramme » / « Nouvelle présentation » on the start page (and « Nouveau » in the File menu) did nothing visible without a signed-in account. The new window it spawned was launched with no arguments, so it landed on the start page again. It is now launched with `--new` and opens a blank diagram (or a new presentation) straight in the editor.
 
 ### Changed
-- Mobile app built on the Kubuno mobile crates 0.1.5-alpha.
+- Mobile app built on the Kubuno mobile crates 0.1.6-alpha.
 - Desktop app built on kubuno-desktop 0.1.10-alpha: the ribbon's inline galleries (e.g. Styles in Documents) now shrink to as few as three items before their group folds into a drop-down, and colour glyphs are drawn by the shared renderer. The splash screen is centred on the screen.
 - Mobile client now depends on core's mobile crates through the published `mobile-v0.1.1-alpha` tag, so the repository builds on its own.
 - Mobile app: the shared-renderer app descriptor sets the new optional `on_event` / `view_index` hooks explicitly, so it compiles against the published renderer.

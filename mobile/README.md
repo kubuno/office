@@ -37,10 +37,12 @@ Ported from the Kotlin app:
 - The home list: Recents, Browse (All, Starred, Shared with me, Trash) and Templates tabs, search, three sort orders,
   create (blank or from a template), import of a Word / OpenDocument file (system file picker), rename, star,
   duplicate, trash, restore, delete for good (after a confirmation).
-- The reader: headings, paragraphs (whole-block bold, links), lists with nesting and numbering, task lists, quotes,
+- The reader: headings, paragraphs with their inline formatting (bold, italic, underline, strikethrough, text colour,
+  highlight and links drawn as runs inside the paragraph, in lists and quotes too), lists with nesting and numbering, task lists, quotes,
   code, tables (one text line per row), images (server images and embedded `data:` images), page breaks. Long bodies
   are shown in slices.
-- The editor: the editing session (join, keep-alive, leave), a block editor (text, bold, italic, underline, heading
+- The editor: the editing session (join, keep-alive, leave), a block editor (the text in a multiline field written into the
+  paragraph as you type, with line breaks and a "Rétablir" button; bold, italic, underline, heading
   level, bullet / numbered list, insert a paragraph, delete a block, add a paragraph at the end), saving with
   `If-Match` and `Idempotency-Key`, promotion of the draft, and the choice between your version and the server's
   when someone else saved in between.
@@ -53,11 +55,13 @@ Ported from the Kotlin app:
 
 Not ported yet (see the changelog for the reasons):
 
-- Inline formatting inside a paragraph (mixed bold / italic runs, colours, underline, links as links) is drawn per
-  block, and tables as text rows: the renderer's label has one style and there is no grid or rich-text control.
-- Editing a paragraph that holds a line break, an image, a note or a field (it is shown, with a lock, and kept intact
+- Tables are shown as text rows (the renderer has no grid). Inline formatting is drawn for paragraphs, list items and
+  quotes (not headings) with up to 10 runs per block (the text of any further run is appended to the tenth, in its
+  look), and a paragraph with a forced line break keeps a single look. Editing a paragraph rewrites it with the marks
+  of its first run (the formatting of the other runs is lost, as before), and the bold / italic / underline toggles
+  apply to the whole block.
+- Editing a paragraph that holds an image, a note or a field (it is shown, with a lock, and kept intact
   when the rest is edited); editing cells of a table; inserting images, tables or links.
-- Multi-line text editing in one field (the renderer's text field is a single line).
 - Comments and version history, multi-selection, grid view, push notifications, offline editing.
 - The other Office apps: Spreadsheets, Presentations and the rest have no mobile app yet (the legacy Kotlin app was
   Documents only).

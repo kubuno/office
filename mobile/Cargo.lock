@@ -1037,7 +1037,7 @@ dependencies = [
 [[package]]
 name = "kubuno-desktop-api-client"
 version = "0.1.10-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "async-trait",
  "getrandom 0.2.17",
@@ -1055,7 +1055,7 @@ dependencies = [
 [[package]]
 name = "kubuno-desktop-views-model"
 version = "0.1.10-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "serde",
  "serde_json",
@@ -1064,7 +1064,7 @@ dependencies = [
 [[package]]
 name = "kubuno-desktop-views-syntax"
 version = "0.1.10-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "kubuno-desktop-views-model",
  "rowan",
@@ -1072,8 +1072,8 @@ dependencies = [
 
 [[package]]
 name = "kubuno-mobile-account"
-version = "0.1.5-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+version = "0.1.6-alpha"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "async-trait",
  "kubuno-desktop-api-client",
@@ -1087,8 +1087,8 @@ dependencies = [
 
 [[package]]
 name = "kubuno-mobile-platform"
-version = "0.1.5-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+version = "0.1.6-alpha"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "log",
  "thiserror 2.0.21",
@@ -1096,8 +1096,8 @@ dependencies = [
 
 [[package]]
 name = "kubuno-mobile-render"
-version = "0.1.5-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+version = "0.1.6-alpha"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "jpeg-decoder",
  "kubuno-desktop-views-syntax",
@@ -1111,8 +1111,8 @@ dependencies = [
 
 [[package]]
 name = "kubuno-mobile-shell-android"
-version = "0.1.5-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+version = "0.1.6-alpha"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "android-activity",
  "android_logger",
@@ -1127,8 +1127,8 @@ dependencies = [
 
 [[package]]
 name = "kubuno-mobile-shell-ios"
-version = "0.1.5-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+version = "0.1.6-alpha"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "block2",
  "kubuno-mobile-account",
@@ -1144,8 +1144,8 @@ dependencies = [
 
 [[package]]
 name = "kubuno-mobile-signin"
-version = "0.1.5-alpha"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+version = "0.1.6-alpha"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "kubuno-mobile-account",
  "kubuno-mobile-render",
@@ -1187,7 +1187,7 @@ dependencies = [
 [[package]]
 name = "kubuno-render-core"
 version = "0.1.0"
-source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.5-alpha#1500c6754c2284d5d3d9d0bb51719ddf39f01b41"
+source = "git+https://github.com/kubuno/core?tag=mobile-v0.1.6-alpha#318b108df4bd1019bf95f48841dcf15909f50a4d"
 dependencies = [
  "rayon",
  "skrifa",
