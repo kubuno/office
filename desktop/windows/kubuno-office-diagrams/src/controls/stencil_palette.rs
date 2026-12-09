@@ -19,7 +19,7 @@ use kubuno_office_diagrams_core::render;
 use kubuno_office_diagrams_core::stencils::{self, StencilDef};
 use kubuno_drive_desktop_app_controls::Color;
 
-use crate::platform::surface::{D2DSurface, SurfaceCache};
+use crate::platform::surface::SurfaceCache;
 use crate::views::diagram_window::stencil_label;
 
 /// A stencil of the palette was clicked.
@@ -320,15 +320,15 @@ impl StencilPalette {
         if thumbs.is_empty() {
             return;
         }
-        let Some(renderer) = c.renderer() else { return };
-        let Ok(mut surface) = D2DSurface::new(&renderer.d2d_context, &renderer.d2d_factory, &renderer.dwrite, &self.cache) else { return };
-        let mut ctx = Ctx2D::new(&mut surface);
-        for (st, x, y, w, h) in thumbs {
-            ctx.save();
-            ctx.set_transform(Matrix::translation(*x as f64, *y as f64));
-            render::render_stencil_thumbnail(&mut ctx, st, *w as f64, *h as f64);
-            ctx.restore();
-        }
+        crate::platform::canvas_surface::with_surface(c, &self.cache, |surface| {
+            let mut ctx = Ctx2D::new(surface);
+            for (st, x, y, w, h) in thumbs {
+                ctx.save();
+                ctx.set_transform(Matrix::translation(*x as f64, *y as f64));
+                render::render_stencil_thumbnail(&mut ctx, st, *w as f64, *h as f64);
+                ctx.restore();
+            }
+        });
     }
 }
 

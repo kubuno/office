@@ -1,0 +1,14 @@
+[package]
+name        = "kubuno-office-desktop-surface"
+description = "What the Office desktop apps share to paint their custom surfaces through the framework's Canvas v2 (the portable renderer lends no Direct2D device): CSS colours and families, SVG arcs, a path/text painter with the unblurred shadow, and a canvas-free text measurer"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+repository.workspace = true
+
+[dependencies]
+kubuno-desktop.workspace = true
+kubuno-drive-desktop-app-controls.workspace = true
+# The portable text engine: the width it measures is the width the raster canvas draws.
+kubuno-desktop-raster.workspace = true
+kurbo = "0.13"

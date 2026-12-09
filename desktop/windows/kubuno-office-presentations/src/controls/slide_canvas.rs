@@ -18,12 +18,14 @@ use kubuno_office_slides_core::edit::{Furniture, Handle, Mods, Tool};
 use kubuno_office_slides_core::model::{Element, SLIDE_H, SLIDE_W};
 use kubuno_office_slides_core::overlay::{self, Scene};
 use kubuno_office_slides_core::render::{self, Mode, Options, Renderer, TextBox};
+use kubuno_office_slides_core::richtext::Measure;
 use kubuno_office_slides_core::surface::{Ctx, Matrix};
 use kubuno_office_slides_core::textedit::Pos;
 
 use crate::model::{now_ms, Shared};
-use crate::platform::d2d::{D2dSurface, Fonts};
-use crate::platform::images::BitmapCache;
+use crate::platform::d2d::Fonts;
+use crate::platform::canvas_surface::{pick_measure, Backend, CanvasMeasure};
+use crate::platform::images::{BitmapCache, ImageCache};
 
 /// `pointer-select.ts`-like multi-click timing.
 const MULTI_CLICK_MS: u64 = 500;
@@ -102,6 +104,9 @@ pub struct SlideCanvas {
     doc: Option<Shared>,
     fonts: Option<(usize, Rc<Fonts>)>,
     bitmaps: BitmapCache,
+    /// The decoded images and the text measurer of the portable renderer (no Direct2D device then).
+    images: ImageCache,
+    raster_measure: Rc<CanvasMeasure>,
     bounds: Rect,
     /// `zoomFit`: the scale follows the view; otherwise `manual` (canvas px per slide px).
     pub zoom_fit: bool,
@@ -136,6 +141,8 @@ impl Default for SlideCanvas {
             doc: None,
             fonts: None,
             bitmaps: BitmapCache::default(),
+            images: ImageCache::default(),
+            raster_measure: Rc::default(),
             bounds: Rect::default(),
             zoom_fit: true,
             manual: 1.0,
@@ -171,6 +178,11 @@ impl SlideCanvas {
 
     pub fn doc(&self) -> Option<Shared> {
         self.doc.clone()
+    }
+
+    /// The text measurer of the canvas: DirectWrite when a Direct2D device was lent, the portable engine otherwise.
+    pub fn measure(&self) -> Rc<dyn Measure> {
+        pick_measure(&self.fonts, &self.raster_measure)
     }
 
     pub fn fonts(&self) -> Option<Rc<Fonts>> {
@@ -231,7 +243,7 @@ impl SlideCanvas {
         let doc = self.doc.as_ref()?;
         let ws = doc.ws.borrow();
         let te = ws.text.as_ref()?;
-        let fonts = self.fonts.as_ref()?.1.clone();
+        let fonts = self.measure();
         let s = self.scale;
         let (x, y, w, h) = (el.x() * SLIDE_W * s, el.y() * SLIDE_H * s, el.w() * SLIDE_W * s, el.h() * SLIDE_H * s);
         if el.kind() == "shape" {
@@ -433,7 +445,7 @@ impl SlideCanvas {
             self.invalidate();
             return false;
         }
-        let (Some(tb), Some(fonts)) = (self.edit_layout(&el), self.fonts()) else { return true };
+        let (Some(tb), fonts) = (self.edit_layout(&el), self.measure()) else { return true };
         let mut ws = doc.ws.borrow_mut();
         if let Some(te) = ws.text.as_mut() {
             let p = te.pos_at(&tb, lx, ly, &*fonts);
@@ -498,7 +510,7 @@ impl SlideCanvas {
             ws.text.as_ref().and_then(|t| ws.active_elements().iter().find(|e| e.id() == t.id).cloned())
         };
         let layout = el.as_ref().and_then(|e| self.edit_layout(e));
-        let fonts = self.fonts();
+        let fonts = Some(self.measure());
         let mut ws = doc.ws.borrow_mut();
         let (ctrl, shift) = (m.ctrl, m.shift);
         match key {
@@ -709,10 +721,11 @@ impl Control for SlideCanvas {
         let ox = b.left as f64 + (cw - sw) / 2.0 + self.pan.0;
         let oy = b.top as f64 + (ch - sh) / 2.0 + self.pan.1;
         self.origin = (ox, oy);
-        let (Some(doc), Some(renderer), Some((_, fonts))) = (self.doc.clone(), c.renderer(), self.fonts.clone()) else {
+        let Some(doc) = self.doc.clone() else {
             e.raise(self, "OnPaint");
             return;
         };
+        let measure = self.measure();
         c.push_clip(&b);
         let slide_rect = Rect::new(ox as f32, oy as f32, (ox + sw) as f32, (oy + sh) as f32);
         let caret_on = self.caret_visible();
@@ -727,13 +740,14 @@ impl Control for SlideCanvas {
             match ws.active_slide() {
                 Some(slide) => {
                     c.draw_card_shadow(&slide_rect, 0.0);
-                    let mut surface = D2dSurface::new(renderer, &fonts, &doc.store, &mut self.bitmaps);
-                    let base = surface.outer().mul(&Matrix::translation(ox, oy));
+                    let fonts_d2d = self.fonts.as_ref().map(|f| f.1.clone());
+                    let mut backend = Backend::open(c, fonts_d2d.as_deref(), &doc.store, &mut self.bitmaps, &mut self.images);
+                    let base = backend.outer().mul(&Matrix::translation(ox, oy));
                     let crop_id = ws.editor.crop.as_ref().map(|c| c.id.clone());
                     let text_id = ws.text.as_ref().map(|t| t.id.clone());
-                    let r = Renderer::new(sw, sh, &*fonts);
+                    let r = Renderer::new(sw, sh, &*measure);
                     let opts = Options { mode: Mode::Edit, skip: crop_id.as_deref(), editing: text_id.as_deref(), ..Options::default() };
-                    r.render(&mut surface, base, &slide.data, &ws.deck.theme, &opts);
+                    r.render(backend.surface(), base, &slide.data, &ws.deck.theme, &opts);
                     let tertiary = if c.theme().mode == kubuno_desktop::ui::ThemeMode::Dark { "#9aa0a6" } else { "#80868b" };
                     let scene = Scene {
                         elements: &slide.data.elements,
@@ -745,10 +759,10 @@ impl Control for SlideCanvas {
                         },
                         caret_on,
                         cell: ws.cell.as_ref().map(|c| (c.id.as_str(), c.row, c.col, c.value.as_str(), c.caret)),
-                        measure: &*fonts,
+                        measure: &*measure,
                         tertiary,
                     };
-                    let mut ctx = Ctx::new(&mut surface, base);
+                    let mut ctx = Ctx::new(backend.surface(), base);
                     icons = overlay::paint(&mut ctx, &ws.editor, &scene);
                 }
                 None => {
@@ -939,7 +953,7 @@ impl Control for SlideCanvas {
                 let ws = doc.ws.borrow();
                 ws.text.as_ref().and_then(|t| ws.active_elements().iter().find(|e| e.id() == t.id).cloned())
             };
-            if let (Some(el), Some(fonts)) = (el, self.fonts()) {
+            if let (Some(el), fonts) = (el, self.measure()) {
                 if let Some(tb) = self.edit_layout(&el) {
                     let (cx, cy) = self.to_canvas(x, y);
                     let (lx, ly) = Self::unrotate(&el, self.scale, cx, cy);

@@ -20,8 +20,9 @@ use kubuno_drive_desktop_app_controls::Color;
 use windows::Win32::Graphics::Direct2D::{D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_LAYER_OPTIONS1_NONE, D2D1_LAYER_PARAMETERS1};
 
 use crate::model::{now_ms, Shared};
-use crate::platform::d2d::{D2dSurface, Fonts};
-use crate::platform::images::BitmapCache;
+use crate::platform::d2d::Fonts;
+use crate::platform::canvas_surface::{pick_measure, Backend, CanvasMeasure};
+use crate::platform::images::{BitmapCache, ImageCache};
 
 /// The control bar's height (`py-2` around 44 px buttons).
 const BAR_H: f32 = 60.0;
@@ -48,6 +49,9 @@ pub struct SlideShow {
     show: Option<Show>,
     fonts: Option<(usize, Rc<Fonts>)>,
     bitmaps: BitmapCache,
+    /// The decoded images and the text measurer of the portable renderer (no Direct2D device then).
+    images: ImageCache,
+    raster_measure: Rc<CanvasMeasure>,
     bounds: Rect,
     hover: Option<usize>,
 }
@@ -159,40 +163,58 @@ impl Control for SlideShow {
             _ => false,
         };
         let (_, slide_rect, notes_rect) = self.layout();
-        let (Some(doc), Some(show), Some(renderer), Some((_, fonts))) = (self.doc.clone(), self.show.clone(), c.renderer(), self.fonts.clone()) else {
+        let (Some(doc), Some(show)) = (self.doc.clone(), self.show.clone()) else {
             e.raise(self, "OnPaint");
             return;
         };
+        let measure = pick_measure(&self.fonts, &self.raster_measure);
         let ws = doc.ws.borrow();
         if !show.black {
             if let Some(frame) = show.frame(&ws.deck, now) {
                 if let Some(slide) = ws.deck.slides.get(frame.slide) {
                     let (sw, sh) = ((slide_rect.right - slide_rect.left) as f64, (slide_rect.bottom - slide_rect.top) as f64);
                     let look = frame.transition.as_ref().map(|(k, p)| transition_look(k, *p));
-                    let ctx = &renderer.d2d_context;
                     // The incoming slide's look: a layer for its opacity and its wipe band.
                     let layered = look.is_some_and(|l| l.opacity < 1.0 || l.clip_x != (0.0, 1.0));
+                    let device = c.renderer();
                     if let Some(l) = look.filter(|_| layered) {
-                        let bounds = D2D_RECT_F {
-                            left: slide_rect.left + (l.clip_x.0 * sw) as f32,
-                            top: slide_rect.top,
-                            right: slide_rect.left + (l.clip_x.1 * sw) as f32,
-                            bottom: slide_rect.bottom,
-                        };
-                        let params = D2D1_LAYER_PARAMETERS1 {
-                            contentBounds: bounds,
-                            geometricMask: std::mem::ManuallyDrop::new(None),
-                            maskAntialiasMode: D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
-                            maskTransform: windows_numerics::Matrix3x2::identity(),
-                            opacity: l.opacity.clamp(0.0, 1.0) as f32,
-                            opacityBrush: std::mem::ManuallyDrop::new(None),
-                            layerOptions: D2D1_LAYER_OPTIONS1_NONE,
-                        };
-                        unsafe { ctx.PushLayer(&params, None) };
+                        match device {
+                            Some(renderer) => {
+                                let ctx = &renderer.d2d_context;
+                                let bounds = D2D_RECT_F {
+                                    left: slide_rect.left + (l.clip_x.0 * sw) as f32,
+                                    top: slide_rect.top,
+                                    right: slide_rect.left + (l.clip_x.1 * sw) as f32,
+                                    bottom: slide_rect.bottom,
+                                };
+                                let params = D2D1_LAYER_PARAMETERS1 {
+                                    contentBounds: bounds,
+                                    geometricMask: std::mem::ManuallyDrop::new(None),
+                                    maskAntialiasMode: D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                    maskTransform: windows_numerics::Matrix3x2::identity(),
+                                    opacity: l.opacity.clamp(0.0, 1.0) as f32,
+                                    opacityBrush: std::mem::ManuallyDrop::new(None),
+                                    layerOptions: D2D1_LAYER_OPTIONS1_NONE,
+                                };
+                                unsafe { ctx.PushLayer(&params, None) };
+                            }
+                            None => {
+                                // The portable renderer: a layer of the same opacity, clipped to the wipe band.
+                                let (x0, x1) = (slide_rect.left + (l.clip_x.0 * sw) as f32, slide_rect.left + (l.clip_x.1 * sw) as f32);
+                                let mut band = kubuno_drive_desktop_app_controls::gfx::Path::new();
+                                band.move_to((x0 as f64, slide_rect.top as f64));
+                                band.line_to((x1 as f64, slide_rect.top as f64));
+                                band.line_to((x1 as f64, slide_rect.bottom as f64));
+                                band.line_to((x0 as f64, slide_rect.bottom as f64));
+                                band.close_path();
+                                c.push_layer(l.opacity.clamp(0.0, 1.0) as f32, Some(&band));
+                            }
+                        }
                     }
-                    let mut surface = D2dSurface::new(renderer, &fonts, &doc.store, &mut self.bitmaps);
+                    let fonts_d2d = self.fonts.as_ref().map(|f| f.1.clone());
+                    let mut backend = Backend::open(c, fonts_d2d.as_deref(), &doc.store, &mut self.bitmaps, &mut self.images);
                     let (cx, cy) = (slide_rect.left as f64 + sw / 2.0, slide_rect.top as f64 + sh / 2.0);
-                    let mut m = surface.outer().mul(&Matrix::translation(cx, cy));
+                    let mut m = backend.outer().mul(&Matrix::translation(cx, cy));
                     if let Some(l) = look {
                         m = m
                             .mul(&Matrix::translation(l.dx * sw, l.dy * sh))
@@ -200,11 +222,15 @@ impl Control for SlideShow {
                             .mul(&Matrix::scaling(l.scale * l.squeeze_x, l.scale));
                     }
                     let base = m.mul(&Matrix::translation(-sw / 2.0, -sh / 2.0));
-                    let r = Renderer::new(sw, sh, &*fonts);
+                    let r = Renderer::new(sw, sh, &*measure);
                     let opts = Options { mode: Mode::Present, hidden: Some(&frame.hidden), animating: frame.animating.as_ref().map(|(id, t)| (id.as_str(), *t)), ..Options::default() };
-                    r.render(&mut surface, base, &slide.data, &ws.deck.theme, &opts);
+                    r.render(backend.surface(), base, &slide.data, &ws.deck.theme, &opts);
                     if layered {
-                        unsafe { ctx.PopLayer() };
+                        drop(backend);
+                        match device {
+                            Some(renderer) => unsafe { renderer.d2d_context.PopLayer() },
+                            None => c.pop_layer(),
+                        }
                     }
                 }
             }

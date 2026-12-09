@@ -26,6 +26,8 @@ kubuno-office-desktop-shared.workspace = true
 kubuno-office-diagrams-core.workspace = true
 # The office shape catalogue (common/shapes-core), shared with the other office editors.
 kubuno-office-shapes-core = { path = "../../../common/shapes-core" }
+# The Canvas v2 painting helpers (the portable renderer lends no Direct2D device).
+kubuno-office-desktop-surface.workspace = true
 # The office client helpers shared with Documents (ids, the transport mapping).
 kubuno-office-documents-common.workspace = true
 # The Kubuno desktop programming model; written `= { workspace = true }` (the views macros read this manifest).

@@ -291,6 +291,46 @@ impl BitmapCache {
     }
 }
 
+/// A device-independent image of image bytes (premultiplied RGBA), for the portable renderer which lends no
+/// Direct2D device.
+pub fn to_gfx_image(bytes: &[u8]) -> Option<kubuno_drive_desktop_app_controls::gfx::Image> {
+    let (wic, frame) = frame_of(bytes)?;
+    let src: IWICBitmapSource = frame.cast().ok()?;
+    let conv = converted(&wic, &src, &GUID_WICPixelFormat32bppPBGRA)?;
+    let (mut w, mut h) = (0u32, 0u32);
+    unsafe { conv.GetSize(&mut w, &mut h).ok()? };
+    if w == 0 || h == 0 {
+        return None;
+    }
+    let mut pixels = vec![0u8; w as usize * h as usize * 4];
+    unsafe { conv.CopyPixels(std::ptr::null(), w * 4, &mut pixels).ok()? };
+    // BGRA -> RGBA.
+    for px in pixels.as_chunks_mut::<4>().0 {
+        px.swap(0, 2);
+    }
+    kubuno_drive_desktop_app_controls::gfx::Image::from_premultiplied_rgba(w, h, pixels)
+}
+
+/// Decoded images by reference, for the portable renderer (the counterpart of [`BitmapCache`]).
+#[derive(Default)]
+pub struct ImageCache {
+    map: HashMap<String, Option<kubuno_drive_desktop_app_controls::gfx::Image>>,
+}
+
+impl ImageCache {
+    /// The image of `src`, `None` while its bytes load or when they are not an image.
+    pub fn image(&mut self, store: &ImageStore, src: &str) -> Option<kubuno_drive_desktop_app_controls::gfx::Image> {
+        if let Some(found) = self.map.get(src) {
+            return found.clone();
+        }
+        let bytes = store.bytes(src)?;
+        let image = to_gfx_image(&bytes);
+        self.map.insert(src.to_string(), image.clone());
+        image
+    }
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;

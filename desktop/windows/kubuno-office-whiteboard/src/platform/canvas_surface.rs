@@ -9,10 +9,10 @@
 //! (`crate::platform::surface`) is kept for `KUBUNO_RENDERER=d2d`.
 
 use kubuno_desktop::ui::Canvas;
-use kubuno_drive_desktop_app_controls::gfx::{Affine, Brush, Color, FillRule, LineCap, LineJoin, Path, Pen, Point, TextFormat, TextLayout};
+use kubuno_office_desktop_surface::{css, svg_arc_to, CanvasPainter, Shadow as PaintShadow};
+use kubuno_drive_desktop_app_controls::gfx::{Affine, Brush, Color, LineCap, LineJoin, Path, Pen, TextFormat};
 use kubuno_office_whiteboard_core::render::{Surface, TextAlign, TextBaseline};
 
-use super::surface::{first_family, parse_paint};
 
 /// The graphics state saved by `save` / `restore` (the current path is not part of it, as in canvas).
 #[derive(Clone)]
@@ -33,9 +33,8 @@ struct GState {
 
 /// The surface over one frame of a [`Canvas`].
 pub struct CanvasSurface<'a> {
-    canvas: &'a dyn Canvas,
     /// The control's offset in the window: every user transform is applied after it.
-    origin: Affine,
+    painter: CanvasPainter<'a>,
     state: GState,
     stack: Vec<GState>,
     path: Path,
@@ -43,15 +42,13 @@ pub struct CanvasSurface<'a> {
     current: (f64, f64),
 }
 
-fn color_of(css: &str) -> Option<Color> {
-    let p = parse_paint(css);
-    p.visible.then(|| Color::new(p.color.r, p.color.g, p.color.b, p.color.a))
+fn color_of(s: &str) -> Option<Color> {
+    css::parse_color(s)
 }
 
 impl<'a> CanvasSurface<'a> {
     /// A surface drawing on `canvas`; `(left, top)` is the control's offset in window DIPs.
     pub fn new(canvas: &'a dyn Canvas, left: f64, top: f64) -> Self {
-        let origin = Affine::translate((left, top));
         let state = GState {
             transform: Affine::IDENTITY,
             fill: Some(Color::BLACK),
@@ -66,7 +63,7 @@ impl<'a> CanvasSurface<'a> {
             baseline: TextBaseline::Top,
             align: TextAlign::Left,
         };
-        Self { canvas, origin, state, stack: Vec::new(), path: Path::new(), current: (0.0, 0.0) }
+        Self { painter: CanvasPainter::new(canvas, left, top), state, stack: Vec::new(), path: Path::new(), current: (0.0, 0.0) }
     }
 
     fn with_alpha(&self, c: Color) -> Brush {
@@ -85,46 +82,27 @@ impl<'a> CanvasSurface<'a> {
         pen
     }
 
-    /// Runs `draw` under the control's offset and the current user transform.
-    fn transformed(&self, extra: Option<Affine>, draw: impl FnOnce(&dyn Canvas)) {
-        let mut m = self.origin * self.state.transform;
-        if let Some(e) = extra {
-            m *= e;
-        }
-        self.canvas.push_transform(&m);
-        draw(self.canvas);
-        self.canvas.pop_transform();
+    /// The shadow of the current state, with its (alpha-scaled) brush.
+    fn shadow(&self) -> Option<(PaintShadow, Brush)> {
+        self.state.shadow.map(|(color, oy)| (PaintShadow { color, dx: 0.0, dy: oy }, self.with_alpha(color)))
     }
 
     fn paint_path(&self, path: &Path, fill: bool) {
-        if let Some((sc, oy)) = self.state.shadow {
-            // The canvas blurs the shadow; here it is the silhouette offset, unblurred.
-            let brush = self.with_alpha(sc);
-            let pen = self.pen();
-            self.transformed(Some(Affine::translate((0.0, oy))), |c| {
-                if fill {
-                    c.fill_path(path, FillRule::NonZero, &brush);
-                } else {
-                    c.stroke_path(path, &pen, &brush);
-                }
-            });
-        }
+        // The canvas blurs the shadow; here it is the silhouette offset, unblurred.
         let color = if fill { self.state.fill } else { self.state.stroke };
-        let Some(color) = color else { return };
-        let brush = self.with_alpha(color);
-        let pen = self.pen();
-        self.transformed(None, |c| {
-            if fill {
-                c.fill_path(path, FillRule::NonZero, &brush);
-            } else {
-                c.stroke_path(path, &pen, &brush);
-            }
-        });
+        let shadow = self.shadow();
+        let m = self.state.transform;
+        match (fill, color) {
+            (true, Some(c)) => self.painter.fill(path, m, &self.with_alpha(c), shadow),
+            (true, None) => self.painter.fill(path, m, &Brush::Solid(Color::new(0.0, 0.0, 0.0, 0.0)), shadow),
+            (false, Some(c)) => self.painter.stroke(path, m, &self.pen(), &self.with_alpha(c), shadow),
+            (false, None) => self.painter.stroke(path, m, &self.pen(), &Brush::Solid(Color::new(0.0, 0.0, 0.0, 0.0)), shadow),
+        }
     }
 
     fn text_format(&self) -> TextFormat {
         let weight = if self.state.font_bold { 700 } else { 400 };
-        TextFormat::new(&first_family(&self.state.font_family), self.state.font_px as f32, weight)
+        TextFormat::new(&css::first_family(&self.state.font_family), self.state.font_px as f32, weight)
     }
 }
 
@@ -202,20 +180,7 @@ impl Surface for CanvasSurface<'_> {
         self.current = (x, y);
     }
     fn arc_svg(&mut self, rx: f64, ry: f64, large: bool, sweep: bool, x: f64, y: f64) {
-        let arc = kurbo::SvgArc {
-            from: kurbo::Point::new(self.current.0, self.current.1),
-            to: kurbo::Point::new(x, y),
-            radii: kurbo::Vec2::new(rx, ry),
-            x_rotation: 0.0,
-            large_arc: large,
-            sweep,
-        };
-        match kurbo::Arc::from_svg_arc(&arc) {
-            Some(a) => a.to_cubic_beziers(0.1, |p1, p2, p3| self.path.curve_to(p1, p2, p3)),
-            // Degenerate radii: SVG says a straight line.
-            None => self.path.line_to((x, y)),
-        }
-        self.current = (x, y);
+        svg_arc_to(&mut self.path, self.current, rx, ry, large, sweep, (x, y));
     }
     fn arc(&mut self, cx: f64, cy: f64, r: f64, _start: f64, _end: f64) {
         // A full circle as two half-arcs (the board only draws full circles here: dots, knobs).
@@ -286,7 +251,7 @@ impl Surface for CanvasSurface<'_> {
             return;
         }
         let format = self.text_format();
-        let m = self.canvas.measure_text(text, &format);
+        let m = self.painter.measure(text, &format);
         let (w, h) = (m.width as f64, m.height as f64);
         let ox = match self.state.align {
             TextAlign::Left => x,
@@ -297,12 +262,11 @@ impl Surface for CanvasSurface<'_> {
             TextBaseline::Top => y,
             TextBaseline::Bottom => y - h,
         };
-        let layout = TextLayout::new(text, format, (w + 4.0) as f32, (h + 4.0) as f32);
         let brush = self.with_alpha(color);
-        self.transformed(None, |c| c.draw_text_layout(&layout, Point::new(ox as f32, oy as f32), &brush));
+        self.painter.text(text, &format, (ox, oy), self.state.transform, &brush, None);
     }
 
     fn measure_text(&mut self, text: &str) -> f64 {
-        self.canvas.measure_text(text, &self.text_format()).width as f64
+        self.painter.measure(text, &self.text_format()).width as f64
     }
 }

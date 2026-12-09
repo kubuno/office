@@ -12,12 +12,14 @@ use kubuno_desktop::prelude::*;
 use kubuno_desktop::ui::{Canvas, Rect, Size};
 use kubuno_desktop::views::component::{Component, Control, ControlCore, EventCx, Keys, PaintEventCx};
 use kubuno_desktop::views::events::Event;
-use kubuno_office_diagrams_core::canvas::{Ctx2D, Matrix, Recorder};
+use kubuno_office_diagrams_core::canvas::{Ctx2D, Matrix, Surface};
 use kubuno_office_diagrams_core::editor::{Button, ContextTarget, Cursor, Editor, Mods};
 use kubuno_office_diagrams_core::file::Page;
 use kubuno_office_diagrams_core::render;
 
+use crate::platform::canvas_surface::{CanvasSurface, MeterMeasure};
 use crate::platform::surface::{D2DSurface, SurfaceCache};
+use kubuno_office_desktop_surface::TextMeter;
 
 /// The minimap's distance from the canvas' bottom-right corner (`bottom-3 right-3`).
 const MINIMAP_MARGIN: f32 = 12.0;
@@ -103,7 +105,9 @@ pub struct DiagramCanvas {
     /// How many diagrams were opened into this canvas (a new one reports itself even when its page count and
     /// revision equal the previous one's).
     opened: u64,
-    cache: SurfaceCache,
+    cache: std::rc::Rc<SurfaceCache>,
+    /// Text widths between frames under the portable renderer (no DirectWrite factory then).
+    meter: TextMeter,
     bounds: Rect,
     reported: Option<DiagramStateEventArgs>,
     cursor: Cursor,
@@ -125,7 +129,8 @@ impl Default for DiagramCanvas {
             context_menu_requested: Event::default(),
             editor: Editor::new(sample.pages, 1),
             opened: 0,
-            cache: SurfaceCache::default(),
+            cache: std::rc::Rc::default(),
+            meter: TextMeter::new(),
             bounds: Rect::new(0.0, 0.0, 800.0, 600.0),
             reported: None,
             cursor: Cursor::Default,
@@ -239,15 +244,28 @@ impl DiagramCanvas {
 
     /// Paints the canvas, the minimap and the rulers through the shared Canvas 2D context.
     fn paint_scene(&mut self, c: &dyn kubuno_desktop::controls::ControlCanvas) {
-        let Some(renderer) = c.renderer() else { return };
+        // `KUBUNO_RENDERER=d2d` lends a Direct2D device; the default (portable) renderer does not, and the
+        // diagram then draws through Canvas v2.
+        let Some(renderer) = c.renderer() else {
+            self.sync_label();
+            let mut surface = CanvasSurface::new(c);
+            self.paint_diagram(c, &mut surface);
+            return;
+        };
         self.dwrite = Some(renderer.dwrite.clone());
         self.sync_label();
-        let Ok(mut surface) = D2DSurface::new(&renderer.d2d_context, &renderer.d2d_factory, &renderer.dwrite, &self.cache) else { return };
+        let cache = self.cache.clone();
+        let Ok(mut surface) = D2DSurface::new(&renderer.d2d_context, &renderer.d2d_factory, &renderer.dwrite, &cache) else { return };
+        self.paint_diagram(c, &mut surface);
+    }
+
+    /// Paints the canvas, the minimap and the rulers on `surface` (whichever backend it draws on).
+    fn paint_diagram(&mut self, c: &dyn kubuno_desktop::controls::ControlCanvas, surface: &mut dyn Surface) {
         let (w, h) = self.size();
         self.editor.viewport = (w, h);
         c.push_clip(&self.bounds);
         {
-            let mut ctx = Ctx2D::new(&mut surface);
+            let mut ctx = Ctx2D::new(surface);
             let origin = Matrix::translation(self.bounds.left as f64, self.bounds.top as f64);
             ctx.set_transform(origin);
             self.editor.render(&mut ctx);
@@ -405,8 +423,8 @@ impl DiagramCanvas {
                 f(&mut self.editor, &mut fonts)
             }
             None => {
-                let mut fixed = Recorder::default();
-                f(&mut self.editor, &mut fixed)
+                let mut meter = MeterMeasure(&self.meter);
+                f(&mut self.editor, &mut meter)
             }
         }
     }

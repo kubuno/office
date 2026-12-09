@@ -2,6 +2,7 @@
 //! views do not touch: `d2d` (the slide renderer's Direct2D surface and DirectWrite measuring) and `images` (image
 //! bytes and WIC bitmaps). The system's file dialogs are the core's.
 
+pub mod canvas_surface;
 pub mod clipboard;
 pub mod d2d;
 pub mod export;

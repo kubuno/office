@@ -57,7 +57,7 @@ mod grid {
     use kubuno_office_diagrams_core::templates::TEMPLATES;
     use kubuno_drive_desktop_app_controls::Color;
 
-    use crate::platform::surface::{D2DSurface, SurfaceCache};
+    use crate::platform::surface::SurfaceCache;
     use crate::Resources;
 
     /// `grid-cols-3 gap-3`.
@@ -128,7 +128,6 @@ mod grid {
         /// Draws template `i`'s preview in `r` (a `IMAGE_W`×`PREVIEW_H` image, centred).
         fn paint_preview(&self, c: &dyn kubuno_desktop::controls::ControlCanvas, i: usize, r: &Rect) {
             let Some(io) = self.built.get(i) else { return };
-            let Some(renderer) = c.renderer() else { return };
             let Some((min_x, min_y, max_x, max_y)) = io.shapes.iter().fold(None, |acc: Option<(f64, f64, f64, f64)>, s| {
                 let (x0, y0, x1, y1) = (s.x(), s.y(), s.x() + s.w(), s.y() + s.h());
                 Some(match acc {
@@ -141,11 +140,10 @@ mod grid {
             let (w, h) = (IMAGE_W.min(r.right - r.left), PREVIEW_H);
             let (scale, pan_x, pan_y) = super::preview_view(min_x, min_y, max_x, max_y, w as f64, h as f64);
             let left = (r.left + r.right - w) / 2.0;
-            let Ok(mut surface) = D2DSurface::new(&renderer.d2d_context, &renderer.d2d_factory, &renderer.dwrite, &self.cache) else { return };
             let image = Rect::new(left, r.top, left + w, r.top + h);
             c.push_clip(&image);
-            {
-                let mut ctx = Ctx2D::new(&mut surface);
+            crate::platform::canvas_surface::with_surface(c, &self.cache, |surface| {
+                let mut ctx = Ctx2D::new(surface);
                 ctx.set_transform(Matrix::translation(image.left as f64, image.top as f64));
                 render_canvas(
                     &mut ctx,
@@ -170,7 +168,7 @@ mod grid {
                         height: h as f64,
                     },
                 );
-            }
+            });
             c.pop_clip();
         }
     }

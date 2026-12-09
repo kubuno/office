@@ -1822,7 +1822,7 @@ impl PresentationWindow {
     }
 
     fn fit(&mut self, mode: &str) {
-        let Some(fonts) = self.canvas.with(|c| c.fonts()).flatten() else { return };
+        let Some(fonts) = self.canvas.with(|c| c.measure()) else { return };
         let mode = mode.to_string();
         self.act(|ws| ws.autofit(now_ms(), &mode, &*fonts));
     }

@@ -19,7 +19,7 @@ use kubuno_desktop::DockStyle;
 use kubuno_office_diagrams_core::canvas::{Ctx2D, Matrix};
 use kubuno_office_diagrams_core::{render, stencils};
 
-use crate::platform::surface::{D2DSurface, SurfaceCache};
+use crate::platform::surface::SurfaceCache;
 
 /// A kind was picked in the gallery.
 #[derive(kubuno_desktop::views::events::EventArgs, Debug, Clone, Default, PartialEq)]
@@ -423,15 +423,13 @@ impl Control for ShapeGallery {
             }
             glyphs.push((kind.to_string(), r.left + (THUMB - GLYPH_W as f32) / 2.0, r.top + (THUMB - GLYPH_H as f32) / 2.0));
         }
-        if let Some(renderer) = c.renderer() {
-            if let Ok(mut surface) = D2DSurface::new(&renderer.d2d_context, &renderer.d2d_factory, &renderer.dwrite, &self.cache) {
-                let mut ctx = Ctx2D::new(&mut surface);
-                ctx.set_transform(Matrix::translation(0.0, 0.0));
-                for (kind, x, y) in &glyphs {
-                    paint_glyph(&mut ctx, kind, *x as f64, *y as f64);
-                }
+        crate::platform::canvas_surface::with_surface(c, &self.cache, |surface| {
+            let mut ctx = Ctx2D::new(surface);
+            ctx.set_transform(Matrix::translation(0.0, 0.0));
+            for (kind, x, y) in &glyphs {
+                paint_glyph(&mut ctx, kind, *x as f64, *y as f64);
             }
-        }
+        });
         if let Some(bar) = self.bar(extent) {
             let rail = bar.rail(&b);
             bar.paint(cv, rail, WidgetState::REST.hot(matches!(self.hot, Some(Hit::Bar(_)))).pressed(self.thumb_grab.is_some()));

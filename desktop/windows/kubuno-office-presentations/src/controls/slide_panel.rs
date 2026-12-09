@@ -14,8 +14,9 @@ use kubuno_office_slides_core::render::{Mode, Options, Renderer};
 use kubuno_office_slides_core::surface::Matrix;
 
 use crate::model::Shared;
-use crate::platform::d2d::{D2dSurface, Fonts};
-use crate::platform::images::BitmapCache;
+use crate::platform::d2d::Fonts;
+use crate::platform::canvas_surface::{pick_measure, Backend, CanvasMeasure};
+use crate::platform::images::{BitmapCache, ImageCache};
 
 const PAD: f32 = 8.0;
 const GAP: f32 = 4.0;
@@ -46,6 +47,9 @@ pub struct SlidePanel {
     doc: Option<Shared>,
     fonts: Option<(usize, Rc<Fonts>)>,
     bitmaps: BitmapCache,
+    /// The decoded images and the text measurer of the portable renderer (no Direct2D device then).
+    images: ImageCache,
+    raster_measure: Rc<CanvasMeasure>,
     bounds: Rect,
     scroll: f32,
     hover: Option<usize>,
@@ -63,6 +67,8 @@ impl Default for SlidePanel {
             doc: None,
             fonts: None,
             bitmaps: BitmapCache::default(),
+            images: ImageCache::default(),
+            raster_measure: Rc::default(),
             bounds: Rect::default(),
             scroll: 0.0,
             hover: None,
@@ -159,10 +165,11 @@ impl Control for SlidePanel {
                 self.fonts = Some((key, Rc::new(Fonts::new(renderer.dwrite.clone()))));
             }
         }
-        let (Some(doc), Some(renderer), Some((_, fonts))) = (self.doc.clone(), c.renderer(), self.fonts.clone()) else {
+        let Some(doc) = self.doc.clone() else {
             e.raise(self, "OnPaint");
             return;
         };
+        let measure = pick_measure(&self.fonts, &self.raster_measure);
         self.clamp_scroll();
         let list = self.list_rect();
         c.push_clip(&list);
@@ -182,12 +189,13 @@ impl Control for SlidePanel {
             }
             let thumb = Rect::new(r.left + 4.0, r.top + 4.0, r.right - 4.0, r.top + 4.0 + (r.right - r.left - 8.0) * (SLIDE_H / SLIDE_W) as f32);
             {
-                let mut surface = D2dSurface::new(renderer, &fonts, &doc.store, &mut self.bitmaps);
-                let base = surface.outer().mul(&Matrix::translation(thumb.left as f64, thumb.top as f64));
+                let fonts_d2d = self.fonts.as_ref().map(|f| f.1.clone());
+                let mut backend = Backend::open(c, fonts_d2d.as_deref(), &doc.store, &mut self.bitmaps, &mut self.images);
+                let base = backend.outer().mul(&Matrix::translation(thumb.left as f64, thumb.top as f64));
                 c.push_clip_rounded(&thumb, 4.0);
-                let rr = Renderer::new((thumb.right - thumb.left) as f64, (thumb.bottom - thumb.top) as f64, &*fonts);
-                rr.render(&mut surface, base, &slide.data, &ws.deck.theme, &Options { mode: Mode::Thumbnail, ..Options::default() });
-                drop(surface);
+                let rr = Renderer::new((thumb.right - thumb.left) as f64, (thumb.bottom - thumb.top) as f64, &*measure);
+                rr.render(backend.surface(), base, &slide.data, &ws.deck.theme, &Options { mode: Mode::Thumbnail, ..Options::default() });
+                drop(backend);
                 c.pop_clip_rounded();
             }
             let border = if active { accent } else if self.hover == Some(i) { t.text_tertiary } else { t.card_stroke };

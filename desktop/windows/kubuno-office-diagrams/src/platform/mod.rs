@@ -2,6 +2,7 @@
 //! views do not touch: `surface` (the Direct2D surface of the shared Canvas 2D context), `raster` (exports
 //! through WIC), `clipboard` and `launch` (another window of the app).
 
+pub mod canvas_surface;
 pub mod clipboard;
 pub mod launch;
 pub mod print;
