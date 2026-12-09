@@ -1,4 +1,4 @@
-<Project Sdk="Kubuno.Rust.Sdk/1.1.1">
+<Project Sdk="Kubuno.Rust.Sdk/1.1.2">
 
   <!-- The portable (Canvas v2) painting helpers shared by the Office desktop apps. This file is yours: it is
        never overwritten by a later run of the generator - edit it freely. -->
