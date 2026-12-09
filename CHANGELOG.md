@@ -10,6 +10,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 ## [Unreleased]
 
 ### Changed
+- Mobile client now depends on core's mobile crates through the published `mobile-v0.1.1-alpha` tag, so the repository builds on its own.
+- Mobile app: the shared-renderer app descriptor sets the new optional `on_event` / `view_index` hooks explicitly, so it compiles against the published renderer.
 
 - **Desktop framework updated to `desktop-v0.1.7-alpha`**, which adds the portable renderer and paint types (Canvas v2) and provides the shared dialogs, file dialogs, zoom
   control, start page and avatar stack the desktop apps now use.

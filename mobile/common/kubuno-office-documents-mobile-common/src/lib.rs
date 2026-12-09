@@ -30,7 +30,7 @@ pub const VIEWS: &[&str] = &[DOCLIST, ACTIONS, DOCEDITOR, DOCREADER, EXPORT, SHA
 pub fn setup() {}
 
 /// The Kubuno Documents app, as the shells run it.
-pub const APP: App = App { id: "documents", label: "Kubuno Documents", views: VIEWS, setup };
+pub const APP: App = App { id: "documents", label: "Kubuno Documents", views: VIEWS, setup, on_event: None, view_index: None };
 
 #[cfg(test)]
 mod tests {
