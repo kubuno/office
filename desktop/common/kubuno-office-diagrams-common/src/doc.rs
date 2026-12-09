@@ -43,6 +43,12 @@ impl OpenDiagram {
         OpenDiagram { title: "Diagramme".into(), pages: vec![Page::new("page-1", "Page 1", data)], source: Source::Sample }
     }
 
+    /// A new empty local diagram: one blank page (what `--new` opens).
+    pub fn blank() -> OpenDiagram {
+        let data = PageData { shapes: Vec::new(), connectors: Vec::new(), layers: None, rest: Map::new() };
+        OpenDiagram { title: "Diagramme".into(), pages: vec![Page::new("page-1", "Page 1", data)], source: Source::Sample }
+    }
+
     /// Opens a local file: a `.kbdia`, its plain JSON, the web's « Export JSON », or the canonical form.
     pub fn open_file(path: &Path) -> Result<OpenDiagram, String> {
         let bytes = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;

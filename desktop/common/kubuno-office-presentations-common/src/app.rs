@@ -30,6 +30,8 @@ pub struct Options {
     pub show: bool,
     /// The header shows the offline sample (`--sample`, or the platform's rule).
     pub sample: bool,
+    /// `--new`: a new local document opened straight in the editor (what « Nouveau » starts), not the start page.
+    pub new: bool,
 }
 
 impl Options {
@@ -51,6 +53,7 @@ impl Options {
                 "--slide" => o.slide = args.next().and_then(|s| s.parse().ok()),
                 "--show" => o.show = true,
                 "--sample" => o.sample = true,
+                "--new" => o.new = true,
                 "--no-splash" | "--light" | "--live" => {}
                 _ if a.starts_with("--") => {}
                 _ => o.file = Some(PathBuf::from(a)),
@@ -180,6 +183,12 @@ impl UiHost for TextUi {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn new_switch_opens_the_editor_without_a_file() {
+        let o = Options::parse(["--new".to_string()]);
+        assert!(o.new && o.file.is_none() && o.doc.is_none());
+    }
 
     #[test]
     fn the_command_line() {

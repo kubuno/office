@@ -290,7 +290,7 @@ impl PresentationWindow {
     pub fn new(options: Options, deck: Deck) -> Self {
         let file = options.file.clone();
         // No file and no `--doc` = the empty default placeholder: the ribbon shows only « Fichier ».
-        let has_document = options.file.is_some() || options.doc.is_some();
+        let has_document = options.file.is_some() || options.doc.is_some() || options.new;
         let tabs = kubuno_office_desktop_shared::ribbon::DocumentTabs::for_document(has_document, "tab_home", "backstage");
         let mut window = Self {
             window_title: format!("{} - {}", deck.title, Resources::app_title()),

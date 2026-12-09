@@ -23,6 +23,8 @@ pub struct Options {
     pub doc: Option<String>,
     /// The title bar's header shows the offline sample instead of the account's.
     pub sample: bool,
+    /// `--new`: a new local document opened straight in the editor (what « Nouveau » starts), not the start page.
+    pub new: bool,
 }
 
 impl Options {
@@ -42,6 +44,7 @@ impl Options {
                 "--zoom" => o.zoom = args.next().and_then(|z| z.trim_end_matches('%').parse::<f32>().ok()),
                 "--doc" => o.doc = args.next(),
                 "--sample" => o.sample = true,
+                "--new" => o.new = true,
                 "--no-splash" | "--light" | "--live" => {}
                 _ if a.starts_with("--") => {}
                 _ => o.file = Some(PathBuf::from(a)),
@@ -59,6 +62,7 @@ impl Options {
                 tracing::error!("[diagrams] {why}");
                 OpenDiagram::sample()
             }),
+            None if self.new => OpenDiagram::blank(),
             None => OpenDiagram::sample(),
         }
     }
@@ -124,6 +128,15 @@ impl UiHost for TextUi {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn new_switch_opens_a_blank_diagram() {
+        let o = Options::parse(["--new".to_string()]);
+        assert!(o.new && o.file.is_none());
+        let d = o.open_diagram();
+        assert_eq!(d.pages.len(), 1);
+        assert!(d.pages[0].data.shapes.is_empty());
+    }
 
     #[test]
     fn the_command_line_names_a_file_and_the_switches() {
