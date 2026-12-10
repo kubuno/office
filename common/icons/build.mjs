@@ -20,8 +20,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PALETTE } from './src/palette.mjs'
 import { lint, parse, toJsx, toSvg, toThemedMarkup } from './src/dsl.mjs'
 import { lintArrows } from './src/arrows.mjs'
+import { SAME } from './src/parts.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
+
+/** The size, in pixels, at which a large ribbon button shows its icon. */
+const LARGE_BUTTON = 32
 const REPO = join(HERE, '..', '..')
 const CHECK = process.argv.includes('--check')
 const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/
@@ -38,12 +42,33 @@ for (const file of readdirSync(join(HERE, 'src', 'sets')).filter(f => f.endsWith
     if (!NAME.test(name)) problems.push(`${file}: "${name}" is not a kebab-case name`)
     if (icons.has(name)) problems.push(`${file}: "${name}" is defined twice`)
     try {
-      const icon = { name, family: set.family, small: parse(def, name) }
+      const small = typeof def === 'string' ? def : def.s
+      const large = typeof def === 'string' ? undefined : def.l
+      const icon = { name, family: set.family, small: parse(small, name), declaresLarge: large !== undefined, large: large && large !== SAME ? parse(large, `${name} (32)`) : undefined }
       problems.push(...lint(icon.small, name), ...lintArrows(icon.small, name))
+      if (icon.large) problems.push(...lint(icon.large, `${name} (32)`), ...lintArrows(icon.large, `${name} (32)`))
       icons.set(name, icon)
     } catch (error) {
       problems.push(error.message)
     }
+  }
+}
+// Every icon a large ribbon button shows must state its large drawing (its own
+// 32 px drawing, or SAME), and a large button asks for the large size.
+{
+  const component = name => name.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('') + 'Icon'
+  const byComponent = new Map([...icons.values()].map(icon => [component(icon.name), icon]))
+  const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith('.tsx') && e.name !== 'generated.tsx' ? [join(dir, e.name)] : [])
+  for (const file of walk(join(HERE, '..', '..', 'web', 'src'))) {
+    const lines = readFileSync(file, 'utf8').split(/\r?\n/)
+    lines.forEach((line, n) => {
+      if (!line.includes("size: 'large'")) return
+      const m = /icon: (?:[A-Za-z.]+ \?\? )?<([A-Za-z0-9]+Icon)[^>]*size=\{(\d+)\}/.exec(line + ' ' + (lines[n + 1] ?? ''))
+      if (!m || !byComponent.has(m[1])) return
+      const where = `${file.split(/[\\/]/).pop()}:${n + 1}`
+      if (!byComponent.get(m[1]).declaresLarge) problems.push(`${where}: ${m[1]} is shown by a large button but "${byComponent.get(m[1]).name}" has no large drawing (l: '...' or l: SAME)`)
+      if (Number(m[2]) !== LARGE_BUTTON) problems.push(`${where}: a large button shows its icon at ${LARGE_BUTTON} px, not ${m[2]}`)
+    })
   }
 }
 if (problems.length) {
@@ -62,8 +87,10 @@ const owned = new Set()
 const pascal = name => name.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('') + 'Icon'
 
 owned.add('common/icons/svg/16')
+owned.add('common/icons/svg/32')
 for (const icon of all) {
   outputs.set(`common/icons/svg/16/${icon.name}.svg`, toSvg(icon.small, 16, 'light'))
+  if (icon.large) outputs.set(`common/icons/svg/32/${icon.name}.svg`, toSvg(icon.large, 32, 'light'))
 }
 
 outputs.set('common/icons/manifest.json', JSON.stringify({
@@ -87,7 +114,7 @@ outputs.set('common/icons/manifest.json', JSON.stringify({
     '',
   ]
   for (const icon of all) {
-    lines.push(`export const ${pascal(icon.name)} = /*#__PURE__*/ createIcon('${icon.name}', <>${toJsx(icon.small)}</>)`)
+    lines.push(`export const ${pascal(icon.name)} = /*#__PURE__*/ createIcon('${icon.name}', <>${toJsx(icon.small)}</>${icon.large ? `, <>${toJsx(icon.large)}</>` : ''})`)
   }
   outputs.set('web/src/icons/generated.tsx', lines.join('\n') + '\n')
 }

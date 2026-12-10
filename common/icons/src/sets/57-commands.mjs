@@ -19,7 +19,7 @@ export default {
     'link-previous': 'paper-edge r 1.5 1.5 6 13 1; paper-blue r 8.5 1.5 6 13 1; -blue M11 7.5H4.5M6.5 5.5l-2 2 2 2',
     'page-one': 'paper-blue r 3.5 1.5 9 13 1; |sky M6 5.5h4M6 8.5h4M6 11.5h2',
     'page-count': 'paper-edge r 5.5 1.5 9 11 1; paper-blue r 1.5 4.5 9 10 1; blue M5 7h2v5H6V8H5z',
-    'track-changes': `${sheet('edge')}; purple r 1 6 1 6; |text M5.5 6.5h5M5.5 11.5h3; |red M5.5 9.5h5`,
+    'track-changes': { s: `${sheet('edge')}; purple r 1 6 1 6; |text M5.5 6.5h5M5.5 11.5h3; |red M5.5 9.5h5`, l: 'paper-edge/2 M9 3h12l6 6v20H9z; #edge M21 3v6h6; purple r 3 12 2 12; text r 12 13 10 2; red r 12 18 10 2; text r 12 23 6 2' },
     'table-of-figures': 'paper-blue r 1.5 2.5 5 4; |ink M8 3.5h7M8 5.5h5; paper-blue r 1.5 9.5 5 4; |ink M8 10.5h7M8 12.5h5',
     'index': '|ink M1 3.5h5M1 7.5h7M1 11.5h4; |rule:1,1 M7 3.5h5M9 7.5h3M6 11.5h6; blue r 13 3 2 1; blue r 13 7 2 1; blue r 13 11 2 1',
     'cross-reference': '|ink M2 2.5h12M2 5.5h5; paper-blue r 1.5 9.5 6 4; -blue M12.5 5.5v6H9M10.5 10l-1.5 1.5 1.5 1.5',
@@ -80,12 +80,12 @@ export default {
     'connector-elbow': 'blue r 1 2 5 4 1; blue r 10 10 5 4 1; -ink M6 4.5h2.5v7H10',
     'connector-straight': 'blue r 1 2 5 4 1; blue r 10 10 5 4 1; -ink M6 6l4 4',
     'properties': 'paper-edge r 2.5 1.5 11 13 1; blue r 4 4 2 2; blue r 4 7 2 2; blue r 4 10 2 2; |text M7 4.5h5M7 7.5h5M7 10.5h3',
-    'template': 'paper-blue r 1.5 1.5 13 13 1; blue r 3 3 10 3; sky r 3 8 4 5; |rule M9 8.5h4M9 10.5h4M9 12.5h2',
+    'template': { s: 'paper-blue r 1.5 1.5 13 13 1; blue r 3 3 10 3; sky r 3 8 4 5; |rule M9 8.5h4M9 10.5h4M9 12.5h2', l: 'paper-blue/2 r 3 3 26 26 2; blue r 6 6 20 6; sky r 6 15 8 11; rule r 17 16 9 2; rule r 17 20 9 2; rule r 17 24 5 2' },
 
     // Data and tasks
     'column-formula': 'paper-edge r 1.5 1.5 6 13; |edge M2 5.5h5M2 9.5h5; green r 9 1 6 14 1; #paper M10.5 6h3M10.5 10h3',
     'subtask-add': 'blue r 1 2 8 3 1; -edge M3.5 5v5.5H6; #green M11 7v6M8 10h6',
-    'task-add': `blue r 1 2 9 3 1; sky r 1 7 6 3 1; ${PLUS}`,
-    'header-footer-close': 'paper-edge r 2.5 1.5 10 13 1; blue r 3 2 9 3; paper r 8 8 8 8; -red/1.5 M9.5 9.5l5 5M14.5 9.5l-5 5',
+    'task-add': { s: `blue r 1 2 9 3 1; sky r 1 7 6 3 1; ${PLUS}`, l: 'blue r 2 4 18 6 2; sky r 2 14 12 6 2; green r 22 18 4 12; green r 18 22 12 4' },
+    'header-footer-close': { s: 'paper-edge r 2.5 1.5 10 13 1; blue r 3 2 9 3; paper r 8 8 8 8; -red/1.5 M9.5 9.5l5 5M14.5 9.5l-5 5', l: 'paper-edge/2 r 5 3 20 26 2; blue r 6 4 18 6; rule r 9 13 12 2; rule r 9 17 8 2; paper r 16 16 16 16; -red/3 M19 19l10 10M29 19l-10 10' },
   },
 }

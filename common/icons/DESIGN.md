@@ -19,7 +19,7 @@ common/icons/
   src/sets/NN-*.mjs    the icons, one file per family
   desktop.json         which icons each desktop crate embeds
   build.mjs            the generator
-  svg/16               generated: plain SVG files (light palette)
+  svg/16, svg/32       generated: plain SVG files (light palette)
   manifest.json        generated: name, family, component, files
   preview/             generated: the contact sheet (light and dark, 16/24/32)
 ```
@@ -38,12 +38,13 @@ not up to date. A component never carries its own SVG markup for a command icon.
 
 ## 2. Grid and keylines
 
-- **One master per icon, 16 x 16**, drawn for the pixel grid at 100 %. There is
-  no second drawing for large buttons: the geometry is chosen so that the
-  scaling factors of the ribbon and of the system land on pixels again. At 24 px
-  (150 %) a 1 px stroke on a half-pixel becomes 1.5 px with both edges on whole
-  pixels; at 32 px (200 %) everything doubles. A large button therefore shows
-  the same icon, with the same weight relations, as the small one.
+- **Master: 16 x 16**, drawn for the pixel grid at 100 %. It is the icon of
+  every small button, menu, panel and dialog, and it scales to 150 % and 200 %
+  on the pixel grid (a 1 px stroke on a half-pixel becomes 1.5 or 2 px with both
+  edges on whole pixels).
+- **Large drawing: 32 x 32**, for the icons shown by large ribbon buttons (see
+  "Large ribbon buttons" below). The component shows it from a rendered size of
+  24 px; 24 px is the 32 px drawing at 75 %.
 - 1 px of **clear space** on each side: the live area is 14 x 14 (x, y from 1 to
   15). Only a corner modifier may touch the edge.
 - **Keyline shapes** (all in `parts.mjs`, never redrawn):
@@ -71,6 +72,28 @@ One stroke system for the whole set, three weights, each with one role:
 - Corner radius: 1 px on containers, 0 on cells and bars, full on discs.
 - No gradient, no shadow, no opacity, no transform, no `<text>` (the desktop
   renderer has none): letters and digits are drawn as paths.
+
+### Large ribbon buttons
+
+A large ribbon button shows its icon at **32 px**, in every editor, and the icon
+states its large drawing next to its 16 px master: `{ s: '...', l: '...' }`.
+
+- Same palette, same metaphor, **same silhouette** as the 16 px master: the
+  user must recognise the icon when a group collapses from large to small. The
+  large drawing adds what 16 px cannot carry (text lines on a sheet, the rules
+  of a table, the hole of a clip, a second series), never another object.
+- Weights at 32 px are the 16 px system doubled: **2 px** structure (outlines,
+  text lines and rules, drawn on whole pixels), **3 px** glyphs, **4 px** solid
+  bars (the plus and minus modifiers). Radius 2 on containers. Clear space 2 px.
+- Arrows follow the arrow rules (one colour, heads from `lineArrow` and
+  `arcArrow`).
+- An icon with nothing to gain at 32 px (a letterform, a symbol, a plain arrow,
+  a padlock) writes `l: SAME`: the button shows its 16 px master at 200 %,
+  pixel for pixel. The choice is written, not implied.
+
+`npm run icons:check` fails when an icon shown by a `size: 'large'` ribbon
+item has no large drawing (its own or `SAME`), or when that item asks for
+another size than 32.
 
 ## 4. Colour
 

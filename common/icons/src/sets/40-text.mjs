@@ -1,6 +1,8 @@
 // Text: character and paragraph formatting, lists, symbols, numbers.
 // Letterforms are ink; the mark that shows the effect of the command is blue.
 
+import { SAME } from '../parts.mjs'
+
 export default {
   family: 'text',
   title: 'Text, paragraph, symbols',
@@ -10,15 +12,15 @@ export default {
     'underline': '|ink/1.5 M5.25 2v5.25a2.75 2.75 0 0 0 5.5 0V2; blue r 3 13 10 2',
     'strikethrough': '-ink/1.5 M11 4.6C11 3.3 9.8 2.5 8 2.5S5 3.3 5 4.7C5 5.5 5.4 6 6 6.3M5 11.4c0 1.3 1.2 2.1 3 2.1s3-.8 3-2.2c0-.6-.2-1-.6-1.4; blue r 2 7 12 2',
     'subscript': '-ink/1.5 M2.5 3.5l6 8M8.5 3.5l-6 8; -blue M10.5 10.5a1.5 1.5 0 1 1 2.6 1l-2.6 3h3.5',
-    'superscript': '-ink/1.5 M2.5 5.5l6 8M8.5 5.5l-6 8; -blue M10.5 2.5a1.5 1.5 0 1 1 2.6 1l-2.6 3h3.5',
-    'font': 'ink M3 2h10v3h-1.5V4H9v8.5h1.5V14h-5v-1.5H7V4H4.5v1H3z',
+    'superscript': { s: '-ink/1.5 M2.5 5.5l6 8M8.5 5.5l-6 8; -blue M10.5 2.5a1.5 1.5 0 1 1 2.6 1l-2.6 3h3.5', l: SAME },
+    'font': { s: 'ink M3 2h10v3h-1.5V4H9v8.5h1.5V14h-5v-1.5H7V4H4.5v1H3z', l: SAME },
     'font-grow': '-ink/1.5 M1.5 13.5l3.5-10 3.5 10M2.8 10.5h4.4; blue M12 2l3 4h-6z; blue r 11 6 2 3',
     'font-shrink': '-ink/1.5 M1.5 13.5l3.5-10 3.5 10M2.8 10.5h4.4; blue M12 9l3-4h-6z; blue r 11 2 2 3',
     'font-case': '-ink/1.5 M1.5 12.5l3-8.5 3 8.5M2.5 10h4; -blue/1.5 c 11.5 10 2.25; -blue/1.5 M14 7.5v5',
-    'font-color': '-ink/1.5 M4 10L8 1.5l4 8.5M5.5 7h5; red r 2 12 12 3',
+    'font-color': { s: '-ink/1.5 M4 10L8 1.5l4 8.5M5.5 7h5; red r 2 12 12 3', l: SAME },
     'highlight': 'ink M10.5 1l3.5 3.5-5 5L5.5 6z; amber M5 6.5L8.5 10l-2 1.5h-3v-3z; amber r 2 13 12 2',
     'fill-color': 'paper-ink M6.5 1.5L12 7l-4 4a1.4 1.4 0 0 1-2 0L2.5 7.5a1.4 1.4 0 0 1 0-2z; sky M3.5 6.5h8L8 10a1.4 1.4 0 0 1-2 0z; blue M13.5 8s1.5 1.8 1.5 2.8a1.5 1.5 0 0 1-3 0c0-1 1.5-2.8 1.5-2.8z; amber r 1 13 14 2',
-    'palette': 'paper-ink M8 1.5a6.5 6.5 0 0 0 0 13c1 0 1.5-.7 1.5-1.5 0-1.3-.5-1.5-.5-2.5s.8-1.5 1.8-1.5h1.7a2 2 0 0 0 2-2C14.5 3.8 11.5 1.5 8 1.5z; red c 5 6 1.25; amber c 8.5 4.5 1.25; green c 4.8 9.8 1.25; blue c 11.8 6.3 1.25',
+    'palette': { s: 'paper-ink M8 1.5a6.5 6.5 0 0 0 0 13c1 0 1.5-.7 1.5-1.5 0-1.3-.5-1.5-.5-2.5s.8-1.5 1.8-1.5h1.7a2 2 0 0 0 2-2C14.5 3.8 11.5 1.5 8 1.5z; red c 5 6 1.25; amber c 8.5 4.5 1.25; green c 4.8 9.8 1.25; blue c 11.8 6.3 1.25', l: SAME },
     'droplet': 'sky-blue M8 1.5S3.5 6.5 3.5 10a4.5 4.5 0 0 0 9 0C12.5 6.5 8 1.5 8 1.5z',
     'heading-1': '#ink M2 3v10M8 3v10M2 8h6; -blue/1.5 M11.5 8.5l2-1.5v6.5',
     'heading-2': '#ink M2 3v10M8 3v10M2 8h6; -blue/1.5 M11 8.3a1.6 1.6 0 1 1 2.8 1L11 13.5h3.5',
@@ -31,14 +33,14 @@ export default {
     'indent-decrease': '|ink M2 2.5h12M8 6.5h6M8 9.5h6M2 13.5h12; blue M6 5.5L2 8l4 2.5z',
     'list-bullets': 'blue c 3.5 3.5 1.5; blue c 3.5 8.5 1.5; blue c 3.5 13.5 1.5; |ink M7 3.5h8M7 8.5h8M7 13.5h8',
     'list-numbers': 'blue M3 1h1v5H3zM2 2h1v1H2z; blue M2 6h3v1H2zM4 7h1v1H4zM2 8h3v1H2zM2 9h1v1H2zM2 10h3v1H2z; blue M2 11h3v1H2zM4 12h1v1H4zM3 13h2v1H3zM4 14h1v1H4zM2 15h3v1H2z; |ink M8 3.5h7M8 8.5h7M8 13.5h7',
-    'list-checks': '-green/1.5 M1.5 4l1.5 1.5L5.5 2; -green/1.5 M1.5 11l1.5 1.5L5.5 9; |ink M8 3.5h7M8 6.5h5M8 10.5h7M8 13.5h5',
+    'list-checks': { s: '-green/1.5 M1.5 4l1.5 1.5L5.5 2; -green/1.5 M1.5 11l1.5 1.5L5.5 9; |ink M8 3.5h7M8 6.5h5M8 10.5h7M8 13.5h5', l: SAME },
     'list-tree': 'blue r 1 1 6 4 1; -edge M3.5 5v7.5h4.5M3.5 8.5H8; sky r 8 7 7 3 1; sky r 8 11 7 3 1',
     'wrap-text': '|ink M2 3.5h12M2 12.5h5; -blue M2 7.5h9.5a2.5 2.5 0 0 1 0 5H9.5M11 10.5l-2 2 2 2',
-    'quote': 'blue M2 9a4 4 0 0 1 4-5v2a2 2 0 0 0-1.5 2H7v4H2z; blue M9 9a4 4 0 0 1 4-5v2a2 2 0 0 0-1.5 2H14v4H9z',
-    'block-quote': '|ink M2 2.5h12; green r 2 5 2 9 1; |ink M6 6.5h8M6 9.5h8M6 12.5h5',
+    'quote': { s: 'blue M2 9a4 4 0 0 1 4-5v2a2 2 0 0 0-1.5 2H7v4H2z; blue M9 9a4 4 0 0 1 4-5v2a2 2 0 0 0-1.5 2H14v4H9z', l: SAME },
+    'block-quote': { s: '|ink M2 2.5h12; green r 2 5 2 9 1; |ink M6 6.5h8M6 9.5h8M6 12.5h5', l: 'ink r 4 4 24 2; green r 4 10 3 18; ink r 11 11 17 2; ink r 11 16 17 2; ink r 11 21 17 2; ink r 11 26 10 2' },
     'omega': '-blue/1.5 M3 13h3v-1.5a4.5 4.5 0 1 1 4 0V13h3',
-    'sigma': '-blue/1.5 M12 4V2.5H4L8.5 8 4 13.5h8V12',
-    'spell-check': '-ink/1.5 M2 9l3-7.5L8 9M3.2 6.5h3.6; -green/1.5 M6.5 12L9 14.5 14.5 8.5',
+    'sigma': { s: '-blue/1.5 M12 4V2.5H4L8.5 8 4 13.5h8V12', l: SAME },
+    'spell-check': { s: '-ink/1.5 M2 9l3-7.5L8 9M3.2 6.5h3.6; -green/1.5 M6.5 12L9 14.5 14.5 8.5', l: SAME },
     'translate': 'blue r 1 1 8 8 1; -paper M3 7l2-4.5L7 7M3.7 5.5h2.6; paper-edge r 7.5 7.5 7 7 1; |text M9.5 9.5h3M11 9.5v4M9.5 11.5h3',
     'text-field': 'paper-edge r 1.5 4.5 13 7 1; |blue M5.5 3v10M4 2.5h3M4 13.5h3',
     'hash': '-blue/1.5 M6 2L4.5 14M11.5 2L10 14M2.5 5.5H14M2 10.5h11.5',

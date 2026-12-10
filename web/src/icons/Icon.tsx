@@ -45,14 +45,17 @@ const MASK_TOKENS = {
   '--oi-paper': '#000', '--oi-mark': '#000',
 } as CSSProperties
 
-/** The 16 px grid every icon is drawn on (common/icons/DESIGN.md). */
-const GRID = 16
+/** From this rendered size up, an icon that has a large drawing (32 px grid) shows it. */
+const LARGE_FROM = 24
 
-/** Builds the component of one icon from its drawing. */
-export function createIcon(name: string, drawing: ReactNode): OfficeIcon {
+/** Builds the component of one icon from its 16 px drawing and, when it has one, its 32 px drawing. */
+export function createIcon(name: string, small: ReactNode, large?: ReactNode): OfficeIcon {
   function Icon({ size = 24, tone, title, ...rest }: IconProps): ReactElement {
     const maskId = useId()
     const theme = useContext(IconThemeContext)
+    const useLarge = large !== undefined && typeof size === 'number' && size >= LARGE_FROM
+    const GRID = useLarge ? 32 : 16
+    const drawing = useLarge ? large : small
     return (
       <svg
         xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox={`0 0 ${GRID} ${GRID}`} fill="none"
