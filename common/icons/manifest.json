@@ -1,0 +1,1900 @@
+{
+  "version": 1,
+  "grids": {
+    "small": 16,
+    "large": 24
+  },
+  "palette": {
+    "blue": {
+      "light": "#2b579a",
+      "dark": "#5b9be6",
+      "meaning": "the subject: text, document, structure, selection"
+    },
+    "sky": {
+      "light": "#41a5ee",
+      "dark": "#41a5ee",
+      "meaning": "secondary tone of a blue subject: content lines, links, direction"
+    },
+    "amber": {
+      "light": "#ffb900",
+      "dark": "#ffb900",
+      "meaning": "clipboard, highlight, attention, folder, favourite"
+    },
+    "green": {
+      "light": "#107c41",
+      "dark": "#35a868",
+      "meaning": "add, accept, run, values and money"
+    },
+    "red": {
+      "light": "#d83b01",
+      "dark": "#f0623a",
+      "meaning": "delete, reject, stop, error"
+    },
+    "purple": {
+      "light": "#8764b8",
+      "dark": "#a98be0",
+      "meaning": "people, comments, review, automation"
+    },
+    "ink": {
+      "light": "#605e5c",
+      "dark": "#d2d0ce",
+      "meaning": "neutral glyph drawn on the surface: letterforms, tools, mechanics"
+    },
+    "edge": {
+      "light": "#8a8886",
+      "dark": "#8a8886",
+      "meaning": "outline of a paper or a container that is only the context"
+    },
+    "text": {
+      "light": "#605e5c",
+      "dark": "#605e5c",
+      "meaning": "neutral glyph drawn on paper (never flips)"
+    },
+    "mark": {
+      "light": "#605e5c",
+      "dark": "#605e5c",
+      "meaning": "neutral glyph drawn on a colour fill (cut out of the fill in the one-tone rendering)"
+    },
+    "rule": {
+      "light": "#c8c6c4",
+      "dark": "#c8c6c4",
+      "meaning": "placeholder lines on paper"
+    },
+    "paper": {
+      "light": "#ffffff",
+      "dark": "#f3f2f1",
+      "meaning": "paper, and glyphs drawn on a colour"
+    },
+    "cur": {
+      "light": "currentColor",
+      "dark": "currentColor",
+      "meaning": "affordance glyphs: they take the colour of the text around them"
+    }
+  },
+  "families": [
+    {
+      "id": "affordance",
+      "title": "Affordances (one tone, text colour)"
+    },
+    {
+      "id": "status",
+      "title": "Status, protection, marks"
+    },
+    {
+      "id": "edit",
+      "title": "Clipboard, editing, file commands"
+    },
+    {
+      "id": "text",
+      "title": "Text, paragraph, symbols"
+    },
+    {
+      "id": "document",
+      "title": "Document: paragraph, page, table"
+    },
+    {
+      "id": "insert",
+      "title": "Insert: pages, tables, pictures, references"
+    },
+    {
+      "id": "draw",
+      "title": "Drawing, shapes, arranging"
+    },
+    {
+      "id": "chart",
+      "title": "Charts and data"
+    },
+    {
+      "id": "file",
+      "title": "Files, storage, places"
+    },
+    {
+      "id": "view",
+      "title": "Views, windows, media"
+    },
+    {
+      "id": "project",
+      "title": "People, time, planning, business"
+    }
+  ],
+  "icons": {
+    "check": {
+      "family": "affordance",
+      "component": "CheckIcon",
+      "small": "svg/16/check.svg"
+    },
+    "check-double": {
+      "family": "affordance",
+      "component": "CheckDoubleIcon",
+      "small": "svg/16/check-double.svg"
+    },
+    "close": {
+      "family": "affordance",
+      "component": "CloseIcon",
+      "small": "svg/16/close.svg"
+    },
+    "plus": {
+      "family": "affordance",
+      "component": "PlusIcon",
+      "small": "svg/16/plus.svg"
+    },
+    "minus": {
+      "family": "affordance",
+      "component": "MinusIcon",
+      "small": "svg/16/minus.svg"
+    },
+    "chevron-down": {
+      "family": "affordance",
+      "component": "ChevronDownIcon",
+      "small": "svg/16/chevron-down.svg"
+    },
+    "chevron-up": {
+      "family": "affordance",
+      "component": "ChevronUpIcon",
+      "small": "svg/16/chevron-up.svg"
+    },
+    "chevron-left": {
+      "family": "affordance",
+      "component": "ChevronLeftIcon",
+      "small": "svg/16/chevron-left.svg"
+    },
+    "chevron-right": {
+      "family": "affordance",
+      "component": "ChevronRightIcon",
+      "small": "svg/16/chevron-right.svg"
+    },
+    "chevrons-left": {
+      "family": "affordance",
+      "component": "ChevronsLeftIcon",
+      "small": "svg/16/chevrons-left.svg"
+    },
+    "chevrons-right": {
+      "family": "affordance",
+      "component": "ChevronsRightIcon",
+      "small": "svg/16/chevrons-right.svg"
+    },
+    "chevrons-expand": {
+      "family": "affordance",
+      "component": "ChevronsExpandIcon",
+      "small": "svg/16/chevrons-expand.svg"
+    },
+    "chevrons-collapse": {
+      "family": "affordance",
+      "component": "ChevronsCollapseIcon",
+      "small": "svg/16/chevrons-collapse.svg"
+    },
+    "arrow-up": {
+      "family": "affordance",
+      "component": "ArrowUpIcon",
+      "small": "svg/16/arrow-up.svg"
+    },
+    "arrow-down": {
+      "family": "affordance",
+      "component": "ArrowDownIcon",
+      "small": "svg/16/arrow-down.svg"
+    },
+    "arrow-left": {
+      "family": "affordance",
+      "component": "ArrowLeftIcon",
+      "small": "svg/16/arrow-left.svg"
+    },
+    "arrow-right": {
+      "family": "affordance",
+      "component": "ArrowRightIcon",
+      "small": "svg/16/arrow-right.svg"
+    },
+    "arrow-up-right": {
+      "family": "affordance",
+      "component": "ArrowUpRightIcon",
+      "small": "svg/16/arrow-up-right.svg"
+    },
+    "arrows-horizontal": {
+      "family": "affordance",
+      "component": "ArrowsHorizontalIcon",
+      "small": "svg/16/arrows-horizontal.svg"
+    },
+    "arrows-vertical": {
+      "family": "affordance",
+      "component": "ArrowsVerticalIcon",
+      "small": "svg/16/arrows-vertical.svg"
+    },
+    "arrow-to-bottom": {
+      "family": "affordance",
+      "component": "ArrowToBottomIcon",
+      "small": "svg/16/arrow-to-bottom.svg"
+    },
+    "arrow-to-top": {
+      "family": "affordance",
+      "component": "ArrowToTopIcon",
+      "small": "svg/16/arrow-to-top.svg"
+    },
+    "arrow-corner": {
+      "family": "affordance",
+      "component": "ArrowCornerIcon",
+      "small": "svg/16/arrow-corner.svg"
+    },
+    "more-vertical": {
+      "family": "affordance",
+      "component": "MoreVerticalIcon",
+      "small": "svg/16/more-vertical.svg"
+    },
+    "grip-vertical": {
+      "family": "affordance",
+      "component": "GripVerticalIcon",
+      "small": "svg/16/grip-vertical.svg"
+    },
+    "grip-horizontal": {
+      "family": "affordance",
+      "component": "GripHorizontalIcon",
+      "small": "svg/16/grip-horizontal.svg"
+    },
+    "spinner": {
+      "family": "affordance",
+      "component": "SpinnerIcon",
+      "small": "svg/16/spinner.svg"
+    },
+    "info": {
+      "family": "status",
+      "component": "InfoIcon",
+      "small": "svg/16/info.svg"
+    },
+    "help": {
+      "family": "status",
+      "component": "HelpIcon",
+      "small": "svg/16/help.svg"
+    },
+    "alert-circle": {
+      "family": "status",
+      "component": "AlertCircleIcon",
+      "small": "svg/16/alert-circle.svg"
+    },
+    "alert-triangle": {
+      "family": "status",
+      "component": "AlertTriangleIcon",
+      "small": "svg/16/alert-triangle.svg"
+    },
+    "alert-octagon": {
+      "family": "status",
+      "component": "AlertOctagonIcon",
+      "small": "svg/16/alert-octagon.svg"
+    },
+    "check-circle": {
+      "family": "status",
+      "component": "CheckCircleIcon",
+      "small": "svg/16/check-circle.svg"
+    },
+    "close-circle": {
+      "family": "status",
+      "component": "CloseCircleIcon",
+      "small": "svg/16/close-circle.svg"
+    },
+    "pause-circle": {
+      "family": "status",
+      "component": "PauseCircleIcon",
+      "small": "svg/16/pause-circle.svg"
+    },
+    "ban": {
+      "family": "status",
+      "component": "BanIcon",
+      "small": "svg/16/ban.svg"
+    },
+    "checkbox": {
+      "family": "status",
+      "component": "CheckboxIcon",
+      "small": "svg/16/checkbox.svg"
+    },
+    "radio": {
+      "family": "status",
+      "component": "RadioIcon",
+      "small": "svg/16/radio.svg"
+    },
+    "badge-check": {
+      "family": "status",
+      "component": "BadgeCheckIcon",
+      "small": "svg/16/badge-check.svg"
+    },
+    "target": {
+      "family": "status",
+      "component": "TargetIcon",
+      "small": "svg/16/target.svg"
+    },
+    "focus": {
+      "family": "status",
+      "component": "FocusIcon",
+      "small": "svg/16/focus.svg"
+    },
+    "lock": {
+      "family": "status",
+      "component": "LockIcon",
+      "small": "svg/16/lock.svg"
+    },
+    "unlock": {
+      "family": "status",
+      "component": "UnlockIcon",
+      "small": "svg/16/unlock.svg"
+    },
+    "key": {
+      "family": "status",
+      "component": "KeyIcon",
+      "small": "svg/16/key.svg"
+    },
+    "shield-check": {
+      "family": "status",
+      "component": "ShieldCheckIcon",
+      "small": "svg/16/shield-check.svg"
+    },
+    "shield-alert": {
+      "family": "status",
+      "component": "ShieldAlertIcon",
+      "small": "svg/16/shield-alert.svg"
+    },
+    "shield-question": {
+      "family": "status",
+      "component": "ShieldQuestionIcon",
+      "small": "svg/16/shield-question.svg"
+    },
+    "shield-off": {
+      "family": "status",
+      "component": "ShieldOffIcon",
+      "small": "svg/16/shield-off.svg"
+    },
+    "eye": {
+      "family": "status",
+      "component": "EyeIcon",
+      "small": "svg/16/eye.svg"
+    },
+    "eye-off": {
+      "family": "status",
+      "component": "EyeOffIcon",
+      "small": "svg/16/eye-off.svg"
+    },
+    "star": {
+      "family": "status",
+      "component": "StarIcon",
+      "small": "svg/16/star.svg"
+    },
+    "star-outline": {
+      "family": "status",
+      "component": "StarOutlineIcon",
+      "small": "svg/16/star-outline.svg"
+    },
+    "flag": {
+      "family": "status",
+      "component": "FlagIcon",
+      "small": "svg/16/flag.svg"
+    },
+    "flag-pennant": {
+      "family": "status",
+      "component": "FlagPennantIcon",
+      "small": "svg/16/flag-pennant.svg"
+    },
+    "pin": {
+      "family": "status",
+      "component": "PinIcon",
+      "small": "svg/16/pin.svg"
+    },
+    "tag": {
+      "family": "status",
+      "component": "TagIcon",
+      "small": "svg/16/tag.svg"
+    },
+    "bookmark": {
+      "family": "status",
+      "component": "BookmarkIcon",
+      "small": "svg/16/bookmark.svg",
+      "large": "svg/24/bookmark.svg"
+    },
+    "lightbulb": {
+      "family": "status",
+      "component": "LightbulbIcon",
+      "small": "svg/16/lightbulb.svg"
+    },
+    "bolt": {
+      "family": "status",
+      "component": "BoltIcon",
+      "small": "svg/16/bolt.svg"
+    },
+    "flame": {
+      "family": "status",
+      "component": "FlameIcon",
+      "small": "svg/16/flame.svg"
+    },
+    "snowflake": {
+      "family": "status",
+      "component": "SnowflakeIcon",
+      "small": "svg/16/snowflake.svg"
+    },
+    "sparkles": {
+      "family": "status",
+      "component": "SparklesIcon",
+      "small": "svg/16/sparkles.svg"
+    },
+    "magic-wand": {
+      "family": "status",
+      "component": "MagicWandIcon",
+      "small": "svg/16/magic-wand.svg"
+    },
+    "thumbs-up": {
+      "family": "status",
+      "component": "ThumbsUpIcon",
+      "small": "svg/16/thumbs-up.svg"
+    },
+    "thumbs-down": {
+      "family": "status",
+      "component": "ThumbsDownIcon",
+      "small": "svg/16/thumbs-down.svg"
+    },
+    "smile": {
+      "family": "status",
+      "component": "SmileIcon",
+      "small": "svg/16/smile.svg"
+    },
+    "accessibility": {
+      "family": "status",
+      "component": "AccessibilityIcon",
+      "small": "svg/16/accessibility.svg"
+    },
+    "paste": {
+      "family": "edit",
+      "component": "PasteIcon",
+      "small": "svg/16/paste.svg",
+      "large": "svg/24/paste.svg"
+    },
+    "cut": {
+      "family": "edit",
+      "component": "CutIcon",
+      "small": "svg/16/cut.svg"
+    },
+    "copy": {
+      "family": "edit",
+      "component": "CopyIcon",
+      "small": "svg/16/copy.svg"
+    },
+    "duplicate": {
+      "family": "edit",
+      "component": "DuplicateIcon",
+      "small": "svg/16/duplicate.svg"
+    },
+    "copy-remove": {
+      "family": "edit",
+      "component": "CopyRemoveIcon",
+      "small": "svg/16/copy-remove.svg"
+    },
+    "clipboard-list": {
+      "family": "edit",
+      "component": "ClipboardListIcon",
+      "small": "svg/16/clipboard-list.svg"
+    },
+    "clipboard-check": {
+      "family": "edit",
+      "component": "ClipboardCheckIcon",
+      "small": "svg/16/clipboard-check.svg"
+    },
+    "clipboard-reject": {
+      "family": "edit",
+      "component": "ClipboardRejectIcon",
+      "small": "svg/16/clipboard-reject.svg"
+    },
+    "format-painter": {
+      "family": "edit",
+      "component": "FormatPainterIcon",
+      "small": "svg/16/format-painter.svg",
+      "large": "svg/24/format-painter.svg"
+    },
+    "clear-format": {
+      "family": "edit",
+      "component": "ClearFormatIcon",
+      "small": "svg/16/clear-format.svg"
+    },
+    "eraser": {
+      "family": "edit",
+      "component": "EraserIcon",
+      "small": "svg/16/eraser.svg"
+    },
+    "undo": {
+      "family": "edit",
+      "component": "UndoIcon",
+      "small": "svg/16/undo.svg"
+    },
+    "redo": {
+      "family": "edit",
+      "component": "RedoIcon",
+      "small": "svg/16/redo.svg"
+    },
+    "rotate-left": {
+      "family": "edit",
+      "component": "RotateLeftIcon",
+      "small": "svg/16/rotate-left.svg"
+    },
+    "rotate-right": {
+      "family": "edit",
+      "component": "RotateRightIcon",
+      "small": "svg/16/rotate-right.svg"
+    },
+    "refresh": {
+      "family": "edit",
+      "component": "RefreshIcon",
+      "small": "svg/16/refresh.svg"
+    },
+    "history": {
+      "family": "edit",
+      "component": "HistoryIcon",
+      "small": "svg/16/history.svg"
+    },
+    "delete": {
+      "family": "edit",
+      "component": "DeleteIcon",
+      "small": "svg/16/delete.svg"
+    },
+    "backspace": {
+      "family": "edit",
+      "component": "BackspaceIcon",
+      "small": "svg/16/backspace.svg"
+    },
+    "find": {
+      "family": "edit",
+      "component": "FindIcon",
+      "small": "svg/16/find.svg"
+    },
+    "zoom-in": {
+      "family": "edit",
+      "component": "ZoomInIcon",
+      "small": "svg/16/zoom-in.svg"
+    },
+    "zoom-out": {
+      "family": "edit",
+      "component": "ZoomOutIcon",
+      "small": "svg/16/zoom-out.svg"
+    },
+    "replace": {
+      "family": "edit",
+      "component": "ReplaceIcon",
+      "small": "svg/16/replace.svg"
+    },
+    "save": {
+      "family": "edit",
+      "component": "SaveIcon",
+      "small": "svg/16/save.svg"
+    },
+    "print": {
+      "family": "edit",
+      "component": "PrintIcon",
+      "small": "svg/16/print.svg"
+    },
+    "download": {
+      "family": "edit",
+      "component": "DownloadIcon",
+      "small": "svg/16/download.svg"
+    },
+    "upload": {
+      "family": "edit",
+      "component": "UploadIcon",
+      "small": "svg/16/upload.svg"
+    },
+    "share": {
+      "family": "edit",
+      "component": "ShareIcon",
+      "small": "svg/16/share.svg"
+    },
+    "send": {
+      "family": "edit",
+      "component": "SendIcon",
+      "small": "svg/16/send.svg"
+    },
+    "open-external": {
+      "family": "edit",
+      "component": "OpenExternalIcon",
+      "small": "svg/16/open-external.svg"
+    },
+    "settings": {
+      "family": "edit",
+      "component": "SettingsIcon",
+      "small": "svg/16/settings.svg"
+    },
+    "sliders": {
+      "family": "edit",
+      "component": "SlidersIcon",
+      "small": "svg/16/sliders.svg"
+    },
+    "wrench": {
+      "family": "edit",
+      "component": "WrenchIcon",
+      "small": "svg/16/wrench.svg"
+    },
+    "filter": {
+      "family": "edit",
+      "component": "FilterIcon",
+      "small": "svg/16/filter.svg"
+    },
+    "filter-lines": {
+      "family": "edit",
+      "component": "FilterLinesIcon",
+      "small": "svg/16/filter-lines.svg"
+    },
+    "sort-ascending": {
+      "family": "edit",
+      "component": "SortAscendingIcon",
+      "small": "svg/16/sort-ascending.svg"
+    },
+    "sort-descending": {
+      "family": "edit",
+      "component": "SortDescendingIcon",
+      "small": "svg/16/sort-descending.svg"
+    },
+    "sort-by-size": {
+      "family": "edit",
+      "component": "SortBySizeIcon",
+      "small": "svg/16/sort-by-size.svg"
+    },
+    "bold": {
+      "family": "text",
+      "component": "BoldIcon",
+      "small": "svg/16/bold.svg"
+    },
+    "italic": {
+      "family": "text",
+      "component": "ItalicIcon",
+      "small": "svg/16/italic.svg"
+    },
+    "underline": {
+      "family": "text",
+      "component": "UnderlineIcon",
+      "small": "svg/16/underline.svg"
+    },
+    "strikethrough": {
+      "family": "text",
+      "component": "StrikethroughIcon",
+      "small": "svg/16/strikethrough.svg"
+    },
+    "subscript": {
+      "family": "text",
+      "component": "SubscriptIcon",
+      "small": "svg/16/subscript.svg"
+    },
+    "superscript": {
+      "family": "text",
+      "component": "SuperscriptIcon",
+      "small": "svg/16/superscript.svg"
+    },
+    "font": {
+      "family": "text",
+      "component": "FontIcon",
+      "small": "svg/16/font.svg"
+    },
+    "font-grow": {
+      "family": "text",
+      "component": "FontGrowIcon",
+      "small": "svg/16/font-grow.svg"
+    },
+    "font-shrink": {
+      "family": "text",
+      "component": "FontShrinkIcon",
+      "small": "svg/16/font-shrink.svg"
+    },
+    "font-case": {
+      "family": "text",
+      "component": "FontCaseIcon",
+      "small": "svg/16/font-case.svg"
+    },
+    "font-color": {
+      "family": "text",
+      "component": "FontColorIcon",
+      "small": "svg/16/font-color.svg"
+    },
+    "highlight": {
+      "family": "text",
+      "component": "HighlightIcon",
+      "small": "svg/16/highlight.svg"
+    },
+    "fill-color": {
+      "family": "text",
+      "component": "FillColorIcon",
+      "small": "svg/16/fill-color.svg"
+    },
+    "palette": {
+      "family": "text",
+      "component": "PaletteIcon",
+      "small": "svg/16/palette.svg"
+    },
+    "droplet": {
+      "family": "text",
+      "component": "DropletIcon",
+      "small": "svg/16/droplet.svg"
+    },
+    "heading-1": {
+      "family": "text",
+      "component": "Heading1Icon",
+      "small": "svg/16/heading-1.svg"
+    },
+    "heading-2": {
+      "family": "text",
+      "component": "Heading2Icon",
+      "small": "svg/16/heading-2.svg"
+    },
+    "pilcrow": {
+      "family": "text",
+      "component": "PilcrowIcon",
+      "small": "svg/16/pilcrow.svg"
+    },
+    "align-left": {
+      "family": "text",
+      "component": "AlignLeftIcon",
+      "small": "svg/16/align-left.svg"
+    },
+    "align-center": {
+      "family": "text",
+      "component": "AlignCenterIcon",
+      "small": "svg/16/align-center.svg"
+    },
+    "align-right": {
+      "family": "text",
+      "component": "AlignRightIcon",
+      "small": "svg/16/align-right.svg"
+    },
+    "align-justify": {
+      "family": "text",
+      "component": "AlignJustifyIcon",
+      "small": "svg/16/align-justify.svg"
+    },
+    "indent-increase": {
+      "family": "text",
+      "component": "IndentIncreaseIcon",
+      "small": "svg/16/indent-increase.svg"
+    },
+    "indent-decrease": {
+      "family": "text",
+      "component": "IndentDecreaseIcon",
+      "small": "svg/16/indent-decrease.svg"
+    },
+    "list-bullets": {
+      "family": "text",
+      "component": "ListBulletsIcon",
+      "small": "svg/16/list-bullets.svg",
+      "large": "svg/24/list-bullets.svg"
+    },
+    "list-numbers": {
+      "family": "text",
+      "component": "ListNumbersIcon",
+      "small": "svg/16/list-numbers.svg",
+      "large": "svg/24/list-numbers.svg"
+    },
+    "list-checks": {
+      "family": "text",
+      "component": "ListChecksIcon",
+      "small": "svg/16/list-checks.svg"
+    },
+    "list-tree": {
+      "family": "text",
+      "component": "ListTreeIcon",
+      "small": "svg/16/list-tree.svg"
+    },
+    "wrap-text": {
+      "family": "text",
+      "component": "WrapTextIcon",
+      "small": "svg/16/wrap-text.svg"
+    },
+    "quote": {
+      "family": "text",
+      "component": "QuoteIcon",
+      "small": "svg/16/quote.svg"
+    },
+    "block-quote": {
+      "family": "text",
+      "component": "BlockQuoteIcon",
+      "small": "svg/16/block-quote.svg",
+      "large": "svg/24/block-quote.svg"
+    },
+    "omega": {
+      "family": "text",
+      "component": "OmegaIcon",
+      "small": "svg/16/omega.svg"
+    },
+    "sigma": {
+      "family": "text",
+      "component": "SigmaIcon",
+      "small": "svg/16/sigma.svg"
+    },
+    "spell-check": {
+      "family": "text",
+      "component": "SpellCheckIcon",
+      "small": "svg/16/spell-check.svg"
+    },
+    "translate": {
+      "family": "text",
+      "component": "TranslateIcon",
+      "small": "svg/16/translate.svg"
+    },
+    "text-field": {
+      "family": "text",
+      "component": "TextFieldIcon",
+      "small": "svg/16/text-field.svg"
+    },
+    "hash": {
+      "family": "text",
+      "component": "HashIcon",
+      "small": "svg/16/hash.svg"
+    },
+    "percent": {
+      "family": "text",
+      "component": "PercentIcon",
+      "small": "svg/16/percent.svg"
+    },
+    "parentheses": {
+      "family": "text",
+      "component": "ParenthesesIcon",
+      "small": "svg/16/parentheses.svg"
+    },
+    "infinity": {
+      "family": "text",
+      "component": "InfinityIcon",
+      "small": "svg/16/infinity.svg"
+    },
+    "function": {
+      "family": "text",
+      "component": "FunctionIcon",
+      "small": "svg/16/function.svg"
+    },
+    "calculator": {
+      "family": "text",
+      "component": "CalculatorIcon",
+      "small": "svg/16/calculator.svg"
+    },
+    "euro": {
+      "family": "text",
+      "component": "EuroIcon",
+      "small": "svg/16/euro.svg"
+    },
+    "code": {
+      "family": "text",
+      "component": "CodeIcon",
+      "small": "svg/16/code.svg"
+    },
+    "terminal": {
+      "family": "text",
+      "component": "TerminalIcon",
+      "small": "svg/16/terminal.svg"
+    },
+    "line-spacing": {
+      "family": "document",
+      "component": "LineSpacingIcon",
+      "small": "svg/16/line-spacing.svg"
+    },
+    "indent-first-line": {
+      "family": "document",
+      "component": "IndentFirstLineIcon",
+      "small": "svg/16/indent-first-line.svg"
+    },
+    "indent-hanging": {
+      "family": "document",
+      "component": "IndentHangingIcon",
+      "small": "svg/16/indent-hanging.svg"
+    },
+    "heading-numbering": {
+      "family": "document",
+      "component": "HeadingNumberingIcon",
+      "small": "svg/16/heading-numbering.svg"
+    },
+    "go-to": {
+      "family": "document",
+      "component": "GoToIcon",
+      "small": "svg/16/go-to.svg"
+    },
+    "drop-cap": {
+      "family": "document",
+      "component": "DropCapIcon",
+      "small": "svg/16/drop-cap.svg"
+    },
+    "signature": {
+      "family": "document",
+      "component": "SignatureIcon",
+      "small": "svg/16/signature.svg"
+    },
+    "margins": {
+      "family": "document",
+      "component": "MarginsIcon",
+      "small": "svg/16/margins.svg"
+    },
+    "page-width": {
+      "family": "document",
+      "component": "PageWidthIcon",
+      "small": "svg/16/page-width.svg"
+    },
+    "file-edit": {
+      "family": "document",
+      "component": "FileEditIcon",
+      "small": "svg/16/file-edit.svg"
+    },
+    "page-first": {
+      "family": "document",
+      "component": "PageFirstIcon",
+      "small": "svg/16/page-first.svg"
+    },
+    "word-count": {
+      "family": "document",
+      "component": "WordCountIcon",
+      "small": "svg/16/word-count.svg"
+    },
+    "text-to-table": {
+      "family": "document",
+      "component": "TextToTableIcon",
+      "small": "svg/16/text-to-table.svg"
+    },
+    "table-to-text": {
+      "family": "document",
+      "component": "TableToTextIcon",
+      "small": "svg/16/table-to-text.svg"
+    },
+    "row-insert-above": {
+      "family": "document",
+      "component": "RowInsertAboveIcon",
+      "small": "svg/16/row-insert-above.svg"
+    },
+    "row-insert-below": {
+      "family": "document",
+      "component": "RowInsertBelowIcon",
+      "small": "svg/16/row-insert-below.svg"
+    },
+    "column-insert-left": {
+      "family": "document",
+      "component": "ColumnInsertLeftIcon",
+      "small": "svg/16/column-insert-left.svg"
+    },
+    "column-insert-right": {
+      "family": "document",
+      "component": "ColumnInsertRightIcon",
+      "small": "svg/16/column-insert-right.svg"
+    },
+    "row-delete": {
+      "family": "document",
+      "component": "RowDeleteIcon",
+      "small": "svg/16/row-delete.svg"
+    },
+    "column-delete": {
+      "family": "document",
+      "component": "ColumnDeleteIcon",
+      "small": "svg/16/column-delete.svg"
+    },
+    "table-delete": {
+      "family": "document",
+      "component": "TableDeleteIcon",
+      "small": "svg/16/table-delete.svg"
+    },
+    "split-cells": {
+      "family": "document",
+      "component": "SplitCellsIcon",
+      "small": "svg/16/split-cells.svg"
+    },
+    "split-table": {
+      "family": "document",
+      "component": "SplitTableIcon",
+      "small": "svg/16/split-table.svg"
+    },
+    "distribute-rows": {
+      "family": "document",
+      "component": "DistributeRowsIcon",
+      "small": "svg/16/distribute-rows.svg"
+    },
+    "distribute-columns": {
+      "family": "document",
+      "component": "DistributeColumnsIcon",
+      "small": "svg/16/distribute-columns.svg"
+    },
+    "autofit": {
+      "family": "document",
+      "component": "AutofitIcon",
+      "small": "svg/16/autofit.svg"
+    },
+    "cover-page": {
+      "family": "insert",
+      "component": "CoverPageIcon",
+      "small": "svg/16/cover-page.svg",
+      "large": "svg/24/cover-page.svg"
+    },
+    "page-break": {
+      "family": "insert",
+      "component": "PageBreakIcon",
+      "small": "svg/16/page-break.svg",
+      "large": "svg/24/page-break.svg"
+    },
+    "section-break": {
+      "family": "insert",
+      "component": "SectionBreakIcon",
+      "small": "svg/16/section-break.svg"
+    },
+    "table": {
+      "family": "insert",
+      "component": "TableIcon",
+      "small": "svg/16/table.svg",
+      "large": "svg/24/table.svg"
+    },
+    "table-properties": {
+      "family": "insert",
+      "component": "TablePropertiesIcon",
+      "small": "svg/16/table-properties.svg"
+    },
+    "merge-cells": {
+      "family": "insert",
+      "component": "MergeCellsIcon",
+      "small": "svg/16/merge-cells.svg"
+    },
+    "grid-2": {
+      "family": "insert",
+      "component": "Grid2Icon",
+      "small": "svg/16/grid-2.svg"
+    },
+    "grid-3": {
+      "family": "insert",
+      "component": "Grid3Icon",
+      "small": "svg/16/grid-3.svg"
+    },
+    "columns": {
+      "family": "insert",
+      "component": "ColumnsIcon",
+      "small": "svg/16/columns.svg"
+    },
+    "rows": {
+      "family": "insert",
+      "component": "RowsIcon",
+      "small": "svg/16/rows.svg"
+    },
+    "image": {
+      "family": "insert",
+      "component": "ImageIcon",
+      "small": "svg/16/image.svg",
+      "large": "svg/24/image.svg"
+    },
+    "image-off": {
+      "family": "insert",
+      "component": "ImageOffIcon",
+      "small": "svg/16/image-off.svg"
+    },
+    "image-add": {
+      "family": "insert",
+      "component": "ImageAddIcon",
+      "small": "svg/16/image-add.svg"
+    },
+    "shapes": {
+      "family": "insert",
+      "component": "ShapesIcon",
+      "small": "svg/16/shapes.svg",
+      "large": "svg/24/shapes.svg"
+    },
+    "text-box": {
+      "family": "insert",
+      "component": "TextBoxIcon",
+      "small": "svg/16/text-box.svg",
+      "large": "svg/24/text-box.svg"
+    },
+    "smart-art": {
+      "family": "insert",
+      "component": "SmartArtIcon",
+      "small": "svg/16/smart-art.svg",
+      "large": "svg/24/smart-art.svg"
+    },
+    "header": {
+      "family": "insert",
+      "component": "HeaderIcon",
+      "small": "svg/16/header.svg",
+      "large": "svg/24/header.svg"
+    },
+    "footer": {
+      "family": "insert",
+      "component": "FooterIcon",
+      "small": "svg/16/footer.svg",
+      "large": "svg/24/footer.svg"
+    },
+    "page-number": {
+      "family": "insert",
+      "component": "PageNumberIcon",
+      "small": "svg/16/page-number.svg",
+      "large": "svg/24/page-number.svg"
+    },
+    "table-of-contents": {
+      "family": "insert",
+      "component": "TableOfContentsIcon",
+      "small": "svg/16/table-of-contents.svg",
+      "large": "svg/24/table-of-contents.svg"
+    },
+    "symbol": {
+      "family": "insert",
+      "component": "SymbolIcon",
+      "small": "svg/16/symbol.svg",
+      "large": "svg/24/symbol.svg"
+    },
+    "equation": {
+      "family": "insert",
+      "component": "EquationIcon",
+      "small": "svg/16/equation.svg",
+      "large": "svg/24/equation.svg"
+    },
+    "calendar-clock": {
+      "family": "insert",
+      "component": "CalendarClockIcon",
+      "small": "svg/16/calendar-clock.svg",
+      "large": "svg/24/calendar-clock.svg"
+    },
+    "caption": {
+      "family": "insert",
+      "component": "CaptionIcon",
+      "small": "svg/16/caption.svg",
+      "large": "svg/24/caption.svg"
+    },
+    "footnote": {
+      "family": "insert",
+      "component": "FootnoteIcon",
+      "small": "svg/16/footnote.svg",
+      "large": "svg/24/footnote.svg"
+    },
+    "endnote": {
+      "family": "insert",
+      "component": "EndnoteIcon",
+      "small": "svg/16/endnote.svg",
+      "large": "svg/24/endnote.svg"
+    },
+    "link": {
+      "family": "insert",
+      "component": "LinkIcon",
+      "small": "svg/16/link.svg",
+      "large": "svg/24/link.svg"
+    },
+    "unlink": {
+      "family": "insert",
+      "component": "UnlinkIcon",
+      "small": "svg/16/unlink.svg"
+    },
+    "comment": {
+      "family": "insert",
+      "component": "CommentIcon",
+      "small": "svg/16/comment.svg",
+      "large": "svg/24/comment.svg"
+    },
+    "comment-add": {
+      "family": "insert",
+      "component": "CommentAddIcon",
+      "small": "svg/16/comment-add.svg"
+    },
+    "horizontal-rule": {
+      "family": "insert",
+      "component": "HorizontalRuleIcon",
+      "small": "svg/16/horizontal-rule.svg",
+      "large": "svg/24/horizontal-rule.svg"
+    },
+    "code-block": {
+      "family": "insert",
+      "component": "CodeBlockIcon",
+      "small": "svg/16/code-block.svg",
+      "large": "svg/24/code-block.svg"
+    },
+    "square": {
+      "family": "draw",
+      "component": "SquareIcon",
+      "small": "svg/16/square.svg"
+    },
+    "rectangle": {
+      "family": "draw",
+      "component": "RectangleIcon",
+      "small": "svg/16/rectangle.svg"
+    },
+    "circle": {
+      "family": "draw",
+      "component": "CircleIcon",
+      "small": "svg/16/circle.svg"
+    },
+    "triangle": {
+      "family": "draw",
+      "component": "TriangleIcon",
+      "small": "svg/16/triangle.svg"
+    },
+    "diamond": {
+      "family": "draw",
+      "component": "DiamondIcon",
+      "small": "svg/16/diamond.svg"
+    },
+    "hexagon": {
+      "family": "draw",
+      "component": "HexagonIcon",
+      "small": "svg/16/hexagon.svg"
+    },
+    "selection": {
+      "family": "draw",
+      "component": "SelectionIcon",
+      "small": "svg/16/selection.svg"
+    },
+    "circle-dashed": {
+      "family": "draw",
+      "component": "CircleDashedIcon",
+      "small": "svg/16/circle-dashed.svg"
+    },
+    "circle-outline": {
+      "family": "draw",
+      "component": "CircleOutlineIcon",
+      "small": "svg/16/circle-outline.svg"
+    },
+    "checkbox-empty": {
+      "family": "draw",
+      "component": "CheckboxEmptyIcon",
+      "small": "svg/16/checkbox-empty.svg"
+    },
+    "select-all": {
+      "family": "draw",
+      "component": "SelectAllIcon",
+      "small": "svg/16/select-all.svg"
+    },
+    "select-area": {
+      "family": "draw",
+      "component": "SelectAreaIcon",
+      "small": "svg/16/select-area.svg"
+    },
+    "pointer": {
+      "family": "draw",
+      "component": "PointerIcon",
+      "small": "svg/16/pointer.svg"
+    },
+    "hand": {
+      "family": "draw",
+      "component": "HandIcon",
+      "small": "svg/16/hand.svg"
+    },
+    "curve": {
+      "family": "draw",
+      "component": "CurveIcon",
+      "small": "svg/16/curve.svg"
+    },
+    "pen-nib": {
+      "family": "draw",
+      "component": "PenNibIcon",
+      "small": "svg/16/pen-nib.svg"
+    },
+    "pencil": {
+      "family": "draw",
+      "component": "PencilIcon",
+      "small": "svg/16/pencil.svg"
+    },
+    "edit-line": {
+      "family": "draw",
+      "component": "EditLineIcon",
+      "small": "svg/16/edit-line.svg"
+    },
+    "stamp": {
+      "family": "draw",
+      "component": "StampIcon",
+      "small": "svg/16/stamp.svg"
+    },
+    "sticky-note": {
+      "family": "draw",
+      "component": "StickyNoteIcon",
+      "small": "svg/16/sticky-note.svg"
+    },
+    "artboard": {
+      "family": "draw",
+      "component": "ArtboardIcon",
+      "small": "svg/16/artboard.svg"
+    },
+    "crop": {
+      "family": "draw",
+      "component": "CropIcon",
+      "small": "svg/16/crop.svg"
+    },
+    "layers": {
+      "family": "draw",
+      "component": "LayersIcon",
+      "small": "svg/16/layers.svg"
+    },
+    "group": {
+      "family": "draw",
+      "component": "GroupIcon",
+      "small": "svg/16/group.svg"
+    },
+    "ungroup": {
+      "family": "draw",
+      "component": "UngroupIcon",
+      "small": "svg/16/ungroup.svg"
+    },
+    "bring-to-front": {
+      "family": "draw",
+      "component": "BringToFrontIcon",
+      "small": "svg/16/bring-to-front.svg"
+    },
+    "send-to-back": {
+      "family": "draw",
+      "component": "SendToBackIcon",
+      "small": "svg/16/send-to-back.svg"
+    },
+    "flip-horizontal": {
+      "family": "draw",
+      "component": "FlipHorizontalIcon",
+      "small": "svg/16/flip-horizontal.svg"
+    },
+    "flip-vertical": {
+      "family": "draw",
+      "component": "FlipVerticalIcon",
+      "small": "svg/16/flip-vertical.svg"
+    },
+    "object-align-left": {
+      "family": "draw",
+      "component": "ObjectAlignLeftIcon",
+      "small": "svg/16/object-align-left.svg"
+    },
+    "object-align-center": {
+      "family": "draw",
+      "component": "ObjectAlignCenterIcon",
+      "small": "svg/16/object-align-center.svg"
+    },
+    "object-align-right": {
+      "family": "draw",
+      "component": "ObjectAlignRightIcon",
+      "small": "svg/16/object-align-right.svg"
+    },
+    "object-align-top": {
+      "family": "draw",
+      "component": "ObjectAlignTopIcon",
+      "small": "svg/16/object-align-top.svg"
+    },
+    "object-align-middle": {
+      "family": "draw",
+      "component": "ObjectAlignMiddleIcon",
+      "small": "svg/16/object-align-middle.svg"
+    },
+    "object-align-bottom": {
+      "family": "draw",
+      "component": "ObjectAlignBottomIcon",
+      "small": "svg/16/object-align-bottom.svg"
+    },
+    "distribute-horizontal": {
+      "family": "draw",
+      "component": "DistributeHorizontalIcon",
+      "small": "svg/16/distribute-horizontal.svg"
+    },
+    "distribute-vertical": {
+      "family": "draw",
+      "component": "DistributeVerticalIcon",
+      "small": "svg/16/distribute-vertical.svg"
+    },
+    "combine": {
+      "family": "draw",
+      "component": "CombineIcon",
+      "small": "svg/16/combine.svg"
+    },
+    "fork": {
+      "family": "draw",
+      "component": "ForkIcon",
+      "small": "svg/16/fork.svg"
+    },
+    "split-view": {
+      "family": "draw",
+      "component": "SplitViewIcon",
+      "small": "svg/16/split-view.svg"
+    },
+    "stack": {
+      "family": "draw",
+      "component": "StackIcon",
+      "small": "svg/16/stack.svg"
+    },
+    "move": {
+      "family": "draw",
+      "component": "MoveIcon",
+      "small": "svg/16/move.svg"
+    },
+    "magnet": {
+      "family": "draw",
+      "component": "MagnetIcon",
+      "small": "svg/16/magnet.svg"
+    },
+    "anchor": {
+      "family": "draw",
+      "component": "AnchorIcon",
+      "small": "svg/16/anchor.svg"
+    },
+    "ruler": {
+      "family": "draw",
+      "component": "RulerIcon",
+      "small": "svg/16/ruler.svg"
+    },
+    "chart-column": {
+      "family": "chart",
+      "component": "ChartColumnIcon",
+      "small": "svg/16/chart-column.svg",
+      "large": "svg/24/chart-column.svg"
+    },
+    "chart-bar": {
+      "family": "chart",
+      "component": "ChartBarIcon",
+      "small": "svg/16/chart-bar.svg"
+    },
+    "chart-stacked": {
+      "family": "chart",
+      "component": "ChartStackedIcon",
+      "small": "svg/16/chart-stacked.svg"
+    },
+    "chart-line": {
+      "family": "chart",
+      "component": "ChartLineIcon",
+      "small": "svg/16/chart-line.svg"
+    },
+    "chart-area": {
+      "family": "chart",
+      "component": "ChartAreaIcon",
+      "small": "svg/16/chart-area.svg"
+    },
+    "chart-pie": {
+      "family": "chart",
+      "component": "ChartPieIcon",
+      "small": "svg/16/chart-pie.svg"
+    },
+    "chart-donut": {
+      "family": "chart",
+      "component": "ChartDonutIcon",
+      "small": "svg/16/chart-donut.svg"
+    },
+    "chart-scatter": {
+      "family": "chart",
+      "component": "ChartScatterIcon",
+      "small": "svg/16/chart-scatter.svg"
+    },
+    "chart-radar": {
+      "family": "chart",
+      "component": "ChartRadarIcon",
+      "small": "svg/16/chart-radar.svg"
+    },
+    "gauge": {
+      "family": "chart",
+      "component": "GaugeIcon",
+      "small": "svg/16/gauge.svg"
+    },
+    "pulse": {
+      "family": "chart",
+      "component": "PulseIcon",
+      "small": "svg/16/pulse.svg"
+    },
+    "trend-up": {
+      "family": "chart",
+      "component": "TrendUpIcon",
+      "small": "svg/16/trend-up.svg"
+    },
+    "trend-down": {
+      "family": "chart",
+      "component": "TrendDownIcon",
+      "small": "svg/16/trend-down.svg"
+    },
+    "database": {
+      "family": "chart",
+      "component": "DatabaseIcon",
+      "small": "svg/16/database.svg"
+    },
+    "pivot": {
+      "family": "chart",
+      "component": "PivotIcon",
+      "small": "svg/16/pivot.svg"
+    },
+    "file": {
+      "family": "file",
+      "component": "FileIcon",
+      "small": "svg/16/file.svg"
+    },
+    "file-text": {
+      "family": "file",
+      "component": "FileTextIcon",
+      "small": "svg/16/file-text.svg"
+    },
+    "file-add": {
+      "family": "file",
+      "component": "FileAddIcon",
+      "small": "svg/16/file-add.svg"
+    },
+    "file-check": {
+      "family": "file",
+      "component": "FileCheckIcon",
+      "small": "svg/16/file-check.svg"
+    },
+    "file-export": {
+      "family": "file",
+      "component": "FileExportIcon",
+      "small": "svg/16/file-export.svg"
+    },
+    "file-download": {
+      "family": "file",
+      "component": "FileDownloadIcon",
+      "small": "svg/16/file-download.svg"
+    },
+    "file-search": {
+      "family": "file",
+      "component": "FileSearchIcon",
+      "small": "svg/16/file-search.svg"
+    },
+    "file-code": {
+      "family": "file",
+      "component": "FileCodeIcon",
+      "small": "svg/16/file-code.svg"
+    },
+    "file-spreadsheet": {
+      "family": "file",
+      "component": "FileSpreadsheetIcon",
+      "small": "svg/16/file-spreadsheet.svg"
+    },
+    "file-font": {
+      "family": "file",
+      "component": "FileFontIcon",
+      "small": "svg/16/file-font.svg"
+    },
+    "files": {
+      "family": "file",
+      "component": "FilesIcon",
+      "small": "svg/16/files.svg"
+    },
+    "scroll": {
+      "family": "file",
+      "component": "ScrollIcon",
+      "small": "svg/16/scroll.svg"
+    },
+    "receipt": {
+      "family": "file",
+      "component": "ReceiptIcon",
+      "small": "svg/16/receipt.svg"
+    },
+    "folder": {
+      "family": "file",
+      "component": "FolderIcon",
+      "small": "svg/16/folder.svg"
+    },
+    "folder-board": {
+      "family": "file",
+      "component": "FolderBoardIcon",
+      "small": "svg/16/folder-board.svg"
+    },
+    "folder-remove": {
+      "family": "file",
+      "component": "FolderRemoveIcon",
+      "small": "svg/16/folder-remove.svg"
+    },
+    "folder-tree": {
+      "family": "file",
+      "component": "FolderTreeIcon",
+      "small": "svg/16/folder-tree.svg"
+    },
+    "hard-drive": {
+      "family": "file",
+      "component": "HardDriveIcon",
+      "small": "svg/16/hard-drive.svg"
+    },
+    "server": {
+      "family": "file",
+      "component": "ServerIcon",
+      "small": "svg/16/server.svg"
+    },
+    "cloud": {
+      "family": "file",
+      "component": "CloudIcon",
+      "small": "svg/16/cloud.svg"
+    },
+    "cloud-off": {
+      "family": "file",
+      "component": "CloudOffIcon",
+      "small": "svg/16/cloud-off.svg"
+    },
+    "home": {
+      "family": "file",
+      "component": "HomeIcon",
+      "small": "svg/16/home.svg"
+    },
+    "mail": {
+      "family": "file",
+      "component": "MailIcon",
+      "small": "svg/16/mail.svg"
+    },
+    "map": {
+      "family": "file",
+      "component": "MapIcon",
+      "small": "svg/16/map.svg"
+    },
+    "book": {
+      "family": "file",
+      "component": "BookIcon",
+      "small": "svg/16/book.svg"
+    },
+    "book-open": {
+      "family": "file",
+      "component": "BookOpenIcon",
+      "small": "svg/16/book-open.svg"
+    },
+    "window": {
+      "family": "view",
+      "component": "WindowIcon",
+      "small": "svg/16/window.svg"
+    },
+    "layout": {
+      "family": "view",
+      "component": "LayoutIcon",
+      "small": "svg/16/layout.svg"
+    },
+    "dashboard": {
+      "family": "view",
+      "component": "DashboardIcon",
+      "small": "svg/16/dashboard.svg"
+    },
+    "tiles": {
+      "family": "view",
+      "component": "TilesIcon",
+      "small": "svg/16/tiles.svg"
+    },
+    "panel-left": {
+      "family": "view",
+      "component": "PanelLeftIcon",
+      "small": "svg/16/panel-left.svg"
+    },
+    "monitor": {
+      "family": "view",
+      "component": "MonitorIcon",
+      "small": "svg/16/monitor.svg"
+    },
+    "devices": {
+      "family": "view",
+      "component": "DevicesIcon",
+      "small": "svg/16/devices.svg"
+    },
+    "keyboard": {
+      "family": "view",
+      "component": "KeyboardIcon",
+      "small": "svg/16/keyboard.svg"
+    },
+    "play": {
+      "family": "view",
+      "component": "PlayIcon",
+      "small": "svg/16/play.svg"
+    },
+    "slideshow": {
+      "family": "view",
+      "component": "SlideshowIcon",
+      "small": "svg/16/slideshow.svg"
+    },
+    "film": {
+      "family": "view",
+      "component": "FilmIcon",
+      "small": "svg/16/film.svg"
+    },
+    "microphone": {
+      "family": "view",
+      "component": "MicrophoneIcon",
+      "small": "svg/16/microphone.svg"
+    },
+    "volume": {
+      "family": "view",
+      "component": "VolumeIcon",
+      "small": "svg/16/volume.svg"
+    },
+    "fullscreen": {
+      "family": "view",
+      "component": "FullscreenIcon",
+      "small": "svg/16/fullscreen.svg"
+    },
+    "maximize": {
+      "family": "view",
+      "component": "MaximizeIcon",
+      "small": "svg/16/maximize.svg"
+    },
+    "minimize": {
+      "family": "view",
+      "component": "MinimizeIcon",
+      "small": "svg/16/minimize.svg"
+    },
+    "user": {
+      "family": "project",
+      "component": "UserIcon",
+      "small": "svg/16/user.svg"
+    },
+    "user-add": {
+      "family": "project",
+      "component": "UserAddIcon",
+      "small": "svg/16/user-add.svg"
+    },
+    "users": {
+      "family": "project",
+      "component": "UsersIcon",
+      "small": "svg/16/users.svg"
+    },
+    "contact-card": {
+      "family": "project",
+      "component": "ContactCardIcon",
+      "small": "svg/16/contact-card.svg"
+    },
+    "calendar": {
+      "family": "project",
+      "component": "CalendarIcon",
+      "small": "svg/16/calendar.svg"
+    },
+    "calendar-check": {
+      "family": "project",
+      "component": "CalendarCheckIcon",
+      "small": "svg/16/calendar-check.svg"
+    },
+    "calendar-add": {
+      "family": "project",
+      "component": "CalendarAddIcon",
+      "small": "svg/16/calendar-add.svg"
+    },
+    "calendar-off": {
+      "family": "project",
+      "component": "CalendarOffIcon",
+      "small": "svg/16/calendar-off.svg"
+    },
+    "calendar-range": {
+      "family": "project",
+      "component": "CalendarRangeIcon",
+      "small": "svg/16/calendar-range.svg"
+    },
+    "clock": {
+      "family": "project",
+      "component": "ClockIcon",
+      "small": "svg/16/clock.svg"
+    },
+    "stopwatch": {
+      "family": "project",
+      "component": "StopwatchIcon",
+      "small": "svg/16/stopwatch.svg"
+    },
+    "hourglass": {
+      "family": "project",
+      "component": "HourglassIcon",
+      "small": "svg/16/hourglass.svg"
+    },
+    "milestone": {
+      "family": "project",
+      "component": "MilestoneIcon",
+      "small": "svg/16/milestone.svg"
+    },
+    "gantt": {
+      "family": "project",
+      "component": "GanttIcon",
+      "small": "svg/16/gantt.svg"
+    },
+    "board": {
+      "family": "project",
+      "component": "BoardIcon",
+      "small": "svg/16/board.svg"
+    },
+    "org-chart": {
+      "family": "project",
+      "component": "OrgChartIcon",
+      "small": "svg/16/org-chart.svg"
+    },
+    "workflow": {
+      "family": "project",
+      "component": "WorkflowIcon",
+      "small": "svg/16/workflow.svg"
+    },
+    "waypoints": {
+      "family": "project",
+      "component": "WaypointsIcon",
+      "small": "svg/16/waypoints.svg"
+    },
+    "branch": {
+      "family": "project",
+      "component": "BranchIcon",
+      "small": "svg/16/branch.svg"
+    },
+    "compare": {
+      "family": "project",
+      "component": "CompareIcon",
+      "small": "svg/16/compare.svg"
+    },
+    "change-request": {
+      "family": "project",
+      "component": "ChangeRequestIcon",
+      "small": "svg/16/change-request.svg"
+    },
+    "connection": {
+      "family": "project",
+      "component": "ConnectionIcon",
+      "small": "svg/16/connection.svg"
+    },
+    "briefcase": {
+      "family": "project",
+      "component": "BriefcaseIcon",
+      "small": "svg/16/briefcase.svg"
+    },
+    "building": {
+      "family": "project",
+      "component": "BuildingIcon",
+      "small": "svg/16/building.svg"
+    },
+    "institution": {
+      "family": "project",
+      "component": "InstitutionIcon",
+      "small": "svg/16/institution.svg"
+    },
+    "graduation": {
+      "family": "project",
+      "component": "GraduationIcon",
+      "small": "svg/16/graduation.svg"
+    },
+    "handshake": {
+      "family": "project",
+      "component": "HandshakeIcon",
+      "small": "svg/16/handshake.svg"
+    },
+    "gavel": {
+      "family": "project",
+      "component": "GavelIcon",
+      "small": "svg/16/gavel.svg"
+    },
+    "balance": {
+      "family": "project",
+      "component": "BalanceIcon",
+      "small": "svg/16/balance.svg"
+    },
+    "megaphone": {
+      "family": "project",
+      "component": "MegaphoneIcon",
+      "small": "svg/16/megaphone.svg"
+    },
+    "truck": {
+      "family": "project",
+      "component": "TruckIcon",
+      "small": "svg/16/truck.svg"
+    },
+    "cart": {
+      "family": "project",
+      "component": "CartIcon",
+      "small": "svg/16/cart.svg"
+    },
+    "wallet": {
+      "family": "project",
+      "component": "WalletIcon",
+      "small": "svg/16/wallet.svg"
+    },
+    "banknote": {
+      "family": "project",
+      "component": "BanknoteIcon",
+      "small": "svg/16/banknote.svg"
+    },
+    "coins": {
+      "family": "project",
+      "component": "CoinsIcon",
+      "small": "svg/16/coins.svg"
+    },
+    "package": {
+      "family": "project",
+      "component": "PackageIcon",
+      "small": "svg/16/package.svg"
+    },
+    "package-check": {
+      "family": "project",
+      "component": "PackageCheckIcon",
+      "small": "svg/16/package-check.svg"
+    },
+    "packages": {
+      "family": "project",
+      "component": "PackagesIcon",
+      "small": "svg/16/packages.svg"
+    },
+    "flask": {
+      "family": "project",
+      "component": "FlaskIcon",
+      "small": "svg/16/flask.svg"
+    },
+    "siren": {
+      "family": "project",
+      "component": "SirenIcon",
+      "small": "svg/16/siren.svg"
+    }
+  }
+}

@@ -8,6 +8,7 @@
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(kubuno-module) source("../");
 @import "./theme.css";
+@import "./icons/tokens.css";
 
 /* Collaboration indicators (other users' mouse pointers and text carets) are
  * HIDDEN while the File (backstage) tab is open: the backstage overlay owns the

@@ -6,6 +6,8 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite",
+    "icons": "node ../common/icons/build.mjs",
+    "icons:check": "node ../common/icons/build.mjs --check",
     "typecheck": "tsc -b"
   },
   "dependencies": {
