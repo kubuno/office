@@ -16,7 +16,6 @@ export default {
     'keyboard': 'paper-edge r 1.5 3.5 13 9 1; text M3 6h1v1H3zM5 6h1v1H5zM7 6h1v1H7zM9 6h1v1H9zM11 6h2v1h-2zM3 8h2v1H3zM6 8h1v1H6zM8 8h1v1H8zM10 8h1v1h-1zM12 8h1v1h-1zM4 10h8v1H4z',
     'play': 'green-green M4.5 2.5l9 5.5-9 5.5z',
     'slideshow': 'paper-blue r 1.5 2.5 13 11 1; green M6 5l5 3-5 3z',
-    'film': 'text r 1 2 14 12 1; paper r 2 4 2 2; paper r 2 7 2 2; paper r 2 10 2 2; paper r 12 4 2 2; paper r 12 7 2 2; paper r 12 10 2 2; sky r 5 4 6 8',
     'microphone': 'blue r 6 1 4 8 2; -ink M3.5 7.5a4.5 4.5 0 0 0 9 0; ink r 7 12 2 2; ink r 5 14 6 1',
     'volume': 'ink M2 6h3l4-3.5v11L5 10H2z; -blue/1.5 M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9',
     'fullscreen': '-cur/1.5 M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4',

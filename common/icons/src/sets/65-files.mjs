@@ -8,7 +8,6 @@ export default {
   family: 'file',
   title: 'Files, storage, places',
   icons: {
-    'file': sheet('blue'),
     'file-text': `${sheet('blue')}; ${sheetLines()}`,
     'file-add': `${sheetCut('blue')}; ${badge.plus}`,
     'file-check': `${sheetCut('blue')}; ${badge.check}`,
@@ -21,7 +20,6 @@ export default {
     'files': 'paper-edge M1.5 3.5h5l3 3v8h-8z; paper-blue M5.5 1.5h5l3 3v8h-8z; -blue M10.5 1.5v3h3',
     'scroll': 'paper-edge M4.5 1.5h8v11a2 2 0 0 1-2 2h-8a2 2 0 0 0 2-2z; |sky M6.5 4.5h4M6.5 6.5h4M6.5 8.5h4',
     'receipt': 'paper-edge M3.5 1.5h9v13l-1.5-1-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1z; |sky M5.5 4.5h5M5.5 6.5h5; |green M5.5 9.5h5',
-    'folder': folder,
     'folder-board': `${folder}; paper r 4 7 2 5; paper r 7 7 2 3; paper r 10 7 2 4`,
     'folder-remove': `${folder}; -mark/1.5 M6 7l4 4M10 7l-4 4`,
     'folder-tree': 'amber M1 2.5A1.5 1.5 0 0 1 2.5 1h1.7l1.3 1.5h3A1.5 1.5 0 0 1 10 4v2a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 1 6z; -edge M4.5 7.5v6h4.5M4.5 9.5H9; sky r 9 8 6 3 1; sky r 9 12 6 3 1',

@@ -42,10 +42,7 @@ export default {
     'flag-pennant': 'ink r 3 1 1 14; red M4 2l9.5 3.5L4 9z',
     'pin': 'red M5.5 1h5l-.5 5 2.5 2.5V10h-9V8.5L6 6z; ink M7 10h2l-1 5z',
     'tag': 'amber-amber M2.5 2.5h5l6 6-5 5-6-6z; paper c 5.5 5.5 1.25',
-    'bookmark': {
-      s: 'red-red M4.5 1.5h7v13L8 11.5l-3.5 3z',
-      l: 'red-red M7 3.5h10v17l-5-3.5-5 3.5z; -paper/1.3 M9.5 8H14.5',
-    },
+    'bookmark': 'red-red M4.5 1.5h7v13L8 11.5l-3.5 3z',
     'lightbulb': 'amber M8 1a4.5 4.5 0 0 0-2.5 8.2V11h5V9.2A4.5 4.5 0 0 0 8 1z; ink r 6 12 4 1; ink r 7 14 2 1',
     'bolt': 'amber-amber M9 1.5L3.5 9h4l-1 5.5L12.5 7h-4z',
     'flame': 'red M8 1c.5 2.5 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.5-2.5 1.5-3.5.2 1 .7 1.7 1.5 2C7 5.5 7 3 8 1z; amber M8 14.5a2 2 0 0 1-2-2c0-1.2 1-1.8 2-3.5 1 1.7 2 2.3 2 3.5a2 2 0 0 1-2 2z',

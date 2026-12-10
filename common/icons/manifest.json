@@ -1,9 +1,6 @@
 {
   "version": 1,
-  "grids": {
-    "small": 16,
-    "large": 24
-  },
+  "grid": 16,
   "palette": {
     "blue": {
       "light": "#2b579a",
@@ -99,6 +96,10 @@
     {
       "id": "draw",
       "title": "Drawing, shapes, arranging"
+    },
+    {
+      "id": "command",
+      "title": "Commands: references, cells, slides, strokes"
     },
     {
       "id": "chart",
@@ -401,8 +402,7 @@
     "bookmark": {
       "family": "status",
       "component": "BookmarkIcon",
-      "small": "svg/16/bookmark.svg",
-      "large": "svg/24/bookmark.svg"
+      "small": "svg/16/bookmark.svg"
     },
     "lightbulb": {
       "family": "status",
@@ -457,8 +457,7 @@
     "paste": {
       "family": "edit",
       "component": "PasteIcon",
-      "small": "svg/16/paste.svg",
-      "large": "svg/24/paste.svg"
+      "small": "svg/16/paste.svg"
     },
     "cut": {
       "family": "edit",
@@ -498,8 +497,7 @@
     "format-painter": {
       "family": "edit",
       "component": "FormatPainterIcon",
-      "small": "svg/16/format-painter.svg",
-      "large": "svg/24/format-painter.svg"
+      "small": "svg/16/format-painter.svg"
     },
     "clear-format": {
       "family": "edit",
@@ -769,14 +767,12 @@
     "list-bullets": {
       "family": "text",
       "component": "ListBulletsIcon",
-      "small": "svg/16/list-bullets.svg",
-      "large": "svg/24/list-bullets.svg"
+      "small": "svg/16/list-bullets.svg"
     },
     "list-numbers": {
       "family": "text",
       "component": "ListNumbersIcon",
-      "small": "svg/16/list-numbers.svg",
-      "large": "svg/24/list-numbers.svg"
+      "small": "svg/16/list-numbers.svg"
     },
     "list-checks": {
       "family": "text",
@@ -801,8 +797,7 @@
     "block-quote": {
       "family": "text",
       "component": "BlockQuoteIcon",
-      "small": "svg/16/block-quote.svg",
-      "large": "svg/24/block-quote.svg"
+      "small": "svg/16/block-quote.svg"
     },
     "omega": {
       "family": "text",
@@ -1007,14 +1002,12 @@
     "cover-page": {
       "family": "insert",
       "component": "CoverPageIcon",
-      "small": "svg/16/cover-page.svg",
-      "large": "svg/24/cover-page.svg"
+      "small": "svg/16/cover-page.svg"
     },
     "page-break": {
       "family": "insert",
       "component": "PageBreakIcon",
-      "small": "svg/16/page-break.svg",
-      "large": "svg/24/page-break.svg"
+      "small": "svg/16/page-break.svg"
     },
     "section-break": {
       "family": "insert",
@@ -1024,8 +1017,7 @@
     "table": {
       "family": "insert",
       "component": "TableIcon",
-      "small": "svg/16/table.svg",
-      "large": "svg/24/table.svg"
+      "small": "svg/16/table.svg"
     },
     "table-properties": {
       "family": "insert",
@@ -1047,11 +1039,6 @@
       "component": "Grid3Icon",
       "small": "svg/16/grid-3.svg"
     },
-    "columns": {
-      "family": "insert",
-      "component": "ColumnsIcon",
-      "small": "svg/16/columns.svg"
-    },
     "rows": {
       "family": "insert",
       "component": "RowsIcon",
@@ -1060,8 +1047,7 @@
     "image": {
       "family": "insert",
       "component": "ImageIcon",
-      "small": "svg/16/image.svg",
-      "large": "svg/24/image.svg"
+      "small": "svg/16/image.svg"
     },
     "image-off": {
       "family": "insert",
@@ -1076,86 +1062,62 @@
     "shapes": {
       "family": "insert",
       "component": "ShapesIcon",
-      "small": "svg/16/shapes.svg",
-      "large": "svg/24/shapes.svg"
+      "small": "svg/16/shapes.svg"
     },
     "text-box": {
       "family": "insert",
       "component": "TextBoxIcon",
-      "small": "svg/16/text-box.svg",
-      "large": "svg/24/text-box.svg"
-    },
-    "smart-art": {
-      "family": "insert",
-      "component": "SmartArtIcon",
-      "small": "svg/16/smart-art.svg",
-      "large": "svg/24/smart-art.svg"
+      "small": "svg/16/text-box.svg"
     },
     "header": {
       "family": "insert",
       "component": "HeaderIcon",
-      "small": "svg/16/header.svg",
-      "large": "svg/24/header.svg"
+      "small": "svg/16/header.svg"
     },
     "footer": {
       "family": "insert",
       "component": "FooterIcon",
-      "small": "svg/16/footer.svg",
-      "large": "svg/24/footer.svg"
+      "small": "svg/16/footer.svg"
     },
     "page-number": {
       "family": "insert",
       "component": "PageNumberIcon",
-      "small": "svg/16/page-number.svg",
-      "large": "svg/24/page-number.svg"
+      "small": "svg/16/page-number.svg"
     },
     "table-of-contents": {
       "family": "insert",
       "component": "TableOfContentsIcon",
-      "small": "svg/16/table-of-contents.svg",
-      "large": "svg/24/table-of-contents.svg"
+      "small": "svg/16/table-of-contents.svg"
     },
     "symbol": {
       "family": "insert",
       "component": "SymbolIcon",
-      "small": "svg/16/symbol.svg",
-      "large": "svg/24/symbol.svg"
-    },
-    "equation": {
-      "family": "insert",
-      "component": "EquationIcon",
-      "small": "svg/16/equation.svg",
-      "large": "svg/24/equation.svg"
+      "small": "svg/16/symbol.svg"
     },
     "calendar-clock": {
       "family": "insert",
       "component": "CalendarClockIcon",
-      "small": "svg/16/calendar-clock.svg",
-      "large": "svg/24/calendar-clock.svg"
+      "small": "svg/16/calendar-clock.svg"
     },
     "caption": {
       "family": "insert",
       "component": "CaptionIcon",
-      "small": "svg/16/caption.svg",
-      "large": "svg/24/caption.svg"
+      "small": "svg/16/caption.svg"
     },
     "footnote": {
       "family": "insert",
       "component": "FootnoteIcon",
-      "small": "svg/16/footnote.svg",
-      "large": "svg/24/footnote.svg"
+      "small": "svg/16/footnote.svg"
     },
     "endnote": {
       "family": "insert",
       "component": "EndnoteIcon",
-      "small": "svg/16/endnote.svg",
-      "large": "svg/24/endnote.svg"
+      "small": "svg/16/endnote.svg"
     },
     "link": {
       "family": "insert",
       "component": "LinkIcon",
-      "small": "svg/16/link.svg",
-      "large": "svg/24/link.svg"
+      "small": "svg/16/link.svg"
     },
     "unlink": {
       "family": "insert",
@@ -1165,8 +1127,7 @@
     "comment": {
       "family": "insert",
       "component": "CommentIcon",
-      "small": "svg/16/comment.svg",
-      "large": "svg/24/comment.svg"
+      "small": "svg/16/comment.svg"
     },
     "comment-add": {
       "family": "insert",
@@ -1176,14 +1137,12 @@
     "horizontal-rule": {
       "family": "insert",
       "component": "HorizontalRuleIcon",
-      "small": "svg/16/horizontal-rule.svg",
-      "large": "svg/24/horizontal-rule.svg"
+      "small": "svg/16/horizontal-rule.svg"
     },
     "code-block": {
       "family": "insert",
       "component": "CodeBlockIcon",
-      "small": "svg/16/code-block.svg",
-      "large": "svg/24/code-block.svg"
+      "small": "svg/16/code-block.svg"
     },
     "square": {
       "family": "draw",
@@ -1194,26 +1153,6 @@
       "family": "draw",
       "component": "RectangleIcon",
       "small": "svg/16/rectangle.svg"
-    },
-    "circle": {
-      "family": "draw",
-      "component": "CircleIcon",
-      "small": "svg/16/circle.svg"
-    },
-    "triangle": {
-      "family": "draw",
-      "component": "TriangleIcon",
-      "small": "svg/16/triangle.svg"
-    },
-    "diamond": {
-      "family": "draw",
-      "component": "DiamondIcon",
-      "small": "svg/16/diamond.svg"
-    },
-    "hexagon": {
-      "family": "draw",
-      "component": "HexagonIcon",
-      "small": "svg/16/hexagon.svg"
     },
     "selection": {
       "family": "draw",
@@ -1370,11 +1309,6 @@
       "component": "DistributeVerticalIcon",
       "small": "svg/16/distribute-vertical.svg"
     },
-    "combine": {
-      "family": "draw",
-      "component": "CombineIcon",
-      "small": "svg/16/combine.svg"
-    },
     "fork": {
       "family": "draw",
       "component": "ForkIcon",
@@ -1410,11 +1344,315 @@
       "component": "RulerIcon",
       "small": "svg/16/ruler.svg"
     },
+    "link-previous": {
+      "family": "command",
+      "component": "LinkPreviousIcon",
+      "small": "svg/16/link-previous.svg"
+    },
+    "page-one": {
+      "family": "command",
+      "component": "PageOneIcon",
+      "small": "svg/16/page-one.svg"
+    },
+    "page-count": {
+      "family": "command",
+      "component": "PageCountIcon",
+      "small": "svg/16/page-count.svg"
+    },
+    "track-changes": {
+      "family": "command",
+      "component": "TrackChangesIcon",
+      "small": "svg/16/track-changes.svg"
+    },
+    "table-of-figures": {
+      "family": "command",
+      "component": "TableOfFiguresIcon",
+      "small": "svg/16/table-of-figures.svg"
+    },
+    "index": {
+      "family": "command",
+      "component": "IndexIcon",
+      "small": "svg/16/index.svg"
+    },
+    "cross-reference": {
+      "family": "command",
+      "component": "CrossReferenceIcon",
+      "small": "svg/16/cross-reference.svg"
+    },
+    "paste-special": {
+      "family": "command",
+      "component": "PasteSpecialIcon",
+      "small": "svg/16/paste-special.svg"
+    },
+    "cells-insert": {
+      "family": "command",
+      "component": "CellsInsertIcon",
+      "small": "svg/16/cells-insert.svg"
+    },
+    "cells-delete": {
+      "family": "command",
+      "component": "CellsDeleteIcon",
+      "small": "svg/16/cells-delete.svg"
+    },
+    "group-rows": {
+      "family": "command",
+      "component": "GroupRowsIcon",
+      "small": "svg/16/group-rows.svg"
+    },
+    "group-columns": {
+      "family": "command",
+      "component": "GroupColumnsIcon",
+      "small": "svg/16/group-columns.svg"
+    },
+    "group-expand": {
+      "family": "command",
+      "component": "GroupExpandIcon",
+      "small": "svg/16/group-expand.svg"
+    },
+    "group-collapse": {
+      "family": "command",
+      "component": "GroupCollapseIcon",
+      "small": "svg/16/group-collapse.svg"
+    },
+    "column-width": {
+      "family": "command",
+      "component": "ColumnWidthIcon",
+      "small": "svg/16/column-width.svg"
+    },
+    "chip": {
+      "family": "command",
+      "component": "ChipIcon",
+      "small": "svg/16/chip.svg"
+    },
+    "comment-remove": {
+      "family": "command",
+      "component": "CommentRemoveIcon",
+      "small": "svg/16/comment-remove.svg"
+    },
+    "borders": {
+      "family": "command",
+      "component": "BordersIcon",
+      "small": "svg/16/borders.svg"
+    },
+    "slide-add": {
+      "family": "command",
+      "component": "SlideAddIcon",
+      "small": "svg/16/slide-add.svg"
+    },
+    "slide-number": {
+      "family": "command",
+      "component": "SlideNumberIcon",
+      "small": "svg/16/slide-number.svg"
+    },
+    "slide-background": {
+      "family": "command",
+      "component": "SlideBackgroundIcon",
+      "small": "svg/16/slide-background.svg"
+    },
+    "guides": {
+      "family": "command",
+      "component": "GuidesIcon",
+      "small": "svg/16/guides.svg"
+    },
+    "guide-vertical": {
+      "family": "command",
+      "component": "GuideVerticalIcon",
+      "small": "svg/16/guide-vertical.svg"
+    },
+    "guide-horizontal": {
+      "family": "command",
+      "component": "GuideHorizontalIcon",
+      "small": "svg/16/guide-horizontal.svg"
+    },
+    "guides-clear": {
+      "family": "command",
+      "component": "GuidesClearIcon",
+      "small": "svg/16/guides-clear.svg"
+    },
+    "transition": {
+      "family": "command",
+      "component": "TransitionIcon",
+      "small": "svg/16/transition.svg"
+    },
+    "animation": {
+      "family": "command",
+      "component": "AnimationIcon",
+      "small": "svg/16/animation.svg"
+    },
+    "apply-all": {
+      "family": "command",
+      "component": "ApplyAllIcon",
+      "small": "svg/16/apply-all.svg"
+    },
+    "title-box": {
+      "family": "command",
+      "component": "TitleBoxIcon",
+      "small": "svg/16/title-box.svg"
+    },
+    "text-columns": {
+      "family": "command",
+      "component": "TextColumnsIcon",
+      "small": "svg/16/text-columns.svg"
+    },
+    "text-effects": {
+      "family": "command",
+      "component": "TextEffectsIcon",
+      "small": "svg/16/text-effects.svg"
+    },
+    "image-filter": {
+      "family": "command",
+      "component": "ImageFilterIcon",
+      "small": "svg/16/image-filter.svg"
+    },
+    "image-replace": {
+      "family": "command",
+      "component": "ImageReplaceIcon",
+      "small": "svg/16/image-replace.svg"
+    },
+    "image-export": {
+      "family": "command",
+      "component": "ImageExportIcon",
+      "small": "svg/16/image-export.svg"
+    },
+    "export-all": {
+      "family": "command",
+      "component": "ExportAllIcon",
+      "small": "svg/16/export-all.svg"
+    },
+    "bring-forward": {
+      "family": "command",
+      "component": "BringForwardIcon",
+      "small": "svg/16/bring-forward.svg"
+    },
+    "send-backward": {
+      "family": "command",
+      "component": "SendBackwardIcon",
+      "small": "svg/16/send-backward.svg"
+    },
+    "same-width": {
+      "family": "command",
+      "component": "SameWidthIcon",
+      "small": "svg/16/same-width.svg"
+    },
+    "same-height": {
+      "family": "command",
+      "component": "SameHeightIcon",
+      "small": "svg/16/same-height.svg"
+    },
+    "stretch-width": {
+      "family": "command",
+      "component": "StretchWidthIcon",
+      "small": "svg/16/stretch-width.svg"
+    },
+    "stretch-height": {
+      "family": "command",
+      "component": "StretchHeightIcon",
+      "small": "svg/16/stretch-height.svg"
+    },
+    "quick-style": {
+      "family": "command",
+      "component": "QuickStyleIcon",
+      "small": "svg/16/quick-style.svg"
+    },
+    "shadow": {
+      "family": "command",
+      "component": "ShadowIcon",
+      "small": "svg/16/shadow.svg"
+    },
+    "outline": {
+      "family": "command",
+      "component": "OutlineIcon",
+      "small": "svg/16/outline.svg"
+    },
+    "opacity": {
+      "family": "command",
+      "component": "OpacityIcon",
+      "small": "svg/16/opacity.svg"
+    },
+    "corner-radius": {
+      "family": "command",
+      "component": "CornerRadiusIcon",
+      "small": "svg/16/corner-radius.svg"
+    },
+    "line": {
+      "family": "command",
+      "component": "LineIcon",
+      "small": "svg/16/line.svg"
+    },
+    "line-weight": {
+      "family": "command",
+      "component": "LineWeightIcon",
+      "small": "svg/16/line-weight.svg"
+    },
+    "line-style": {
+      "family": "command",
+      "component": "LineStyleIcon",
+      "small": "svg/16/line-style.svg"
+    },
+    "line-solid": {
+      "family": "command",
+      "component": "LineSolidIcon",
+      "small": "svg/16/line-solid.svg"
+    },
+    "line-dashed": {
+      "family": "command",
+      "component": "LineDashedIcon",
+      "small": "svg/16/line-dashed.svg"
+    },
+    "line-dotted": {
+      "family": "command",
+      "component": "LineDottedIcon",
+      "small": "svg/16/line-dotted.svg"
+    },
+    "arrow-end": {
+      "family": "command",
+      "component": "ArrowEndIcon",
+      "small": "svg/16/arrow-end.svg"
+    },
+    "connector-elbow": {
+      "family": "command",
+      "component": "ConnectorElbowIcon",
+      "small": "svg/16/connector-elbow.svg"
+    },
+    "connector-straight": {
+      "family": "command",
+      "component": "ConnectorStraightIcon",
+      "small": "svg/16/connector-straight.svg"
+    },
+    "properties": {
+      "family": "command",
+      "component": "PropertiesIcon",
+      "small": "svg/16/properties.svg"
+    },
+    "template": {
+      "family": "command",
+      "component": "TemplateIcon",
+      "small": "svg/16/template.svg"
+    },
+    "column-formula": {
+      "family": "command",
+      "component": "ColumnFormulaIcon",
+      "small": "svg/16/column-formula.svg"
+    },
+    "subtask-add": {
+      "family": "command",
+      "component": "SubtaskAddIcon",
+      "small": "svg/16/subtask-add.svg"
+    },
+    "task-add": {
+      "family": "command",
+      "component": "TaskAddIcon",
+      "small": "svg/16/task-add.svg"
+    },
+    "header-footer-close": {
+      "family": "command",
+      "component": "HeaderFooterCloseIcon",
+      "small": "svg/16/header-footer-close.svg"
+    },
     "chart-column": {
       "family": "chart",
       "component": "ChartColumnIcon",
-      "small": "svg/16/chart-column.svg",
-      "large": "svg/24/chart-column.svg"
+      "small": "svg/16/chart-column.svg"
     },
     "chart-bar": {
       "family": "chart",
@@ -1486,11 +1724,6 @@
       "component": "PivotIcon",
       "small": "svg/16/pivot.svg"
     },
-    "file": {
-      "family": "file",
-      "component": "FileIcon",
-      "small": "svg/16/file.svg"
-    },
     "file-text": {
       "family": "file",
       "component": "FileTextIcon",
@@ -1550,11 +1783,6 @@
       "family": "file",
       "component": "ReceiptIcon",
       "small": "svg/16/receipt.svg"
-    },
-    "folder": {
-      "family": "file",
-      "component": "FolderIcon",
-      "small": "svg/16/folder.svg"
     },
     "folder-board": {
       "family": "file",
@@ -1665,11 +1893,6 @@
       "family": "view",
       "component": "SlideshowIcon",
       "small": "svg/16/slideshow.svg"
-    },
-    "film": {
-      "family": "view",
-      "component": "FilmIcon",
-      "small": "svg/16/film.svg"
     },
     "microphone": {
       "family": "view",

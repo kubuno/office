@@ -6,10 +6,7 @@ export default {
   family: 'chart',
   title: 'Charts and data',
   icons: {
-    'chart-column': {
-      s: `${AXES}; sky r 3 8 3 6; green r 7 5 3 9; amber r 11 2 3 12`,
-      l: '-ink/1.3 M4 4V20H21; sky r 6.5 12 3 6.5 .6; green r 11 8 3 10.5 .6; amber r 15.5 5 3 13.5 .6',
-    },
+    'chart-column': `${AXES}; sky r 3 8 3 6; green r 7 5 3 9; amber r 11 2 3 12`,
     'chart-bar': `${AXES}; sky r 2 2 6 3; green r 2 6 9 3; amber r 2 10 12 3`,
     'chart-stacked': `${AXES}; blue r 3 9 3 5; sky r 3 6 3 3; blue r 7 7 3 7; sky r 7 3 3 4; blue r 11 10 3 4; sky r 11 5 3 5`,
     'chart-line': `${AXES}; -blue/1.5 M3 11l3-4 3 2.5L13.5 3; -green M3 12.5l3-1 3 .5 4.5-3`,

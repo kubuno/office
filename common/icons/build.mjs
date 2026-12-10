@@ -7,7 +7,7 @@
 // Source of truth: src/sets/*.mjs (drawings), src/palette.mjs (colours),
 // src/parts.mjs (shared objects), desktop.json (what the desktop embeds).
 // Generated, committed, never edited by hand:
-//   svg/16/<name>.svg, svg/24/<name>.svg   one document per icon (light theme)
+//   svg/16/<name>.svg                      one document per icon (light theme)
 //   manifest.json                          names, families, masters, palette
 //   preview/contact-sheet.html             the whole set, light and dark, 16/24/32 px
 //   ../../web/src/icons/generated.tsx      the React components of the web editors
@@ -36,11 +36,9 @@ for (const file of readdirSync(join(HERE, 'src', 'sets')).filter(f => f.endsWith
   for (const [name, def] of Object.entries(set.icons)) {
     if (!NAME.test(name)) problems.push(`${file}: "${name}" is not a kebab-case name`)
     if (icons.has(name)) problems.push(`${file}: "${name}" is defined twice`)
-    const small = typeof def === 'string' ? def : def.s
-    const large = typeof def === 'string' ? undefined : def.l
     try {
-      const icon = { name, family: set.family, small: parse(small, `${name} (16)`), large: large ? parse(large, `${name} (24)`) : undefined }
-      problems.push(...lint(icon.small, `${name} (16)`))
+      const icon = { name, family: set.family, small: parse(def, name) }
+      problems.push(...lint(icon.small, name))
       icons.set(name, icon)
     } catch (error) {
       problems.push(error.message)
@@ -63,22 +61,19 @@ const owned = new Set()
 const pascal = name => name.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('') + 'Icon'
 
 owned.add('common/icons/svg/16')
-owned.add('common/icons/svg/24')
 for (const icon of all) {
   outputs.set(`common/icons/svg/16/${icon.name}.svg`, toSvg(icon.small, 16, 'light'))
-  if (icon.large) outputs.set(`common/icons/svg/24/${icon.name}.svg`, toSvg(icon.large, 24, 'light'))
 }
 
 outputs.set('common/icons/manifest.json', JSON.stringify({
   version: 1,
-  grids: { small: 16, large: 24 },
+  grid: 16,
   palette: Object.fromEntries(Object.entries(PALETTE).map(([token, [light, dark, meaning]]) => [token, { light, dark, meaning }])),
   families,
   icons: Object.fromEntries(all.map(icon => [icon.name, {
     family: icon.family,
     component: pascal(icon.name),
     small: `svg/16/${icon.name}.svg`,
-    ...(icon.large ? { large: `svg/24/${icon.name}.svg` } : {}),
   }])),
 }, null, 2) + '\n')
 
@@ -91,8 +86,7 @@ outputs.set('common/icons/manifest.json', JSON.stringify({
     '',
   ]
   for (const icon of all) {
-    const large = icon.large ? `, <>${toJsx(icon.large)}</>` : ''
-    lines.push(`export const ${pascal(icon.name)} = /*#__PURE__*/ createIcon('${icon.name}', <>${toJsx(icon.small)}</>${large})`)
+    lines.push(`export const ${pascal(icon.name)} = /*#__PURE__*/ createIcon('${icon.name}', <>${toJsx(icon.small)}</>)`)
   }
   outputs.set('web/src/icons/generated.tsx', lines.join('\n') + '\n')
 }
@@ -138,10 +132,6 @@ outputs.set('common/icons/manifest.json', JSON.stringify({
         const suffix = theme === 'dark' ? '_dark' : ''
         outputs.set(`${assets}/${theme}/${name}.svg`, toSvg(icon.small, 16, theme, INK))
         entries.push(`  <Image Name="ico_${id}${suffix}" File="../../assets/icons/${theme}/${name}.svg"/>`)
-        if (icon.large) {
-          outputs.set(`${assets}/${theme}/${name}-24.svg`, toSvg(icon.large, 24, theme, INK))
-          entries.push(`  <Image Name="ico_${id}_large${suffix}" File="../../assets/icons/${theme}/${name}-24.svg"/>`)
-        }
       }
     }
     outputs.set(`${target.crate}/src/resources/icons.kbres`, [
@@ -158,11 +148,9 @@ outputs.set('common/icons/manifest.json', JSON.stringify({
 // Preview: the contact sheet.
 {
   const symbols = all.map(icon =>
-    `<symbol id="s-${icon.name}" viewBox="0 0 16 16">${toThemedMarkup(icon.small)}</symbol>` +
-    (icon.large ? `<symbol id="l-${icon.name}" viewBox="0 0 24 24">${toThemedMarkup(icon.large)}</symbol>` : '')).join('\n')
+    `<symbol id="s-${icon.name}" viewBox="0 0 16 16">${toThemedMarkup(icon.small)}</symbol>`).join('\n')
   const use = (icon, size) => {
-    const id = icon.large && size >= 20 ? `l-${icon.name}` : `s-${icon.name}`
-    return `<svg width="${size}" height="${size}" fill="none" aria-hidden="true"><use href="#${id}"/></svg>`
+    return `<svg width="${size}" height="${size}" fill="none" aria-hidden="true"><use href="#s-${icon.name}"/></svg>`
   }
   const cell = icon => `<figure>${[16, 24, 32].map(size => use(icon, size)).join('')}<figcaption>${icon.name}</figcaption></figure>`
   const sheet = theme => `<section data-oi-theme="${theme}" class="${theme}">` + families.map(family =>
@@ -225,4 +213,4 @@ if (CHECK && stale) {
   console.error(`${stale} generated file(s) out of date: run "node common/icons/build.mjs"`)
   process.exit(1)
 }
-console.log(`${all.length} icons (${all.filter(i => i.large).length} with a 24 px master), ${CHECK ? 'up to date' : `${stale} file(s) written`}`)
+console.log(`${all.length} icons, ${CHECK ? 'up to date' : `${stale} file(s) written`}`)

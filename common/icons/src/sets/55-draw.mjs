@@ -9,10 +9,6 @@ export default {
   icons: {
     'square': 'sky-blue r 2.5 2.5 11 11 1',
     'rectangle': 'sky-blue r 1.5 4.5 13 7 1',
-    'circle': 'sky-blue c 8 8 5.5',
-    'triangle': 'sky-blue M8 2.5l5.5 10.5h-11z',
-    'diamond': 'sky-blue M8 1.5L14.5 8 8 14.5 1.5 8z',
-    'hexagon': 'sky-blue M4.5 2.5h7l3 5.5-3 5.5h-7l-3-5.5z',
     'selection': '|blue:2,1 r 2.5 2.5 11 11',
     'circle-dashed': '|edge/1.5:2.4,1.9 c 8 8 5.75',
     'circle-outline': '-edge/1.5 c 8 8 5.75',
@@ -44,7 +40,6 @@ export default {
     'object-align-bottom': '|ink M1 14.5h14; blue r 3 2 4 11; sky r 9 6 4 7',
     'distribute-horizontal': '|ink M1.5 1v14M14.5 1v14; blue r 4 4 3 8; blue r 9 4 3 8',
     'distribute-vertical': '|ink M1 1.5h14M1 14.5h14; blue r 4 4 8 3; blue r 4 9 8 3',
-    'combine': 'blue M2 2h8v4h4v8H6v-4H2z',
     'fork': '-blue/1.5 M1.5 8H6l3.5-4.5H14M6 8l3.5 4.5H14; -blue/1.5 M12 1.5l2 2-2 2M12 10.5l2 2-2 2',
     'split-view': 'paper-edge r 1.5 1.5 13 12 1; sky r 2 2 12 5; |blue M2 7.5h12',
     'stack': 'paper-edge r 1.5 1.5 9 9 1; paper-edge r 3.5 3.5 9 9 1; paper-blue r 5.5 5.5 9 9 1',

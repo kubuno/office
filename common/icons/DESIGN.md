@@ -19,7 +19,7 @@ common/icons/
   src/sets/NN-*.mjs    the icons, one file per family
   desktop.json         which icons each desktop crate embeds
   build.mjs            the generator
-  svg/16, svg/24       generated: plain SVG files (light palette)
+  svg/16               generated: plain SVG files (light palette)
   manifest.json        generated: name, family, component, files
   preview/             generated: the contact sheet (light and dark, 16/24/32)
 ```
@@ -31,21 +31,24 @@ Nothing but `src/` and `desktop.json` is edited by hand. `node build.mjs`
   component per icon (`<PasteIcon size={16} />`), colours as CSS variables;
 - for each target of `desktop.json`: `assets/icons/{light,dark}/<name>.svg` and
   `src/resources/icons.kbres` in the crate (`kbres:ico_<name>`,
-  `ico_<name>_dark`, `_large` for the 24 px master).
+  `ico_<name>_dark`).
 
 `node build.mjs --check` (`npm run icons:check`) fails when a generated file is
 not up to date. A component never carries its own SVG markup for a command icon.
 
 ## 2. Grid and keylines
 
-- **Master: 16 x 16**, drawn for the pixel grid at 100 %. Twenty-eight icons used
-  as large ribbon buttons have a second **24 x 24** master, selected from a
-  rendered size of 20 px.
+- **One master per icon, 16 x 16**, drawn for the pixel grid at 100 %. There is
+  no second drawing for large buttons: the geometry is chosen so that the
+  scaling factors of the ribbon and of the system land on pixels again. At 24 px
+  (150 %) a 1 px stroke on a half-pixel becomes 1.5 px with both edges on whole
+  pixels; at 32 px (200 %) everything doubles. A large button therefore shows
+  the same icon, with the same weight relations, as the small one.
 - 1 px of **clear space** on each side: the live area is 14 x 14 (x, y from 1 to
   15). Only a corner modifier may touch the edge.
 - **Keyline shapes** (all in `parts.mjs`, never redrawn):
   - sheet (portrait paper): 10 x 13, folded top-right corner of 3 px;
-  - board / panel / window (landscape): 13 x 11 or 13 x 13, radius 1;
+  - board / panel / window / slide (landscape): 13 x 9 to 13 x 13, radius 1;
   - disc (status, badge): radius 7 for a status icon, 3.5 for a badge;
   - square object: 12 x 12 or 13 x 13, radius 1.
 - **Optical alignment**: a glyph is centred on its ink, not on its box; arrows
@@ -53,14 +56,18 @@ not up to date. A component never carries its own SVG markup for a command icon.
 
 ## 3. Strokes, corners, fills
 
-- Two stroke weights only: **1 px** (detail, outlines) and **2 px** (letterforms,
-  main gesture). A 1.5 px stroke is allowed for a glyph drawn in negative on a
-  colour fill, where 1 px would close up.
-- A 1 px stroke sits on **half-pixel** coordinates, a 2 px stroke and every fill
-  on **whole** pixels: no edge is ever anti-aliased at 100 %. The lint of
-  `dsl.mjs` rejects a rectangle that breaks this rule.
-- Round caps and joins for free strokes; **butt** caps for rules, text lines and
-  grid lines (they must end on a pixel).
+One stroke system for the whole set, three weights, each with one role:
+
+| Weight | Role | Placement |
+|--------|------|-----------|
+| 1 px   | structure: outlines of papers and containers, text lines, grid lines, connectors | centre on a half-pixel |
+| 1.5 px | glyphs: letterforms, arrows, checks, symbols, free curves | diagonals and curves; a straight stem is centred on a quarter-pixel so that its edges fall on pixels |
+| 2 px   | solid bars: plus and minus modifiers, underline and strike bars, handles | centre on a whole pixel (drawn as a fill) |
+
+- No other weight exists. The lint of `dsl.mjs` rejects a rectangle that is
+  off the grid.
+- Round caps and joins for glyphs; **butt** caps for structure and bars (they
+  must end on a pixel).
 - Corner radius: 1 px on containers, 0 on cells and bars, full on discs.
 - No gradient, no shadow, no opacity, no transform, no `<text>` (the desktop
   renderer has none): letters and digits are drawn as paths.
@@ -103,6 +110,23 @@ Rules of use:
 7. **Status** icons are a filled disc (or triangle, octagon) in the meaning
    colour with the glyph in `paper`.
 
+### Family treatments
+
+No icon is a bare outline by accident. Each family that is mostly neutral has a
+stated treatment:
+
+| Family | Treatment |
+|--------|-----------|
+| Character format (bold, italic, underline, strikethrough, sub/superscript, case, size) | the sample letter is ink; whatever the command adds to it is blue (the underline bar, the strike bar, the small digit, the size arrow). Bold and Italic are the letter alone, as in every office suite: a colour there would read as the font colour command, which is the letter with a colour bar. |
+| Paragraph alignment | four text lines alternating ink and blue; the blue lines are the ones whose position shows the alignment |
+| Indents, spacing, sorting | text lines or letters in ink, the movement (triangle, arrow) in blue |
+| Symbols (hash, percent, omega, sigma, parentheses, infinity, function) | the symbol is the subject of the command: blue |
+| History (undo, redo, refresh, rotate) | blue arrows; a rotation keeps an ink arc with a blue head |
+| Tables and cells | blue header or frame when the table is the subject; grey cells when they are the context of a green insertion or a red deletion |
+| Slides and guides | the slide is a landscape paper; guides are sky lines across it |
+| Strokes and connectors | the stroke itself is blue, the shapes it joins are blue blocks, the connector is ink |
+| Affordances (chevrons, close, plus, minus, check, grips) | one tone, the colour of the surrounding text: they belong to the control |
+
 ## 5. Modifiers
 
 - **Create / remove**: a bare green plus or red minus in the lower-right corner
@@ -136,6 +160,15 @@ One object per concept, reused everywhere:
 | run, play | green triangle |
 | stop, delete | red |
 | lock, protection | amber padlock, blue shield |
+| slide | landscape paper; new slide = slide with the green plus |
+| guide | sky line across a grey slide |
+| transition, animation | speed lines in blue before the slide or the star |
+| insert / delete cells, rows, columns | grey grid with a green band and plus, or a red band and cross |
+| group, outline level | blue bracket along grey rows or columns; expand and collapse are a blue box with plus or minus |
+| stroke weight, style | blue lines of growing weight, or solid, dashed, dotted |
+| connector | two blue blocks joined by an ink line (elbow or straight) |
+| order (forward, backward) | the blue square is the object that moves, the grey one stays |
+| export | the object with a blue arrow leaving its lower right corner |
 | project task, milestone | blue bar, blue diamond |
 
 A new icon first looks for its object in this table and in `parts.mjs`.
@@ -177,7 +210,6 @@ A definition is a list of shapes separated by `;`, each `<paint> <geometry>`.
 | `blue!` | even-odd fill |
 
 Geometry: `r x y w h [radius]`, `c cx cy r`, or a path starting with `M`.
-An icon with a large master is written `{ s: '...', l: '...' }`.
 
 ## 10. Adding an icon
 

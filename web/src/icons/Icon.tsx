@@ -33,9 +33,6 @@ export type OfficeIcon = (props: IconProps) => ReactElement
  */
 export const IconThemeContext = createContext<'light' | 'dark' | undefined>(undefined)
 
-/** From this rendered size up, an icon that has a 24 px master uses it. */
-const LARGE_FROM = 20
-
 /**
  * The one-tone rendering is a luminance mask: every painted shape is white
  * (kept), paper and marks are black (cut out), in the painting order of the
@@ -48,27 +45,27 @@ const MASK_TOKENS = {
   '--oi-paper': '#000', '--oi-mark': '#000',
 } as CSSProperties
 
-/** Builds the component of one icon from its 16 px master and, when it has one, its 24 px master. */
-export function createIcon(name: string, small: ReactNode, large?: ReactNode): OfficeIcon {
+/** The 16 px grid every icon is drawn on (common/icons/DESIGN.md). */
+const GRID = 16
+
+/** Builds the component of one icon from its drawing. */
+export function createIcon(name: string, drawing: ReactNode): OfficeIcon {
   function Icon({ size = 24, tone, title, ...rest }: IconProps): ReactElement {
     const maskId = useId()
     const theme = useContext(IconThemeContext)
-    const useLarge = large !== undefined && typeof size === 'number' && size >= LARGE_FROM
-    const grid = useLarge ? 24 : 16
-    const drawing = useLarge ? large : small
     return (
       <svg
-        xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox={`0 0 ${grid} ${grid}`} fill="none"
+        xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox={`0 0 ${GRID} ${GRID}`} fill="none"
         data-icon={name} data-oi-theme={theme} focusable={false}
         {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}
         {...rest}
       >
         {tone === 'mono' ? (
           <>
-            <mask id={maskId} maskUnits="userSpaceOnUse" x={0} y={0} width={grid} height={grid}>
+            <mask id={maskId} maskUnits="userSpaceOnUse" x={0} y={0} width={GRID} height={GRID}>
               <g style={MASK_TOKENS}>{drawing}</g>
             </mask>
-            <rect width={grid} height={grid} fill="currentColor" mask={`url(#${maskId})`} />
+            <rect width={GRID} height={GRID} fill="currentColor" mask={`url(#${maskId})`} />
           </>
         ) : drawing}
       </svg>
