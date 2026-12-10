@@ -1226,7 +1226,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
   }
   const insertBlocksGroup = {
     id: 'ins-blocks', label: t('math_grp_blocks', { defaultValue: 'Blocs' }), items: [
-      { id: 'ins-formula', kind: 'button' as const, size: 'large' as const, icon: <SigmaIcon size={20} />, label: t('math_ins_formula', { defaultValue: 'Formule' }), onClick: addFormulaBlock },
+      { id: 'ins-formula', kind: 'button' as const, size: 'large' as const, icon: <SigmaIcon size={32} />, label: t('math_ins_formula', { defaultValue: 'Formule' }), onClick: addFormulaBlock },
       { id: 'ins-graph', kind: 'button' as const, icon: <ChartLineIcon size={15} />, label: t('math_ins_graph', { defaultValue: 'Graphe' }), onClick: addGraphBlock },
       textSplit,
     ],
@@ -1242,7 +1242,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
     { id: 'home', label: t('doc_tab_home', { defaultValue: 'Accueil' }), groups: [
       genericClipboardGroup(t),
       { id: 'doc', label: t('math_grp_doc', { defaultValue: 'Document' }), items: [
-        { id: 'new', kind: 'button', size: 'large', icon: <FileAddIcon size={20} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => onNew?.() },
+        { id: 'new', kind: 'button', size: 'large', icon: <FileAddIcon size={32} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => onNew?.() },
         { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => onDuplicate?.() },
       ] },
       insertBlocksGroup,
@@ -1261,7 +1261,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
       { id: 'ins-struct', label: t('math_grp_structures', { defaultValue: 'Structures' }), items: [eqGal('g-struct', eqOpts.struct, EQ_STRUCTURES)] },
       { id: 'ins-sym', label: t('math_grp_symbols', { defaultValue: 'Symboles' }), items: [symGal('g-greek0', eqOpts.greek)] },
       { id: 'ins-page', label: t('math_grp_page', { defaultValue: 'Page' }), items: [
-        { id: 'add-page', kind: 'button', size: 'large', icon: <FileAddIcon size={20} />, label: t('math_add_page', { defaultValue: 'Ajouter une page' }), onClick: addPage },
+        { id: 'add-page', kind: 'button', size: 'large', icon: <FileAddIcon size={32} />, label: t('math_add_page', { defaultValue: 'Ajouter une page' }), onClick: addPage },
       ] },
     ] },
     // Équation : galleries complètes de structures et symboles (façon onglet Équation de Word).
@@ -1302,14 +1302,14 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
         { id: 'c-table', kind: 'button', icon: <TableIcon size={15} />, label: t('math_cas_table_btn', { defaultValue: 'Table' }), tooltip: t('math_cas_table_tip', { defaultValue: 'Table de valeurs de −3 à 3' }), onClick: doTable },
       ] },
       { id: 'calc-plot', label: t('math_grp_graph', { defaultValue: 'Graphe' }), items: [
-        { id: 'c-plot', kind: 'button', size: 'large', icon: <ChartLineIcon size={20} />, label: t('math_cas_plot', { defaultValue: 'Tracer la formule' }), onClick: plotFormula },
+        { id: 'c-plot', kind: 'button', size: 'large', icon: <ChartLineIcon size={32} />, label: t('math_cas_plot', { defaultValue: 'Tracer la formule' }), onClick: plotFormula },
       ] },
     ] },
     // Fonction : étude de fonction (dérivée 2nde, tangente, extrema, limite, comparaison f/f′).
     { id: 'func', label: t('math_tab_func', { defaultValue: 'Fonction' }), groups: [
       { id: 'fn-deriv', label: t('math_grp_derivation', { defaultValue: 'Dérivation' }), items: [
         { id: 'fn-d2', kind: 'button', size: 'large', icon: texIcon('\\tfrac{d^2}{dx^2}'), label: t('math_cas_d2', { defaultValue: 'Dérivée 2ⁿᵈᵉ' }), tooltip: t('math_cas_d2_tip', { defaultValue: 'Dérivée seconde' }), onClick: doSecondDeriv },
-        { id: 'fn-tan', kind: 'button', icon: <FontColorIcon size={15} />, label: t('math_cas_tangent', { defaultValue: 'Tangente' }), tooltip: t('math_cas_tangent_tip', { defaultValue: 'Équation de la tangente en un point + tracé' }), onClick: doTangent },
+        { id: 'fn-tan', kind: 'button', icon: <FontColorIcon size={32} />, label: t('math_cas_tangent', { defaultValue: 'Tangente' }), tooltip: t('math_cas_tangent_tip', { defaultValue: 'Équation de la tangente en un point + tracé' }), onClick: doTangent },
       ] },
       { id: 'fn-var', label: t('math_grp_variations', { defaultValue: 'Variations' }), items: [
         { id: 'fn-ext', kind: 'button', icon: <WaypointsIcon size={15} />, label: t('math_cas_extrema', { defaultValue: 'Extrema' }), tooltip: t('math_cas_extrema_tip', { defaultValue: 'Points critiques (min/max) sur [-10, 10]' }), onClick: doExtrema },
@@ -1318,7 +1318,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
         { id: 'fn-lim', kind: 'button', icon: texIcon('\\lim'), label: t('math_cas_limit', { defaultValue: 'Limite' }), tooltip: t('math_cas_limit_tip', { defaultValue: 'Limite en un point ou à l\'infini' }), onClick: doLimit },
       ] },
       { id: 'fn-cmp', label: t('math_grp_compare', { defaultValue: 'Comparaison' }), items: [
-        { id: 'fn-ff', kind: 'button', size: 'large', icon: <CurveIcon size={20} />, label: t('math_cas_plot_ff', { defaultValue: 'Tracer f et f′' }), tooltip: t('math_cas_plot_ff_tip', { defaultValue: 'Courbe de f et de sa dérivée' }), onClick: plotWithDerivative },
+        { id: 'fn-ff', kind: 'button', size: 'large', icon: <CurveIcon size={32} />, label: t('math_cas_plot_ff', { defaultValue: 'Tracer f et f′' }), tooltip: t('math_cas_plot_ff_tip', { defaultValue: 'Courbe de f et de sa dérivée' }), onClick: plotWithDerivative },
       ] },
     ] },
     // Matrice : algèbre linéaire numérique sur le bloc matrice sélectionné.

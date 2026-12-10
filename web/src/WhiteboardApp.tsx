@@ -1680,19 +1680,19 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
           // Groupe « Illustrations » PARTAGÉ (shapes/) : le bouton Formes commun.
           shapesIllustrationGroup({ t, current: tool === 'shape' ? shapeKind : undefined, onPick: k => { setShapeKind(k); setTool('shape') } }),
           { id: 'wb-tools', label: t('wb_grp_objects', { defaultValue: 'Objets' }), items: [
-            { id: 'i-sticky', kind: 'button', size: 'large', label: t('wb_tool_sticky', { defaultValue: 'Post-it' }), icon: <StickyNoteIcon size={18} />, active: tool === 'sticky', onClick: () => setTool('sticky') },
-            { id: 'i-text', kind: 'button', size: 'large', label: t('wb_tool_text', { defaultValue: 'Texte' }), icon: <FontIcon size={18} />, active: tool === 'text', onClick: () => setTool('text') },
-            { id: 'i-arrow', kind: 'button', size: 'large', label: t('wb_tool_arrow', { defaultValue: 'Flèche' }), icon: <ArrowRightIcon size={18} />, active: tool === 'arrow', onClick: () => setTool('arrow') },
-            { id: 'i-pen', kind: 'button', size: 'large', label: t('wb_tool_pen', { defaultValue: 'Stylo' }), icon: <PencilIcon size={18} />, active: tool === 'pen', onClick: () => setTool('pen') },
-            { id: 'i-frame', kind: 'button', size: 'large', label: t('wb_tool_frame', { defaultValue: 'Cadre' }), icon: <ArtboardIcon size={18} />, active: tool === 'frame', onClick: () => setTool('frame') },
+            { id: 'i-sticky', kind: 'button', size: 'large', label: t('wb_tool_sticky', { defaultValue: 'Post-it' }), icon: <StickyNoteIcon size={32} />, active: tool === 'sticky', onClick: () => setTool('sticky') },
+            { id: 'i-text', kind: 'button', size: 'large', label: t('wb_tool_text', { defaultValue: 'Texte' }), icon: <FontIcon size={32} />, active: tool === 'text', onClick: () => setTool('text') },
+            { id: 'i-arrow', kind: 'button', size: 'large', label: t('wb_tool_arrow', { defaultValue: 'Flèche' }), icon: <ArrowRightIcon size={32} />, active: tool === 'arrow', onClick: () => setTool('arrow') },
+            { id: 'i-pen', kind: 'button', size: 'large', label: t('wb_tool_pen', { defaultValue: 'Stylo' }), icon: <PencilIcon size={32} />, active: tool === 'pen', onClick: () => setTool('pen') },
+            { id: 'i-frame', kind: 'button', size: 'large', label: t('wb_tool_frame', { defaultValue: 'Cadre' }), icon: <ArtboardIcon size={32} />, active: tool === 'frame', onClick: () => setTool('frame') },
           ] },
           { id: 'wb-media', label: t('wb_grp_media', { defaultValue: 'Média' }), items: [
-            { id: 'ins-image', kind: 'button', size: 'large', label: t('wb_insert_image', { defaultValue: 'Image' }), icon: <ImageIcon size={18} />, onClick: pickAndInsertImage },
+            { id: 'ins-image', kind: 'button', size: 'large', label: t('wb_insert_image', { defaultValue: 'Image' }), icon: <ImageIcon size={32} />, onClick: pickAndInsertImage },
           ] },
           { id: 'wb-io', label: t('wb_grp_io', { defaultValue: 'Importer / Exporter' }), items: [
-            { id: 'imp-excalidraw', kind: 'button', size: 'large', label: 'Excalidraw', icon: <UploadIcon size={18} />, tooltip: t('wb_ctx_import_excalidraw', { defaultValue: 'Importer un fichier Excalidraw…' }), onClick: () => fileInputRef.current?.click() },
-            { id: 'exp-png', kind: 'button', size: 'large', label: t('wb_export_png', { defaultValue: 'Exporter PNG' }), icon: <DownloadIcon size={18} />, onClick: exportPng },
-            { id: 'exp-svg', kind: 'button', size: 'large', label: t('wb_export_svg', { defaultValue: 'Exporter SVG' }), icon: <DownloadIcon size={18} />, onClick: exportSvg },
+            { id: 'imp-excalidraw', kind: 'button', size: 'large', label: 'Excalidraw', icon: <UploadIcon size={32} />, tooltip: t('wb_ctx_import_excalidraw', { defaultValue: 'Importer un fichier Excalidraw…' }), onClick: () => fileInputRef.current?.click() },
+            { id: 'exp-png', kind: 'button', size: 'large', label: t('wb_export_png', { defaultValue: 'Exporter PNG' }), icon: <DownloadIcon size={32} />, onClick: exportPng },
+            { id: 'exp-svg', kind: 'button', size: 'large', label: t('wb_export_svg', { defaultValue: 'Exporter SVG' }), icon: <DownloadIcon size={32} />, onClick: exportSvg },
           ] },
         ] },
         { id: 'arrange', label: t('wb_tab_arrange', { defaultValue: 'Disposition' }), groups: [

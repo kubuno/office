@@ -31,7 +31,7 @@ function ensureFullscreenView(
   if (!tabs.length) return tabs
   const fsBtn: RibbonItem = {
     id: 'fullscreen', kind: 'toggle', size: 'large',
-    icon: isFullscreen ? <MinimizeIcon size={22} /> : <MaximizeIcon size={22} />,
+    icon: isFullscreen ? <MinimizeIcon size={32} /> : <MaximizeIcon size={22} />,
     // `shortcut` ajoute déjà « · F11 » à l'infobulle → tooltip = juste le libellé.
     label: labels.full, tooltip: labels.full, shortcut: 'F11',
     active: isFullscreen, onClick: toggle,

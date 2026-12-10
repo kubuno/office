@@ -1794,7 +1794,7 @@ export default function ProjectEditorPage() {
         { id: 'exp-png', kind: 'button', icon: <DownloadIcon size={15} />, label: t('proj_export_png', { defaultValue: 'Export PNG' }), onClick: exportGanttPng },
       ] },
       { id: 'tasks', label: t('proj_grp_tasks', { defaultValue: 'Tâches' }), items: [
-        { id: 'it', kind: 'button', size: 'large', icon: <TaskAddIcon size={18} />, label: t('proj_insert_task', { defaultValue: 'Tâche' }), onClick: () => insertTask('task') },
+        { id: 'it', kind: 'button', size: 'large', icon: <TaskAddIcon size={32} />, label: t('proj_insert_task', { defaultValue: 'Tâche' }), onClick: () => insertTask('task') },
         { id: 'ms', kind: 'button', icon: <MilestoneIcon size={15} />, label: t('proj_type_milestone'), onClick: () => insertTask('milestone') },
         { id: 'sum', kind: 'button', icon: <FolderBoardIcon size={15} />, label: t('proj_type_summary'), onClick: () => insertTask('summary') },
         { id: 'del', kind: 'button', icon: <DeleteIcon size={15} />, label: t('common_delete'), disabled: !selectedTask, onClick: () => { if (selId) void deleteTaskCmd(selId) } },
@@ -1851,7 +1851,7 @@ export default function ProjectEditorPage() {
     // ── Liaisons ──
     { id: 'links', label: t('proj_grp_links', { defaultValue: 'Liaisons' }), groups: [
       { id: 'links', label: t('proj_grp_links', { defaultValue: 'Liaisons' }), items: [
-        { id: 'link', kind: 'button', size: 'large', icon: <LinkIcon size={18} />, label: t('proj_link', { defaultValue: 'Lier' }), disabled: selIndex <= 0, onClick: linkSelectedToPrev },
+        { id: 'link', kind: 'button', size: 'large', icon: <LinkIcon size={32} />, label: t('proj_link', { defaultValue: 'Lier' }), disabled: selIndex <= 0, onClick: linkSelectedToPrev },
         { id: 'unlink', kind: 'button', icon: <UnlinkIcon size={15} />, label: t('proj_unlink', { defaultValue: 'Délier' }), disabled: !selectedTask, onClick: unlinkSelected },
       ] },
     ] },

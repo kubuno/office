@@ -7143,7 +7143,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
     { id: 'decmore', kind: 'button' as const, icon: <span className="text-[11px] font-mono">.00&gt;</span>, onClick: () => adjustDecimals(1), tooltip: t('sheet_format_dec_more') },
   ] }
   const namesGroup = { id: 'names', label: t('names_grp', { defaultValue: 'Noms définis' }), items: [
-    { id: 'namemgr', kind: 'button' as const, icon: <TagIcon size={15} />, label: t('names_button', { defaultValue: 'Gestionnaire' }), size: 'large' as const, onClick: () => setNameManagerOpen(true) },
+    { id: 'namemgr', kind: 'button' as const, icon: <TagIcon size={32} />, label: t('names_button', { defaultValue: 'Gestionnaire' }), size: 'large' as const, onClick: () => setNameManagerOpen(true) },
   ] }
   const ribbon: RibbonTab[] = [
     {
@@ -7169,7 +7169,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
         ] },
         fontGroup, alignGroup, numberGroup,
         { id: 'styles', label: t('sheet_grp_styles', { defaultValue: 'Styles' }), items: [
-          { id: 'condfmt', kind: 'button', icon: <PaletteIcon size={18} />, label: t('sheet_cond_format', { defaultValue: 'Mise en forme conditionnelle' }), size: 'large', onClick: () => setCfDialogOpen(true) },
+          { id: 'condfmt', kind: 'button', icon: <PaletteIcon size={32} />, label: t('sheet_cond_format', { defaultValue: 'Mise en forme conditionnelle' }), size: 'large', onClick: () => setCfDialogOpen(true) },
         ] },
         { id: 'cells', label: t('sheet_grp_cells', { defaultValue: 'Cellules' }), items: [
           { id: 'insertcells', kind: 'custom', render: insertCellsRender },
@@ -7188,15 +7188,15 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       id: 'insert', label: t('sheet_tab_insert', { defaultValue: 'Insertion' }),
       groups: [
         { id: 'tables', label: t('sheet_grp_tables', { defaultValue: 'Tableaux' }), items: [
-          { id: 'pivot', kind: 'button', icon: <PivotIcon size={18} />, label: t('sheet_pivot', { defaultValue: 'Tableau croisé dynamique' }), size: 'large', onClick: openPivotDialog },
-          { id: 'table', kind: 'button', icon: <Grid2Icon size={18} />, label: t('sheet_table', { defaultValue: 'Tableau' }), size: 'large', onClick: soon },
+          { id: 'pivot', kind: 'button', icon: <PivotIcon size={32} />, label: t('sheet_pivot', { defaultValue: 'Tableau croisé dynamique' }), size: 'large', onClick: openPivotDialog },
+          { id: 'table', kind: 'button', icon: <Grid2Icon size={32} />, label: t('sheet_table', { defaultValue: 'Tableau' }), size: 'large', onClick: soon },
         ] },
         // « Illustrations » : groupe PARTAGÉ (shapes/) pour le bouton Formes ; le
         // tableur y ajoute ses entrées propres (Images / Icônes / SmartArt).
         shapesIllustrationGroup({
           t, current: armedShape ?? undefined, onPick: armShape as (k: ShapeKind) => void,
           leadingItems: [
-            { id: 'image', kind: 'button', icon: <ImageAddIcon size={18} />, label: t('sheet_insert_image', { defaultValue: 'Images' }), size: 'large', onClick: insertImageFromFile },
+            { id: 'image', kind: 'button', icon: <ImageAddIcon size={32} />, label: t('sheet_insert_image', { defaultValue: 'Images' }), size: 'large', onClick: insertImageFromFile },
           ],
           trailingItems: [
             { id: 'icons', kind: 'button', icon: <SmileIcon size={15} />, label: t('sheet_icons', { defaultValue: 'Icônes' }), onClick: soon },
@@ -7204,7 +7204,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
           ],
         }),
         { id: 'charts', label: t('sheet_grp_charts', { defaultValue: 'Graphiques' }), items: [
-          { id: 'chartwizard', kind: 'button', icon: <ChartColumnIcon size={18} />, label: t('sheet_chart_wizard_title', { defaultValue: 'Assistant de diagramme' }), size: 'large', onClick: openChartWizard },
+          { id: 'chartwizard', kind: 'button', icon: <ChartColumnIcon size={32} />, label: t('sheet_chart_wizard_title', { defaultValue: 'Assistant de diagramme' }), size: 'large', onClick: openChartWizard },
           { id: 'chartgallery', kind: 'custom', render: chartsGalleryRender },
         ] },
         { id: 'sparkline', label: t('sheet_grp_sparkline', { defaultValue: 'Graphiques sparkline' }), items: [
@@ -7212,7 +7212,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
           { id: 'spcol', kind: 'button', icon: <ChartColumnIcon size={15} />, label: t('sheet_spark_col', { defaultValue: 'Histogramme' }), onClick: soon },
         ] },
         { id: 'links', label: t('sheet_grp_links', { defaultValue: 'Liens' }), items: [
-          { id: 'link', kind: 'button', icon: <LinkIcon size={18} />, label: t('sheet_link', { defaultValue: 'Lien' }), size: 'large', onClick: soon },
+          { id: 'link', kind: 'button', icon: <LinkIcon size={32} />, label: t('sheet_link', { defaultValue: 'Lien' }), size: 'large', onClick: soon },
         ] },
         { id: 'text', label: t('sheet_grp_text', { defaultValue: 'Texte' }), items: [
           { id: 'textbox', kind: 'button', icon: <FontIcon size={15} />, label: t('sheet_textbox', { defaultValue: 'Zone de texte' }), onClick: soon },
@@ -7228,10 +7228,10 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       id: 'layout', label: t('sheet_tab_layout', { defaultValue: 'Mise en page' }),
       groups: [
         { id: 'pagegrp', label: t('sheet_grp_page', { defaultValue: 'Page' }), items: [
-          { id: 'print_l', kind: 'button', icon: <PrintIcon size={18} />, size: 'large', label: t('sheet_print', { defaultValue: 'Imprimer' }), tooltip: t('sheet_print_tip', { defaultValue: 'Aperçu et impression (Ctrl+P)' }), onClick: openPrint },
+          { id: 'print_l', kind: 'button', icon: <PrintIcon size={32} />, size: 'large', label: t('sheet_print', { defaultValue: 'Imprimer' }), tooltip: t('sheet_print_tip', { defaultValue: 'Aperçu et impression (Ctrl+P)' }), onClick: openPrint },
         ] },
         { id: 'sheetopt', label: t('sheet_grp_sheet_options', { defaultValue: 'Options de la feuille' }), items: [
-          { id: 'gridlines_l', kind: 'toggle', icon: <Grid3Icon size={15} />, label: t('sheet_gridlines_short', { defaultValue: 'Quadrillage' }), size: 'large', active: showGridlines, onClick: toggleGridlines },
+          { id: 'gridlines_l', kind: 'toggle', icon: <Grid3Icon size={32} />, label: t('sheet_gridlines_short', { defaultValue: 'Quadrillage' }), size: 'large', active: showGridlines, onClick: toggleGridlines },
           { id: 'freeze_l', kind: 'custom', render: freezeRender },
         ] },
       ],
@@ -7240,7 +7240,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       id: 'formulas', label: t('sheet_tab_formulas', { defaultValue: 'Formules' }),
       groups: [
         { id: 'fnlib', label: t('sheet_grp_fn_lib', { defaultValue: 'Bibliothèque de fonctions' }), items: [
-          { id: 'sum3', kind: 'button', icon: <SigmaIcon size={18} />, label: t('sheet_autosum', { defaultValue: 'Somme auto' }), size: 'large', onClick: autoSum },
+          { id: 'sum3', kind: 'button', icon: <SigmaIcon size={32} />, label: t('sheet_autosum', { defaultValue: 'Somme auto' }), size: 'large', onClick: autoSum },
           { id: 'fx2', kind: 'button', icon: <span className="text-xs italic font-serif">fx</span>, label: t('sheet_insert_function', { defaultValue: 'Fonction' }), size: 'large', onClick: insertFunction },
         ] },
         namesGroup,
@@ -7250,13 +7250,13 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       id: 'data', label: t('sheet_tab_data', { defaultValue: 'Données' }),
       groups: [
         { id: 'sortfilter', label: t('sheet_grp_sort_filter', { defaultValue: 'Trier et filtrer' }), items: [
-          { id: 'sortasc', kind: 'button', icon: <SortDescendingIcon size={18} />, label: t('sheet_sort_asc', { defaultValue: 'Croissant' }), size: 'large', tooltip: t('sheet_sort_asc', { defaultValue: 'Croissant' }), onClick: () => sortRange(true) },
-          { id: 'sortdesc', kind: 'button', icon: <SortAscendingIcon size={18} />, label: t('sheet_sort_desc', { defaultValue: 'Décroissant' }), size: 'large', tooltip: t('sheet_sort_desc', { defaultValue: 'Décroissant' }), onClick: () => sortRange(false) },
+          { id: 'sortasc', kind: 'button', icon: <SortDescendingIcon size={32} />, label: t('sheet_sort_asc', { defaultValue: 'Croissant' }), size: 'large', tooltip: t('sheet_sort_asc', { defaultValue: 'Croissant' }), onClick: () => sortRange(true) },
+          { id: 'sortdesc', kind: 'button', icon: <SortAscendingIcon size={32} />, label: t('sheet_sort_desc', { defaultValue: 'Décroissant' }), size: 'large', tooltip: t('sheet_sort_desc', { defaultValue: 'Décroissant' }), onClick: () => sortRange(false) },
           { id: 'sortcustom', kind: 'button', icon: <ArrowsVerticalIcon size={15} />, label: t('sheet_sort_custom', { defaultValue: 'Tri personnalisé' }), tooltip: t('sheet_sort_custom_tip', { defaultValue: 'Trier sur une ou plusieurs colonnes…' }), onClick: openSortDialog },
           { id: 'filter2', kind: 'toggle', icon: <FilterIcon size={15} />, label: t('sheet_filter', 'Filtrer'), active: filterMode || Object.keys(colFilters).length > 0, onClick: () => setFilterMode(m => !m) },
         ] },
         { id: 'dvgrp', label: t('sheet_grp_tools', { defaultValue: 'Outils' }), items: [
-          { id: 'datavalidation', kind: 'button', icon: <ListChecksIcon size={18} />, label: t('sheet_data_validation', { defaultValue: 'Validation des données' }), size: 'large', onClick: () => setDvDialogOpen(true) },
+          { id: 'datavalidation', kind: 'button', icon: <ListChecksIcon size={32} />, label: t('sheet_data_validation', { defaultValue: 'Validation des données' }), size: 'large', onClick: () => setDvDialogOpen(true) },
         ] },
         { id: 'outline', label: t('sheet_grp_outline', { defaultValue: 'Plan' }), items: [
           { id: 'grouprows', kind: 'button', icon: <GroupRowsIcon size={15} />, label: t('sheet_group_rows', { defaultValue: 'Grouper les lignes' }), onClick: () => groupRows() },
@@ -7265,8 +7265,8 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
           { id: 'expand', kind: 'button', icon: <GroupExpandIcon size={15} />, label: t('sheet_expand_group', { defaultValue: 'Développer le groupe' }), onClick: () => { toggleRowGroup(false); toggleColGroup(false) } },
         ] },
         { id: 'datatools', label: t('sheet_grp_data_tools', { defaultValue: 'Outils de données' }), items: [
-          { id: 'dedup', kind: 'button', icon: <CopyRemoveIcon size={18} />, size: 'large', label: t('sheet_remove_dup', { defaultValue: 'Supprimer les doublons' }), onClick: removeDuplicates },
-          { id: 'goalseek', kind: 'button', icon: <TargetIcon size={18} />, size: 'large', label: t('sheet_goal_seek', { defaultValue: 'Valeur cible' }), tooltip: t('sheet_goal_seek_tip', { defaultValue: 'Trouver la valeur d’entrée qui produit le résultat voulu' }), onClick: () => { setGsTarget(selectedCell ? selectedCell.col + selectedCell.row : ''); setGsValue(''); setGsChanging(''); setGsResult(null); setGsOpen(true) } },
+          { id: 'dedup', kind: 'button', icon: <CopyRemoveIcon size={32} />, size: 'large', label: t('sheet_remove_dup', { defaultValue: 'Supprimer les doublons' }), onClick: removeDuplicates },
+          { id: 'goalseek', kind: 'button', icon: <TargetIcon size={32} />, size: 'large', label: t('sheet_goal_seek', { defaultValue: 'Valeur cible' }), tooltip: t('sheet_goal_seek_tip', { defaultValue: 'Trouver la valeur d’entrée qui produit le résultat voulu' }), onClick: () => { setGsTarget(selectedCell ? selectedCell.col + selectedCell.row : ''); setGsValue(''); setGsChanging(''); setGsResult(null); setGsOpen(true) } },
           { id: 'refreshpivots', kind: 'button', icon: <RefreshIcon size={15} />, label: t('pv_refresh_all', { defaultValue: 'Actualiser tout' }), tooltip: t('pv_refresh_all_tip', { defaultValue: 'Recalculer tous les tableaux croisés dynamiques' }), onClick: refreshAllPivots },
         ] },
         namesGroup,
@@ -7277,13 +7277,13 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       groups: [
         { id: 'protectgrp', label: t('sheet_grp_protect', { defaultValue: 'Protéger' }), items: [
           isProtected
-            ? { id: 'unprotect', kind: 'button', icon: <UnlockIcon size={18} />, size: 'large', label: t('sheet_unprotect', { defaultValue: 'Ôter la protection' }), tooltip: t('sheet_unprotect_tip', { defaultValue: 'Retirer la protection par mot de passe (mot de passe requis)' }), onClick: () => setProtectDialog('unlock') }
-            : { id: 'protect', kind: 'button', icon: <LockIcon size={18} />, size: 'large', label: t('sheet_protect', { defaultValue: 'Protéger la feuille' }), tooltip: t('sheet_protect_tip', { defaultValue: 'Verrouiller la feuille par mot de passe' }), onClick: () => setProtectDialog('protect') },
+            ? { id: 'unprotect', kind: 'button', icon: <UnlockIcon size={32} />, size: 'large', label: t('sheet_unprotect', { defaultValue: 'Ôter la protection' }), tooltip: t('sheet_unprotect_tip', { defaultValue: 'Retirer la protection par mot de passe (mot de passe requis)' }), onClick: () => setProtectDialog('unlock') }
+            : { id: 'protect', kind: 'button', icon: <LockIcon size={32} />, size: 'large', label: t('sheet_protect', { defaultValue: 'Protéger la feuille' }), tooltip: t('sheet_protect_tip', { defaultValue: 'Verrouiller la feuille par mot de passe' }), onClick: () => setProtectDialog('protect') },
         ] },
         { id: 'encryptgrp', label: t('sheet_grp_encrypt', { defaultValue: 'Chiffrement' }), items: [
           isWbEncrypted
-            ? { id: 'decryptwb', kind: 'button', icon: <ShieldOffIcon size={18} />, size: 'large', label: t('sheet_decrypt_wb', { defaultValue: 'Déchiffrer le classeur' }), tooltip: t('sheet_decrypt_wb_tip', { defaultValue: 'Retirer le chiffrement par mot de passe du classeur' }), onClick: () => setEncDialog('decrypt') }
-            : { id: 'encryptwb', kind: 'button', icon: <ShieldCheckIcon size={18} />, size: 'large', label: t('sheet_encrypt_wb', { defaultValue: 'Chiffrer le classeur' }), tooltip: t('sheet_encrypt_wb_tip', { defaultValue: 'Chiffrer le contenu du classeur (AES-256 façon Excel)' }), onClick: () => setEncDialog('encrypt') },
+            ? { id: 'decryptwb', kind: 'button', icon: <ShieldOffIcon size={32} />, size: 'large', label: t('sheet_decrypt_wb', { defaultValue: 'Déchiffrer le classeur' }), tooltip: t('sheet_decrypt_wb_tip', { defaultValue: 'Retirer le chiffrement par mot de passe du classeur' }), onClick: () => setEncDialog('decrypt') }
+            : { id: 'encryptwb', kind: 'button', icon: <ShieldCheckIcon size={32} />, size: 'large', label: t('sheet_encrypt_wb', { defaultValue: 'Chiffrer le classeur' }), tooltip: t('sheet_encrypt_wb_tip', { defaultValue: 'Chiffrer le contenu du classeur (AES-256 façon Excel)' }), onClick: () => setEncDialog('encrypt') },
         ] },
         { id: 'changes', label: t('sheet_grp_changes', { defaultValue: 'Modifications' }), items: [
           { id: 'clearfmt2', kind: 'button', icon: <EraserIcon size={15} />, label: t('sheet_clear_formats', { defaultValue: 'Effacer format' }), onClick: clearFormats },
@@ -7295,7 +7295,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       id: 'view', label: t('sheet_tab_view', { defaultValue: 'Affichage' }),
       groups: [
         { id: 'show', label: t('sheet_grp_show', { defaultValue: 'Afficher' }), items: [
-          { id: 'gridlines', kind: 'toggle', icon: <Grid3Icon size={15} />, label: t('sheet_gridlines_short', { defaultValue: 'Quadrillage' }), size: 'large', active: showGridlines, onClick: toggleGridlines },
+          { id: 'gridlines', kind: 'toggle', icon: <Grid3Icon size={32} />, label: t('sheet_gridlines_short', { defaultValue: 'Quadrillage' }), size: 'large', active: showGridlines, onClick: toggleGridlines },
           { id: 'freeze', kind: 'custom', render: freezeRender },
         ] },
         { id: 'macrosg', label: t('sheet_grp_macros', { defaultValue: 'Macros' }), items: [

@@ -1310,7 +1310,7 @@ function useDataRibbon(a: {
         ],
       }),
       { id: 'insert', label: t('data_grp_insert', { defaultValue: 'Insérer' }), items: [
-        { id: 'visual', kind: 'split', size: 'large', icon: <DashboardIcon size={20} />, label: t('data_new_visual', { defaultValue: 'Nouveau visuel' }), onClick: () => openPane('visual'),
+        { id: 'visual', kind: 'split', size: 'large', icon: <DashboardIcon size={32} />, label: t('data_new_visual', { defaultValue: 'Nouveau visuel' }), onClick: () => openPane('visual'),
           splitItems: ['bar_chart', 'line_chart', 'pie_chart', 'kpi_card', 'data_table', 'matrix', 'treemap', 'gauge'].map(ty => ({ id: ty, kind: 'button' as const, label: VISUALS.find(v => v.type === ty)?.label ?? ty, onClick: () => a.onAddVisual(ty) })) },
         { id: 'text', kind: 'button', icon: <FontIcon size={15} />, label: t('data_text_box', { defaultValue: 'Zone de texte' }), onClick: () => a.onAddVisual('text') },
         { id: 'image', kind: 'button', icon: <ImageIcon size={15} />, label: t('data_image', { defaultValue: 'Image' }), onClick: () => a.onAddVisual('image') },
@@ -1318,7 +1318,7 @@ function useDataRibbon(a: {
         { id: 'slicer', kind: 'button', icon: <FilterIcon size={15} />, label: t('data_slicer', { defaultValue: 'Segment' }), onClick: () => a.onAddVisual('slicer') },
       ] },
       { id: 'data', label: t('data_tab_data', { defaultValue: 'Données' }), items: [
-        { id: 'refresh', kind: 'button', size: 'large', icon: <RefreshIcon size={20} />, label: t('data_refresh', { defaultValue: 'Actualiser' }), onClick: a.onRefresh },
+        { id: 'refresh', kind: 'button', size: 'large', icon: <RefreshIcon size={32} />, label: t('data_refresh', { defaultValue: 'Actualiser' }), onClick: a.onRefresh },
         { id: 'transform', kind: 'button', icon: <WorkflowIcon size={15} />, label: t('data_transform', { defaultValue: 'Transformer' }), onClick: () => a.onSwitchView?.('query') },
         { id: 'model', kind: 'button', icon: <OrgChartIcon size={15} />, label: t('data_tab_model', { defaultValue: 'Modèle' }), onClick: () => a.onSwitchView?.('model') },
       ] },
@@ -1340,14 +1340,14 @@ function useDataRibbon(a: {
     id: 'modeling', label: t('data_tab_modeling', { defaultValue: 'Modélisation' }),
     groups: [
       { id: 'calc', label: t('data_grp_calc', { defaultValue: 'Calculs' }), items: [
-        { id: 'measure', kind: 'button', size: 'large', icon: <SigmaIcon size={20} />, label: t('data_new_measure', { defaultValue: 'Nouvelle mesure' }), onClick: () => a.onSwitchView?.('model') },
+        { id: 'measure', kind: 'button', size: 'large', icon: <SigmaIcon size={32} />, label: t('data_new_measure', { defaultValue: 'Nouvelle mesure' }), onClick: () => a.onSwitchView?.('model') },
         { id: 'column', kind: 'button', icon: <ColumnFormulaIcon size={15} />, label: t('data_new_column', { defaultValue: 'Colonne calculée' }), onClick: () => a.onSwitchView?.('query') },
       ] },
       { id: 'rel', label: t('data_grp_relations', { defaultValue: 'Relations' }), items: [
-        { id: 'manage', kind: 'button', size: 'large', icon: <ConnectionIcon size={20} />, label: t('data_manage_relations', { defaultValue: 'Gérer les relations' }), onClick: () => a.onSwitchView?.('model') },
+        { id: 'manage', kind: 'button', size: 'large', icon: <ConnectionIcon size={32} />, label: t('data_manage_relations', { defaultValue: 'Gérer les relations' }), onClick: () => a.onSwitchView?.('model') },
       ] },
       { id: 'src', label: t('data_grp_sources', { defaultValue: 'Sources' }), items: [
-        { id: 'newtable', kind: 'button', size: 'large', icon: <DatabaseIcon size={20} />, label: t('data_new_dataset', { defaultValue: 'Nouvelle table' }), onClick: () => a.onSwitchView?.('query') },
+        { id: 'newtable', kind: 'button', size: 'large', icon: <DatabaseIcon size={32} />, label: t('data_new_dataset', { defaultValue: 'Nouvelle table' }), onClick: () => a.onSwitchView?.('query') },
       ] },
     ],
   }
@@ -1366,7 +1366,7 @@ function useDataRibbon(a: {
         { id: 'fmt', kind: 'button', icon: <PaletteIcon size={15} />, label: t('data_format', { defaultValue: 'Format' }), onClick: () => openPane('format') },
       ] },
       { id: 'fit', label: t('data_grp_fit', { defaultValue: 'Affichage' }), items: [
-        { id: 'focus', kind: 'button', size: 'large', icon: <MaximizeIcon size={20} />, label: t('data_focus_mode', { defaultValue: 'Mode Focus' }), onClick: () => selected && patch({ focusId: selected.id }), disabled: !hasSel },
+        { id: 'focus', kind: 'button', size: 'large', icon: <MaximizeIcon size={32} />, label: t('data_focus_mode', { defaultValue: 'Mode Focus' }), onClick: () => selected && patch({ focusId: selected.id }), disabled: !hasSel },
       ] },
     ],
   }
@@ -1387,7 +1387,7 @@ function useDataRibbon(a: {
         { id: 'lock', kind: 'toggle', icon: <LockIcon size={15} />, label: 'Verrouiller', active: !!selected?.config.locked, onClick: a.onLock },
       ] },
       { id: 'style', label: t('data_grp_style', { defaultValue: 'Style' }), items: [
-        { id: 'fmt', kind: 'button', size: 'large', icon: <PaletteIcon size={20} />, label: t('data_format', { defaultValue: 'Mise en forme' }), onClick: () => openPane('format') },
+        { id: 'fmt', kind: 'button', size: 'large', icon: <PaletteIcon size={32} />, label: t('data_format', { defaultValue: 'Mise en forme' }), onClick: () => openPane('format') },
       ] },
     ],
   }

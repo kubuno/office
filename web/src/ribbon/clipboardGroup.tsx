@@ -109,7 +109,7 @@ export function clipboardGroup(o: ClipboardGroupOptions): RibbonGroup {
     onClick: o.onHistory ?? (() => { void openClipboardHistoryPane().then(env => { if (env?.text) insertTextIntoFocused(env.text) }) }),
   }]
   const items: RibbonItem[] = o.items ?? [
-    { id: 'paste', kind: 'button', size: 'large', icon: o.pasteIcon ?? <PasteIcon size={24} />,
+    { id: 'paste', kind: 'button', size: 'large', icon: o.pasteIcon ?? <PasteIcon size={32} />,
       label: t('common_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', disabled: o.pasteDisabled,
       onClick: o.onPaste ?? (() => { void pasteIntoFocused() }) },
     { id: 'cut', kind: 'button', icon: <CutIcon size={15} />,

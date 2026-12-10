@@ -5613,7 +5613,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
         { id: 'pngall', kind: 'button', icon: <ExportAllIcon size={15} />, label: t('pres_export_png_all', { defaultValue: 'Exporter tout (PNG)' }), onClick: exportAllPng },
       ] },
       { id: 'show', label: t('pres_grp_view', { defaultValue: 'Affichage' }), items: [
-        { id: 'slideshow', kind: 'button', size: 'large', icon: <PlayIcon size={22} />, label: t('pres_slideshow'), onClick: () => setPresenterMode(true) },
+        { id: 'slideshow', kind: 'button', size: 'large', icon: <PlayIcon size={32} />, label: t('pres_slideshow'), onClick: () => setPresenterMode(true) },
         // Mobile : les notes n'ont pas de volet fixe → feuille du bas.
         ...(isMobileView ? [{ id: 'notes', kind: 'button' as const, icon: <CommentAddIcon size={15} />,
           label: t('pres_presenter_notes', { defaultValue: 'Notes du présentateur' }), onClick: () => setNotesSheetOpen(true) }] : []),
@@ -5633,8 +5633,8 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
         { id: 'dv', kind: 'button', icon: <DistributeVerticalIcon size={15} />, tooltip: t('pres_distribute_v', { defaultValue: 'Répartir verticalement' }), onClick: () => api()?.distribute('v') },
       ] },
       { id: 'order', label: t('pres_arrange', { defaultValue: 'Ordre' }), items: [
-        { id: 'zf', kind: 'button', size: 'large', icon: <BringToFrontIcon size={22} />, label: t('pres_z_front', { defaultValue: 'Premier plan' }), onClick: () => api()?.zorder('front') },
-        { id: 'zb', kind: 'button', size: 'large', icon: <SendToBackIcon size={22} />, label: t('pres_z_back', { defaultValue: 'Arrière-plan' }), onClick: () => api()?.zorder('back') },
+        { id: 'zf', kind: 'button', size: 'large', icon: <BringToFrontIcon size={32} />, label: t('pres_z_front', { defaultValue: 'Premier plan' }), onClick: () => api()?.zorder('front') },
+        { id: 'zb', kind: 'button', size: 'large', icon: <SendToBackIcon size={32} />, label: t('pres_z_back', { defaultValue: 'Arrière-plan' }), onClick: () => api()?.zorder('back') },
         { id: 'zfw', kind: 'button', icon: <BringForwardIcon size={15} />, label: t('pres_z_forward', { defaultValue: 'Avancer' }), onClick: () => api()?.zorder('forward') },
         { id: 'zbw', kind: 'button', icon: <SendBackwardIcon size={15} />, label: t('pres_z_backward', { defaultValue: 'Reculer' }), onClick: () => api()?.zorder('backward') },
       ] },

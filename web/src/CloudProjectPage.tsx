@@ -108,7 +108,7 @@ export default function CloudProjectPage({ id }: { id: string }) {
   const ribbon: RibbonTab[] = [
     { id: 'home', label: t('doc_tab_home', { defaultValue: 'Accueil' }), groups: [
       { id: 'project', label: t('proj_page_projects', { defaultValue: 'Projet' }), items: [
-        { id: 'access', kind: 'button', size: 'large', icon: <UserAddIcon size={18} />, label: t('proj_share', { defaultValue: 'Gérer l’accès' }), onClick: () => setView('access') },
+        { id: 'access', kind: 'button', size: 'large', icon: <UserAddIcon size={32} />, label: t('proj_share', { defaultValue: 'Gérer l’accès' }), onClick: () => setView('access') },
         { id: 'star', kind: 'toggle', icon: <StarToggleIcon size={18} on={!!project.is_starred} />, label: t('proj_star', { defaultValue: 'Favori' }), active: project.is_starred, onClick: () => updateMut.mutate({ is_starred: !project.is_starred }) },
       ] },
     ] },

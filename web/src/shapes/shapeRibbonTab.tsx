@@ -106,7 +106,7 @@ export function arrangeGroup(a: ArrangeToolArgs): RibbonGroup {
     items: [
       {
         id: 'align', kind: 'menu', size: 'large',
-        icon: <ObjectAlignMiddleIcon size={18} />,
+        icon: <ObjectAlignMiddleIcon size={32} />,
         label: t('sheet_obj_align_menu', { defaultValue: 'Aligner' }),
         // Alignment is relative to the selection's bounding box: from two objects up.
         disabled: a.count < 2,
@@ -159,7 +159,7 @@ export function objectGroup(a: ObjectToolArgs): RibbonGroup {
   const items: RibbonItem[] = []
   if (a.openFormat) {
     items.push({
-      id: 'format', kind: 'button', size: 'large', icon: <FormatPainterIcon size={18} />,
+      id: 'format', kind: 'button', size: 'large', icon: <FormatPainterIcon size={32} />,
       label: t('sheet_obj_format_short', { defaultValue: 'Format' }),
       // The dialog edits ONE object; with a group selected it acts on the active one.
       tooltip: many ? t('sheet_obj_active_only', { defaultValue: 'S’applique à l’objet actif' }) : undefined,
@@ -295,7 +295,7 @@ export function shapeRibbonTab(a: ShapeRibbonAdapter, override?: ShapeTabOverrid
       label: t('sheet_grp_shape_text', { defaultValue: 'Texte' }),
       items: [
         {
-          id: 'edittext', kind: 'button', icon: <FontIcon size={15} />, size: 'large',
+          id: 'edittext', kind: 'button', icon: <FontIcon size={32} />, size: 'large',
           label: t('sheet_shape_edit_text', { defaultValue: 'Modifier le texte' }),
           // Captioning is a per-shape gesture: one shape, not a group.
           disabled: a.count !== 1,

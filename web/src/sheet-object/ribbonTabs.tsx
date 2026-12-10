@@ -83,7 +83,7 @@ export function objectRibbonTabs(a: ObjectRibbonArgs): RibbonTab[] {
         id: 'img_crop', label: t('sheet_grp_crop', { defaultValue: 'Rogner' }),
         items: [
           {
-            id: 'crop', kind: 'toggle', icon: <CropIcon size={15} />, size: 'large',
+            id: 'crop', kind: 'toggle', icon: <CropIcon size={32} />, size: 'large',
             label: t('sheet_img_crop', { defaultValue: 'Rogner' }),
             active: !!a.cropping,
             // Cropping is a per-picture gesture: it needs one picture, not a group.
@@ -124,7 +124,7 @@ export function objectRibbonTabs(a: ObjectRibbonArgs): RibbonTab[] {
         id: 'chart_edit', label: t('sheet_grp_chart_data', { defaultValue: 'Données' }),
         items: [
           {
-            id: 'cdata', kind: 'button', icon: <TableIcon size={18} />, size: 'large',
+            id: 'cdata', kind: 'button', icon: <TableIcon size={32} />, size: 'large',
             label: t('sheet_chart_edit_data', { defaultValue: 'Modifier les données' }),
             disabled: !single || !a.onEditChartData,
             onClick: () => a.onEditChartData?.(),
@@ -152,7 +152,7 @@ export function objectRibbonTabs(a: ObjectRibbonArgs): RibbonTab[] {
         id: 'eq_edit', label: t('sheet_grp_formula', { defaultValue: 'Formule' }),
         items: [
           {
-            id: 'eqedit', kind: 'button', icon: <SigmaIcon size={18} />, size: 'large',
+            id: 'eqedit', kind: 'button', icon: <SigmaIcon size={32} />, size: 'large',
             label: t('sheet_eq_edit', { defaultValue: 'Modifier la formule' }),
             disabled: !single || !a.onEditEquation,
             onClick: () => a.onEditEquation?.(),

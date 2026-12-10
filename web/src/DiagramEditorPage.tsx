@@ -3057,7 +3057,7 @@ export default function DiagramEditorPage() {
         ],
       }),
       { id: 'diagram', label: t('diagrams_title', { defaultValue: 'Diagramme' }), items: [
-        { id: 'new', kind: 'button', size: 'large', icon: <FileAddIcon size={18} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => createDiagMut.mutate() },
+        { id: 'new', kind: 'button', size: 'large', icon: <FileAddIcon size={32} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => createDiagMut.mutate() },
         { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => duplicateDiagMut.mutate() },
         { id: 'import',   kind: 'button', icon: <UploadIcon size={15} />, label: t('diag_import', { defaultValue: 'Importer' }), tooltip: t('diag_import_tip', { defaultValue: 'Importer .drawio / .csv' }), onClick: () => importFileRef.current?.click() },
         { id: 'exp-png',  kind: 'button', icon: <DownloadIcon size={15} />, label: t('diag_export_png', { defaultValue: 'Export PNG' }), onClick: () => exportImage('png') },
@@ -3081,16 +3081,16 @@ export default function DiagramEditorPage() {
       shapesIllustrationGroup({ t, current: pendingStencil?.id, onPick: k => armShape(k) }),
       { id: 'ins-text', label: t('diag_text', { defaultValue: 'Texte' }), items: [
         // Bascule et non bouton : l'outil s'ARME (on dessine ensuite la zone de texte).
-        { id: 'ins-text-b', kind: 'toggle', size: 'large', icon: <FontIcon size={18} />, label: t('stencil_text', { defaultValue: 'Texte' }), active: pendingStencil?.id === 'text', onClick: () => armShape('text') },
+        { id: 'ins-text-b', kind: 'toggle', size: 'large', icon: <FontIcon size={32} />, label: t('stencil_text', { defaultValue: 'Texte' }), active: pendingStencil?.id === 'text', onClick: () => armShape('text') },
       ] },
       // Mobile : la bibliothèque de formes (panneau de gauche du desktop) n'a plus
       // de colonne - on l'ouvre en feuille du bas depuis le ruban.
       ...(isMobileView ? [{ id: 'ins-lib', label: t('diag_panel_shapes', { defaultValue: 'Formes' }), items: [
-        { id: 'lib', kind: 'button' as const, size: 'large' as const, icon: <ShapesIcon size={18} />,
+        { id: 'lib', kind: 'button' as const, size: 'large' as const, icon: <ShapesIcon size={32} />,
           label: t('diag_panel_shapes', { defaultValue: 'Bibliothèque' }), onClick: () => openPanel('shapes') },
       ] }] : []),
       { id: 'ins-templates', label: t('diag_templates', { defaultValue: 'Modèles' }), items: [
-        { id: 'templates', kind: 'button', size: 'large', icon: <TemplateIcon size={18} />, label: t('diag_templates', { defaultValue: 'Modèles' }), onClick: () => setShowTemplates(true) },
+        { id: 'templates', kind: 'button', size: 'large', icon: <TemplateIcon size={32} />, label: t('diag_templates', { defaultValue: 'Modèles' }), onClick: () => setShowTemplates(true) },
       ] },
     ] },
     // ── Disposition ──

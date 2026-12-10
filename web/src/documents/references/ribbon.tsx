@@ -60,7 +60,7 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
   const label = (k: string, d: string) => t(k, { defaultValue: d })
 
   const tocMenu: RibbonItem = {
-    id: 'toc', kind: 'menu', size: 'large', icon: <TableOfContentsIcon size={22} />,
+    id: 'toc', kind: 'menu', size: 'large', icon: <TableOfContentsIcon size={32} />,
     label: label('doc_toc', 'Table des matières'),
     menuRender: close => (
       <TocGallery t={t} close={close} hasToc={c.hasToc}
@@ -96,7 +96,7 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
       ] },
 
       { id: 'notes', label: label('doc_grp_footnotes', 'Notes de bas de page'), items: [
-        { id: 'fn', kind: 'button', size: 'large', icon: <SuperscriptIcon size={22} />,
+        { id: 'fn', kind: 'button', size: 'large', icon: <SuperscriptIcon size={32} />,
           label: label('doc_footnote_insert', 'Insérer une note de bas de page'), onClick: c.onInsertFootnote },
         { id: 'en', kind: 'button', icon: <BookOpenIcon size={15} />,
           label: label('doc_endnote_insert', 'Insérer une note de fin'), onClick: c.onInsertEndnote },
@@ -116,7 +116,7 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
       ] },
 
       { id: 'citations', label: label('doc_grp_citations', 'Citations et bibliographie'), items: [
-        { id: 'cite', kind: 'menu', size: 'large', icon: <BlockQuoteIcon size={22} />,
+        { id: 'cite', kind: 'menu', size: 'large', icon: <BlockQuoteIcon size={32} />,
           label: label('doc_cite_insert', 'Insérer une citation'),
           splitItems: [
             { id: 'cite-new', kind: 'button' as const, label: label('doc_cite_new_source', 'Ajouter une nouvelle source…'), onClick: c.onAddSource },
@@ -138,7 +138,7 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
       ] },
 
       { id: 'captions', label: label('doc_grp_captions', 'Légendes'), items: [
-        { id: 'caption', kind: 'button', size: 'large', icon: <QuoteIcon size={22} />,
+        { id: 'caption', kind: 'button', size: 'large', icon: <QuoteIcon size={32} />,
           label: label('doc_caption_insert', 'Insérer une légende'), onClick: c.onInsertCaption },
         { id: 'tof', kind: 'button', icon: <TableOfFiguresIcon size={15} />,
           label: label('doc_tof_insert', 'Insérer une table des illustrations'), onClick: c.onInsertFigures },
@@ -149,7 +149,7 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
       ] },
 
       { id: 'index', label: label('doc_grp_index', 'Index'), items: [
-        { id: 'xe', kind: 'button', size: 'large', icon: <TagIcon size={22} />,
+        { id: 'xe', kind: 'button', size: 'large', icon: <TagIcon size={32} />,
           label: label('doc_index_mark', 'Marquer entrée'), onClick: c.onMarkIndex },
         { id: 'idx-ins', kind: 'button', icon: <IndexIcon size={15} />,
           label: label('doc_index_insert', "Insérer l'index"), onClick: c.onInsertIndex },
@@ -158,7 +158,7 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
       ] },
 
       { id: 'authorities', label: label('doc_grp_authorities', 'Table des références'), items: [
-        { id: 'ta', kind: 'button', size: 'large', icon: <BookIcon size={22} />,
+        { id: 'ta', kind: 'button', size: 'large', icon: <BookIcon size={32} />,
           label: label('doc_toa_mark', 'Marquer citation'), onClick: c.onMarkCitation },
         { id: 'toa-ins', kind: 'button', icon: <BalanceIcon size={15} />,
           label: label('doc_toa_insert', 'Insérer une table des références'), onClick: c.onInsertAuthorities },

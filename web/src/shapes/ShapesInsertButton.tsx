@@ -83,7 +83,7 @@ export function shapesIllustrationGroup(a: ShapesIllustrationArgs): RibbonGroup 
         id: 'shapes',
         kind: 'menu',
         size: 'large',
-        icon: <ShapesIcon size={22} />,
+        icon: <ShapesIcon size={32} />,
         label: a.label ?? (a.t ? a.t('sheet_shapes', { defaultValue: 'Formes' }) : 'Formes'),
         active: !!a.current,
         menuRender: (close: () => void) => (
