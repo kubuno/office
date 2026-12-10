@@ -23,7 +23,8 @@ desktop/
 | Crate | Folder | Role |
 |---|---|---|
 | `kubuno-office-documents-common` | `common/` | The app: `app::Options` and the document they open, `app::run`, the text interface `app::TextUi`, `model::state` (view state, page placement), `api` (`client`: the routes; `session`: when to call them and every rule that protects the user's work; `remote`: the crash journal; `live`: the session thread of an open window), and `platform` (the extension points) |
-| `kubuno-office-documents` | `windows/` | `kubuno-documents.exe`: the window (`.kbview` views, declarative ribbon, Backstage), the custom controls (page canvas, rulers, zoom slider), DirectWrite measuring and Direct2D painting of the pages, clipboard, IME, WIC images, file dialogs, and the Windows implementations of the extension points |
+| `kubuno-office-documents` | `windows/` | `kubuno-documents.exe`: the entry point that registers the Windows platform and runs the window, with its splash screen, manifest and icon |
+| `kubuno-office-documents-ui` | `common/` | The window: `.kbview` views, declarative ribbon, Backstage, custom controls (page canvas, rulers), the document painter (Canvas v2), text measuring, clipboard, IME, images, dates, resources |
 | `kubuno-office-documents-linux`, `kubuno-office-documents-macos` | `linux/`, `macos/` | `kubuno-documents`: the app with the portable defaults |
 
 The document engine itself - the stored document, the layout and pagination engine ported from the web editor's
@@ -37,11 +38,11 @@ Everything is written once in `common/`; what only an operating system can do go
 with nothing registered. An OS folder overrides only what it does better and registers it in its entry point:
 
 ```rust
-// windows/kubuno-office-documents/src/main.rs
+// windows/kubuno-office-documents/src/main.rs (linux/ and macos/: Platform::portable() and WindowOrText(WindowUi))
 fn main() {
     let code = kubuno_office_documents_common::app::run(
-        kubuno_office_documents::platform::platform(),   // LaunchRules for Windows
-        &kubuno_office_documents::WindowsUi,             // the Win32 window
+        platform::platform(),                            // LaunchRules for Windows
+        &kubuno_office_documents_ui::WindowUi,           // the window (kubuno-office-documents-ui)
     );
     std::process::exit(code);
 }
@@ -98,3 +99,20 @@ The app was developed in the former `kubuno/desktop` repository (`windows/src/do
 engine (`desktop/common/kubuno-office-docs-core`, formerly `kubuno-docs-core`, now `../common/core`), when every
 module repository started to hold all its clients; it was then split into the portable `common/` app and the
 Windows overrides.
+
+## Documents on Linux and macOS (M6)
+
+The window is `common/kubuno-office-documents-ui` (`.kbview` views, ribbon, page canvas, rulers, document painter, resources),
+run by the three entry points; Windows adds only its splash screen, manifest and icon. Off Windows the page is measured and
+painted by the framework's portable text engine (`doc/fonts.rs`, Canvas v2); Arial, Times New Roman, Courier New, Calibri and
+Cambria use their metric-compatible open stand-ins (Liberation, Carlito, Caladea) when the system lacks them
+(`doc/families.rs`), so the line breaks are the ones Windows computes. The clipboard is the framework's system clipboard
+(private format, HTML, text, PNG, one copied image file), images are decoded by the `image` crate, dates use the local time
+zone and the UI language. `--text` shows the document as text (also the fallback without a display).
+
+`KUBUNO_DOC_MEASURE=portable` makes the Windows app measure with the portable engine instead of DirectWrite.
+`cargo run -p kubuno-office-documents-ui --example m6_check -- layout <content.json>` dumps the layout (pages, lines, span x
+and width) as JSON, `-- session` runs a scripted edit session (typing, bold, image, undo, redo) and prints the document
+JSON after each step, `-- dates` the field dates: the same program on the three systems, compared with `diff`.
+Verified on Linux (X11) and macOS (arm64): layouts identical to Windows for the reference documents (Linux: except a line in
+a font the machine lacks), identical session JSON. Not done off Windows: IME composition and the system caret (stubs).

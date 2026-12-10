@@ -150,7 +150,9 @@ mod stub {
 
     /// The system caret is a Windows accessibility notion; off Windows this does nothing.
     #[derive(Default)]
-    pub struct SystemCaret;
+    pub struct SystemCaret {
+        _no_caret: (),
+    }
 
     impl SystemCaret {
         pub fn place(&mut self, _hwnd: OwnerWindow, _x: f32, _y: f32, _h: f32, _scale: f32) {}

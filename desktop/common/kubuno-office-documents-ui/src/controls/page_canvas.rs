@@ -473,6 +473,7 @@ impl PageCanvas {
         ime::main_window().unwrap_or_default()
     }
 
+    #[cfg_attr(not(windows), allow(clippy::unit_arg))]
     pub fn copy(&mut self) -> bool {
         let Some((blocks, text)) = self.state.editor.selection_payload() else { return false };
         match clip::payloads(&blocks, &text) {
@@ -497,6 +498,7 @@ impl PageCanvas {
     }
 
     /// Ctrl+V (`plain`: Ctrl+Shift+V, « Coller sans mise en forme »).
+    #[cfg_attr(not(windows), allow(clippy::unit_arg))]
     pub fn paste(&mut self, plain: bool) {
         let c = clipboard::read(Self::owner_window());
         if !plain {

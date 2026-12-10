@@ -199,7 +199,7 @@ pub(crate) fn text_format(m: &TextMark) -> TextFormat {
     #[cfg(not(windows))]
     let family = crate::doc::families::substitute(m.family());
     #[cfg(windows)]
-    let family = m.family();
+    let family = std::borrow::Cow::Borrowed(m.family());
     let format = TextFormat::new(&family, m.font_px(), weight);
     if m.italic {
         format.with_style(FontStyle::Italic)
