@@ -9,6 +9,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-10
+
 ### Added
 - Desktop: the ribbon of Kubuno Documents adapts to the width of the window step by step. Before a group folds into a button, the least used groups of the tab first hide the labels of their small buttons, then turn their large buttons into small ones; a group folds only when that is not enough, and nothing folds in a wide window. A folded group shows an icon that stands for the group (Captions, Index, Citations, Table of authorities… each has its own), and the icon set gains the 32 px drawings they need (paragraph mark, find, header, text box, margins, footnote, caption, index, scales, quick styles).
 - Desktop: in the ribbon of Kubuno Documents, the menu buttons that stood as a lone icon among labelled buttons (Cover page, Margins, Table of contents, Date and time, Symbols, Next footnote, Text tools) show their label, a group folded for lack of room is a button carrying the group's name, the label of "Insert a footnote" no longer runs into its icon, and the zoom percentage of the status bar is clear of the window's resize grip.
@@ -1296,7 +1298,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 - Default application background token aligned with the core (`--body-bg` `#f8fafd`). Only
   visible when the module runs standalone: inside the shell the active theme sets it.
 
-[Unreleased]: https://github.com/kubuno/office/compare/v0.1.9...HEAD
+[Unreleased]: https://github.com/kubuno/office/compare/v0.1.10...HEAD
+[0.1.10]: https://github.com/kubuno/office/releases/tag/v0.1.10
 [0.1.9]: https://github.com/kubuno/office/releases/tag/v0.1.9
 [0.1.8]: https://github.com/kubuno/office/releases/tag/v0.1.8
 [0.1.7]: https://github.com/kubuno/office/releases/tag/v0.1.7
