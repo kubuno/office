@@ -10,11 +10,14 @@ number at release time, and CI publishes that section as the GitHub Release note
 ## [Unreleased]
 
 ### Added
+- Office icon set: `common/icons` is now the single source of every command icon of the module (350 icons on a 16 px pixel grid, 28 of them with a 24 px drawing for large ribbon buttons), with its design specification (`common/icons/DESIGN.md`: palette, grid, keylines, stroke rules, metaphors, dark surfaces) and a generator (`npm run icons` in `web/`, `npm run icons:check` to verify) that writes the web components, the plain SVG files and a contact sheet, and can write the resources of a desktop crate.
 - Desktop: Kubuno Documents runs on Linux and macOS (the same window as on Windows: ribbon, rulers, paginated pages, editing). Text is measured and painted by the portable text engine; documents set in Arial, Times New Roman, Courier New, Calibri or Cambria use the metric-compatible open families (Liberation, Carlito, Caladea) when the system lacks them, so the pages break like on Windows. Copy and paste use the system clipboard (private format, HTML, text, PNG images and image files); dates follow the local time zone and the UI language.
 - Desktop: `KUBUNO_DOC_MEASURE=portable` makes the Windows app measure with the portable text engine instead of DirectWrite (to compare layouts across systems).
 - **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). A font can no longer be imported from a third-party address: the request is refused with HTTP 403 ("Disabled in the demo") and the fonts screen only offers fonts from the drive. New `GET /office/demo` endpoint reports the flag to the web UI.
 
 ### Changed
+- Web: all command icons of the nine editors (ribbons, toolbars, context menus, side panels, dialogs, status bars, backstage) are redrawn in the coloured style of the Paste icon. Colour now carries meaning: blue for the document and its structure, green for adding, red for deleting, amber for the clipboard and highlights, purple for comments and review. The icons follow light and dark themes, and turn to a single tone on coloured title strips. The logos of the module and of its editors are unchanged.
+- Web: Documents commands that shared a generic glyph have their own icon (line spacing, first-line and hanging indents, heading numbering, margins, page width, drop cap, signature line, word count, text to table and back, inserting and deleting table rows and columns, merging and splitting cells, splitting a table).
 - Desktop: Kubuno Documents is built on the desktop framework 0.1.13-alpha, and its window (views, ribbon, page canvas, rulers, document painter, resources) moved from the Windows crate to the portable `kubuno-office-documents-ui` crate, so the Linux and macOS apps run the same code as Windows. The Windows app is unchanged (it keeps its splash screen, manifest and icon).
 
 ### Fixed
