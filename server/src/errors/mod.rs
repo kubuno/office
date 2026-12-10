@@ -19,6 +19,10 @@ pub enum OfficeError {
     #[error("{0}")]
     PolicyDisabled(String),
 
+    /// Refused because the instance is a public demo (`KUBUNO_DEMO_MODE`).
+    #[error("Disabled in the demo")]
+    DemoDisabled,
+
     #[error("Ressource introuvable: {0}")]
     NotFound(String),
 
@@ -69,10 +73,18 @@ impl IntoResponse for OfficeError {
             )
                 .into_response();
         }
+        if matches!(self, OfficeError::DemoDisabled) {
+            return (
+                StatusCode::FORBIDDEN,
+                Json(json!({ "error": "DEMO_DISABLED", "message": self.to_string(), "demo": true })),
+            )
+                .into_response();
+        }
         let (status, code, message) = match &self {
             OfficeError::Unauthorized  => (StatusCode::UNAUTHORIZED,         "UNAUTHORIZED", self.to_string()),
             OfficeError::Forbidden     => (StatusCode::FORBIDDEN,            "FORBIDDEN",    self.to_string()),
             OfficeError::PolicyDisabled(_) => (StatusCode::FORBIDDEN,        "POLICY_DISABLED", self.to_string()),
+            OfficeError::DemoDisabled  => (StatusCode::FORBIDDEN,            "DEMO_DISABLED", self.to_string()),
             OfficeError::NotFound(_)   => (StatusCode::NOT_FOUND,            "NOT_FOUND",    self.to_string()),
             OfficeError::Validation(_) => (StatusCode::UNPROCESSABLE_ENTITY, "VALIDATION",   self.to_string()),
             OfficeError::Conflict(_)    => (StatusCode::CONFLICT,             "CONFLICT",     self.to_string()),

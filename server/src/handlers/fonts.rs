@@ -42,6 +42,12 @@ pub async fn add(
     if name.is_empty() || css_family.is_empty() || import_url.is_empty() {
         return Err(OfficeError::Validation("Tous les champs sont requis".into()));
     }
+    // Demo: the browser would load the stylesheet or font file from a
+    // third-party host. Only fonts stored in the drive (same-origin path) stay.
+    if state.settings.demo_mode && crate::services::demo::is_external_url(import_url) {
+        tracing::info!("Demo mode: font import from a third-party URL refused");
+        return Err(OfficeError::DemoDisabled);
+    }
     if !["google", "url"].contains(&source) {
         return Err(OfficeError::Validation("Source invalide".into()));
     }

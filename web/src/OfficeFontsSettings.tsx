@@ -5,6 +5,7 @@ import { Type, Plus, Trash2, ExternalLink, HardDrive } from 'lucide-react'
 import { fontsApi } from './api'
 import { ModuleServiceRegistry, api, signedUrl } from '@kubuno/sdk'
 import { Button, Input, Spinner } from '@ui'
+import { useOfficeDemo } from './demo'
 
 // A font is added from THIS instance's library, or from a URL the operator
 // controls. Fetching from a public font CDN was removed on purpose: the browser
@@ -67,6 +68,7 @@ type FontSource = 'url' | 'drive'
 function AddFontForm({ onAdded }: { onAdded: () => void }) {
   const { t } = useTranslation('office')
   const qc = useQueryClient()
+  const demo = useOfficeDemo()
   const [source,    setSource]    = useState<FontSource>('drive')
   const [fontName,  setFontName]  = useState('')
   const [customUrl, setCustomUrl] = useState('')
@@ -129,9 +131,14 @@ function AddFontForm({ onAdded }: { onAdded: () => void }) {
 
   return (
     <div className="space-y-3">
+      {demo && (
+        <p className="text-xs text-text-tertiary">
+          {t('fonts_demo_notice', { defaultValue: 'Demo: fonts can only come from your drive. Importing from a third-party address is disabled.' })}
+        </p>
+      )}
       {/* Source selector */}
       <div className="flex gap-2">
-        {(['drive', 'url'] as FontSource[]).map(s => (
+        {((demo ? ['drive'] : ['drive', 'url']) as FontSource[]).map(s => (
           <button
             key={s}
             onClick={() => { setSource(s); setPreview(false) }}

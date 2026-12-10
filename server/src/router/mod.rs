@@ -58,6 +58,8 @@ pub fn build(state: AppState) -> Router {
         .route("/documents/templates",                    get(document_templates::list).post(document_templates::create))
         .route("/documents/templates/:id",                delete(document_templates::delete))
         // Polices personnalisées
+        // Demo flag, read by the web UI to hide third-party imports.
+        .route("/demo",                                get(health::demo))
         .route("/fonts",                               get(fonts::list).post(fonts::add))
         .route("/fonts/:id",                           delete(fonts::delete))
         // Tableurs
