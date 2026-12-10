@@ -57,6 +57,9 @@ export const badge = {
   clock: 'paper-blue c 12 12 3.5; -blue M12 10.5V12l1 1',
 }
 
+// Computed arrows: the arc or the shaft and its head, placed by geometry (see arrows.mjs).
+export { arcArrow, lineArrow } from './arrows.mjs'
+
 /** Solid arrows (a 2 px shaft and a triangular head), for commands that move something. */
 export const arrow = {
   right: (c = 'blue') => `${c} M2 7h7V4l5 4-5 4V9H2z`,

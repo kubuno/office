@@ -19,6 +19,7 @@ import { dirname, join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PALETTE } from './src/palette.mjs'
 import { lint, parse, toJsx, toSvg, toThemedMarkup } from './src/dsl.mjs'
+import { lintArrows } from './src/arrows.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = join(HERE, '..', '..')
@@ -38,7 +39,7 @@ for (const file of readdirSync(join(HERE, 'src', 'sets')).filter(f => f.endsWith
     if (icons.has(name)) problems.push(`${file}: "${name}" is defined twice`)
     try {
       const icon = { name, family: set.family, small: parse(def, name) }
-      problems.push(...lint(icon.small, name))
+      problems.push(...lint(icon.small, name), ...lintArrows(icon.small, name))
       icons.set(name, icon)
     } catch (error) {
       problems.push(error.message)

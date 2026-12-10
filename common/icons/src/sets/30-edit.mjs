@@ -1,6 +1,6 @@
 // Clipboard, history, file and document-wide commands.
 
-import { board, gear } from '../parts.mjs'
+import { arcArrow, board, gear, lineArrow } from '../parts.mjs'
 
 export default {
   family: 'edit',
@@ -17,18 +17,18 @@ export default {
     'format-painter': 'blue r 2 2 10 4 1; -ink M12 4.5h2.5v3h-6V9; amber r 7 9 3 6 1',
     'clear-format': '-ink/1.5 M2.5 12L6 2.5 9.5 12M3.8 9h4.4; -red/1.5 M10 10l4.5 4.5M14.5 10L10 14.5',
     'eraser': 'paper-edge M5.5 11.5l-3-3 4-4 4.5 4.5-2.5 2.5z; red M7 4l2.5-2.5a1 1 0 0 1 1.4 0l3.1 3.1a1 1 0 0 1 0 1.4L11.5 8.5z; |ink M3 14.5h10',
-    'undo': '-blue/1.5 M5 3.5L2.25 6.25 5 9M2.75 6.25h6.5a3.75 3.75 0 0 1 0 7.5H7',
-    'redo': '-blue/1.5 M11 3.5l2.75 2.75L11 9M13.25 6.25h-6.5a3.75 3.75 0 0 0 0 7.5H9',
-    'rotate-left': '-ink/1.5 M3 8.5a5 5 0 1 0 1.5-4; blue M1.5 1.5v4.5H6z',
-    'rotate-right': '-ink/1.5 M13 8.5a5 5 0 1 1-1.5-4; blue M14.5 1.5v4.5H10z',
-    'refresh': '-blue/1.5 M13.3 6.5A5.5 5.5 0 0 0 3.5 4.8M2.7 9.5a5.5 5.5 0 0 0 9.8 1.7; blue M2 1.5v4h4z; blue M14 14.5v-4h-4z',
-    'history': '-ink/1.5 M2.7 9.3A5.4 5.4 0 1 0 4 4.3; blue M1.5 1.5v4h4z; -blue M8 5v3.5l2 1.5',
+    'undo': `${arcArrow(8, 9, 5, 60, -150)}`,
+    'redo': `${arcArrow(8, 9, 5, 120, 330)}`,
+    'rotate-left': `${arcArrow(8, 8.5, 5, 150, -135)}`,
+    'rotate-right': `${arcArrow(8, 8.5, 5, 30, 315)}`,
+    'refresh': `${arcArrow(8, 8, 5.25, 200, 320, { length: 3, half: 2 })}; ${arcArrow(8, 8, 5.25, 20, 140, { length: 3, half: 2 })}`,
+    'history': `${arcArrow(8, 8.5, 5.5, 160, -130, { length: 3, half: 2 })}; -blue M8 5.5v3.5l2 1.5`,
     'delete': 'red r 2 3 12 2 1; red r 6 1 4 3 1; paper-ink M3.5 6.5h9l-.7 8H4.2z; |ink M6.5 8.5v4M9.5 8.5v4',
     'backspace': 'ink M5.5 3H14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5.5L1 8z; -paper/1.5 M7.5 6l4 4M11.5 6l-4 4',
     'find': '-blue/1.5 c 6.5 6.5 4.75; =ink M10.5 10.5L14 14',
     'zoom-in': '-blue/1.5 c 6.5 6.5 4.75; |blue M6.5 4v5M4 6.5h5; =ink M10.5 10.5L14 14',
     'zoom-out': '-blue/1.5 c 6.5 6.5 4.75; |blue M4 6.5h5; =ink M10.5 10.5L14 14',
-    'replace': 'paper-ink r 1.5 1.5 6 6 1; blue r 8 8 7 7 1; -ink M9.5 3.5h2a1 1 0 0 1 1 1V6.5M10.5 5l2 2 2-2',
+    'replace': 'paper-ink r 1.5 1.5 6 6 1; blue r 8 8 7 7 1; -blue M9.5 3.5h2a1 1 0 0 1 1 1V6.5M10.5 5l2 2 2-2',
     'save': 'blue M2 3a1 1 0 0 1 1-1h8.5L14 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z; paper r 4 2 6 4; blue r 8 3 1 2; paper r 4 9 8 5',
     'print': 'paper-edge r 4.5 1.5 7 5; ink r 1 6 14 6 1; paper-edge r 4.5 9.5 7 5; |sky M6 11.5h4; green r 12 7 1 1',
     'download': 'blue M7 1v6H4l4 5 4-5H9V1z; -ink M2.5 11.5v3h11v-3',
@@ -41,8 +41,8 @@ export default {
     'wrench': 'ink M10.5 1a4 4 0 0 0-3.8 5.3L1.5 11.5a1.8 1.8 0 0 0 0 2.5l.5.5a1.8 1.8 0 0 0 2.5 0L9.7 9.3A4 4 0 0 0 15 5.5a4 4 0 0 0-.2-1.2L12.5 6.5l-2-.5-.5-2 2.2-2.3A4 4 0 0 0 10.5 1z',
     'filter': 'blue-blue M2 2.5h12L9.5 8v5.5l-3-1.5V8z',
     'filter-lines': '#ink M2 4h12M4 8h8M6 12h4',
-    'sort-ascending': '-blue M1.5 6.5L4 1.5l2.5 5M2.5 5h3; -blue M1.5 9.5h5l-5 5h5; -ink/1.5 M11.5 2v11.5M8.5 10.5l3 3 3-3',
-    'sort-descending': '-blue M1.5 1.5h5l-5 5h5; -blue M1.5 14.5L4 9.5l2.5 5M2.5 13h3; -ink/1.5 M11.5 2v11.5M8.5 10.5l3 3 3-3',
-    'sort-by-size': '-ink/1.5 M3.5 2v11.5M1 11l2.5 2.5L6 11; blue r 8 2 7 2; blue r 8 7 5 2; blue r 8 12 3 2',
+    'sort-ascending': '-ink M1.5 6.5L4 1.5l2.5 5M2.5 5h3; -ink M1.5 9.5h5l-5 5h5; -blue/1.5 M11.5 2v11.5M8.5 10.5l3 3 3-3',
+    'sort-descending': '-ink M1.5 1.5h5l-5 5h5; -ink M1.5 14.5L4 9.5l2.5 5M2.5 13h3; -blue/1.5 M11.5 2v11.5M8.5 10.5l3 3 3-3',
+    'sort-by-size': '-blue/1.5 M3.5 2v11.5M1 11l2.5 2.5L6 11; sky r 8 2 7 2; sky r 8 7 5 2; sky r 8 12 3 2',
   },
 }

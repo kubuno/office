@@ -3,7 +3,7 @@
 // of a drawing. Same rules as everywhere: the subject is blue, what is added is
 // green, what is removed is red, the context is grey.
 
-import { sheet } from '../parts.mjs'
+import { arcArrow, lineArrow, sheet } from '../parts.mjs'
 
 const PLUS = 'paper r 8 8 8 8; #green M12 9v6M9 12h6'
 const MINUS = 'paper r 8 9 8 6; #red M9 12h6'
@@ -54,7 +54,7 @@ export default {
 
     // Pictures
     'image-filter': 'sky c 6 6 4; amber c 10 6 4; green c 8 10 4',
-    'image-replace': 'paper-blue r 1.5 4.5 10 9 1; green M3 12l2.5-3 2 2 1.5-1.5 2 2.5z; -blue/1.5 M10.5 2.25a4 4 0 0 1 3.5 4M15.5 4.5L14 6.5 12 5',
+    'image-replace': `paper-blue r 1.5 5.5 10 9 1; green M3 13l2.5-3 2 2 1.5-1.5 2 2.5z; ${arcArrow(10, 7, 4.5, -160, -45, { length: 2.5, half: 1.75 })}`,
     'image-export': `paper-blue r 1.5 2.5 10 9 1; green M3 10l2.5-3 2 2 1.5-1.5 2 2.5z; ${OUT}`,
     'export-all': `paper-edge r 3.5 1.5 9 7 1; paper-blue r 1.5 4.5 9 7 1; ${OUT}`,
 
@@ -76,7 +76,7 @@ export default {
     'line-solid': '#blue M2 8h12',
     'line-dashed': '#blue:3,2 M2 8h12',
     'line-dotted': '#blue:2,2 M2 8h12',
-    'arrow-end': '-ink/1.5 M2 8h9; blue M10 4.5L15 8l-5 3.5z',
+    'arrow-end': `${lineArrow(2, 8, 15, 8, { width: 2, length: 5, half: 3.5 })}`,
     'connector-elbow': 'blue r 1 2 5 4 1; blue r 10 10 5 4 1; -ink M6 4.5h2.5v7H10',
     'connector-straight': 'blue r 1 2 5 4 1; blue r 10 10 5 4 1; -ink M6 6l4 4',
     'properties': 'paper-edge r 2.5 1.5 11 13 1; blue r 4 4 2 2; blue r 4 7 2 2; blue r 4 10 2 2; |text M7 4.5h5M7 7.5h5M7 10.5h3',

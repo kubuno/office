@@ -119,13 +119,48 @@ stated treatment:
 |--------|-----------|
 | Character format (bold, italic, underline, strikethrough, sub/superscript, case, size) | the sample letter is ink; whatever the command adds to it is blue (the underline bar, the strike bar, the small digit, the size arrow). Bold and Italic are the letter alone, as in every office suite: a colour there would read as the font colour command, which is the letter with a colour bar. |
 | Paragraph alignment | four text lines alternating ink and blue; the blue lines are the ones whose position shows the alignment |
-| Indents, spacing, sorting | text lines or letters in ink, the movement (triangle, arrow) in blue |
+| Indents, spacing, sorting | text lines or letters in ink, the movement (triangle, arrow) in blue; the sorted bars are sky so that the arrow stays the only blue |
 | Symbols (hash, percent, omega, sigma, parentheses, infinity, function) | the symbol is the subject of the command: blue |
-| History (undo, redo, refresh, rotate) | blue arrows; a rotation keeps an ink arc with a blue head |
+| History and rotation (undo, redo, refresh, rotate, reset, history) | one blue curved arrow, shaft and head in the same tone |
 | Tables and cells | blue header or frame when the table is the subject; grey cells when they are the context of a green insertion or a red deletion |
 | Slides and guides | the slide is a landscape paper; guides are sky lines across it |
 | Strokes and connectors | the stroke itself is blue, the shapes it joins are blue blocks, the connector is ink |
 | Affordances (chevrons, close, plus, minus, check, grips) | one tone, the colour of the surrounding text: they belong to the control |
+
+### Arrows
+
+An arrow is one object: its shaft and its head have **one colour**, in the light
+and in the dark palette. Three tones exist, each with a reason:
+
+- **blue**, the tone of the subject, for every arrow that is the action of the
+  command (undo, redo, rotate, refresh, history, sort, replace, export, compare,
+  connectors with a head): the arrow is what the command does;
+- **the text colour** (`cur`) for the plain arrows of the affordance family
+  (arrow-up, arrow-corner, maximise...), which belong to the control like
+  chevrons do;
+- **green or red** only where the direction itself is the value (trend up,
+  trend down), and **paper** for an arrow drawn on a colour fill.
+
+Never an ink shaft with a blue head, never a head of another tone.
+
+The head is placed by geometry, not by eye (`arcArrow` and `lineArrow` of
+`src/arrows.mjs`, re-exported by `parts.mjs`):
+
+- the axis of the head is the tangent of the stroke at its end (the axis of the
+  shaft for a straight arrow);
+- the head is symmetric about that axis;
+- the centreline of the stroke meets the middle of the head's base, and the
+  stroke stops there: no overlap past the head, no gap;
+- values are computed first and kept to 0.01 px; nothing is snapped on one side
+  only. A straight shaft sits on the half-pixel (1 px, 1.5 px on a quarter) or
+  on the whole pixel (2 px).
+
+`npm run icons:check` verifies all of this on every icon, hand-drawn heads
+included (`lintArrows`): a filled head against a stroke end, or an open
+chevron head at the end of a shaft, fails the build when the stroke ends more
+than 0.25 px from the middle of the base, when the tip is more than 0.25 px off
+the tangent, when the head is not symmetric, or when head and shaft differ in
+colour or use a tone outside the list above.
 
 ## 5. Modifiers
 
