@@ -24,8 +24,14 @@ import { TOKENS, colorOf } from './palette.mjs'
 
 const PAINT = /^([-|=#]?)([a-z]+)(?:-([a-z]+))?(!)?(?:\/([\d.]+))?(?::([\d.,]+))?$/
 
+/**
+ * The knock-out pseudo colour: a shape painted `cut` erases everything painted
+ * before it, whatever the background the icon sits on (see DESIGN.md, Modifiers).
+ */
+const CUT = 'cut'
+
 function token(name, where) {
-  if (!TOKENS.includes(name)) throw new Error(`${where}: unknown colour token "${name}"`)
+  if (name !== CUT && !TOKENS.includes(name)) throw new Error(`${where}: unknown colour token "${name}"`)
   return name
 }
 
@@ -90,6 +96,29 @@ export function parse(definition, where) {
   return shapes
 }
 
+export const isCut = shape => (shape.paint.fill ?? shape.paint.stroke) === CUT
+
+/** True when the drawing has knock-out shapes (it then needs a mask id). */
+export const hasCut = shapes => shapes.some(isCut)
+
+/** The shapes below the knock-outs, the knock-outs, and the shapes above them. */
+function layers(shapes) {
+  const first = shapes.findIndex(isCut)
+  if (first < 0) return undefined
+  let last = first
+  while (last + 1 < shapes.length && isCut(shapes[last + 1])) last++
+  return { under: shapes.slice(0, first), cuts: shapes.slice(first, last + 1), over: shapes.slice(last + 1) }
+}
+
+/** Markup of a drawing; its knock-outs become a mask over the shapes painted before them. */
+function markup(shapes, grid, color, name, close, id) {
+  const one = shape => `<${shape.tag} ${attributes(shape, t => (t === CUT ? '#000' : color(t)), name).map(([k, v]) => `${k}="${v}"`).join(' ')}${close}`
+  const split = layers(shapes)
+  if (!split) return shapes.map(one).join('')
+  const mask = `<mask id=${id.def} maskUnits="userSpaceOnUse" x="0" y="0" width="${grid}" height="${grid}"><rect width="${grid}" height="${grid}" fill="#fff"${close}${split.cuts.map(one).join('')}</mask>`
+  return `${mask}<g mask=${id.ref}>${split.under.map(one).join('')}</g>${split.over.map(one).join('')}`
+}
+
 const SVG_NAMES = {
   fillRule: 'fill-rule', strokeWidth: 'stroke-width', strokeLinecap: 'stroke-linecap',
   strokeLinejoin: 'stroke-linejoin', strokeDasharray: 'stroke-dasharray',
@@ -109,27 +138,21 @@ function attributes(shape, color, name) {
 
 /** A stand-alone SVG document for `theme` ('light' | 'dark'). */
 export function toSvg(shapes, grid, theme, overrides = {}) {
-  const body = shapes.map(shape => {
-    const attrs = attributes(shape, t => overrides[t] ?? colorOf(t, theme), key => SVG_NAMES[key] ?? key)
-    return `<${shape.tag} ${attrs.map(([k, v]) => `${k}="${v}"`).join(' ')}/>`
-  }).join('')
+  const body = markup(shapes, grid, t => overrides[t] ?? colorOf(t, theme), key => SVG_NAMES[key] ?? key, '/>', { def: '"cut"', ref: '"url(#cut)"' })
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${grid}" height="${grid}" viewBox="0 0 ${grid} ${grid}" fill="none">${body}</svg>\n`
 }
 
-/** The shapes as JSX children; colours are the CSS variables of the web tokens. */
-export function toJsx(shapes) {
-  return shapes.map(shape => {
-    const attrs = attributes(shape, t => (t === 'cur' ? 'currentColor' : `var(--oi-${t})`), key => key)
-    return `<${shape.tag} ${attrs.map(([k, v]) => `${k}="${v}"`).join(' ')} />`
-  }).join('')
+/**
+ * The shapes as JSX children; colours are the CSS variables of the web tokens.
+ * A drawing with knock-outs refers to the variable `id` (the mask id).
+ */
+export function toJsx(shapes, grid) {
+  return markup(shapes, grid, t => (t === 'cur' ? 'currentColor' : `var(--oi-${t})`), key => key, ' />', { def: '{id}', ref: '{`url(#${id})`}' })
 }
 
 /** The shapes as SVG markup whose colours are CSS variables (the preview sheet). */
-export function toThemedMarkup(shapes) {
-  return shapes.map(shape => {
-    const attrs = attributes(shape, t => (t === 'cur' ? 'currentColor' : `var(--oi-${t})`), key => SVG_NAMES[key] ?? key)
-    return `<${shape.tag} ${attrs.map(([k, v]) => `${k}="${v}"`).join(' ')}/>`
-  }).join('')
+export function toThemedMarkup(shapes, grid, id) {
+  return markup(shapes, grid, t => (t === 'cur' ? 'currentColor' : `var(--oi-${t})`), key => SVG_NAMES[key] ?? key, '/>', { def: `"${id}"`, ref: `"url(#${id})"` })
 }
 
 /**
@@ -141,6 +164,9 @@ export function lint(shapes, where) {
   const problems = []
   const whole = v => Math.abs(v - Math.round(v)) < 1e-6
   const half = v => whole(v - 0.5)
+  const split = layers(shapes)
+  if (split && split.under.length === 0) problems.push(`${where}: a knock-out has nothing under it`)
+  if (split && split.over.some(isCut)) problems.push(`${where}: the knock-out shapes of a drawing follow each other`)
   for (const shape of shapes) {
     if (shape.tag !== 'rect') continue
     const { x, y, width, height } = shape.geometry

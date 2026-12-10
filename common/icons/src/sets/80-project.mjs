@@ -7,7 +7,7 @@ export default {
   title: 'People, time, planning, business',
   icons: {
     'user': person(8, 14),
-    'user-add': { s: `purple c 6 4.5 3; purple M1 14v-1a4 4 0 0 1 4-4h2c.3 0 .7 0 1 .1V14z; ${badge.plus}`, l: 'purple c 12 9 6; purple M2 28v-1a9 9 0 0 1 9-9h2a9 9 0 0 1 9 9v1z; paper r 18 18 14 14; green r 23 19 3 11; green r 19 23 11 3' },
+    'user-add': { s: `purple c 6 4.5 3; purple M1 14v-1a4 4 0 0 1 4-4h2c.3 0 .7 0 1 .1V14z; ${badge.plus}`, l: 'purple c 12 9 6; purple M2 28v-1a9 9 0 0 1 9-9h2a9 9 0 0 1 9 9v1z; cut r 21 17 7 15; cut r 17 21 15 7; green r 23 19 3 11; green r 19 23 11 3' },
     'users': `edge c 11 5 2.5; edge M10.5 14v-1.5c0-1.3-.5-2.5-1.4-3.3.5-.1.9-.2 1.4-.2h1a3.5 3.5 0 0 1 3.5 3.5V14z; ${person(5.5, 14).replace('c 5.5 5 3', 'c 5.5 5 2.75')}`,
     'contact-card': `paper-edge r 1.5 2.5 13 11 1; ${personSmall(5.5, 11.5)}; |sky M10 6.5h3M10 8.5h3`,
     'calendar': `${calendar()}; sky r 4 8 2 2; sky r 7 8 2 2; sky r 10 8 2 2; sky r 4 11 2 2; sky r 7 11 2 2`,

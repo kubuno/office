@@ -18,7 +18,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PALETTE } from './src/palette.mjs'
-import { lint, parse, toJsx, toSvg, toThemedMarkup } from './src/dsl.mjs'
+import { hasCut, isCut, lint, parse, toJsx, toSvg, toThemedMarkup } from './src/dsl.mjs'
 import { lintArrows } from './src/arrows.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -44,8 +44,8 @@ for (const file of readdirSync(join(HERE, 'src', 'sets')).filter(f => f.endsWith
       const small = typeof def === 'string' ? def : def.s
       const large = typeof def === 'string' ? undefined : def.l
       const icon = { name, family: set.family, small: parse(small, name), large: large === undefined ? undefined : parse(large, `${name} (32)`) }
-      problems.push(...lint(icon.small, name), ...lintArrows(icon.small, name))
-      if (icon.large) problems.push(...lint(icon.large, `${name} (32)`), ...lintArrows(icon.large, `${name} (32)`, 2))
+      problems.push(...lint(icon.small, name), ...lintArrows(icon.small.filter(s => !isCut(s)), name))
+      if (icon.large) problems.push(...lint(icon.large, `${name} (32)`), ...lintArrows(icon.large.filter(s => !isCut(s)), `${name} (32)`, 2))
       icons.set(name, icon)
     } catch (error) {
       problems.push(error.message)
@@ -83,6 +83,8 @@ const outputs = new Map()
 /** directories owned entirely by this build: stale files in them are removed */
 const owned = new Set()
 
+/** A drawing as a JSX expression; one with knock-outs is a function of its mask id. */
+const jsx = (shapes, grid) => `${hasCut(shapes) ? 'id => ' : ''}<>${toJsx(shapes, grid)}</>`
 const pascal = name => name.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('') + 'Icon'
 
 owned.add('common/icons/svg/16')
@@ -113,7 +115,7 @@ outputs.set('common/icons/manifest.json', JSON.stringify({
     '',
   ]
   for (const icon of all) {
-    lines.push(`export const ${pascal(icon.name)} = /*#__PURE__*/ createIcon('${icon.name}', <>${toJsx(icon.small)}</>${icon.large ? `, <>${toJsx(icon.large)}</>` : ''})`)
+    lines.push(`export const ${pascal(icon.name)} = /*#__PURE__*/ createIcon('${icon.name}', ${jsx(icon.small, 16)}${icon.large ? `, ${jsx(icon.large, 32)}` : ''})`)
   }
   outputs.set('web/src/icons/generated.tsx', lines.join('\n') + '\n')
 }
@@ -175,7 +177,7 @@ outputs.set('common/icons/manifest.json', JSON.stringify({
 // Preview: the contact sheet.
 {
   const symbols = all.map(icon =>
-    `<symbol id="s-${icon.name}" viewBox="0 0 16 16">${toThemedMarkup(icon.small)}</symbol>`).join('\n')
+    `<symbol id="s-${icon.name}" viewBox="0 0 16 16">${toThemedMarkup(icon.small, 16, `cut-${icon.name}`)}</symbol>`).join('\n')
   const use = (icon, size) => {
     return `<svg width="${size}" height="${size}" fill="none" aria-hidden="true"><use href="#s-${icon.name}"/></svg>`
   }

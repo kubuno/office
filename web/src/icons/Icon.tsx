@@ -45,17 +45,24 @@ const MASK_TOKENS = {
   '--oi-paper': '#000', '--oi-mark': '#000',
 } as CSSProperties
 
+/**
+ * A drawing: its shapes, or a function of the id of its knock-out mask when a
+ * badge is cut out of the shapes below it.
+ */
+export type Drawing = ReactNode | ((cutId: string) => ReactNode)
+
 /** From this rendered size up, an icon that has a large drawing (32 px grid) shows it. */
 const LARGE_FROM = 24
 
 /** Builds the component of one icon from its 16 px drawing and, when it has one, its 32 px drawing. */
-export function createIcon(name: string, small: ReactNode, large?: ReactNode): OfficeIcon {
+export function createIcon(name: string, small: Drawing, large?: Drawing): OfficeIcon {
   function Icon({ size = 24, tone, title, ...rest }: IconProps): ReactElement {
     const maskId = useId()
     const theme = useContext(IconThemeContext)
     const useLarge = large !== undefined && typeof size === 'number' && size >= LARGE_FROM
     const GRID = useLarge ? 32 : 16
-    const drawing = useLarge ? large : small
+    const source = useLarge ? large : small
+    const drawing = typeof source === 'function' ? source(`${maskId}c`) : source
     return (
       <svg
         xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox={`0 0 ${GRID} ${GRID}`} fill="none"

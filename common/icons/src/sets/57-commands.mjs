@@ -5,9 +5,9 @@
 
 import { arcArrow, lineArrow, sheet } from '../parts.mjs'
 
-const PLUS = 'paper r 8 8 8 8; #green M12 9v6M9 12h6'
-const MINUS = 'paper r 8 9 8 6; #red M9 12h6'
-const OUT = 'paper r 8 8 8 8; -blue/1.5 M9.25 12.25h5M12.25 10.25l2 2-2 2'
+const PLUS = 'cut r 10 8 4 8; cut r 8 10 8 4; #green M12 9v6M9 12h6'
+const MINUS = 'cut r 8 10 8 4; #red M9 12h6'
+const OUT = '-cut/3.5 M9.25 12.25h5M12.25 10.25l2 2-2 2; -blue/1.5 M9.25 12.25h5M12.25 10.25l2 2-2 2'
 const GRID = 'paper-edge r 1.5 1.5 13 13; |edge M5.5 2v12M10.5 2v12M2 5.5h12M2 10.5h12'
 const SLIDE = 'paper-edge r 1.5 3.5 13 9 1'
 
@@ -86,6 +86,6 @@ export default {
     'column-formula': 'paper-edge r 1.5 1.5 6 13; |edge M2 5.5h5M2 9.5h5; green r 9 1 6 14 1; #paper M10.5 6h3M10.5 10h3',
     'subtask-add': 'blue r 1 2 8 3 1; -edge M3.5 5v5.5H6; #green M11 7v6M8 10h6',
     'task-add': { s: `blue r 1 2 9 3 1; sky r 1 7 6 3 1; ${PLUS}`, l: 'blue r 2 4 18 6 2; sky r 2 14 12 6 2; green r 23 18 3 11; green r 19 22 11 3' },
-    'header-footer-close': { s: 'paper-edge r 2.5 1.5 10 13 1; blue r 3 2 9 3; paper r 8 8 8 8; -red/1.5 M9.5 9.5l5 5M14.5 9.5l-5 5', l: 'paper-edge/2 r 5 3 20 26 2; blue r 6 4 18 5; rule r 9 12 12 1; rule r 9 15 12 1; rule r 9 18 6 1; paper r 16 17 16 15; -red/3 M19 20l9 9M28 20l-9 9' },
+    'header-footer-close': { s: 'paper-edge r 2.5 1.5 10 13 1; blue r 3 2 9 3; -cut/3.5 M9.5 9.5l5 5M14.5 9.5l-5 5; -red/1.5 M9.5 9.5l5 5M14.5 9.5l-5 5', l: 'paper-edge/2 r 5 3 20 26 2; blue r 6 4 18 5; rule r 9 12 12 1; rule r 9 15 12 1; rule r 9 18 6 1; -cut/7 M19 20l9 9M28 20l-9 9; -red/3 M19 20l9 9M28 20l-9 9' },
   },
 }

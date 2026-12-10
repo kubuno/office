@@ -22,7 +22,7 @@ export default {
     'signature': '|ink M1 13.5h14; -ink M2 9l2 2M4 9l-2 2; -blue/1.5 M6.5 11c1-4.5 2.5-8 3.5-7s-1.5 5.5-.5 6.5 2-2 3-2 .5 1.5 2 1.5',
     'margins': 'paper-edge r 2.5 1.5 11 13 1; |blue:1,1 M5.5 2v12M10.5 2v12M3 4.5h10M3 11.5h10',
     'page-width': 'paper-edge r 2.5 1.5 11 13 1; -blue M4.5 7.5h7M6 6L4.5 7.5 6 9M10 6l1.5 1.5L10 9',
-    'file-edit': { s: `${sheetCut('blue')}; |sky M4.5 7.5h3M4.5 9.5h2; amber M12.5 8.5l2 2-3.5 3.5-2-2z; ink M9 12l2 2-2.8.8z`, l: 'paper-blue/2 M7 3h12l6 6v20H7z; #blue M19 3v6h6; sky r 11 13 10 1; sky r 11 16 10 1; sky r 11 19 5 1; paper M25 10.5l6.5 7-11 12-9 2 2-9z; red M25.5 12.5l5 5-2 2-5-5z; amber M23.5 14.5l5 5L20 28l-5-5z; ink M15 23l5 5-6.5 1.5z' },
+    'file-edit': { s: `${sheetCut('blue')}; |sky M4.5 7.5h3M4.5 9.5h2; amber M12.5 8.5l2 2-3.5 3.5-2-2z; ink M9 12l2 2-2.8.8z`, l: 'paper-blue/2 M7 3h12l6 6v20H7z; #blue M19 3v6h6; sky r 11 13 10 1; sky r 11 16 10 1; sky r 11 19 5 1; cut-cut/4 M25.5 12.5l5 5L20 28l-6.5 1.5L15 23z; red M25.5 12.5l5 5-2 2-5-5z; amber M23.5 14.5l5 5L20 28l-5-5z; ink M15 23l5 5-6.5 1.5z' },
     'page-first': `${sheet('blue')}; blue r 5 6 6 3; |sky M5.5 11.5h5`,
     'word-count': '|ink M2 3.5h12M2 6.5h8; blue M2 9h1v5H2zM1 10h1v1H1z; blue M5 9h3v1H5zM7 10h1v1H7zM5 11h3v1H5zM5 12h1v1H5zM5 13h3v1H5z; blue M10 9h3v1h-3zM12 10h1v1h-1zM11 11h2v1h-2zM12 12h1v1h-1zM10 13h3v1h-3z',
     'text-to-table': '|ink M1 4.5h4M1 7.5h4M1 10.5h4; -blue M6 7.5h2.5M7.5 6.5l1 1-1 1; paper-blue r 10.5 3.5 4 8; |sky M11 7.5h3',

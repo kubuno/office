@@ -204,6 +204,14 @@ colour or use a tone outside the list above.
   corner is free (`sheetCut`, `calendarCut`).
 - **State** (checked, blocked, pending, searched, exported): a disc badge of
   radius 3.5 at the same corner, glyph in `paper`.
+- **Knock-out**: where a badge overlaps the base object, the object is cut
+  out around the badge, following the badge's shape with a gap of 1 px (2 px
+  on the 32 px grid): the shape of the badge enlarged by the gap is painted
+  `cut` just before the badge. A `cut` shape erases what is painted before it,
+  so the gap shows whatever the icon sits on, in the light and the dark theme
+  and on a hovered or pressed button. A badge is never laid on a `paper` pad:
+  a pad that leaves the object shows as a light square on a dark surface.
+  The knock-out shapes of a drawing follow each other; the build checks it.
 - A modifier never changes the base object: `file`, `file-add`, `file-check`
   share the same sheet.
 
@@ -278,6 +286,7 @@ A definition is a list of shapes separated by `;`, each `<paint> <geometry>`.
 | `-blue/1.5` | explicit width |
 | `\|blue:1,1` | dashes |
 | `blue!` | even-odd fill |
+| `cut`, `-cut/3.5` | knock-out: erases what is painted before it (fill or stroke) |
 
 Geometry: `r x y w h [radius]`, `c cx cy r`, or a path starting with `M`.
 
