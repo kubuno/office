@@ -3,8 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import {
-  Grid3x3, AlertTriangle, CheckCircle2, RefreshCw, UserPlus, Users, Layers, Plus, X, Info,
-} from 'lucide-react'
+  AlertTriangleIcon, CheckCircleIcon, CloseIcon, Grid3Icon, InfoIcon, LayersIcon, PlusIcon,
+  RefreshIcon, UserAddIcon, UsersIcon,
+} from '../icons'
 import {
   Badge, Button, Callout, Checkbox, ConfirmDialog, EmptyState, MenuDropdown, ProgressBar, Tooltip,
   useIsMobile, useMenuDropdown, type MenuItem,
@@ -98,7 +99,7 @@ function RaciLegend({ labels, t }: { labels: RoleLabels; t: TFunction }) {
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
       <span className="flex items-center gap-1.5 text-sm text-text-secondary">
-        <Info size={14} className="shrink-0" />
+        <InfoIcon size={14} className="shrink-0" />
         {t('raci_legend', { defaultValue: 'Les quatre rôles' })}
       </span>
       {ROLES.map(r => (
@@ -164,21 +165,21 @@ function TaskHeading({ row, isRollup, missingA, missingR, t }: {
   return (
     <div className="flex items-center gap-2 min-w-0">
       <span className="text-sm text-text-tertiary tabular-nums shrink-0">{row.wbs}</span>
-      {isRollup && <Layers size={13} className="text-text-tertiary shrink-0" />}
+      {isRollup && <LayersIcon size={13} className="text-text-tertiary shrink-0" />}
       <span className={`text-sm truncate ${isRollup ? 'text-text-secondary font-medium' : 'text-text-primary'}`}>
         {row.name}
       </span>
       {missingA && (
         <Tooltip label={t('raci_row_no_a', { defaultValue: 'Personne ne répond de cette tâche' })}>
           <span className="inline-flex shrink-0" style={{ color: 'var(--color-danger)' }}>
-            <AlertTriangle size={14} />
+            <AlertTriangleIcon size={14} />
           </span>
         </Tooltip>
       )}
       {missingR && (
         <Tooltip label={t('raci_row_no_r', { defaultValue: 'Personne ne réalise cette tâche' })}>
           <span className="inline-flex shrink-0" style={{ color: 'var(--color-warning)' }}>
-            <UserPlus size={14} />
+            <UserAddIcon size={14} />
           </span>
         </Tooltip>
       )}
@@ -338,7 +339,7 @@ export default function RaciMatrixView({ projectId, canEdit = false, onOpenStake
     items.push({ type: 'separator' })
     items.push({
       type: 'action',
-      icon: <X size={14} />,
+      icon: <CloseIcon size={14} />,
       label: t('raci_menu_clear', { defaultValue: 'Retirer le rôle' }),
       danger: true,
       disabled: !current,
@@ -401,17 +402,17 @@ export default function RaciMatrixView({ projectId, canEdit = false, onOpenStake
 
   const header = (
     <div className="flex items-center gap-3 flex-wrap">
-      <Grid3x3 size={20} className="text-text-secondary shrink-0" />
+      <Grid3Icon size={20} className="text-text-secondary shrink-0" />
       <h1 className="text-xl font-semibold text-text-primary">
         {t('raci_title', { defaultValue: 'Matrice RACI' })}
       </h1>
       <div className="flex-1" />
       {onOpenStakeholders && (
-        <Button size="sm" variant="secondary" icon={<Users size={14} />} onClick={onOpenStakeholders}>
+        <Button size="sm" variant="secondary" icon={<UsersIcon size={14} />} onClick={onOpenStakeholders}>
           {t('raci_open_register', { defaultValue: 'Parties prenantes' })}
         </Button>
       )}
-      <Button size="sm" variant="secondary" icon={<RefreshCw size={14} />} loading={isFetching}
+      <Button size="sm" variant="secondary" icon={<RefreshIcon size={14} />} loading={isFetching}
         onClick={inval}>
         {t('common_refresh', { defaultValue: 'Actualiser' })}
       </Button>
@@ -426,14 +427,14 @@ export default function RaciMatrixView({ projectId, canEdit = false, onOpenStake
           {header}
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
-              icon={<Users size={26} />}
+              icon={<UsersIcon size={26} />}
               variant="first-use"
               title={t('raci_empty_title', { defaultValue: 'Aucune partie prenante enregistrée' })}
               description={t('raci_empty_desc', { defaultValue: 'La matrice RACI attribue à chaque tâche qui la réalise (R), qui en répond (A), qui est consulté avant (C) et qui est informé après (I). Elle n’a pas de colonnes tant que personne n’est inscrit au registre des parties prenantes.' })}
               action={onOpenStakeholders ? {
                 label: t('raci_empty_action', { defaultValue: 'Ouvrir le registre des parties prenantes' }),
                 onClick: onOpenStakeholders,
-                icon: <UserPlus size={15} />,
+                icon: <UserAddIcon size={15} />,
               } : undefined}
               t={t}
             />
@@ -457,7 +458,7 @@ export default function RaciMatrixView({ projectId, canEdit = false, onOpenStake
 
         {/* ── Ce que la matrice révèle ── */}
         {clean ? (
-          <Callout variant="success" icon={<CheckCircle2 size={16} />}
+          <Callout variant="success" icon={<CheckCircleIcon size={16} />}
             title={t('raci_clean_title', { defaultValue: 'Aucun angle mort' })} t={t}>
             {t('raci_clean', { defaultValue: 'Chaque tâche a quelqu’un qui en répond et quelqu’un qui la réalise. Les responsabilités sont posées.' })}
           </Callout>
@@ -465,7 +466,7 @@ export default function RaciMatrixView({ projectId, canEdit = false, onOpenStake
           <div className={isMobile ? 'space-y-3' : 'grid grid-cols-2 gap-4'}>
             <GapCard
               tone="danger"
-              icon={<AlertTriangle size={17} />}
+              icon={<AlertTriangleIcon size={17} />}
               title={t('raci_gap_a_title', { defaultValue: 'Tâches dont personne ne répond' })}
               description={t('raci_gap_a_desc', { defaultValue: 'Aucun « A » n’est attribué : en cas de problème, personne n’a à rendre de comptes. C’est le défaut que cette matrice sert à révéler.' })}
               none={t('raci_gap_a_none', { defaultValue: 'Aucune - chaque tâche a son responsable.' })}
@@ -474,7 +475,7 @@ export default function RaciMatrixView({ projectId, canEdit = false, onOpenStake
             />
             <GapCard
               tone="warning"
-              icon={<UserPlus size={17} />}
+              icon={<UserAddIcon size={17} />}
               title={t('raci_gap_r_title', { defaultValue: 'Tâches que personne ne réalise' })}
               description={t('raci_gap_r_desc', { defaultValue: 'Aucun « R » n’est attribué : le travail est planifié, mais personne n’est désigné pour le faire.' })}
               none={t('raci_gap_r_none', { defaultValue: 'Aucune - chaque tâche a quelqu’un pour la faire.' })}
@@ -531,7 +532,7 @@ export default function RaciMatrixView({ projectId, canEdit = false, onOpenStake
 
           {rows.length === 0 ? (
             <EmptyState
-              icon={<CheckCircle2 size={26} />}
+              icon={<CheckCircleIcon size={26} />}
               variant={gapsOnly ? 'no-results' : 'first-use'}
               compact
               title={gapsOnly
@@ -595,7 +596,7 @@ export default function RaciMatrixView({ projectId, canEdit = false, onOpenStake
                     )}
                     {canEdit && !rollup && (
                       <div className="mt-2">
-                        <Button size="sm" variant="ghost" icon={<Plus size={14} />}
+                        <Button size="sm" variant="ghost" icon={<PlusIcon size={14} />}
                           onClick={e => openAddMenu(e, row.task_id)}>
                           {t('raci_assign', { defaultValue: 'Attribuer un rôle' })}
                         </Button>

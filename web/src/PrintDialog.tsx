@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { FloatingWindow, Button, Checkbox, Dropdown } from '@ui'
-import { Printer } from 'lucide-react'
+import { PrintIcon } from './icons'
 import { PAGE_FORMATS } from './mathPages'
 import { buildSheetPrintDoc, printSheet, type PrintGrid, type PrintOptions, type PrintScaleMode } from './sheetPrint'
 
@@ -38,7 +38,7 @@ export default function PrintDialog({ buildGrid, hasSelection, initial, onClose 
   return (
     <FloatingWindow
       title={t('pr_title', { defaultValue: 'Imprimer' })}
-      icon={<Printer size={16} />}
+      icon={<PrintIcon size={16} />}
       onClose={onClose} backdrop resizable
       defaultWidth={860} defaultHeight={620} minWidth={720} minHeight={460}
     >
@@ -120,7 +120,7 @@ export default function PrintDialog({ buildGrid, hasSelection, initial, onClose 
           </div>
           <div className="flex justify-end gap-2 pt-3 pl-3">
             <Button className={DLG_BTN} variant="primary" disabled={!grid || !grid.rows.length} onClick={doPrint}>
-              <Printer size={15} className="mr-1" /> {t('pr_print', { defaultValue: 'Imprimer' })}
+              <PrintIcon size={15} className="mr-1" /> {t('pr_print', { defaultValue: 'Imprimer' })}
             </Button>
             <Button className={DLG_BTN} variant="ghost" onClick={onClose}>{t('pr_cancel', { defaultValue: 'Annuler' })}</Button>
           </div>

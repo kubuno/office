@@ -11,7 +11,7 @@
 import { useRef, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { Button, Checkbox, FloatingWindow, Radio, Tabs, type TabDef } from '@ui'
-import { Ruler } from 'lucide-react'
+import { RulerIcon } from '../icons'
 import { DialogFooter, NumField, Section, norm360, r1, useDraft } from './dialogFields'
 
 /** Box + rotation, in base px from the data origin. */
@@ -109,7 +109,7 @@ export function SizePropsDialog({
   return (
     <FloatingWindow
       title={title ? `${head} - ${title}` : head}
-      icon={<Ruler size={16} />}
+      icon={<RulerIcon size={16} />}
       onClose={onCancel}
       defaultWidth={440}
       backdrop

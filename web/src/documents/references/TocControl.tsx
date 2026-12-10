@@ -6,7 +6,7 @@
 // the page canvas, exactly like the header/footer boundaries.
 import { useRef, useState } from 'react'
 import { AnchoredPopover } from '@ui'
-import { FileText, GripVertical } from 'lucide-react'
+import { FileTextIcon, GripVerticalIcon } from '../../icons'
 
 import { TocGallery, type TocPreset } from './TocGallery'
 
@@ -53,7 +53,7 @@ export function TocControl({ rect, onPreset, onRemove, onUpdate, t }: TocControl
         }}>
         <span title={label('doc_toc_control', 'Table des matières')}
           style={{ display: 'flex', alignItems: 'center', padding: '0 1px', color: '#5f6368', cursor: 'grab' }}>
-          <GripVertical size={13} />
+          <GripVerticalIcon size={13} />
         </span>
         <button ref={anchor} type="button" onClick={() => setOpen(v => !v)}
           title={label('doc_toc', 'Table des matières')}
@@ -62,7 +62,7 @@ export function TocControl({ rect, onPreset, onRemove, onUpdate, t }: TocControl
             borderLeft: '1px solid #c4c7c5', borderRight: '1px solid #c4c7c5',
             background: open ? '#e3e6e8' : 'transparent', color: '#3c4043', cursor: 'pointer',
           }}>
-          <FileText size={13} />
+          <FileTextIcon size={13} />
           <span style={{ fontSize: 9, lineHeight: 1 }}>▾</span>
         </button>
         <button type="button" onClick={onUpdate}
@@ -71,7 +71,7 @@ export function TocControl({ rect, onPreset, onRemove, onUpdate, t }: TocControl
             background: 'transparent', color: '#3c4043', cursor: 'pointer', whiteSpace: 'nowrap',
           }}>
           <span style={{ position: 'relative', display: 'inline-flex' }}>
-            <FileText size={13} />
+            <FileTextIcon size={13} />
             <span style={{ position: 'absolute', right: -3, bottom: -2, color: '#d93025', fontSize: 10, fontWeight: 700, lineHeight: 1 }}>!</span>
           </span>
           {label('doc_toc_update_dots', 'Mettre à jour la table…')}

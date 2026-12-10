@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatDate, toDate, useConfirm } from '@kubuno/sdk'
 import {
-  AlertTriangle, ArrowUpRight, CalendarClock, CheckCircle2, ClipboardList, Coins,
-  FileSearch, GitCompare, ListTree, Lock, Plus, Scale, ShieldAlert, ShieldQuestion,
-  Trash2, User,
-} from 'lucide-react'
+  AlertTriangleIcon, ArrowUpRightIcon, BalanceIcon, CalendarClockIcon, CheckCircleIcon,
+  ClipboardListIcon, CoinsIcon, CompareIcon, DeleteIcon, FileSearchIcon, ListTreeIcon, LockIcon,
+  PlusIcon, ShieldAlertIcon, ShieldQuestionIcon, UserIcon,
+} from '../icons'
 import {
   Badge, Button, Callout, ConfirmDialog, Dropdown, EmptyState, FloatingWindow,
   Input, Textarea, Tooltip, useIsMobile, type DropdownOption,
@@ -259,7 +259,7 @@ function RequestBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) {
   if (change.stakeholder_name) {
     chips.push(
       <span key="who" className="inline-flex items-center gap-1 text-xs text-text-secondary">
-        <User size={12} className="text-text-tertiary" />
+        <UserIcon size={12} className="text-text-tertiary" />
         {t('proj_chg_requested_by', { defaultValue: 'demandée par {{name}}', name: change.stakeholder_name })}
       </span>,
     )
@@ -274,7 +274,7 @@ function RequestBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) {
         onClick={() => ctx.onOpenTask?.(taskId)}
         className="inline-flex items-center gap-1 text-xs text-primary hover:underline disabled:no-underline disabled:text-text-tertiary disabled:cursor-default"
       >
-        <ListTree size={12} />
+        <ListTreeIcon size={12} />
         {change.task_name}
       </button>,
     )
@@ -282,7 +282,7 @@ function RequestBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) {
   if (change.risk_code) {
     chips.push(
       <span key="risk" className="inline-flex items-center gap-1 text-xs text-text-secondary">
-        <ShieldAlert size={12} className="text-text-tertiary" />
+        <ShieldAlertIcon size={12} className="text-text-tertiary" />
         {t('proj_chg_from_risk', { defaultValue: 'risque {{code}}', code: change.risk_code })}
       </span>,
     )
@@ -290,7 +290,7 @@ function RequestBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) {
   if (change.decision_title) {
     chips.push(
       <span key="dec" className="inline-flex items-center gap-1 text-xs text-text-secondary">
-        <Scale size={12} className="text-text-tertiary" />
+        <BalanceIcon size={12} className="text-text-tertiary" />
         {change.decision_title}
       </span>,
     )
@@ -313,7 +313,7 @@ function RequestBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) {
       <div className={ctx.isMobile ? 'space-y-3' : 'grid grid-cols-2 gap-6 items-start'}>
         <RecordField
           label={t('proj_chg_description', { defaultValue: 'Ce qui est demandé' })}
-          icon={<ClipboardList size={14} className="text-text-tertiary" />}
+          icon={<ClipboardListIcon size={14} className="text-text-tertiary" />}
           value={change.description}
           placeholder={t('proj_chg_description_ph', { defaultValue: 'Ce qu’il faudrait changer, concrètement…' })}
           disabled={!editable}
@@ -321,7 +321,7 @@ function RequestBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) {
         />
         <RecordField
           label={t('proj_chg_justification', { defaultValue: 'Justification' })}
-          icon={<ShieldQuestion size={14} className="text-text-tertiary" />}
+          icon={<ShieldQuestionIcon size={14} className="text-text-tertiary" />}
           hint={t('proj_chg_justification_hint', {
             defaultValue: 'Pourquoi c’est nécessaire. Un changement que personne ne justifie est une préférence.',
           })}
@@ -447,7 +447,7 @@ function AssessmentBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }
             defaultValue: 'Personne n’a encore chiffré ce que ce changement coûterait.',
           })}
         right={ctx.canEdit && !frozen ? (
-          <Button size="sm" variant={assessed ? 'secondary' : 'primary'} icon={<FileSearch size={14} />}
+          <Button size="sm" variant={assessed ? 'secondary' : 'primary'} icon={<FileSearchIcon size={14} />}
             onClick={() => ctx.openAssess(change)}>
             {assessed
               ? t('proj_chg_reassess', { defaultValue: 'Réévaluer' })
@@ -467,13 +467,13 @@ function AssessmentBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }
           <div className={ctx.isMobile ? 'grid grid-cols-2 gap-2' : 'flex gap-2'}>
             <ImpactFigure
               label={t('proj_chg_impact_days', { defaultValue: 'Effet sur le calendrier' })}
-              icon={<CalendarClock size={13} />}
+              icon={<CalendarClockIcon size={13} />}
               value={change.impact_days === null ? null : ctx.days(change.impact_days)}
               unpriced={unpriced}
             />
             <ImpactFigure
               label={t('proj_chg_impact_cost', { defaultValue: 'Effet sur le budget' })}
-              icon={<Coins size={13} />}
+              icon={<CoinsIcon size={13} />}
               value={change.impact_cost === null ? null : ctx.money(change.impact_cost)}
               unpriced={unpriced}
             />
@@ -548,7 +548,7 @@ function DecisionBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) 
           {isApproval(change.status) && (
             change.baseline_name ? (
               <p className="text-xs text-text-secondary inline-flex items-center gap-1.5">
-                <GitCompare size={12} className="text-text-tertiary" />
+                <CompareIcon size={12} className="text-text-tertiary" />
                 {t('proj_chg_baseline_named', {
                   defaultValue: 'Plan de référence après approbation : {{name}}',
                   name: change.baseline_name,
@@ -562,16 +562,16 @@ function DecisionBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) 
                 className="text-xs inline-flex items-center gap-1.5 text-warning hover:underline disabled:no-underline disabled:cursor-default"
                 style={{ color: 'var(--color-warning)' }}
               >
-                <AlertTriangle size={12} />
+                <AlertTriangleIcon size={12} />
                 {t('proj_chg_baseline_missing_card', {
                   defaultValue: 'Approuvée sans qu’aucun plan de référence n’enregistre ce que le plan est devenu.',
                 })}
-                <ArrowUpRight size={12} />
+                <ArrowUpRightIcon size={12} />
               </button>
             )
           )}
           <p className="text-xs text-text-tertiary inline-flex items-center gap-1.5">
-            <Lock size={12} />
+            <LockIcon size={12} />
             {t('proj_chg_frozen', {
               defaultValue: 'Tranchée : le registre garde la trace de ce que le comité a lu. Cette demande n’est plus modifiable ni supprimable.',
             })}
@@ -586,7 +586,7 @@ function DecisionBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) 
       ) : (
         <div className="space-y-2">
           {!assessed && (
-            <Callout variant="warning" icon={<AlertTriangle size={16} />}>
+            <Callout variant="warning" icon={<AlertTriangleIcon size={16} />}>
               <span className="text-sm">
                 {t('proj_chg_cannot_approve', {
                   defaultValue: 'Approbation impossible : rien ne dit encore ce que ce changement coûte. Approuver à l’aveugle est précisément ce que la maîtrise des changements existe pour empêcher - évaluez la demande d’abord.',
@@ -597,7 +597,7 @@ function DecisionBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) 
           <div className="flex items-center gap-2 flex-wrap">
             {assessed ? (
               <>
-                <Button size="sm" icon={<CheckCircle2 size={14} />}
+                <Button size="sm" icon={<CheckCircleIcon size={14} />}
                   onClick={() => ctx.openDecide(change, 'approved')}>
                   {t('proj_chg_approve', { defaultValue: 'Approuver' })}
                 </Button>
@@ -607,7 +607,7 @@ function DecisionBand({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) 
                 </Button>
               </>
             ) : (
-              <Button size="sm" icon={<FileSearch size={14} />} disabled={!ctx.canEdit}
+              <Button size="sm" icon={<FileSearchIcon size={14} />} disabled={!ctx.canEdit}
                 onClick={() => ctx.openAssess(change)}>
                 {t('proj_chg_assess_now', { defaultValue: 'Évaluer maintenant' })}
               </Button>
@@ -687,7 +687,7 @@ function ChangeCard({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) {
               defaultValue: 'Une demande tranchée ne se supprime pas : le registre doit garder ce que le comité a lu.',
             })}>
               <span className="inline-flex p-1.5 text-text-tertiary opacity-50">
-                <Lock size={15} />
+                <LockIcon size={15} />
               </span>
             </Tooltip>
           ) : (
@@ -697,7 +697,7 @@ function ChangeCard({ change, ctx }: { change: ChangeRequest; ctx: CardCtx }) {
               title={t('common_delete', { defaultValue: 'Supprimer' })}
               className="shrink-0 p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
             >
-              <Trash2 size={15} />
+              <DeleteIcon size={15} />
             </button>
           )
         )}
@@ -1142,7 +1142,7 @@ export default function ChangeControlView({
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <GitCompare size={20} className="text-text-secondary shrink-0" />
+          <CompareIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_chg_title', { defaultValue: 'Demandes de changement' })}
           </h1>
@@ -1155,7 +1155,7 @@ export default function ChangeControlView({
             />
           )}
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreateOpen(true)}>
               {t('proj_chg_new', { defaultValue: 'Nouvelle demande' })}
             </Button>
           )}
@@ -1169,7 +1169,7 @@ export default function ChangeControlView({
             borderColor: costedIncomplete ? 'var(--color-warning)' : 'var(--color-border)',
           }}>
             <div className="flex items-start gap-3">
-              <GitCompare size={18} className="shrink-0 mt-[3px] text-text-tertiary" />
+              <CompareIcon size={18} className="shrink-0 mt-[3px] text-text-tertiary" />
               <div className="min-w-0">
                 <p className="text-base font-medium text-text-primary leading-relaxed">{impactSentence}</p>
                 {costedSentence && (
@@ -1190,11 +1190,11 @@ export default function ChangeControlView({
             <Stat label={t('proj_chg_stat_to_assess', { defaultValue: 'À évaluer' })}
               value={summary.awaiting_assessment}
               tone={summary.awaiting_assessment > 0 ? 'warning' : 'muted'}
-              icon={<FileSearch size={14} />} />
+              icon={<FileSearchIcon size={14} />} />
             <Stat label={t('proj_chg_stat_to_decide', { defaultValue: 'À trancher' })}
               value={summary.awaiting_decision}
               tone={summary.awaiting_decision > 0 ? 'warning' : 'muted'}
-              icon={<Scale size={14} />} />
+              icon={<BalanceIcon size={14} />} />
             <Stat label={t('proj_chg_stat_approved', { defaultValue: 'Approuvées' })}
               value={summary.approved} tone="success" />
             <Stat label={t('proj_chg_stat_rejected', { defaultValue: 'Refusées' })}
@@ -1217,7 +1217,7 @@ export default function ChangeControlView({
             action={onOpenBaselines ? {
               label: t('proj_chg_open_baselines', { defaultValue: 'Voir les plans de référence' }),
               onClick: onOpenBaselines,
-              icon: <ArrowUpRight size={14} />,
+              icon: <ArrowUpRightIcon size={14} />,
             } : undefined}
           >
             <span className="text-sm">
@@ -1235,7 +1235,7 @@ export default function ChangeControlView({
             {toAssess.length > 0 && (
               <div className="rounded-xl border border-border bg-surface-0 p-3">
                 <div className="flex items-center gap-2 mb-2">
-                  <FileSearch size={15} className="text-text-tertiary" />
+                  <FileSearchIcon size={15} className="text-text-tertiary" />
                   <h2 className="text-sm font-medium text-text-primary">
                     {t('proj_chg_queue_assess', { defaultValue: 'À évaluer ({{n}})', n: toAssess.length })}
                   </h2>
@@ -1260,7 +1260,7 @@ export default function ChangeControlView({
                           <Badge variant={URGENCY_VARIANT[a.urgency]} size="sm">{urgencyLabel(a.urgency)}</Badge>
                         </span>
                       )}
-                      <ArrowUpRight size={13} className="text-text-tertiary shrink-0" />
+                      <ArrowUpRightIcon size={13} className="text-text-tertiary shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -1269,7 +1269,7 @@ export default function ChangeControlView({
             {toDecide.length > 0 && (
               <div className="rounded-xl border border-border bg-surface-0 p-3">
                 <div className="flex items-center gap-2 mb-2">
-                  <Scale size={15} className="text-text-tertiary" />
+                  <BalanceIcon size={15} className="text-text-tertiary" />
                   <h2 className="text-sm font-medium text-text-primary">
                     {t('proj_chg_queue_decide', { defaultValue: 'À trancher ({{n}})', n: toDecide.length })}
                   </h2>
@@ -1298,7 +1298,7 @@ export default function ChangeControlView({
                           <Badge variant={URGENCY_VARIANT[a.urgency]} size="sm">{urgencyLabel(a.urgency)}</Badge>
                         </span>
                       )}
-                      <ArrowUpRight size={13} className="text-text-tertiary shrink-0" />
+                      <ArrowUpRightIcon size={13} className="text-text-tertiary shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -1310,7 +1310,7 @@ export default function ChangeControlView({
         {summary && summary.total > 0 && awaiting.length === 0 && (
           <Callout
             variant="success"
-            icon={<CheckCircle2 size={16} />}
+            icon={<CheckCircleIcon size={16} />}
             title={t('proj_chg_queue_empty_title', { defaultValue: 'Aucune demande en attente' })}
           >
             <span className="text-sm">
@@ -1329,7 +1329,7 @@ export default function ChangeControlView({
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="error"
-              icon={<GitCompare size={26} />}
+              icon={<CompareIcon size={26} />}
               title={t('proj_chg_load_error', { defaultValue: 'Le registre n’a pas pu être chargé.' })}
               action={{ label: t('common_retry', { defaultValue: 'Réessayer' }), onClick: () => { void refetch() } }}
               t={t}
@@ -1343,14 +1343,14 @@ export default function ChangeControlView({
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="first-use"
-              icon={<GitCompare size={26} />}
+              icon={<CompareIcon size={26} />}
               title={t('proj_chg_empty_title', { defaultValue: 'Aucune demande de changement' })}
               description={t('proj_chg_empty', {
                 defaultValue: 'Un projet ne dérive presque jamais d’un seul grand écart : il dérive de petits « oui » que personne n’a chiffrés. Consignez ici chaque demande, chiffrez son effet, puis tranchez-la - c’est ce qui permet de dire, plus tard, de combien le plan a bougé et pourquoi.',
               })}
               action={canEdit ? {
                 label: t('proj_chg_new', { defaultValue: 'Nouvelle demande' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCreateOpen(true),
               } : undefined}
               t={t}
@@ -1360,7 +1360,7 @@ export default function ChangeControlView({
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="no-results"
-              icon={<GitCompare size={26} />}
+              icon={<CompareIcon size={26} />}
               title={t('proj_chg_filter_empty', { defaultValue: 'Aucune demande à ce statut' })}
               action={{
                 label: t('proj_chg_filter_clear', { defaultValue: 'Afficher tous les statuts' }),
@@ -1382,7 +1382,7 @@ export default function ChangeControlView({
       {createOpen && (
         <FloatingWindow
           title={t('proj_chg_new', { defaultValue: 'Nouvelle demande de changement' })}
-          icon={<GitCompare size={16} />}
+          icon={<CompareIcon size={16} />}
           onClose={() => setCreateOpen(false)}
           defaultWidth={580} defaultHeight={560} padding={16} t={t}
           actions={{
@@ -1477,7 +1477,7 @@ export default function ChangeControlView({
       {assessTarget && (
         <FloatingWindow
           title={t('proj_chg_assess_title', { defaultValue: 'Évaluer l’effet du changement' })}
-          icon={<FileSearch size={16} />}
+          icon={<FileSearchIcon size={16} />}
           onClose={() => setAssessTarget(null)}
           defaultWidth={620} defaultHeight={600} padding={16} t={t}
           actions={{
@@ -1579,7 +1579,7 @@ export default function ChangeControlView({
       {decideTarget && (
         <FloatingWindow
           title={t('proj_chg_decide_title', { defaultValue: 'Trancher la demande' })}
-          icon={<Scale size={16} />}
+          icon={<BalanceIcon size={16} />}
           onClose={() => setDecideTarget(null)}
           defaultWidth={580} defaultHeight={520} padding={16} t={t}
           actions={{
@@ -1610,7 +1610,7 @@ export default function ChangeControlView({
             </div>
 
             {decideBlocked && (
-              <Callout variant="danger" icon={<AlertTriangle size={16} />}>
+              <Callout variant="danger" icon={<AlertTriangleIcon size={16} />}>
                 <span className="text-sm">
                   {t('proj_chg_decide_blocked', {
                     defaultValue: 'Cette demande n’a pas été évaluée : le serveur refusera de l’approuver. Chiffrez d’abord son effet - approuver sans savoir ce que cela coûte est exactement ce que la maîtrise des changements interdit.',

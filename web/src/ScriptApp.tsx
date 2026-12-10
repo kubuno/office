@@ -4,7 +4,11 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useDebouncedAutosave } from '@kubuno/sdk'
 import { useOfficeInstance } from './useOfficeInstance'
-import { Plus, Play, Save, Code2, Zap, Clock, Trash2, ChevronRight, X, Check, ExternalLink, Copy, Star } from 'lucide-react'
+import { Code2, Zap } from 'lucide-react'
+import {
+  BoltIcon, CheckIcon, ChevronRightIcon, ClockIcon, CloseIcon, CodeIcon, CopyIcon, DeleteIcon,
+  OpenExternalIcon, PlayIcon, PlusIcon, SaveIcon, StarToggleIcon,
+} from './icons'
 import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
@@ -76,7 +80,7 @@ function ConsolePanel({ entries, status, errorMessage, returnValue, isStreaming 
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#1e1e1e] border-l border-[#3c3c3c]">
+    <div data-oi-theme="dark" className="flex flex-col h-full bg-[#1e1e1e] border-l border-[#3c3c3c]">
       <div className="flex items-center px-3 py-2 border-b border-[#3c3c3c] text-[#cccccc] text-xs font-semibold uppercase tracking-wider">
         <span>{t('script_console')}</span>
         {isStreaming && (
@@ -157,7 +161,7 @@ function TriggerForm({ scriptId, onCreated, onClose }: TriggerFormProps) {
       <div className="bg-[#252526] border border-[#3c3c3c] rounded-lg w-96 p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-white font-semibold">{t('script_trigger_new')}</h3>
-          <button onClick={onClose} className="text-[#858585] hover:text-white"><X size={16} /></button>
+          <button onClick={onClose} className="text-[#858585] hover:text-white"><CloseIcon size={16} /></button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3">
@@ -261,7 +265,7 @@ function Sidebar({ scripts, selectedId, view, onSelect, onNew, onViewChange }: S
           className="text-[#cccccc] hover:text-white hover:bg-[#3c3c3c] rounded p-1"
           title={t('script_new')}
         >
-          <Plus size={14} />
+          <PlusIcon size={14} />
         </button>
       </div>
 
@@ -277,7 +281,7 @@ function Sidebar({ scripts, selectedId, view, onSelect, onNew, onViewChange }: S
                 : 'text-[#cccccc] hover:bg-[#2a2d2e]'
             )}
           >
-            <Code2 size={14} className="shrink-0 opacity-70" />
+            <CodeIcon size={14} className="shrink-0 opacity-70" />
             <span className="truncate">{s.name}</span>
             {s.last_run_status && (
               <span className={clsx('ml-auto text-[10px]', statusColor(s.last_run_status))}>●</span>
@@ -295,9 +299,9 @@ function Sidebar({ scripts, selectedId, view, onSelect, onNew, onViewChange }: S
       {/* View switcher */}
       <div className="border-t border-[#3c3c3c] flex">
         {([
-          ['editor',   <Code2 size={14} />,  t('script_view_editor')],
-          ['triggers', <Zap size={14} />,    t('script_view_triggers')],
-          ['history',  <Clock size={14} />,  t('script_view_history')],
+          ['editor',   <CodeIcon size={14} />,  t('script_view_editor')],
+          ['triggers', <BoltIcon size={14} />,    t('script_view_triggers')],
+          ['history',  <ClockIcon size={14} />,  t('script_view_history')],
         ] as const).map(([v, icon, label]) => (
           <button
             key={v}
@@ -362,7 +366,7 @@ function TriggersView({ scriptId }: { scriptId: string }) {
           onClick={() => setShowForm(true)}
           className="flex items-center gap-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded px-3 py-1.5"
         >
-          <Plus size={14} /> {t('script_add')}
+          <PlusIcon size={14} /> {t('script_add')}
         </button>
       </div>
 
@@ -370,7 +374,7 @@ function TriggersView({ scriptId }: { scriptId: string }) {
 
       {!loading && triggers.length === 0 && (
         <div className="text-center py-8 text-[#858585]">
-          <Zap size={32} className="mx-auto mb-2 opacity-30" />
+          <BoltIcon size={32} className="mx-auto mb-2 opacity-30" />
           <p className="text-sm">{t('script_no_triggers')}</p>
         </div>
       )}
@@ -396,7 +400,7 @@ function TriggersView({ scriptId }: { scriptId: string }) {
                 onClick={() => handleDelete(trg.id)}
                 className="text-red-400 hover:text-red-300 p-1"
               >
-                <Trash2 size={14} />
+                <DeleteIcon size={14} />
               </button>
             </div>
           </div>
@@ -693,14 +697,14 @@ function EditorView({ script, onUpdate, saveRef, undoRedoRef, onSavingChange }: 
             className="flex items-center gap-1.5 text-xs text-[#cccccc] hover:text-white px-2 py-1.5 hover:bg-[#3c3c3c] rounded"
             title={t('script_compile_tooltip')}
           >
-            <ChevronRight size={14} /> {t('script_compile')}
+            <ChevronRightIcon size={14} /> {t('script_compile')}
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
             className="flex items-center gap-1.5 text-xs text-[#cccccc] hover:text-white px-2 py-1.5 hover:bg-[#3c3c3c] rounded disabled:opacity-50"
           >
-            {saved ? <Check size={14} className="text-green-400" /> : <Save size={14} />}
+            {saved ? <CheckIcon size={14} className="text-green-400" /> : <SaveIcon size={14} />}
             {saving ? t('script_saving') : t('common_save')}
           </button>
           <button
@@ -708,7 +712,7 @@ function EditorView({ script, onUpdate, saveRef, undoRedoRef, onSavingChange }: 
             disabled={running}
             className="flex items-center gap-1.5 text-xs bg-green-700 hover:bg-green-600 text-white px-3 py-1.5 rounded disabled:opacity-50"
           >
-            <Play size={14} />
+            <PlayIcon tone="mono" size={14} />
             {running ? t('script_running') : t('script_run')}
           </button>
         </div>
@@ -781,12 +785,12 @@ function ScriptStartContent({ scripts, onOpen, onDuplicate, onTrash, onNew, onOp
     id:       s.id,
     name:     s.name,
     subtitle: fmtDate(new Date(s.updated_at), { day: 'numeric', month: 'short' }),
-    icon:     <Code2 size={18} className="text-text-tertiary" strokeWidth={1.5} />,
+    icon:     <CodeIcon size={18} className="text-text-tertiary" />,
     onClick:  () => onOpen(s.id),
     actions: [
-      { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <ExternalLink size={15} />, onClick: () => onOpen(s.id) },
-      { id: 'dup',   label: t('common_duplicate'), icon: <Copy size={15} />, onClick: () => onDuplicate(s.id) },
-      { id: 'trash', label: t('script_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <Trash2 size={15} />, danger: true, onClick: () => onTrash(s.id) },
+      { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <OpenExternalIcon size={15} />, onClick: () => onOpen(s.id) },
+      { id: 'dup',   label: t('common_duplicate'), icon: <CopyIcon size={15} />, onClick: () => onDuplicate(s.id) },
+      { id: 'trash', label: t('script_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => onTrash(s.id) },
     ],
   }))
 
@@ -796,7 +800,7 @@ function ScriptStartContent({ scripts, onOpen, onDuplicate, onTrash, onNew, onOp
       recentItems={recentItems}
       recentEmpty={
         <div className="flex flex-col items-center gap-2">
-          <Code2 size={32} className="text-text-tertiary opacity-30" strokeWidth={1.5} />
+          <CodeIcon size={32} className="text-text-tertiary opacity-30" />
           <p className="text-text-tertiary text-xs">{t('script_select_or_create')}</p>
         </div>
       }
@@ -806,7 +810,7 @@ function ScriptStartContent({ scripts, onOpen, onDuplicate, onTrash, onNew, onOp
         fileTypeModuleId: 'office-script',
         onOpenFile,
         toolbarContent: (
-          <Button icon={<Plus size={15} />} onClick={onNew}>
+          <Button icon={<PlusIcon size={15} />} onClick={onNew}>
             {t('script_new')}
           </Button>
         ),
@@ -958,7 +962,7 @@ export default function ScriptApp() {
 
   if (loading) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#1e1e1e] text-[#858585]">
+      <div data-oi-theme="dark" className="flex h-full items-center justify-center bg-[#1e1e1e] text-[#858585]">
         {t('common_loading')}
       </div>
     )
@@ -994,8 +998,8 @@ export default function ScriptApp() {
         groups: [clipboardGroup({ t }), {
           id: 'script', label: t('script_title', { defaultValue: 'Script' }),
           items: [
-            { id: 'new', kind: 'button', icon: <Plus size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: handleNew },
-            { id: 'dup', kind: 'button', icon: <Copy size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: handleDuplicate },
+            { id: 'new', kind: 'button', icon: <PlusIcon size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: handleNew },
+            { id: 'dup', kind: 'button', icon: <CopyIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: handleDuplicate },
           ],
         }],
       }]}
@@ -1018,7 +1022,7 @@ export default function ScriptApp() {
             <button onClick={handleStar}
               className={`p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 ${selected.is_starred ? 'text-warning' : 'text-white/90'}`}
               title={selected.is_starred ? t('script_unstar', { defaultValue: 'Retirer des favoris' }) : t('script_star', { defaultValue: 'Ajouter aux favoris' })}>
-              <Star size={15} className={selected.is_starred ? 'fill-warning text-warning' : ''} />
+              <StarToggleIcon size={15} on={!!(selected.is_starred)} tone="mono" />
             </button>
           </>
         : undefined}
@@ -1031,7 +1035,7 @@ export default function ScriptApp() {
         variant: 'danger',
       }}
     >
-    <div className="flex flex-1 min-w-0 min-h-0 bg-[#1e1e1e] text-[#cccccc] overflow-hidden">
+    <div data-oi-theme="dark" className="flex flex-1 min-w-0 min-h-0 bg-[#1e1e1e] text-[#cccccc] overflow-hidden">
       <Sidebar
         scripts={scripts}
         selectedId={selectedId}
@@ -1043,13 +1047,13 @@ export default function ScriptApp() {
 
       {!selected && (
         <div className="flex-1 flex flex-col items-center justify-center text-[#858585]">
-          <Code2 size={48} className="opacity-30 mb-4" />
+          <CodeIcon size={48} className="opacity-30 mb-4" />
           <p className="text-sm">{t('script_select_or_create')}</p>
           <button
             onClick={handleNew}
             className="mt-4 flex items-center gap-2 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-2"
           >
-            <Plus size={16} /> {t('script_new')}
+            <PlusIcon size={16} /> {t('script_new')}
           </button>
         </div>
       )}

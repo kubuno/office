@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Input, Textarea, Dropdown } from '@ui'
-import { CalendarRange, Flag } from 'lucide-react'
+import { CalendarRangeIcon, FlagIcon } from '../icons'
 import type { Project } from '../api'
 
 const STATUS = ['active', 'on_hold', 'completed', 'cancelled'] as const
@@ -24,7 +24,7 @@ export default function ProjectPropertiesPanel({ project, onSave }: {
       {/* Planning dates - the start anchors the whole schedule */}
       <section>
         <h3 className="flex items-center gap-2 text-sm font-semibold text-text-primary mb-1">
-          <CalendarRange size={16} className="text-text-secondary" />
+          <CalendarRangeIcon size={16} className="text-text-secondary" />
           {t('proj_props_planning', { defaultValue: 'Planification' })}
         </h3>
         <p className="text-xs text-text-tertiary mb-3">
@@ -47,7 +47,7 @@ export default function ProjectPropertiesPanel({ project, onSave }: {
       {/* Status */}
       <section>
         <h3 className="flex items-center gap-2 text-sm font-semibold text-text-primary mb-2">
-          <Flag size={16} className="text-text-secondary" />
+          <FlagIcon size={16} className="text-text-secondary" />
           {t('proj_props_status', { defaultValue: 'Statut du projet' })}
         </h3>
         <Dropdown value={project.status} onChange={v => onSave({ status: v as Project['status'] })}

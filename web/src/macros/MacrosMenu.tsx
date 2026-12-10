@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { MenuDropdown, useMenuDropdown, type MenuItem } from '@ui'
-import { Zap, Play, Plus, Pencil, Trash2, X } from 'lucide-react'
+import { BoltIcon, CloseIcon, DeleteIcon, PencilIcon, PlayIcon, PlusIcon } from '../icons'
 import { macrosApi, scriptsApi, docMacrosApi, type DocMacro } from '../script-api'
 import { runMacro, type MacroResult } from './runtime'
 import { MacroEditorWindow } from './MacroEditorWindow'
@@ -139,14 +139,14 @@ export function MacrosMenu({ docType, docId, buildApi, defaultLabel }: MacrosMen
   const items: MenuItem[] = []
   if (macros.length) {
     items.push({ type: 'label', text: t('macros_run', { defaultValue: 'Exécuter' }) })
-    for (const m of macros) items.push({ type: 'action', label: m.label, icon: <Play size={14} />, onClick: () => { menu.close(); run(m) } })
+    for (const m of macros) items.push({ type: 'action', label: m.label, icon: <PlayIcon size={14} />, onClick: () => { menu.close(); run(m) } })
     items.push({ type: 'separator' })
   }
-  items.push({ type: 'action', label: t('macro_new', { defaultValue: 'Nouvelle macro…' }), icon: <Plus size={14} />, onClick: () => { menu.close(); createMut.mutate() } })
+  items.push({ type: 'action', label: t('macro_new', { defaultValue: 'Nouvelle macro…' }), icon: <PlusIcon size={14} />, onClick: () => { menu.close(); createMut.mutate() } })
   if (macros.length) {
-    items.push({ type: 'submenu', label: t('macro_edit', { defaultValue: 'Modifier…' }), icon: <Pencil size={14} />,
+    items.push({ type: 'submenu', label: t('macro_edit', { defaultValue: 'Modifier…' }), icon: <PencilIcon size={14} />,
       items: macros.map(m => ({ type: 'action' as const, label: m.label, onClick: m.edit })) })
-    items.push({ type: 'submenu', label: t('macro_delete', { defaultValue: 'Supprimer…' }), icon: <Trash2 size={14} />,
+    items.push({ type: 'submenu', label: t('macro_delete', { defaultValue: 'Supprimer…' }), icon: <DeleteIcon size={14} />,
       items: macros.map(m => ({ type: 'action' as const, label: m.label, danger: true, onClick: m.remove })) })
   }
 
@@ -155,7 +155,7 @@ export function MacrosMenu({ docType, docId, buildApi, defaultLabel }: MacrosMen
       <button type="button" onClick={menu.open} disabled={busy}
         title={t('macros', { defaultValue: 'Macros' })}
         className="flex items-center gap-1 h-7 px-2 rounded text-text-secondary hover:bg-black/5 text-sm whitespace-nowrap disabled:opacity-50">
-        <Zap size={15} /> <span className="hidden sm:inline">{t('macros', { defaultValue: 'Macros' })}</span>
+        <BoltIcon size={15} /> <span className="hidden sm:inline">{t('macros', { defaultValue: 'Macros' })}</span>
       </button>
       {menu.isOpen && menu.pos && <MenuDropdown items={items} pos={{ ...menu.pos, minWidth: 220 }} onClose={menu.close} />}
       {result && <MacroResultCard name={result.name} res={result.res} onClose={() => setResult(null)} t={t} />}
@@ -174,10 +174,10 @@ function MacroResultCard({ name, res, onClose, t }: { name: string; res: MacroRe
   return (
     <div className="fixed bottom-4 right-4 z-[9998] w-80 max-h-80 flex flex-col rounded-lg bg-white shadow-xl border border-[#dadce0] text-sm overflow-hidden">
       <div className={`flex items-center gap-2 px-3 py-2 text-white ${res.ok ? 'bg-[#1e8e3e]' : 'bg-[#d93025]'}`}>
-        <Zap size={14} />
+        <BoltIcon size={14} tone="mono" />
         <span className="flex-1 font-medium truncate">{name}</span>
         <span className="text-xs opacity-90">{res.durationMs} ms</span>
-        <button onClick={onClose} className="p-0.5 rounded hover:bg-white/20"><X size={14} /></button>
+        <button onClick={onClose} className="p-0.5 rounded hover:bg-white/20"><CloseIcon size={14} /></button>
       </div>
       <div className="flex-1 overflow-auto p-2 font-mono text-xs leading-relaxed">
         {res.logs.map((l, i) => (

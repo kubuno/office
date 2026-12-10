@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Tabs, type TabDef } from '@ui'
-import { Boxes, BarChart3, CalendarOff, TrendingUp } from 'lucide-react'
+import { CalendarOffIcon, ChartColumnIcon, PackagesIcon, TrendUpIcon } from '../../icons'
 import type { ResourceViewProps } from './types'
 import ResourceRegistry from './ResourceRegistry'
 import ResourceHeatmap from './ResourceHeatmap'
@@ -16,10 +16,10 @@ export default function ResourcesView(props: ResourceViewProps) {
   const { t } = useTranslation('office')
   const [tab, setTab] = useState<SubTab>('registry')
   const subTabs: TabDef<SubTab>[] = [
-    { id: 'registry',     icon: Boxes,       label: t('res_tab_registry', { defaultValue: 'Registre' }) },
-    { id: 'load',         icon: BarChart3,   label: t('res_tab_load', { defaultValue: 'Plan de charge' }) },
-    { id: 'availability', icon: CalendarOff, label: t('res_tab_avail', { defaultValue: 'Disponibilité' }) },
-    { id: 'cost',         icon: TrendingUp,  label: t('res_tab_cost', { defaultValue: 'Coûts' }) },
+    { id: 'registry',     icon: PackagesIcon,       label: t('res_tab_registry', { defaultValue: 'Registre' }) },
+    { id: 'load',         icon: ChartColumnIcon,   label: t('res_tab_load', { defaultValue: 'Plan de charge' }) },
+    { id: 'availability', icon: CalendarOffIcon, label: t('res_tab_avail', { defaultValue: 'Disponibilité' }) },
+    { id: 'cost',         icon: TrendUpIcon,  label: t('res_tab_cost', { defaultValue: 'Coûts' }) },
   ]
   return (
     <div className="h-full w-full flex flex-col min-h-0 bg-surface-0">

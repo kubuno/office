@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { useConfirm } from '@kubuno/sdk'
 import {
-  Users, Plus, Trash2, ChevronRight, ChevronDown, Search, Mail, Network,
-  Megaphone, CircleCheck, TrendingDown, X,
-} from 'lucide-react'
+  CheckCircleIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon, DeleteIcon, FindIcon, MailIcon,
+  MegaphoneIcon, OrgChartIcon, PlusIcon, TrendDownIcon, UsersIcon,
+} from '../icons'
 import {
   Button, Input, Textarea, Dropdown, Callout, Tooltip, EmptyState,
   FloatingWindow, ConfirmDialog, useIsMobile, type DropdownOption,
@@ -633,7 +633,7 @@ function GapItem({ gap, onOpen }: { gap: EngagementGap; onOpen: () => void }) {
               title={labels.quadrantAdvice[gap.quadrant]}
             />
             <span className="inline-flex items-center gap-1 text-sm text-text-secondary">
-              {down && <TrendingDown size={13} />}
+              {down && <TrendDownIcon size={13} />}
               {down
                 ? t('sh_gap_steps_down', { defaultValue: '{{n}} niveau(x) de trop', n: steps })
                 : t('sh_gap_steps_up', { defaultValue: '{{n}} niveau(x) à gagner', n: steps })}
@@ -927,7 +927,7 @@ function StakeholderRow({ holder, ctx }: { holder: Stakeholder; ctx: RowCtx }) {
               title={t('sh_toggle_detail', { defaultValue: 'Attentes, influence, communication' })}
               className="p-1 rounded text-text-tertiary hover:bg-surface-2 shrink-0"
             >
-              {expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
+              {expanded ? <ChevronDownIcon size={15} /> : <ChevronRightIcon size={15} />}
             </button>
             <InlineText
               value={holder.name}
@@ -939,7 +939,7 @@ function StakeholderRow({ holder, ctx }: { holder: Stakeholder; ctx: RowCtx }) {
             />
             {holder.contact_email && (
               <Tooltip label={holder.contact_email}>
-                <span className="text-text-tertiary shrink-0 inline-flex"><Mail size={14} /></span>
+                <span className="text-text-tertiary shrink-0 inline-flex"><MailIcon size={14} /></span>
               </Tooltip>
             )}
           </div>
@@ -1023,7 +1023,7 @@ function StakeholderRow({ holder, ctx }: { holder: Stakeholder; ctx: RowCtx }) {
               title={t('common_delete', { defaultValue: 'Supprimer' })}
               className="p-1.5 rounded text-text-tertiary hover:text-danger hover:bg-surface-2"
             >
-              <Trash2 size={15} />
+              <DeleteIcon size={15} />
             </button>
           )}
         </td>
@@ -1075,7 +1075,7 @@ function CreateDialog({ onClose, onCreate, pending }: {
   return (
     <FloatingWindow
       title={t('sh_new_title', { defaultValue: 'Nouvelle partie prenante' })}
-      icon={<Users size={16} />}
+      icon={<UsersIcon size={16} />}
       onClose={onClose}
       defaultWidth={560} defaultHeight={520} padding={16} t={t}
       actions={{
@@ -1365,7 +1365,7 @@ export default function StakeholdersView({ projectId, canEdit = true, onOpenRaci
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <Users size={20} className="text-text-secondary shrink-0" />
+          <UsersIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('sh_title', { defaultValue: 'Registre des parties prenantes' })}
           </h1>
@@ -1379,12 +1379,12 @@ export default function StakeholdersView({ projectId, canEdit = true, onOpenRaci
           )}
           <div className="flex-1" />
           {onOpenRaci && (
-            <Button size="sm" variant="secondary" icon={<Network size={14} />} onClick={onOpenRaci}>
+            <Button size="sm" variant="secondary" icon={<OrgChartIcon size={14} />} onClick={onOpenRaci}>
               {t('sh_open_raci', { defaultValue: 'Matrice RACI' })}
             </Button>
           )}
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreating(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreating(true)}>
               {t('sh_new', { defaultValue: 'Nouvelle partie prenante' })}
             </Button>
           )}
@@ -1401,7 +1401,7 @@ export default function StakeholdersView({ projectId, canEdit = true, onOpenRaci
         ) : all.length === 0 ? (
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
-              icon={<Users size={26} />}
+              icon={<UsersIcon size={26} />}
               variant="first-use"
               title={t('sh_empty_title', { defaultValue: 'Aucune partie prenante recensée' })}
               description={t('sh_empty_desc', {
@@ -1410,7 +1410,7 @@ export default function StakeholdersView({ projectId, canEdit = true, onOpenRaci
               action={canEdit ? {
                 label: t('sh_new', { defaultValue: 'Nouvelle partie prenante' }),
                 onClick: () => setCreating(true),
-                icon: <Plus size={15} />,
+                icon: <PlusIcon size={15} />,
               } : undefined}
               t={t}
             />
@@ -1436,14 +1436,14 @@ export default function StakeholdersView({ projectId, canEdit = true, onOpenRaci
 
               <div className={`bg-surface-0 border border-border rounded-xl p-4 ${isMobile ? '' : 'flex-1 min-w-0'}`}>
                 <div className="flex items-center gap-2 flex-wrap mb-1">
-                  <Megaphone size={16} className="text-text-secondary shrink-0" />
+                  <MegaphoneIcon size={16} className="text-text-secondary shrink-0" />
                   <h2 className="text-base font-medium text-text-primary">
                     {t('sh_gaps_title', { defaultValue: 'Écarts d’engagement' })}
                   </h2>
                 </div>
 
                 {gaps.length === 0 ? (
-                  <Callout variant="success" icon={<CircleCheck size={16} />} className="mt-2">
+                  <Callout variant="success" icon={<CheckCircleIcon size={16} />} className="mt-2">
                     {t('sh_gaps_none', {
                       defaultValue: 'Les {{total}} parties prenantes sont déjà au niveau d’engagement attendu. Il n’y a rien à rattraper - seulement à le maintenir.',
                       total: summary?.total ?? all.length,
@@ -1479,7 +1479,7 @@ export default function StakeholdersView({ projectId, canEdit = true, onOpenRaci
               <Input
                 className="w-64"
                 value={search}
-                leftIcon={<Search size={15} />}
+                leftIcon={<FindIcon size={15} />}
                 placeholder={t('sh_search_ph', { defaultValue: 'Rechercher une partie prenante…' })}
                 onChange={e => setSearch(e.target.value)}
               />
@@ -1500,7 +1500,7 @@ export default function StakeholdersView({ projectId, canEdit = true, onOpenRaci
                     title={t('sh_filter_clear', { defaultValue: 'Retirer ce filtre' })}
                     className="p-1 rounded-full text-text-tertiary hover:text-danger hover:bg-surface-3"
                   >
-                    <X size={13} />
+                    <CloseIcon size={13} />
                   </button>
                 </span>
               )}
@@ -1514,7 +1514,7 @@ export default function StakeholdersView({ projectId, canEdit = true, onOpenRaci
             {filtered.length === 0 ? (
               <div className="bg-surface-0 border border-border rounded-xl">
                 <EmptyState
-                  icon={<Search size={26} />}
+                  icon={<FindIcon size={26} />}
                   variant="no-results"
                   title={t('sh_no_results', { defaultValue: 'Aucune partie prenante ne correspond' })}
                   description={t('sh_no_results_desc', { defaultValue: 'Les filtres actifs excluent tout le registre.' })}

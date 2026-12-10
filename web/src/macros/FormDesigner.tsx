@@ -1,17 +1,19 @@
 import { useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuDropdown, type MenuItem, Checkbox } from '@ui'
-import { Type, TextCursorInput, RectangleHorizontal, SquareCheck, Trash2, Code2, Copy } from 'lucide-react'
+import {
+  CheckboxIcon, CodeIcon, CopyIcon, DeleteIcon, FontIcon, RectangleIcon, TextFieldIcon,
+} from '../icons'
 import type { FormControl, ControlType } from '../script-api'
 
 // Concepteur de formulaires façon UserForm VBA : barre d'outils (contrôles), canevas
 // (placer / déplacer / redimensionner / sélectionner) et panneau de propriétés.
 
-const TOOLS: { type: ControlType; Icon: typeof Type; label: string }[] = [
-  { type: 'label',    Icon: Type,                label: 'Étiquette' },
-  { type: 'textbox',  Icon: TextCursorInput,     label: 'Champ texte' },
-  { type: 'button',   Icon: RectangleHorizontal, label: 'Bouton' },
-  { type: 'checkbox', Icon: SquareCheck,         label: 'Case à cocher' },
+const TOOLS: { type: ControlType; Icon: typeof FontIcon; label: string }[] = [
+  { type: 'label',    Icon: FontIcon,                label: 'Étiquette' },
+  { type: 'textbox',  Icon: TextFieldIcon,     label: 'Champ texte' },
+  { type: 'button',   Icon: RectangleIcon, label: 'Bouton' },
+  { type: 'checkbox', Icon: CheckboxIcon,         label: 'Case à cocher' },
 ]
 const DEFAULTS: Record<ControlType, { w: number; h: number; prefix: string; text: (n: string) => string }> = {
   label:    { w: 100, h: 22, prefix: 'Label',    text: n => n },
@@ -71,11 +73,11 @@ export function FormDesigner({ controls, width, height, onChange, onEditHandler 
     }
     const evs = eventsOf(c.type)
     return [
-      { type: 'action', label: t('form_edit_code', { defaultValue: 'Modifier le code' }) + ` (${evs[0]})`, icon: <Code2 size={14} />, onClick: () => onEditHandler?.(c, evs[0]) },
+      { type: 'action', label: t('form_edit_code', { defaultValue: 'Modifier le code' }) + ` (${evs[0]})`, icon: <CodeIcon size={14} />, onClick: () => onEditHandler?.(c, evs[0]) },
       ...(evs.length > 1 ? [{ type: 'submenu' as const, label: t('form_events', { defaultValue: 'Événements' }), items: evs.map(ev => ({ type: 'action' as const, label: `${c.name}_${ev}`, onClick: () => onEditHandler?.(c, ev) })) }] : []),
       { type: 'separator' },
-      { type: 'action', label: t('common_duplicate', { defaultValue: 'Dupliquer' }), icon: <Copy size={14} />, onClick: () => duplicate(c.id) },
-      { type: 'action', label: t('common_delete', { defaultValue: 'Supprimer' }), icon: <Trash2 size={14} />, danger: true, onClick: () => remove(c.id) },
+      { type: 'action', label: t('common_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyIcon size={14} />, onClick: () => duplicate(c.id) },
+      { type: 'action', label: t('common_delete', { defaultValue: 'Supprimer' }), icon: <DeleteIcon size={14} />, danger: true, onClick: () => remove(c.id) },
     ]
   }
 
@@ -168,12 +170,12 @@ export function FormDesigner({ controls, width, height, onChange, onEditHandler 
                 <span className="text-[#8e8e8e] block mb-1">{t('form_events', { defaultValue: 'Événements' })}</span>
                 {eventsOf(sel.type).map(ev => (
                   <button key={ev} onClick={() => onEditHandler(sel, ev)} className="flex items-center gap-1.5 text-[#5a9bdc] hover:bg-[#3c3c3c] px-1.5 py-1 rounded w-full">
-                    <Code2 size={13} /> {sel.name}_{ev}
+                    <CodeIcon size={13} /> {sel.name}_{ev}
                   </button>
                 ))}
               </div>
             )}
-            <button onClick={() => remove(sel.id)} className="flex items-center gap-1.5 text-[#e84a4a] hover:bg-[#3c3c3c] px-1.5 py-1 rounded w-full"><Trash2 size={13} /> {t('common_delete', { defaultValue: 'Supprimer' })}</button>
+            <button onClick={() => remove(sel.id)} className="flex items-center gap-1.5 text-[#e84a4a] hover:bg-[#3c3c3c] px-1.5 py-1 rounded w-full"><DeleteIcon size={13} /> {t('common_delete', { defaultValue: 'Supprimer' })}</button>
           </div>
         ) : (
           <div className="text-[#7e7e7e]">{t('form_no_selection', { defaultValue: 'Sélectionnez un contrôle, ou ajoutez-en un depuis la boîte à outils.' })}</div>

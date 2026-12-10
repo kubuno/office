@@ -4,7 +4,10 @@ import { createPortal } from 'react-dom'
 import Editor from '@monaco-editor/react'
 import { useTranslation } from 'react-i18next'
 import { MenuDropdown, type MenuItem, Checkbox } from '@ui'
-import { Zap, Play, Save, Check, Minus, X, Settings, FileCode, AppWindow, Plus, ChevronDown, Trash2, Terminal, Copy } from 'lucide-react'
+import {
+  BoltIcon, CheckIcon, ChevronDownIcon, CloseIcon, CopyIcon, DeleteIcon, FileCodeIcon, MinusIcon,
+  PlayIcon, PlusIcon, SaveIcon, SettingsIcon, TerminalIcon, WindowIcon,
+} from '../icons'
 import { docMacrosApi, getApiTypes, type DocMacro, type FormControl } from '../script-api'
 import { runMacro, type MacroResult } from './runtime'
 import { FormDesigner } from './FormDesigner'
@@ -142,13 +145,13 @@ export function MacroEditorWindow({ docType, docId, macroId, buildApi, onClose }
     if (!treeCtx) return []
     if (treeCtx.kind !== 'item') {
       const isMod = treeCtx.kind === 'modules'
-      return [{ type: 'action', label: isMod ? t('macro_add_module', { defaultValue: 'Ajouter un module' }) : t('macro_add_form', { defaultValue: 'Ajouter un formulaire' }), icon: <Plus size={14} />, onClick: isMod ? addModule : addForm }]
+      return [{ type: 'action', label: isMod ? t('macro_add_module', { defaultValue: 'Ajouter un module' }) : t('macro_add_form', { defaultValue: 'Ajouter un formulaire' }), icon: <PlusIcon size={14} />, onClick: isMod ? addModule : addForm }]
     }
     const it = items?.find(i => i.id === treeCtx.id); if (!it) return []
     const out: MenuItem[] = []
-    if (it.kind !== 'form') out.push({ type: 'action', label: t('script_run', { defaultValue: 'Exécuter' }), icon: <Play size={14} />, onClick: () => { setSelectedId(it.id); void runItem(it) } })
-    out.push({ type: 'action', label: t('common_duplicate', { defaultValue: 'Dupliquer' }), icon: <Copy size={14} />, onClick: () => duplicateItem(it.id) })
-    out.push({ type: 'action', label: t('common_delete', { defaultValue: 'Supprimer' }), icon: <Trash2 size={14} />, danger: true, onClick: () => removeItem(it.id) })
+    if (it.kind !== 'form') out.push({ type: 'action', label: t('script_run', { defaultValue: 'Exécuter' }), icon: <PlayIcon size={14} />, onClick: () => { setSelectedId(it.id); void runItem(it) } })
+    out.push({ type: 'action', label: t('common_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyIcon size={14} />, onClick: () => duplicateItem(it.id) })
+    out.push({ type: 'action', label: t('common_delete', { defaultValue: 'Supprimer' }), icon: <DeleteIcon size={14} />, danger: true, onClick: () => removeItem(it.id) })
     return out
   }
 
@@ -185,13 +188,13 @@ export function MacroEditorWindow({ docType, docId, macroId, buildApi, onClose }
 
   if (minimized) {
     return createPortal(
-      <div data-kubuno-floating className="fixed bottom-4 right-4 z-[2147483000] flex items-center gap-2 h-11 pl-3 pr-1.5 bg-[#2d2d30] text-[#e8e8e8] shadow-2xl border border-[#3c3c3c] select-none" style={{ width: 300 }}>
+      <div data-kubuno-floating data-oi-theme="dark" className="fixed bottom-4 right-4 z-[2147483000] flex items-center gap-2 h-11 pl-3 pr-1.5 bg-[#2d2d30] text-[#e8e8e8] shadow-2xl border border-[#3c3c3c] select-none" style={{ width: 300 }}>
         <span className={`w-2 h-2 rounded-full flex-shrink-0 ${statusDot}`} />
-        <Zap size={14} className="flex-shrink-0 text-amber-300" />
+        <BoltIcon size={14} className="flex-shrink-0 text-amber-300" />
         <span className="flex-1 text-sm truncate">{selected?.name || t('macros', { defaultValue: 'Macros' })}</span>
-        <button onClick={run} disabled={running || isForm} title={t('script_run', { defaultValue: 'Exécuter' })} className="p-1.5 rounded hover:bg-[#3c3c3c] disabled:opacity-40"><Play size={15} className="text-green-400" /></button>
-        <button onClick={() => setMinimized(false)} title={t('macro_restore', { defaultValue: 'Agrandir' })} className="p-1.5 rounded hover:bg-[#3c3c3c]"><Copy size={14} /></button>
-        <button onClick={() => { void save(); onClose() }} title={t('common_close', { defaultValue: 'Fermer' })} className="p-1.5 rounded hover:bg-[#3c3c3c]"><X size={14} /></button>
+        <button onClick={run} disabled={running || isForm} title={t('script_run', { defaultValue: 'Exécuter' })} className="p-1.5 rounded hover:bg-[#3c3c3c] disabled:opacity-40"><PlayIcon size={15} className="text-green-400" /></button>
+        <button onClick={() => setMinimized(false)} title={t('macro_restore', { defaultValue: 'Agrandir' })} className="p-1.5 rounded hover:bg-[#3c3c3c]"><CopyIcon size={14} /></button>
+        <button onClick={() => { void save(); onClose() }} title={t('common_close', { defaultValue: 'Fermer' })} className="p-1.5 rounded hover:bg-[#3c3c3c]"><CloseIcon size={14} /></button>
       </div>, document.body)
   }
 
@@ -199,22 +202,22 @@ export function MacroEditorWindow({ docType, docId, macroId, buildApi, onClose }
   const forms = items?.filter(i => i.kind === 'form') ?? []
 
   return createPortal(
-    <div data-kubuno-floating className="fixed z-[2147483000] flex flex-col overflow-hidden shadow-2xl border border-[#3c3c3c] bg-[#1e1e1e]" style={{ left: pos.x, top: pos.y, width: size.w, height: size.h }}>
+    <div data-kubuno-floating data-oi-theme="dark" className="fixed z-[2147483000] flex flex-col overflow-hidden shadow-2xl border border-[#3c3c3c] bg-[#1e1e1e]" style={{ left: pos.x, top: pos.y, width: size.w, height: size.h }}>
       {/* En-tête déplaçable */}
       <div onPointerDown={onHeaderDown} onPointerMove={onHeaderMove} onPointerUp={() => { drag.current = null }} className="flex items-center gap-2 px-3 h-9 bg-[#2d2d30] border-b border-[#3c3c3c] cursor-move select-none">
-        <Zap size={14} className="text-amber-300 flex-shrink-0" />
+        <BoltIcon size={14} className="text-amber-300 flex-shrink-0" />
         <span className="text-[#e8e8e8] text-sm font-medium">{t('macros_ide', { defaultValue: 'Éditeur de macros' })}</span>
         <span className="text-[#8e8e8e] text-xs">· {docType}</span>
         <div className="ml-auto relative">
-          <button onClick={() => setShowOpts(v => !v)} title={t('common_options', { defaultValue: 'Options' })} className="p-1 rounded text-[#cccccc] hover:bg-[#3c3c3c]"><Settings size={14} /></button>
+          <button onClick={() => setShowOpts(v => !v)} title={t('common_options', { defaultValue: 'Options' })} className="p-1 rounded text-[#cccccc] hover:bg-[#3c3c3c]"><SettingsIcon size={14} /></button>
           {showOpts && (
             <div className="absolute right-0 top-8 z-10 w-60 p-2 rounded bg-[#2d2d30] border border-[#3c3c3c] shadow-xl">
               <label className="flex items-center gap-2 px-1 py-1.5 text-xs text-[#e8e8e8] cursor-pointer"><Checkbox checked={minOnRun} onChange={toggleMinOnRun} /> {t('macro_minimize_on_run', { defaultValue: 'Réduire à l’exécution' })}</label>
             </div>
           )}
         </div>
-        <button onClick={() => setMinimized(true)} title={t('macro_minimize', { defaultValue: 'Réduire' })} className="p-1 rounded text-[#cccccc] hover:bg-[#3c3c3c]"><Minus size={14} /></button>
-        <button onClick={() => { void save(); onClose() }} title={t('common_close', { defaultValue: 'Fermer' })} className="p-1 rounded text-[#cccccc] hover:bg-[#3c3c3c]"><X size={14} /></button>
+        <button onClick={() => setMinimized(true)} title={t('macro_minimize', { defaultValue: 'Réduire' })} className="p-1 rounded text-[#cccccc] hover:bg-[#3c3c3c]"><MinusIcon size={14} /></button>
+        <button onClick={() => { void save(); onClose() }} title={t('common_close', { defaultValue: 'Fermer' })} className="p-1 rounded text-[#cccccc] hover:bg-[#3c3c3c]"><CloseIcon size={14} /></button>
       </div>
 
       {/* Corps : centre (éditeur/concepteur) + arborescence à droite */}
@@ -256,12 +259,12 @@ export function MacroEditorWindow({ docType, docId, macroId, buildApi, onClose }
         {/* Arborescence du projet (à droite) */}
         <div className="w-56 flex-shrink-0 bg-[#252526] flex flex-col text-[#cccccc] text-xs overflow-auto"
           onContextMenu={e => { e.preventDefault(); setTreeCtx({ x: e.clientX, y: e.clientY, kind: 'modules' }) }}>
-          <TreeGroup icon={<FileCode size={13} />} label={t('macros_modules', { defaultValue: 'Modules' })} onAdd={addModule}
+          <TreeGroup icon={<FileCodeIcon size={13} />} label={t('macros_modules', { defaultValue: 'Modules' })} onAdd={addModule}
             onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setTreeCtx({ x: e.clientX, y: e.clientY, kind: 'modules' }) }}>
             {modules.map(m => <TreeItem key={m.id} label={m.name} active={m.id === selectedId} onClick={() => setSelectedId(m.id)} onDelete={() => removeItem(m.id)}
               onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setSelectedId(m.id); setTreeCtx({ x: e.clientX, y: e.clientY, kind: 'item', id: m.id }) }} />)}
           </TreeGroup>
-          <TreeGroup icon={<AppWindow size={13} />} label={t('macros_forms', { defaultValue: 'Formulaires' })} onAdd={addForm}
+          <TreeGroup icon={<WindowIcon size={13} />} label={t('macros_forms', { defaultValue: 'Formulaires' })} onAdd={addForm}
             onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setTreeCtx({ x: e.clientX, y: e.clientY, kind: 'forms' }) }}>
             {forms.map(f => <TreeItem key={f.id} label={f.name} active={f.id === selectedId} onClick={() => { setSelectedId(f.id); setFormTab('design') }} onDelete={() => removeItem(f.id)}
               onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setSelectedId(f.id); setTreeCtx({ x: e.clientX, y: e.clientY, kind: 'item', id: f.id }) }} />)}
@@ -279,9 +282,9 @@ export function MacroEditorWindow({ docType, docId, macroId, buildApi, onClose }
       {debugOpen && (
         <div className="h-40 flex flex-col border-t border-[#3c3c3c] bg-[#181818] flex-shrink-0">
           <div className="flex items-center gap-2 px-3 h-6 bg-[#252526] text-[#9e9e9e] text-[10px] uppercase tracking-wide">
-            <Terminal size={12} /> {t('macro_console', { defaultValue: 'Exécution / Immédiat' })}
+            <TerminalIcon size={12} /> {t('macro_console', { defaultValue: 'Exécution / Immédiat' })}
             <button onClick={() => setConsoleLines([])} className="ml-auto hover:text-white normal-case">{t('common_clear', { defaultValue: 'Effacer' })}</button>
-            <button onClick={() => setDebugOpen(false)} className="hover:text-white"><X size={12} /></button>
+            <button onClick={() => setDebugOpen(false)} className="hover:text-white"><CloseIcon size={12} /></button>
           </div>
           <div ref={consoleScrollRef} style={{ fontFamily: JETBRAINS_MONO }} className="flex-1 overflow-auto px-3 py-1 text-[11px] leading-relaxed">
             {consoleLines.length === 0 && <div className="text-[#5e5e5e]">{t('macro_console_hint', { defaultValue: 'Sortie des exécutions. Tapez une expression ci-dessous (ex. Kubuno.Sheet.getValue("A1")) puis Entrée.' })}</div>}
@@ -300,13 +303,13 @@ export function MacroEditorWindow({ docType, docId, macroId, buildApi, onClose }
       <div className="flex items-center gap-2 px-3 h-10 bg-[#2d2d30] border-t border-[#3c3c3c]">
         <button onClick={run} disabled={running || isForm || !selected} title={isForm ? t('macro_run_form_hint', { defaultValue: 'Affichez un formulaire depuis un module : Kubuno.Forms.show(\'…\')' }) : t('macro_run_shortcut', { defaultValue: 'Exécuter (Ctrl+Entrée)' })}
           className="flex items-center gap-1.5 text-xs bg-green-700 hover:bg-green-600 text-white px-3 py-1.5 rounded disabled:opacity-40">
-          <Play size={14} /> {running ? t('script_running', { defaultValue: 'Exécution…' }) : t('script_run', { defaultValue: 'Exécuter' })}
+          <PlayIcon tone="mono" size={14} /> {running ? t('script_running', { defaultValue: 'Exécution…' }) : t('script_run', { defaultValue: 'Exécuter' })}
         </button>
         <button onClick={() => void save()} disabled={saving} className="flex items-center gap-1.5 text-xs text-[#cccccc] hover:text-white px-2 py-1.5 hover:bg-[#3c3c3c] rounded disabled:opacity-50">
-          {saved ? <Check size={14} className="text-green-400" /> : <Save size={14} />} {saving ? t('script_saving', { defaultValue: 'Enregistrement…' }) : t('common_save', { defaultValue: 'Enregistrer' })}
+          {saved ? <CheckIcon size={14} className="text-green-400" /> : <SaveIcon size={14} />} {saving ? t('script_saving', { defaultValue: 'Enregistrement…' }) : t('common_save', { defaultValue: 'Enregistrer' })}
         </button>
         <button onClick={() => setDebugOpen(v => !v)} title={t('macro_console', { defaultValue: 'Exécution / Immédiat' })}
-          className={`flex items-center gap-1.5 text-xs px-2 py-1.5 rounded hover:bg-[#3c3c3c] ${debugOpen ? 'text-[#5a9bdc]' : 'text-[#cccccc]'}`}><Terminal size={14} /></button>
+          className={`flex items-center gap-1.5 text-xs px-2 py-1.5 rounded hover:bg-[#3c3c3c] ${debugOpen ? 'text-[#5a9bdc]' : 'text-[#cccccc]'}`}><TerminalIcon size={14} /></button>
         {result && (
           <div className="ml-auto flex items-center gap-1.5 text-xs truncate max-w-80">
             <span className={`w-2 h-2 rounded-full flex-shrink-0 ${result.ok ? 'bg-green-400' : 'bg-red-400'}`} />
@@ -336,8 +339,8 @@ function TreeGroup({ icon, label, onAdd, onContextMenu, children }: { icon: Reac
   return (
     <div className="py-1">
       <div onContextMenu={onContextMenu} className="flex items-center gap-1 px-2 py-1 text-[#9e9e9e] uppercase tracking-wide text-[10px] font-medium">
-        <ChevronDown size={12} /> {icon} <span className="flex-1">{label}</span>
-        <button onClick={onAdd} className="p-0.5 rounded hover:bg-[#3c3c3c] text-[#cccccc]"><Plus size={13} /></button>
+        <ChevronDownIcon size={12} /> {icon} <span className="flex-1">{label}</span>
+        <button onClick={onAdd} className="p-0.5 rounded hover:bg-[#3c3c3c] text-[#cccccc]"><PlusIcon size={13} /></button>
       </div>
       <div>{children}</div>
     </div>
@@ -347,7 +350,7 @@ function TreeItem({ label, active, onClick, onDelete, onContextMenu }: { label: 
   return (
     <div onClick={onClick} onContextMenu={onContextMenu} className={`group flex items-center gap-1.5 pl-7 pr-1.5 py-1 cursor-pointer ${active ? 'bg-[#37373d] text-white' : 'hover:bg-[#2a2a2a]'}`}>
       <span className="flex-1 truncate">{label}</span>
-      <button onClick={e => { e.stopPropagation(); onDelete() }} className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-[#4a2a2a] text-[#e84a4a]"><Trash2 size={12} /></button>
+      <button onClick={e => { e.stopPropagation(); onDelete() }} className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-[#4a2a2a] text-[#e84a4a]"><DeleteIcon size={12} /></button>
     </div>
   )
 }

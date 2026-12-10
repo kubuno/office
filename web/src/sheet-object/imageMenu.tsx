@@ -27,10 +27,10 @@
 
 import type { ReactNode } from 'react'
 import {
-  Scissors, Copy, Clipboard, CopyPlus, Link2, Trash2, Paintbrush,
-  RefreshCw, Replace, Crop, RotateCw, BringToFront, SendToBack,
-  Accessibility, Settings2, MonitorSmartphone, HardDrive, ClipboardPaste, Frame,
-} from 'lucide-react'
+  AccessibilityIcon, ArtboardIcon, BringToFrontIcon, CopyIcon, CropIcon, CutIcon, DeleteIcon,
+  DevicesIcon, DuplicateIcon, FormatPainterIcon, HardDriveIcon, LinkIcon, PasteIcon, RefreshIcon,
+  ReplaceIcon, RotateRightIcon, SendToBackIcon, SlidersIcon,
+} from '../icons'
 import type { TFunction } from 'i18next'
 import { openImagePicker } from '@kubuno/sdk'
 import type { MenuItem, MenuTheme } from '@ui'
@@ -244,11 +244,11 @@ function changePictureItem(args: ImageMenuArgs): MenuItem {
   return {
     type: 'submenu',
     label: t('sheet_obj_img_change', { defaultValue: 'Changer d’image' }),
-    icon: <Replace size={15} />,
+    icon: <ReplaceIcon size={15} />,
     items: [
-      { type: 'action', label: t('sheet_obj_img_from_device', { defaultValue: 'Depuis l’appareil…' }), icon: <MonitorSmartphone size={15} />, onClick: () => changePicture(args, 'device') },
-      { type: 'action', label: t('sheet_obj_img_from_drive', { defaultValue: 'Depuis Drive…' }), icon: <HardDrive size={15} />, onClick: () => changePicture(args, 'drive') },
-      { type: 'action', label: t('sheet_obj_img_from_clipboard', { defaultValue: 'Depuis le presse-papiers' }), icon: <ClipboardPaste size={15} />, disabled: !clip, onClick: () => changePicture(args, 'clipboard') },
+      { type: 'action', label: t('sheet_obj_img_from_device', { defaultValue: 'Depuis l’appareil…' }), icon: <DevicesIcon size={15} />, onClick: () => changePicture(args, 'device') },
+      { type: 'action', label: t('sheet_obj_img_from_drive', { defaultValue: 'Depuis Drive…' }), icon: <HardDriveIcon size={15} />, onClick: () => changePicture(args, 'drive') },
+      { type: 'action', label: t('sheet_obj_img_from_clipboard', { defaultValue: 'Depuis le presse-papiers' }), icon: <PasteIcon size={15} />, disabled: !clip, onClick: () => changePicture(args, 'clipboard') },
     ],
   }
 }
@@ -259,15 +259,15 @@ function changePictureItem(args: ImageMenuArgs): MenuItem {
 function imageIconRow(args: ImageMenuArgs): MenuIconAction[] {
   const { actions: a, t } = args
   return [
-    { id: 'cut', label: t('sheet_obj_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', icon: <Scissors size={16} />, onClick: a.cut },
-    { id: 'copy', label: t('sheet_obj_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <Copy size={16} />, onClick: a.copy },
-    { id: 'paste', label: t('sheet_obj_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', icon: <Clipboard size={16} />, disabled: !a.canPaste, onClick: a.paste },
-    { id: 'dup', label: t('sheet_obj_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyPlus size={16} />, disabled: !a.duplicate, onClick: () => a.duplicate?.() },
+    { id: 'cut', label: t('sheet_obj_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', icon: <CutIcon size={16} />, onClick: a.cut },
+    { id: 'copy', label: t('sheet_obj_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <CopyIcon size={16} />, onClick: a.copy },
+    { id: 'paste', label: t('sheet_obj_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', icon: <PasteIcon size={16} />, disabled: !a.canPaste, onClick: a.paste },
+    { id: 'dup', label: t('sheet_obj_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={16} />, disabled: !a.duplicate, onClick: () => a.duplicate?.() },
     ...(a.openLink
-      ? [{ id: 'link', label: t('sheet_obj_link', { defaultValue: 'Lien' }), icon: <Link2 size={16} />, onClick: a.openLink }]
+      ? [{ id: 'link', label: t('sheet_obj_link', { defaultValue: 'Lien' }), icon: <LinkIcon size={16} />, onClick: a.openLink }]
       : []),
-    { id: 'del', label: t('sheet_obj_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', icon: <Trash2 size={16} />, danger: true, onClick: a.remove },
-    { id: 'format', label: t('sheet_obj_img_format', { defaultValue: 'Format de l’objet…' }), icon: <Paintbrush size={16} />, onClick: a.openFormat },
+    { id: 'del', label: t('sheet_obj_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', icon: <DeleteIcon size={16} />, danger: true, onClick: a.remove },
+    { id: 'format', label: t('sheet_obj_img_format', { defaultValue: 'Format de l’objet…' }), icon: <FormatPainterIcon size={16} />, onClick: a.openFormat },
   ]
 }
 
@@ -278,7 +278,7 @@ function rotationItem(args: ImageMenuArgs): MenuItem | null {
   if (!rotate) return null
   const { t } = args
   return {
-    type: 'submenu', label: t('sheet_obj_rotate_menu', { defaultValue: 'Rotation' }), icon: <RotateCw size={15} />,
+    type: 'submenu', label: t('sheet_obj_rotate_menu', { defaultValue: 'Rotation' }), icon: <RotateRightIcon size={15} />,
     items: [
       { type: 'action', label: t('sheet_obj_rotate_right', { defaultValue: 'Pivoter à droite 90°' }), onClick: () => rotate(90) },
       { type: 'action', label: t('sheet_obj_rotate_left', { defaultValue: 'Pivoter à gauche 90°' }), onClick: () => rotate(-90) },
@@ -299,11 +299,11 @@ function orderSubmenus(args: ImageMenuArgs): MenuItem[] {
   const entry = (key: string, def: string, op: ObjOrderOp): MenuItem =>
     ({ type: 'action', label: t(key, { defaultValue: def }), disabled: !a.canOrder(op), onClick: () => a.order(op) })
   return [
-    { type: 'submenu', label: t('sheet_obj_front_menu', { defaultValue: 'Premier plan' }), icon: <BringToFront size={15} />, items: [
+    { type: 'submenu', label: t('sheet_obj_front_menu', { defaultValue: 'Premier plan' }), icon: <BringToFrontIcon size={15} />, items: [
       entry('sheet_obj_order_front', 'Mettre au premier plan', 'front'),
       entry('sheet_obj_order_forward', 'Avancer d’un plan', 'forward'),
     ] },
-    { type: 'submenu', label: t('sheet_obj_back_menu', { defaultValue: 'Arrière-plan' }), icon: <SendToBack size={15} />, items: [
+    { type: 'submenu', label: t('sheet_obj_back_menu', { defaultValue: 'Arrière-plan' }), icon: <SendToBackIcon size={15} />, items: [
       entry('sheet_obj_order_back', 'Mettre en arrière-plan', 'back'),
       entry('sheet_obj_order_backward', 'Reculer d’un plan', 'backward'),
     ] },
@@ -326,11 +326,11 @@ export function buildImageMenu(args: ImageMenuArgs): MenuItem[] {
     ...iconRowItems(imageIconRow(args), args.theme ?? 'light'),
 
     ...(args.onResetSize
-      ? [{ type: 'action' as const, label: t('sheet_obj_img_reset_size', { defaultValue: 'Rétablir la taille de l’image' }), icon: <RefreshCw size={15} />, onClick: args.onResetSize }]
+      ? [{ type: 'action' as const, label: t('sheet_obj_img_reset_size', { defaultValue: 'Rétablir la taille de l’image' }), icon: <RefreshIcon size={15} />, onClick: args.onResetSize }]
       : []),
     changePictureItem(args),
     ...(args.onCrop
-      ? [{ type: 'action' as const, label: t('sheet_obj_img_crop', { defaultValue: 'Rogner' }), icon: <Crop size={15} />, checked: !!args.cropping, onClick: args.onCrop }]
+      ? [{ type: 'action' as const, label: t('sheet_obj_img_crop', { defaultValue: 'Rogner' }), icon: <CropIcon size={15} />, checked: !!args.cropping, onClick: args.onCrop }]
       : []),
     ...(rotate ? [rotate] : []),
 
@@ -339,18 +339,18 @@ export function buildImageMenu(args: ImageMenuArgs): MenuItem[] {
 
     { type: 'separator' },
     ...(a.openLink
-      ? [{ type: 'action' as const, label: t('sheet_obj_link', { defaultValue: 'Lien' }), icon: <Link2 size={15} />, onClick: a.openLink }]
+      ? [{ type: 'action' as const, label: t('sheet_obj_link', { defaultValue: 'Lien' }), icon: <LinkIcon size={15} />, onClick: a.openLink }]
       : []),
     // Always shown, greyed out without a link - Excel's own behaviour.
     { type: 'action', label: t('sheet_obj_open_link', { defaultValue: 'Ouvrir le lien' }), disabled: !a.hasLink || !a.followLink, onClick: () => a.followLink?.() },
 
     { type: 'separator' },
-    { type: 'action', label: t('sheet_obj_alt_text', { defaultValue: 'Afficher le texte de remplacement…' }), icon: <Accessibility size={15} />, onClick: a.openAltText },
-    { type: 'action', label: t('sheet_obj_size_props', { defaultValue: 'Taille et propriétés…' }), icon: <Settings2 size={15} />, onClick: a.openSizeProps },
-    { type: 'action', label: t('sheet_obj_img_format', { defaultValue: 'Format de l’objet…' }), icon: <Paintbrush size={15} />, onClick: a.openFormat },
+    { type: 'action', label: t('sheet_obj_alt_text', { defaultValue: 'Afficher le texte de remplacement…' }), icon: <AccessibilityIcon size={15} />, onClick: a.openAltText },
+    { type: 'action', label: t('sheet_obj_size_props', { defaultValue: 'Taille et propriétés…' }), icon: <SlidersIcon size={15} />, onClick: a.openSizeProps },
+    { type: 'action', label: t('sheet_obj_img_format', { defaultValue: 'Format de l’objet…' }), icon: <FormatPainterIcon size={15} />, onClick: a.openFormat },
 
     { type: 'separator' },
-    { type: 'action', label: t('sheet_obj_img_delete', { defaultValue: 'Supprimer l’image' }), icon: <Trash2 size={15} />, danger: true, shortcut: 'Suppr', onClick: a.remove },
+    { type: 'action', label: t('sheet_obj_img_delete', { defaultValue: 'Supprimer l’image' }), icon: <DeleteIcon size={15} />, danger: true, shortcut: 'Suppr', onClick: a.remove },
   ]
 }
 
@@ -369,7 +369,7 @@ export function imageMiniControls(args: ImageMenuArgs): MiniControl[] {
     {
       id: 'style', kind: 'menu',
       label: t('sheet_obj_style', { defaultValue: 'Style' }),
-      icon: <Frame size={14} />,
+      icon: <ArtboardIcon size={14} />,
       render: close => (
         <div className="flex flex-col min-w-[168px]" role="group">
           {IMAGE_FRAME_PRESETS.map(p => (
@@ -392,7 +392,7 @@ export function imageMiniControls(args: ImageMenuArgs): MiniControl[] {
     controls.push({
       id: 'crop', kind: 'button',
       label: t('sheet_obj_img_crop', { defaultValue: 'Rogner' }),
-      icon: <Crop size={14} />,
+      icon: <CropIcon size={14} />,
       active: !!args.cropping,
       onClick: args.onCrop,
     })

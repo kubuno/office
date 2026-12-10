@@ -4,7 +4,7 @@ import {
   addDays, addMonths, differenceInDays, formatDate,
   isoWeek, startOfMonth, startOfWeek,
 } from '@kubuno/sdk'
-import { AlertTriangle, ChevronLeft, ChevronRight, Users } from 'lucide-react'
+import { AlertTriangleIcon, ChevronLeftIcon, ChevronRightIcon, UsersIcon } from '../../icons'
 import { Button, EmptyState, Tooltip } from '@ui'
 import type { ProjectResource, ProjectTask, TaskAssignment } from '../../api'
 import type { ResourceViewProps } from './types'
@@ -293,7 +293,7 @@ export default function ResourceHeatmap(props: ResourceViewProps) {
 
         {/* Header: title, scale switch, today navigation */}
         <div className="flex items-center gap-3 flex-wrap">
-          <Users size={20} className="text-text-secondary shrink-0" />
+          <UsersIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_heat_title', { defaultValue: 'Charge des ressources' })}
           </h1>
@@ -319,18 +319,18 @@ export default function ResourceHeatmap(props: ResourceViewProps) {
 
           {/* Today navigation */}
           <div className="inline-flex items-center gap-1">
-            <Button size="sm" variant="ghost" icon={<ChevronLeft size={16} />} aria-label={t('proj_heat_prev', { defaultValue: 'Précédent' })} onClick={() => nudge(-1)} />
+            <Button size="sm" variant="ghost" icon={<ChevronLeftIcon size={16} />} aria-label={t('proj_heat_prev', { defaultValue: 'Précédent' })} onClick={() => nudge(-1)} />
             <Button size="sm" variant="secondary" onClick={scrollToToday}>
               {t('proj_heat_today', { defaultValue: "Aujourd'hui" })}
             </Button>
-            <Button size="sm" variant="ghost" icon={<ChevronRight size={16} />} aria-label={t('proj_heat_next', { defaultValue: 'Suivant' })} onClick={() => nudge(1)} />
+            <Button size="sm" variant="ghost" icon={<ChevronRightIcon size={16} />} aria-label={t('proj_heat_next', { defaultValue: 'Suivant' })} onClick={() => nudge(1)} />
           </div>
         </div>
 
         {shown.length === 0 ? (
           <EmptyState
             variant="first-use"
-            icon={<Users size={26} />}
+            icon={<UsersIcon size={26} />}
             title={t('proj_heat_empty_title', { defaultValue: 'Aucune ressource planifiable' })}
             description={t('proj_heat_empty', { defaultValue: 'Ajoutez des personnes ou des équipements et affectez-les à des tâches pour voir leur charge.' })}
             t={t}
@@ -425,7 +425,7 @@ export default function ResourceHeatmap(props: ResourceViewProps) {
                                   }}
                                 >
                                   {paint.overload && (
-                                    <AlertTriangle size={11} className="absolute top-0.5 right-0.5" strokeWidth={2.5} />
+                                    <AlertTriangleIcon size={11} className="absolute top-0.5 right-0.5" />
                                   )}
                                   {pct > 0 ? `${pct}%` : ''}
                                 </div>

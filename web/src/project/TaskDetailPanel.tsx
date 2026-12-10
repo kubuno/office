@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangleIcon } from '../icons'
 import { Input, Dropdown, RangeSlider, Textarea, Checkbox } from '@ui'
 import type { ProjectTask, ProjectResource, ProjectVersion, CostOverview } from '../api'
 import TimeLogSection from './TimeLogSection'
@@ -219,7 +219,7 @@ export default function TaskDetailPanel({ task, resources, assignments, versions
             <p className="text-xs text-text-tertiary">{t('proj_deadline_hint', { defaultValue: 'Une échéance ne déplace pas le planning : elle signale seulement un retard.' })}</p>
             {task.deadline_missed && (
               <p className="text-xs text-danger flex items-center gap-1">
-                <AlertTriangle size={13} />
+                <AlertTriangleIcon size={13} />
                 {t('proj_deadline_missed', { defaultValue: 'Échéance dépassée' })}
               </p>
             )}

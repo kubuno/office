@@ -6,7 +6,7 @@
 // Une pastille à libellé attirait l'œil plus que l'action ne le mérite et cassait
 // l'alignement de la rangée. Le libellé reste dans `title`/`aria-label`, donc
 // l'infobulle du shell l'affiche.
-import { UserPlus } from 'lucide-react'
+import { UserAddIcon } from '../icons'
 
 export function ShareButton({ onShare, label }: {
   onShare: () => void
@@ -20,7 +20,7 @@ export function ShareButton({ onShare, label }: {
       className="w-9 h-9 rounded-full flex items-center justify-center transition-colors
                  flex-shrink-0 text-white/75 hover:bg-white/15 focus:outline-none"
     >
-      <UserPlus size={18} />
+      <UserAddIcon tone="mono" size={18} />
     </button>
   )
 }

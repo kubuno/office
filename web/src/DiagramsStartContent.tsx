@@ -4,7 +4,7 @@
 // circular import (DiagramsApp already imports the editor).
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Network, Plus, Trash2, Copy, ExternalLink } from 'lucide-react'
+import { CopyIcon, DeleteIcon, OpenExternalIcon, OrgChartIcon, PlusIcon } from './icons'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Button, StartPage } from '@ui'
 import type { StartPageRecentItem, StartPageTab } from '@ui'
@@ -62,12 +62,12 @@ export function DiagramsStartContent({ onOpen }: { onOpen: (id: string) => void 
     id:       d.id,
     name:     d.title || t('common_untitled'),
     subtitle: formatDate(new Date(d.updated_at), { day: 'numeric', month: 'short' }),
-    icon:     <Network size={18} className="text-text-tertiary" strokeWidth={1.5} />,
+    icon:     <OrgChartIcon size={18} className="text-text-tertiary" />,
     onClick:  () => onOpen(d.id),
     actions: [
-      { id: 'open',  label: t('diagrams_open_in_editor'), icon: <ExternalLink size={15} />, onClick: () => onOpen(d.id) },
-      { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }),            icon: <Copy size={15} />,         onClick: () => dupMut.mutate(d.id) },
-      { id: 'trash', label: t('common_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <Trash2 size={15} />, danger: true, onClick: () => trashMut.mutate(d.id) },
+      { id: 'open',  label: t('diagrams_open_in_editor'), icon: <OpenExternalIcon size={15} />, onClick: () => onOpen(d.id) },
+      { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }),            icon: <CopyIcon size={15} />,         onClick: () => dupMut.mutate(d.id) },
+      { id: 'trash', label: t('common_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => trashMut.mutate(d.id) },
     ],
   }))
 
@@ -80,7 +80,7 @@ export function DiagramsStartContent({ onOpen }: { onOpen: (id: string) => void 
         onOpenFile={handleOpenFile}
         fileTypeModuleId="office-diagrams"
         toolbarContent={
-          <Button size="sm" icon={<Plus size={14} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
+          <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
             {t('diagrams_new')}
           </Button>
         }
@@ -88,7 +88,7 @@ export function DiagramsStartContent({ onOpen }: { onOpen: (id: string) => void 
           {
             id:      'open-editor',
             label:   t('diagrams_open_in_editor'),
-            icon:    ExternalLink,
+            icon:    OpenExternalIcon,
             visible: (f) =>
               !!(f.metadata as Record<string, unknown>)?.office_diagram_id ||
               f.mime_type === DIAGRAM_MIME,
@@ -97,7 +97,7 @@ export function DiagramsStartContent({ onOpen }: { onOpen: (id: string) => void 
         ]}
         emptyState={
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <Network size={48} className="text-text-tertiary mb-4 opacity-30" strokeWidth={1.5} />
+            <OrgChartIcon size={48} className="text-text-tertiary mb-4 opacity-30" />
             <p className="text-text-secondary font-medium mb-1">{t('diagrams_empty_title')}</p>
             <button onClick={() => createMut.mutate()} className="text-sm text-primary hover:underline mt-2">
               {t('diagrams_empty_create')}
@@ -116,7 +116,7 @@ export function DiagramsStartContent({ onOpen }: { onOpen: (id: string) => void 
       recentItems={recentItems}
       recentEmpty={
         <div className="flex flex-col items-center gap-2">
-          <Network size={32} className="text-text-tertiary opacity-30" strokeWidth={1.5} />
+          <OrgChartIcon size={32} className="text-text-tertiary opacity-30" />
           <p className="text-text-tertiary text-xs">{t('diagrams_recent_empty_hint')}</p>
         </div>
       }

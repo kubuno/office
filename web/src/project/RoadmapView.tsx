@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate } from '@kubuno/sdk'
-import { Package, Plus, Trash2, Milestone, Flag } from 'lucide-react'
+import { DeleteIcon, FlagIcon, MilestoneIcon, PackageIcon, PlusIcon } from '../icons'
 import { Button, Input, Dropdown, Checkbox } from '@ui'
 import { projectsApi, type ProjectTask, type ProjectVersion } from '../api'
 
@@ -40,14 +40,14 @@ export default function RoadmapView({ projectId, tasks, onOpenTask }: {
           <h1 className="text-xl font-semibold text-text-primary">{t('proj_roadmap', { defaultValue: 'Roadmap' })}</h1>
           <div className="flex-1" />
           <Checkbox checked={showClosed} onChange={setShowClosed} label={t('proj_roadmap_show_closed', { defaultValue: 'Versions terminées' })} />
-          <Button size="sm" icon={<Plus size={14} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
+          <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
             {t('proj_version_new', { defaultValue: 'Nouvelle version' })}
           </Button>
         </div>
 
         {(versions ?? []).length === 0 ? (
           <div className="bg-surface-0 border border-border rounded-xl p-10 flex flex-col items-center text-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-surface-2 flex items-center justify-center"><Package size={22} className="text-text-tertiary" /></div>
+            <div className="w-12 h-12 rounded-xl bg-surface-2 flex items-center justify-center"><PackageIcon size={22} className="text-text-tertiary" /></div>
             <p className="text-sm text-text-secondary max-w-md">{t('proj_roadmap_empty', { defaultValue: 'Aucune version. Créez une version pour regrouper des tâches en jalons de livraison et suivre leur avancement.' })}</p>
           </div>
         ) : list.map(v => {
@@ -58,14 +58,14 @@ export default function RoadmapView({ projectId, tasks, onOpenTask }: {
           return (
             <div key={v.id} className="bg-surface-0 border border-border rounded-xl p-5 mb-4">
               <div className="flex items-center gap-2 mb-3">
-                <Package size={18} className="text-text-secondary shrink-0" />
+                <PackageIcon size={18} className="text-text-secondary shrink-0" />
                 <Input value={v.name} onChange={e => updateMut.mutate({ vid: v.id, data: { name: e.target.value } })} className="max-w-xs" />
                 <Dropdown height={36} fontSize={14} value={v.status} onChange={s => updateMut.mutate({ vid: v.id, data: { status: s as ProjectVersion['status'] } })}
                   options={[{ value: 'open', label: t('proj_version_open', { defaultValue: 'Ouverte' }) }, { value: 'locked', label: t('proj_version_locked', { defaultValue: 'Verrouillée' }) }, { value: 'closed', label: t('proj_version_closed', { defaultValue: 'Terminée' }) }]} />
                 <div className="flex-1" />
                 <Input type="date" value={v.due_date ?? ''} onChange={e => updateMut.mutate({ vid: v.id, data: { due_date: e.target.value || null } })}
                   className="max-w-[9.5rem]" title={t('proj_version_due', { defaultValue: 'Échéance' })} />
-                <button onClick={() => deleteMut.mutate(v.id)} className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"><Trash2 size={15} /></button>
+                <button onClick={() => deleteMut.mutate(v.id)} className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"><DeleteIcon size={15} /></button>
               </div>
 
               {/* Progress bar */}
@@ -87,7 +87,7 @@ export default function RoadmapView({ projectId, tasks, onOpenTask }: {
                 <ul className="space-y-1">
                   {vtasks.map(tk => {
                     const isDone = CLOSED_STATUS.has(tk.status)
-                    const Icon = tk.task_type === 'milestone' ? Milestone : Flag
+                    const Icon = tk.task_type === 'milestone' ? MilestoneIcon : FlagIcon
                     return (
                       <li key={tk.id}>
                         <button onClick={() => onOpenTask?.(tk.id)} className="flex items-center gap-1.5 text-left text-sm hover:underline">

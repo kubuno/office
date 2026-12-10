@@ -10,7 +10,7 @@ import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Editor } from '@tiptap/core'
 import { Button, FloatingWindow } from '@ui'
-import { BookOpen } from 'lucide-react'
+import { BookOpenIcon } from '../icons'
 import { DLG_BTN } from '../lib'
 import { deleteEndnote, documentEndnotes, endnoteTextAt, setEndnoteText } from './endnotes'
 
@@ -42,7 +42,7 @@ export function useEndnoteEditor(editorRef: EditorRef): EndnoteEditor {
     endnoteDialog = (
       <FloatingWindow
         title={marker ? `${title} - ${marker}` : title}
-        icon={<BookOpen size={16} />}
+        icon={<BookOpenIcon size={16} />}
         onClose={() => setDlg(null)}
         defaultWidth={440}
         backdrop

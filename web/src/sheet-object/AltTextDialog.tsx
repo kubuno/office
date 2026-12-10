@@ -15,7 +15,7 @@
 import { useRef } from 'react'
 import type { TFunction } from 'i18next'
 import { Checkbox, FloatingWindow } from '@ui'
-import { Accessibility } from 'lucide-react'
+import { AccessibilityIcon } from '../icons'
 import { DialogFooter, Section, useDraft } from './dialogFields'
 
 export interface AltTextValue {
@@ -57,7 +57,7 @@ export function AltTextDialog({ value, onChange, onSubmit, onCancel, title, t }:
   return (
     <FloatingWindow
       title={title ? `${head} - ${title}` : head}
-      icon={<Accessibility size={16} />}
+      icon={<AccessibilityIcon size={16} />}
       onClose={onCancel}
       defaultWidth={460}
       backdrop

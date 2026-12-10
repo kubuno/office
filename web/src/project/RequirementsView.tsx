@@ -3,9 +3,9 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useConfirm } from '@kubuno/sdk'
 import {
-  ClipboardList, Plus, Trash2, ChevronRight, ChevronDown, Link2, Unlink,
-  AlertTriangle, Package, ListTree, Search,
-} from 'lucide-react'
+  AlertTriangleIcon, ChevronDownIcon, ChevronRightIcon, ClipboardListIcon, DeleteIcon, FindIcon,
+  LinkIcon, ListTreeIcon, PackageIcon, PlusIcon, UnlinkIcon,
+} from '../icons'
 import {
   Button, Input, Textarea, Dropdown, Badge, Callout, Tooltip, EmptyState,
   FloatingWindow, ConfirmDialog, useIsMobile, type DropdownOption,
@@ -212,14 +212,14 @@ function LinksPanel({ projectId, req, canEdit, deliverables, tasks, onError }: {
       .map(d => ({
         value: targetValue('d', d.id),
         label: d.code ? `${d.code} · ${d.name}` : d.name,
-        icon: <Package size={14} className="text-text-secondary" />,
+        icon: <PackageIcon size={14} className="text-text-secondary" />,
       })),
     ...tasks
       .filter(tk => !linkedTasks.has(tk.id))
       .map(tk => ({
         value: targetValue('t', tk.id),
         label: tk.wbs ? `${tk.wbs} ${tk.name}` : tk.name,
-        icon: <ListTree size={14} className="text-text-secondary" />,
+        icon: <ListTreeIcon size={14} className="text-text-secondary" />,
       })),
   ]
 
@@ -230,8 +230,8 @@ function LinksPanel({ projectId, req, canEdit, deliverables, tasks, onError }: {
   }
 
   const describe = (l: RequirementLink) => l.deliverable_id
-    ? { icon: <Package size={13} />, name: l.deliverable_name ?? t('req_link_deliverable', { defaultValue: 'Livrable' }) }
-    : { icon: <ListTree size={13} />, name: l.task_name ?? t('req_link_task', { defaultValue: 'Lot de travail' }) }
+    ? { icon: <PackageIcon size={13} />, name: l.deliverable_name ?? t('req_link_deliverable', { defaultValue: 'Livrable' }) }
+    : { icon: <ListTreeIcon size={13} />, name: l.task_name ?? t('req_link_task', { defaultValue: 'Lot de travail' }) }
 
   return (
     <div>
@@ -240,7 +240,7 @@ function LinksPanel({ projectId, req, canEdit, deliverables, tasks, onError }: {
       </p>
 
       {req.links.length === 0 ? (
-        <Callout variant="warning" icon={<AlertTriangle size={16} />} className="mb-2">
+        <Callout variant="warning" icon={<AlertTriangleIcon size={16} />} className="mb-2">
           {t('req_untraced_hint', { defaultValue: 'Rien ne réalise cette exigence : c’est un engagement pris que personne ne tient. Rattachez-la à un livrable ou à un lot de travail.' })}
         </Callout>
       ) : (
@@ -257,7 +257,7 @@ function LinksPanel({ projectId, req, canEdit, deliverables, tasks, onError }: {
                     title={t('req_link_remove', { defaultValue: 'Retirer le lien' })}
                     className="p-1 rounded-full text-text-tertiary hover:text-danger hover:bg-surface-3"
                   >
-                    <Unlink size={13} />
+                    <UnlinkIcon size={13} />
                   </button>
                 )}
               </li>
@@ -268,7 +268,7 @@ function LinksPanel({ projectId, req, canEdit, deliverables, tasks, onError }: {
 
       {canEdit && (
         <div className="flex items-center gap-2 flex-wrap">
-          <Link2 size={15} className="text-text-tertiary shrink-0" />
+          <LinkIcon size={15} className="text-text-tertiary shrink-0" />
           <Dropdown
             height={36}
             fontSize={14}
@@ -325,7 +325,7 @@ function RequirementRow({ projectId, req, canEdit, isMobile, expanded, onToggle,
               title={t('req_toggle_detail', { defaultValue: 'Détail de l’exigence' })}
               className="p-1 rounded text-text-tertiary hover:bg-surface-2 shrink-0"
             >
-              {expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
+              {expanded ? <ChevronDownIcon size={15} /> : <ChevronRightIcon size={15} />}
             </button>
             <InlineText
               value={req.code}
@@ -434,7 +434,7 @@ function RequirementRow({ projectId, req, canEdit, isMobile, expanded, onToggle,
               title={t('common_delete', { defaultValue: 'Supprimer' })}
               className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
             >
-              <Trash2 size={15} />
+              <DeleteIcon size={15} />
             </button>
           )}
         </td>
@@ -526,7 +526,7 @@ function CreateDialog({ onClose, onCreate, pending }: {
   return (
     <FloatingWindow
       title={t('req_new_title', { defaultValue: 'Nouvelle exigence' })}
-      icon={<ClipboardList size={16} />}
+      icon={<ClipboardListIcon size={16} />}
       onClose={onClose}
       defaultWidth={520} defaultHeight={400} padding={16} t={t}
       actions={{
@@ -697,7 +697,7 @@ export default function RequirementsView({ projectId, canEdit = true }: {
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <ClipboardList size={20} className="text-text-secondary shrink-0" />
+          <ClipboardListIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('req_title', { defaultValue: 'Exigences' })}
           </h1>
@@ -711,7 +711,7 @@ export default function RequirementsView({ projectId, canEdit = true }: {
           )}
           <div className="flex-1" />
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreating(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreating(true)}>
               {t('req_new', { defaultValue: 'Nouvelle exigence' })}
             </Button>
           )}
@@ -722,7 +722,7 @@ export default function RequirementsView({ projectId, canEdit = true }: {
         )}
 
         {untracedCount > 0 && (
-          <Callout variant="warning" icon={<AlertTriangle size={16} />}
+          <Callout variant="warning" icon={<AlertTriangleIcon size={16} />}
             title={t('req_untraced_banner_title', {
               defaultValue: '{{n}} exigence(s) que rien ne réalise', n: untracedCount,
             })}
@@ -738,7 +738,7 @@ export default function RequirementsView({ projectId, canEdit = true }: {
             <Input
               className="w-64"
               value={search}
-              leftIcon={<Search size={15} />}
+              leftIcon={<FindIcon size={15} />}
               placeholder={t('req_search_ph', { defaultValue: 'Rechercher une exigence…' })}
               onChange={e => setSearch(e.target.value)}
             />
@@ -766,14 +766,14 @@ export default function RequirementsView({ projectId, canEdit = true }: {
         ) : all.length === 0 ? (
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
-              icon={<ClipboardList size={26} />}
+              icon={<ClipboardListIcon size={26} />}
               variant="first-use"
               title={t('req_empty_title', { defaultValue: 'Aucune exigence' })}
               description={t('req_empty_desc', { defaultValue: 'Le registre des exigences recense ce que le projet s’engage à fournir, le classe par priorité MoSCoW et le relie aux livrables et lots de travail qui le réalisent.' })}
               action={canEdit ? {
                 label: t('req_new', { defaultValue: 'Nouvelle exigence' }),
                 onClick: () => setCreating(true),
-                icon: <Plus size={15} />,
+                icon: <PlusIcon size={15} />,
               } : undefined}
               t={t}
             />
@@ -781,7 +781,7 @@ export default function RequirementsView({ projectId, canEdit = true }: {
         ) : filtered.length === 0 ? (
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
-              icon={<Search size={26} />}
+              icon={<FindIcon size={26} />}
               variant="no-results"
               title={t('req_no_results', { defaultValue: 'Aucune exigence ne correspond' })}
               description={t('req_no_results_desc', { defaultValue: 'Les filtres actifs excluent toutes les exigences du registre.' })}

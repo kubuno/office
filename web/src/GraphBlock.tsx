@@ -4,7 +4,7 @@
 import { useRef, useEffect, useMemo, useCallback } from 'react'
 import type { TFunction } from 'i18next'
 import { ColorField, Checkbox } from '@ui'
-import { Plus, Trash2, RotateCcw } from 'lucide-react'
+import { DeleteIcon, PlusIcon, RotateLeftIcon } from './icons'
 import { compile } from './mathExpr'
 import { type GraphSpec, GRAPH_COLORS, drawGraph, defaultGraphSpec } from './mathGraph'
 
@@ -103,12 +103,12 @@ export default function GraphBlock({ spec, onChange, t }: { spec: GraphSpec; onC
               placeholder={tr('graph_expr_ph', 'ex : sin(x) + x^2')}
               className={`flex-1 min-w-0 h-7 px-2 text-sm font-mono border rounded bg-white ${compiled[i]?.error ? 'border-danger text-danger' : 'border-border text-text-primary'}`} />
             {compiled[i]?.error && <span className="text-[10px] text-danger max-w-[140px] truncate" title={compiled[i].error!}>{compiled[i].error}</span>}
-            {spec.fns.length > 1 && <button onClick={() => removeFn(i)} title={tr('graph_remove_fn', 'Retirer')} className="text-text-tertiary hover:text-danger flex-shrink-0"><Trash2 size={14} /></button>}
+            {spec.fns.length > 1 && <button onClick={() => removeFn(i)} title={tr('graph_remove_fn', 'Retirer')} className="text-text-tertiary hover:text-danger flex-shrink-0"><DeleteIcon size={14} /></button>}
           </div>
         ))}
         <div className="flex items-center flex-wrap gap-x-3 gap-y-1.5 pt-1">
           <button onClick={addFn} className="flex items-center gap-1 h-7 px-2 text-xs rounded border border-border bg-white hover:bg-surface-2 text-text-secondary">
-            <Plus size={13} /> {tr('graph_add_fn', 'Fonction')}
+            <PlusIcon size={13} /> {tr('graph_add_fn', 'Fonction')}
           </button>
           <div className="flex items-center gap-1 text-xs text-text-secondary">
             <span className="font-mono">x ∈ [</span>{numInput(spec.xmin, v => patch({ xmin: v }))}<span>,</span>{numInput(spec.xmax, v => patch({ xmax: v }))}<span className="font-mono">]</span>
@@ -126,7 +126,7 @@ export default function GraphBlock({ spec, onChange, t }: { spec: GraphSpec; onC
             <Checkbox checked={spec.grid} onChange={v => patch({ grid: v })} /> {tr('graph_grid', 'Grille')}
           </label>
           <button onClick={reset} title={tr('graph_reset', 'Réinitialiser la vue')} className="flex items-center gap-1 h-7 px-2 text-xs rounded border border-border bg-white hover:bg-surface-2 text-text-secondary">
-            <RotateCcw size={13} /> {tr('graph_reset_short', 'Vue')}
+            <RotateLeftIcon size={13} /> {tr('graph_reset_short', 'Vue')}
           </button>
         </div>
       </div>

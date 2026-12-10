@@ -2,7 +2,10 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDate } from '@kubuno/sdk'
 import { Dropdown } from '@ui'
-import { GanttChartSquare, ChevronRight, ChevronDown, Milestone, FolderKanban, CheckCircle2, Circle, Check, GripVertical, UserRound } from 'lucide-react'
+import {
+  CheckCircleIcon, CheckIcon, ChevronDownIcon, ChevronRightIcon, CircleOutlineIcon, FolderBoardIcon,
+  GanttIcon, GripVerticalIcon, MilestoneIcon, RadioIcon, UserIcon,
+} from '../icons'
 import { schedStart, schedEnd } from './schedule'
 import { colStyle, PRIO_COLOR, TABLE_VAR, type GanttColId } from './ganttTableConstants'
 import type { ProjectTask, ProjectResource } from '../api'
@@ -148,23 +151,23 @@ export default function TaskRow({
           className="absolute left-0 top-0 bottom-0 w-4 flex items-center justify-center cursor-grab active:cursor-grabbing
                      text-text-tertiary opacity-0 group-hover:opacity-100 hover:text-text-primary z-10"
         >
-          <GripVertical size={13} />
+          <GripVerticalIcon size={13} />
         </div>
       )}
       {visible.idx && <div className={`${cell} justify-center text-text-tertiary`} style={colStyle('idx')}>{index}</div>}
       {visible.mode && <div className={`${cell} justify-center text-text-tertiary`} style={colStyle('mode')} title={t('proj_mode_auto', { defaultValue: 'Planification automatique' })}>
-        <GanttChartSquare size={12} />
+        <GanttIcon size={12} />
       </div>}
 
       {/* Name (indentation + expand) */}
       <div className={`${cell}`} style={{ ...colStyle('name'), paddingLeft: depth * 12 + 4 }}>
         {hasChildren ? (
           <button onClick={e => { e.stopPropagation(); onToggle() }} className="mr-0.5 text-text-tertiary hover:text-text-primary">
-            {collapsed ? <ChevronRight size={12} /> : <ChevronDown size={12} />}
+            {collapsed ? <ChevronRightIcon size={12} /> : <ChevronDownIcon size={12} />}
           </button>
         ) : <span className="w-3 shrink-0" />}
-        {task.task_type === 'summary' || hasChildren ? <FolderKanban size={11} className="shrink-0 text-text-tertiary mr-1" />
-          : task.task_type === 'milestone' ? <Milestone size={11} className="shrink-0 text-orange-500 mr-1" />
+        {task.task_type === 'summary' || hasChildren ? <FolderBoardIcon size={11} className="shrink-0 text-text-tertiary mr-1" />
+          : task.task_type === 'milestone' ? <MilestoneIcon size={11} className="shrink-0 text-orange-500 mr-1" />
           : (() => {
               // Completion toggle (Instagantt-style): click to mark the task done -
               // the ring fills with a green check - click again to reopen it. An empty
@@ -182,10 +185,10 @@ export default function TaskRow({
                   className="group/chk shrink-0 mr-1 relative w-[15px] h-[15px] flex items-center justify-center rounded-full hover:bg-success/10"
                 >
                   {done
-                    ? <CheckCircle2 size={14} className="text-success" />
+                    ? <CheckCircleIcon size={14} className="text-success" />
                     : <>
-                        <Circle size={14} className={task.progress > 0 ? 'text-primary' : 'text-text-tertiary'} />
-                        <Check size={9} className="absolute text-success opacity-0 group-hover/chk:opacity-70" strokeWidth={3} />
+                        {task.progress > 0 ? <RadioIcon size={14} /> : <CircleOutlineIcon size={14} />}
+                        <CheckIcon size={9} className="absolute text-success opacity-0 group-hover/chk:opacity-70" />
                       </>}
                 </button>
               )
@@ -277,7 +280,7 @@ export default function TaskRow({
         {assignedResources.length > 0 ? avatarStack(assignedResources, 20) : (
           <span title={t('proj_unassigned', { defaultValue: 'Non affecté' })}
             className="w-5 h-5 rounded-full border border-dashed border-border flex items-center justify-center text-text-tertiary shrink-0">
-            <UserRound size={11} className="opacity-50" />
+            <UserIcon size={11} className="opacity-50" />
           </span>
         )}
       </div>}

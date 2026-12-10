@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatDate, toDate } from '@kubuno/sdk'
-import { AlertTriangle, FolderKanban, Lock } from 'lucide-react'
+import { AlertTriangleIcon, FolderBoardIcon, LockIcon } from '../icons'
 import {
   Badge, Button, Callout, DataTable, EmptyState, ProgressBar, Tooltip, useIsMobile,
   type DataTableColumn,
@@ -158,7 +158,7 @@ function ClosureBadge({ status, t }: { status: PortfolioProject['closure_status'
   return (
     <Badge variant="neutral" size="sm">
       <span className="inline-flex items-center gap-1">
-        {status === 'closed' && <Lock size={10} />}
+        {status === 'closed' && <LockIcon size={10} />}
         {status === 'closed'
           ? t('proj_pf_closed', { defaultValue: 'Clos' })
           : t('proj_pf_closing', { defaultValue: 'En clôture' })}
@@ -384,7 +384,7 @@ export default function PortfolioBoard({ onOpenProject }: PortfolioBoardProps) {
   const emptyState = (
     <EmptyState
       variant="first-use"
-      icon={<FolderKanban size={26} />}
+      icon={<FolderBoardIcon size={26} />}
       title={t('proj_pf_empty_title', { defaultValue: 'Aucun projet à comparer' })}
       description={t('proj_pf_empty_desc', {
         defaultValue: 'Ce tableau met les projets côte à côte sur les mêmes mesures. Il se remplira dès qu’un projet vous sera accessible.',
@@ -439,7 +439,7 @@ export default function PortfolioBoard({ onOpenProject }: PortfolioBoardProps) {
 
         {/* Why anything was reordered - said once, rather than a legend per row. */}
         {summary && summary.needs_attention > 0 && (
-          <Callout variant="warning" t={t} icon={<AlertTriangle size={16} />}>
+          <Callout variant="warning" t={t} icon={<AlertTriangleIcon size={16} />}>
             {t('proj_pf_attention_note', {
               defaultValue: '{{n}} projet(s) portent au moins un drapeau et sont remontés en tête. Aucun indice de santé n’est calculé : chaque drapeau dit lui-même ce qui ne va pas.',
               n: summary.needs_attention,

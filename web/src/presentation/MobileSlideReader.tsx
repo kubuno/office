@@ -8,7 +8,7 @@
 // two files free of any circular import.
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { EyeOff, StickyNote, X } from 'lucide-react'
+import { CloseIcon, EyeOffIcon, StickyNoteIcon } from '../icons'
 import type { Slide, SlideSummary, Presentation } from '../api'
 
 /** Paints a slide into a canvas already sized `w`×`h` (CSS px). */
@@ -99,7 +99,7 @@ export function MobileSlideReader({
   const notes = (cur && fullSlides[cur.id]?.notes) || ''
 
   return (
-    <div className="relative flex-1 min-h-0 bg-neutral-900">
+    <div data-oi-theme="dark" className="relative flex-1 min-h-0 bg-neutral-900">
       <div
         ref={scrollRef}
         onScroll={onScroll}
@@ -126,14 +126,14 @@ export function MobileSlideReader({
         </span>
         {cur?.is_hidden && (
           <span className="px-2 h-7 flex items-center gap-1 rounded-full bg-black/55 text-white/80 text-xs backdrop-blur-sm">
-            <EyeOff size={13} /> {t('pres_hidden', { defaultValue: 'Masquée' })}
+            <EyeOffIcon tone="mono" size={13} /> {t('pres_hidden', { defaultValue: 'Masquée' })}
           </span>
         )}
         {!!notes && (
           <button onClick={() => setNotesOpen(o => !o)}
             className="pointer-events-auto px-2.5 h-7 flex items-center gap-1.5 rounded-full bg-black/55 text-white text-xs backdrop-blur-sm active:bg-black/70"
             title={t('pres_presenter_notes', { defaultValue: 'Notes du présentateur' })}>
-            <StickyNote size={13} /> {t('pres_notes_short', { defaultValue: 'Notes' })}
+            <StickyNoteIcon tone="mono" size={13} /> {t('pres_notes_short', { defaultValue: 'Notes' })}
           </button>
         )}
       </div>
@@ -150,7 +150,7 @@ export function MobileSlideReader({
                 {t('pres_presenter_notes', { defaultValue: 'Notes du présentateur' })}
               </span>
               <button onClick={() => setNotesOpen(false)} className="w-9 h-9 -mr-2 flex items-center justify-center rounded-full text-text-secondary active:bg-surface-2">
-                <X size={18} />
+                <CloseIcon size={18} />
               </button>
             </div>
             <div className="px-4 pb-4 overflow-y-auto text-xs text-text-primary whitespace-pre-wrap">{notes}</div>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FloatingWindow, Button, Input } from '@ui'
-import { FolderKanban, Cloud, ArrowLeft, Check } from 'lucide-react'
+import { ArrowLeftIcon, CheckIcon, CloudIcon, FolderBoardIcon } from './icons'
 import { projectsApi, type Project } from './api'
 
 interface Props {
@@ -28,7 +28,7 @@ function slugify(name: string): string {
 
 type TypeDef = {
   kind:  'management' | 'cloud'
-  Icon:  typeof FolderKanban
+  Icon:  typeof FolderBoardIcon
   title: string
   desc:  string
 }
@@ -44,12 +44,12 @@ export default function NewProjectDialog({ onClose, onCreated }: Props) {
 
   const TYPES: TypeDef[] = [
     {
-      kind: 'management', Icon: FolderKanban,
+      kind: 'management', Icon: FolderBoardIcon,
       title: t('proj_type_mgmt', { defaultValue: 'Projet de gestion' }),
       desc:  t('proj_type_mgmt_desc', { defaultValue: 'Sert à : planning, jalons, chemin critique, ressources et suivi d’avancement.' }),
     },
     {
-      kind: 'cloud', Icon: Cloud,
+      kind: 'cloud', Icon: CloudIcon,
       title: t('proj_type_cloud', { defaultValue: 'Projet cloud' }),
       desc:  t('proj_type_cloud_desc', { defaultValue: 'Sert à : regrouper des ressources et des modules, gérer les accès et la consommation.' }),
     },
@@ -154,10 +154,10 @@ export default function NewProjectDialog({ onClose, onCreated }: Props) {
           </div>
 
           <div className="flex items-center justify-between gap-2 pt-2">
-            <Button variant="ghost" icon={<ArrowLeft size={14} />} onClick={() => setStep('pick')} disabled={busy}>
+            <Button variant="ghost" icon={<ArrowLeftIcon size={14} />} onClick={() => setStep('pick')} disabled={busy}>
               {t('common_back', { defaultValue: 'Retour' })}
             </Button>
-            <Button icon={<Check size={14} />} onClick={createCloud} loading={busy}>
+            <Button icon={<CheckIcon size={14} />} onClick={createCloud} loading={busy}>
               {t('proj_create', { defaultValue: 'Créer le projet' })}
             </Button>
           </div>

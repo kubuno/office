@@ -9,18 +9,17 @@ import { userColor, PresenceAvatars } from './collab/presence'
 import { useAuthStore, DockArea, signedUrl, type DockPanel } from '@kubuno/sdk'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { StickyNote } from 'lucide-react'
 import {
-  Plus, Trash2, Star,
-  Hand, MousePointer2, Square, Type, Minus, ZoomIn, ZoomOut,
-  Maximize2, StickyNote, Pen, Eraser, ArrowRight, RotateCcw,
-  RotateCw, Share2, ExternalLink, Copy, ChevronRight,
-  Upload, Lock, Unlock, BringToFront, SendToBack, Download, Image as ImageIcon, Grid3x3, ClipboardPaste,
-  Bold, AlignLeft, AlignCenter, AlignRight, Frame as FrameIcon,
-  AlignStartVertical, AlignCenterVertical, AlignEndVertical,
-  AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal,
-  AlignHorizontalDistributeCenter, AlignVerticalDistributeCenter, BoxSelect,
-  Group, Ungroup, FilePlus, CopyPlus, PenLine, Eye, SlidersHorizontal, Layers,
-} from 'lucide-react'
+  AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowRightIcon, ArtboardIcon, BoldIcon,
+  BringToFrontIcon, ChevronRightIcon, CopyIcon, DeleteIcon, DistributeHorizontalIcon,
+  DistributeVerticalIcon, DownloadIcon, DuplicateIcon, EditLineIcon, EraserIcon, EyeIcon, FileAddIcon,
+  FontIcon, Grid3Icon, GroupIcon, HandIcon, ImageIcon, LayersIcon, LockIcon, MaximizeIcon,
+  ObjectAlignBottomIcon, ObjectAlignCenterIcon, ObjectAlignLeftIcon, ObjectAlignMiddleIcon,
+  ObjectAlignRightIcon, ObjectAlignTopIcon, OpenExternalIcon, PasteIcon, PencilIcon, PlusIcon,
+  PointerIcon, RotateLeftIcon, RotateRightIcon, SendToBackIcon, ShareIcon, SlidersIcon, SquareIcon,
+  StarToggleIcon, StickyNoteIcon, UngroupIcon, UnlockIcon, UploadIcon, ZoomInIcon, ZoomOutIcon,
+} from './icons'
 import clsx from 'clsx'
 import { formatDate } from '@kubuno/sdk'
 import { Button, Input, Textarea, Dropdown, RangeSlider, MenuDropdown, useIsMobile } from '@ui'
@@ -125,12 +124,12 @@ function WhiteboardStartContent({ onOpen }: { onOpen: (id: string) => void }) {
     id:       b.id,
     name:     b.title,
     subtitle: formatDate(new Date(b.updated_at), { day: 'numeric', month: 'short' }),
-    icon:     <StickyNote size={18} className="text-text-tertiary" strokeWidth={1.5} />,
+    icon:     <StickyNoteIcon size={18} className="text-text-tertiary" />,
     onClick:  () => onOpen(b.id),
     actions: [
-      { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <ExternalLink size={15} />, onClick: () => onOpen(b.id) },
-      { id: 'dup',   label: t('common_duplicate'),                        icon: <Copy size={15} />,         onClick: () => dupMut.mutate(b.id) },
-      { id: 'trash', label: t('wb_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <Trash2 size={15} />, danger: true, onClick: () => trashMut.mutate(b.id) },
+      { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <OpenExternalIcon size={15} />, onClick: () => onOpen(b.id) },
+      { id: 'dup',   label: t('common_duplicate'),                        icon: <CopyIcon size={15} />,         onClick: () => dupMut.mutate(b.id) },
+      { id: 'trash', label: t('wb_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => trashMut.mutate(b.id) },
     ],
   }))
 
@@ -142,7 +141,7 @@ function WhiteboardStartContent({ onOpen }: { onOpen: (id: string) => void }) {
       recentItems={recentItems}
       recentEmpty={
         <div className="flex flex-col items-center gap-2">
-          <StickyNote size={32} className="text-text-tertiary opacity-30" strokeWidth={1.5} />
+          <StickyNoteIcon size={32} className="text-text-tertiary opacity-30" />
           <p className="text-text-tertiary text-xs">{t('wb_create_first_board')}</p>
         </div>
       }
@@ -152,7 +151,7 @@ function WhiteboardStartContent({ onOpen }: { onOpen: (id: string) => void }) {
         fileTypeModuleId: 'office-whiteboard',
         onOpenFile: handleOpenFile,
         toolbarContent: (
-          <Button icon={<Plus size={15} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
+          <Button icon={<PlusIcon size={15} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
             {t('wb_new_board')}
           </Button>
         ),
@@ -934,11 +933,11 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
         const alignItem = (mode: 'left' | 'hcenter' | 'right' | 'top' | 'vmiddle' | 'bottom', label: string) =>
           ({ type: 'action' as const, label, onClick: () => alignSelected(mode, sel) })
         items.push(
-          { type: 'action', label: t('wb_ctx_duplicate', { defaultValue: 'Dupliquer' }), shortcut: 'Ctrl+D', icon: <ClipboardPaste size={14} />, onClick: () => duplicateMany(sel) },
-          { type: 'action', label: t('wb_group', { defaultValue: 'Grouper' }), shortcut: 'Ctrl+G', icon: <Group size={14} />, onClick: () => groupSelected(sel) },
-          ...(isGrouped ? [{ type: 'action' as const, label: t('wb_ungroup', { defaultValue: 'Dissocier' }), shortcut: 'Ctrl+Maj+G', icon: <Ungroup size={14} />, onClick: () => ungroupSelected(sel) }] : []),
+          { type: 'action', label: t('wb_ctx_duplicate', { defaultValue: 'Dupliquer' }), shortcut: 'Ctrl+D', icon: <DuplicateIcon size={14} />, onClick: () => duplicateMany(sel) },
+          { type: 'action', label: t('wb_group', { defaultValue: 'Grouper' }), shortcut: 'Ctrl+G', icon: <GroupIcon size={14} />, onClick: () => groupSelected(sel) },
+          ...(isGrouped ? [{ type: 'action' as const, label: t('wb_ungroup', { defaultValue: 'Dissocier' }), shortcut: 'Ctrl+Maj+G', icon: <UngroupIcon size={14} />, onClick: () => ungroupSelected(sel) }] : []),
           { type: 'separator' },
-          { type: 'submenu', label: t('wb_grp_align', { defaultValue: 'Alignement' }), icon: <AlignCenterVertical size={14} />, items: [
+          { type: 'submenu', label: t('wb_grp_align', { defaultValue: 'Alignement' }), icon: <ObjectAlignCenterIcon size={14} />, items: [
             alignItem('left', t('wb_align_left', { defaultValue: 'Aligner à gauche' })),
             alignItem('hcenter', t('wb_align_hcenter', { defaultValue: 'Centrer horizontalement' })),
             alignItem('right', t('wb_align_right', { defaultValue: 'Aligner à droite' })),
@@ -946,44 +945,44 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
             alignItem('vmiddle', t('wb_align_vmiddle', { defaultValue: 'Centrer verticalement' })),
             alignItem('bottom', t('wb_align_bottom', { defaultValue: 'Aligner en bas' })),
           ] },
-          { type: 'submenu', label: t('wb_grp_distribute', { defaultValue: 'Répartition' }), icon: <AlignHorizontalDistributeCenter size={14} />, disabled: sel.length < 3, items: [
+          { type: 'submenu', label: t('wb_grp_distribute', { defaultValue: 'Répartition' }), icon: <DistributeHorizontalIcon size={14} />, disabled: sel.length < 3, items: [
             { type: 'action', label: t('wb_distribute_h', { defaultValue: 'Répartir horizontalement' }), onClick: () => distributeSelected('h', sel) },
             { type: 'action', label: t('wb_distribute_v', { defaultValue: 'Répartir verticalement' }), onClick: () => distributeSelected('v', sel) },
           ] },
           { type: 'separator' },
-          { type: 'action', label: t('wb_ctx_front', { defaultValue: 'Mettre au premier plan' }), icon: <BringToFront size={14} />, onClick: () => sel.forEach(bringToFront) },
-          { type: 'action', label: t('wb_ctx_back', { defaultValue: 'Mettre à l’arrière-plan' }), icon: <SendToBack size={14} />, onClick: () => sel.forEach(sendToBack) },
+          { type: 'action', label: t('wb_ctx_front', { defaultValue: 'Mettre au premier plan' }), icon: <BringToFrontIcon size={14} />, onClick: () => sel.forEach(bringToFront) },
+          { type: 'action', label: t('wb_ctx_back', { defaultValue: 'Mettre à l’arrière-plan' }), icon: <SendToBackIcon size={14} />, onClick: () => sel.forEach(sendToBack) },
           { type: 'separator' },
-          { type: 'action', label: t('wb_ctx_delete_n', { defaultValue: 'Supprimer ({{count}})', count: sel.length }), danger: true, icon: <Trash2 size={14} />, shortcut: 'Suppr', onClick: () => deleteSelected(sel) },
+          { type: 'action', label: t('wb_ctx_delete_n', { defaultValue: 'Supprimer ({{count}})', count: sel.length }), danger: true, icon: <DeleteIcon size={14} />, shortcut: 'Suppr', onClick: () => deleteSelected(sel) },
         )
       } else {
       const el = elements.find(x => x.id === hit)
       const locked = !!(el && 'locked' in el && (el as { locked?: boolean }).locked)
       items.push(
-        { type: 'action', label: t('wb_ctx_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <Copy size={14} />, onClick: () => { const el = docRef.current.getMap<WbElement>('elements').get(hit); if (el) clipboardRef.current = el } },
-        { type: 'action', label: t('wb_ctx_duplicate', { defaultValue: 'Dupliquer' }), shortcut: 'Ctrl+D', icon: <ClipboardPaste size={14} />, onClick: () => duplicateById(hit) },
-        { type: 'action', label: t('wb_ctx_rotate', { defaultValue: 'Pivoter de 90°' }), icon: <RotateCw size={14} />, onClick: () => { const el = elements.find(x => x.id === hit); if (el && 'rotation' in el) updateElement(hit, { rotation: (((el as StickyNoteEl).rotation || 0) + 90) % 360 } as Partial<WbElement>) } },
+        { type: 'action', label: t('wb_ctx_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <CopyIcon size={14} />, onClick: () => { const el = docRef.current.getMap<WbElement>('elements').get(hit); if (el) clipboardRef.current = el } },
+        { type: 'action', label: t('wb_ctx_duplicate', { defaultValue: 'Dupliquer' }), shortcut: 'Ctrl+D', icon: <DuplicateIcon size={14} />, onClick: () => duplicateById(hit) },
+        { type: 'action', label: t('wb_ctx_rotate', { defaultValue: 'Pivoter de 90°' }), icon: <RotateRightIcon size={14} />, onClick: () => { const el = elements.find(x => x.id === hit); if (el && 'rotation' in el) updateElement(hit, { rotation: (((el as StickyNoteEl).rotation || 0) + 90) % 360 } as Partial<WbElement>) } },
         { type: 'separator' },
-        { type: 'action', label: t('wb_ctx_front', { defaultValue: 'Mettre au premier plan' }), icon: <BringToFront size={14} />, onClick: () => bringToFront(hit) },
-        { type: 'action', label: t('wb_ctx_back', { defaultValue: 'Mettre à l’arrière-plan' }), icon: <SendToBack size={14} />, onClick: () => sendToBack(hit) },
+        { type: 'action', label: t('wb_ctx_front', { defaultValue: 'Mettre au premier plan' }), icon: <BringToFrontIcon size={14} />, onClick: () => bringToFront(hit) },
+        { type: 'action', label: t('wb_ctx_back', { defaultValue: 'Mettre à l’arrière-plan' }), icon: <SendToBackIcon size={14} />, onClick: () => sendToBack(hit) },
         { type: 'separator' },
-        { type: 'action', label: locked ? t('wb_ctx_unlock', { defaultValue: 'Déverrouiller' }) : t('wb_ctx_lock', { defaultValue: 'Verrouiller' }), icon: locked ? <Unlock size={14} /> : <Lock size={14} />, onClick: () => setLocked(hit, !locked) },
+        { type: 'action', label: locked ? t('wb_ctx_unlock', { defaultValue: 'Déverrouiller' }) : t('wb_ctx_lock', { defaultValue: 'Verrouiller' }), icon: locked ? <UnlockIcon size={14} /> : <LockIcon size={14} />, onClick: () => setLocked(hit, !locked) },
         { type: 'separator' },
-        { type: 'action', label: t('common_delete', { defaultValue: 'Supprimer' }), danger: true, icon: <Trash2 size={14} />, shortcut: 'Suppr', onClick: () => deleteById(hit) },
+        { type: 'action', label: t('common_delete', { defaultValue: 'Supprimer' }), danger: true, icon: <DeleteIcon size={14} />, shortcut: 'Suppr', onClick: () => deleteById(hit) },
       )
       }
     } else {
       setSelectedId(null)
       items.push(
-        { type: 'action', label: t('wb_ctx_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', disabled: !clipboardRef.current, icon: <ClipboardPaste size={14} />, onClick: pasteClipboard },
+        { type: 'action', label: t('wb_ctx_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', disabled: !clipboardRef.current, icon: <PasteIcon size={14} />, onClick: pasteClipboard },
         { type: 'action', label: t('wb_insert_image', { defaultValue: 'Insérer une image…' }), icon: <ImageIcon size={14} />, onClick: pickAndInsertImage },
-        { type: 'action', label: t('wb_ctx_import_excalidraw', { defaultValue: 'Importer un fichier Excalidraw…' }), icon: <Upload size={14} />, onClick: () => fileInputRef.current?.click() },
-        { type: 'action', label: t('wb_ctx_export_png', { defaultValue: 'Exporter en PNG' }), icon: <Download size={14} />, onClick: exportPng },
-        { type: 'action', label: t('wb_ctx_export_svg', { defaultValue: 'Exporter en SVG' }), icon: <Download size={14} />, onClick: exportSvg },
+        { type: 'action', label: t('wb_ctx_import_excalidraw', { defaultValue: 'Importer un fichier Excalidraw…' }), icon: <UploadIcon size={14} />, onClick: () => fileInputRef.current?.click() },
+        { type: 'action', label: t('wb_ctx_export_png', { defaultValue: 'Exporter en PNG' }), icon: <DownloadIcon size={14} />, onClick: exportPng },
+        { type: 'action', label: t('wb_ctx_export_svg', { defaultValue: 'Exporter en SVG' }), icon: <DownloadIcon size={14} />, onClick: exportSvg },
         { type: 'separator' },
         { type: 'submenu', label: t('wb_ctx_background', { defaultValue: 'Arrière-plan' }), items: (['dots', 'grid', 'lines', 'white'] as Background[]).map(bg => ({ type: 'action' as const, label: t(`wb_bg_${bg}`, { defaultValue: bg }), checked: background === bg, onClick: () => { setBackground(bg); boardsApi.update(boardId, { background: bg }) } })) },
         { type: 'separator' },
-        { type: 'action', label: t('wb_ctx_fit', { defaultValue: 'Ajuster à l’écran' }), icon: <Maximize2 size={14} />, onClick: () => { const c = canvasRef.current; if (c) { viewportRef.current.fitToElements(elements as never, c.width, c.height); setZoom(viewportRef.current.zoomPercent) } } },
+        { type: 'action', label: t('wb_ctx_fit', { defaultValue: 'Ajuster à l’écran' }), icon: <MaximizeIcon size={14} />, onClick: () => { const c = canvasRef.current; if (c) { viewportRef.current.fitToElements(elements as never, c.width, c.height); setZoom(viewportRef.current.zoomPercent) } } },
       )
     }
     setCtxMenu({ pos: { top: e.clientY, left: e.clientX, minWidth: 220 }, items })
@@ -1665,75 +1664,75 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
             copyDisabled: !selectedId,
           }),
           { id: 'board', label: t('wb_grp_board', { defaultValue: 'Tableau' }), items: [
-            { id: 'new', kind: 'button', size: 'small', label: t('doc_new', { defaultValue: 'Nouveau' }), icon: <FilePlus size={16} />, onClick: () => createBoardMut.mutate() },
-            { id: 'dup-board', kind: 'button', size: 'small', label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyPlus size={16} />, onClick: () => dupBoardMut.mutate() },
+            { id: 'new', kind: 'button', size: 'small', label: t('doc_new', { defaultValue: 'Nouveau' }), icon: <FileAddIcon size={16} />, onClick: () => createBoardMut.mutate() },
+            { id: 'dup-board', kind: 'button', size: 'small', label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={16} />, onClick: () => dupBoardMut.mutate() },
           ] },
           { id: 'edit', label: t('wb_grp_edit', { defaultValue: 'Édition' }), items: [
             // No Undo/Redo here: they live in the tab-strip action block, above the ribbon.
-            { id: 'dup', kind: 'button', size: 'small', label: t('wb_ctx_duplicate', { defaultValue: 'Dupliquer' }), icon: <Copy size={16} />, disabled: selectedIds.length === 0, onClick: () => duplicateMany(selectedIds) },
-            { id: 'del', kind: 'button', size: 'small', label: t('common_delete', { defaultValue: 'Supprimer' }), icon: <Trash2 size={16} />, disabled: selectedIds.length === 0, onClick: deleteSelected },
+            { id: 'dup', kind: 'button', size: 'small', label: t('wb_ctx_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyIcon size={16} />, disabled: selectedIds.length === 0, onClick: () => duplicateMany(selectedIds) },
+            { id: 'del', kind: 'button', size: 'small', label: t('common_delete', { defaultValue: 'Supprimer' }), icon: <DeleteIcon size={16} />, disabled: selectedIds.length === 0, onClick: deleteSelected },
             // Mobile : les propriétés de l'objet sélectionné à UN tap depuis l'onglet
             // par défaut (elles vivent aussi dans l'onglet « Outils »).
-            ...(isMobileView ? [{ id: 'props-quick', kind: 'button' as const, size: 'small' as const, label: t('wb_panel_properties', { defaultValue: 'Propriétés' }), icon: <SlidersHorizontal size={16} />, onClick: () => openWbPanel('properties') }] : []),
+            ...(isMobileView ? [{ id: 'props-quick', kind: 'button' as const, size: 'small' as const, label: t('wb_panel_properties', { defaultValue: 'Propriétés' }), icon: <SlidersIcon size={16} />, onClick: () => openWbPanel('properties') }] : []),
           ] },
         ] },
         { id: 'insert', label: t('tab_insert', { defaultValue: 'Insertion' }), groups: [
           // Groupe « Illustrations » PARTAGÉ (shapes/) : le bouton Formes commun.
           shapesIllustrationGroup({ t, current: tool === 'shape' ? shapeKind : undefined, onPick: k => { setShapeKind(k); setTool('shape') } }),
           { id: 'wb-tools', label: t('wb_grp_objects', { defaultValue: 'Objets' }), items: [
-            { id: 'i-sticky', kind: 'button', size: 'large', label: t('wb_tool_sticky', { defaultValue: 'Post-it' }), icon: <StickyNote size={18} />, active: tool === 'sticky', onClick: () => setTool('sticky') },
-            { id: 'i-text', kind: 'button', size: 'large', label: t('wb_tool_text', { defaultValue: 'Texte' }), icon: <Type size={18} />, active: tool === 'text', onClick: () => setTool('text') },
-            { id: 'i-arrow', kind: 'button', size: 'large', label: t('wb_tool_arrow', { defaultValue: 'Flèche' }), icon: <ArrowRight size={18} />, active: tool === 'arrow', onClick: () => setTool('arrow') },
-            { id: 'i-pen', kind: 'button', size: 'large', label: t('wb_tool_pen', { defaultValue: 'Stylo' }), icon: <Pen size={18} />, active: tool === 'pen', onClick: () => setTool('pen') },
-            { id: 'i-frame', kind: 'button', size: 'large', label: t('wb_tool_frame', { defaultValue: 'Cadre' }), icon: <FrameIcon size={18} />, active: tool === 'frame', onClick: () => setTool('frame') },
+            { id: 'i-sticky', kind: 'button', size: 'large', label: t('wb_tool_sticky', { defaultValue: 'Post-it' }), icon: <StickyNoteIcon size={18} />, active: tool === 'sticky', onClick: () => setTool('sticky') },
+            { id: 'i-text', kind: 'button', size: 'large', label: t('wb_tool_text', { defaultValue: 'Texte' }), icon: <FontIcon size={18} />, active: tool === 'text', onClick: () => setTool('text') },
+            { id: 'i-arrow', kind: 'button', size: 'large', label: t('wb_tool_arrow', { defaultValue: 'Flèche' }), icon: <ArrowRightIcon size={18} />, active: tool === 'arrow', onClick: () => setTool('arrow') },
+            { id: 'i-pen', kind: 'button', size: 'large', label: t('wb_tool_pen', { defaultValue: 'Stylo' }), icon: <PencilIcon size={18} />, active: tool === 'pen', onClick: () => setTool('pen') },
+            { id: 'i-frame', kind: 'button', size: 'large', label: t('wb_tool_frame', { defaultValue: 'Cadre' }), icon: <ArtboardIcon size={18} />, active: tool === 'frame', onClick: () => setTool('frame') },
           ] },
           { id: 'wb-media', label: t('wb_grp_media', { defaultValue: 'Média' }), items: [
             { id: 'ins-image', kind: 'button', size: 'large', label: t('wb_insert_image', { defaultValue: 'Image' }), icon: <ImageIcon size={18} />, onClick: pickAndInsertImage },
           ] },
           { id: 'wb-io', label: t('wb_grp_io', { defaultValue: 'Importer / Exporter' }), items: [
-            { id: 'imp-excalidraw', kind: 'button', size: 'large', label: 'Excalidraw', icon: <Upload size={18} />, tooltip: t('wb_ctx_import_excalidraw', { defaultValue: 'Importer un fichier Excalidraw…' }), onClick: () => fileInputRef.current?.click() },
-            { id: 'exp-png', kind: 'button', size: 'large', label: t('wb_export_png', { defaultValue: 'Exporter PNG' }), icon: <Download size={18} />, onClick: exportPng },
-            { id: 'exp-svg', kind: 'button', size: 'large', label: t('wb_export_svg', { defaultValue: 'Exporter SVG' }), icon: <Download size={18} />, onClick: exportSvg },
+            { id: 'imp-excalidraw', kind: 'button', size: 'large', label: 'Excalidraw', icon: <UploadIcon size={18} />, tooltip: t('wb_ctx_import_excalidraw', { defaultValue: 'Importer un fichier Excalidraw…' }), onClick: () => fileInputRef.current?.click() },
+            { id: 'exp-png', kind: 'button', size: 'large', label: t('wb_export_png', { defaultValue: 'Exporter PNG' }), icon: <DownloadIcon size={18} />, onClick: exportPng },
+            { id: 'exp-svg', kind: 'button', size: 'large', label: t('wb_export_svg', { defaultValue: 'Exporter SVG' }), icon: <DownloadIcon size={18} />, onClick: exportSvg },
           ] },
         ] },
         { id: 'arrange', label: t('wb_tab_arrange', { defaultValue: 'Disposition' }), groups: [
           { id: 'order', label: t('wb_grp_order', { defaultValue: 'Ordre' }), items: [
-            { id: 'front', kind: 'button', size: 'small', label: t('wb_ctx_front', { defaultValue: 'Premier plan' }), icon: <BringToFront size={16} />, disabled: selectedIds.length === 0, onClick: () => selectedIds.forEach(bringToFront) },
-            { id: 'back', kind: 'button', size: 'small', label: t('wb_ctx_back', { defaultValue: 'Arrière-plan' }), icon: <SendToBack size={16} />, disabled: selectedIds.length === 0, onClick: () => selectedIds.forEach(sendToBack) },
-            { id: 'rot', kind: 'button', size: 'small', label: t('wb_ctx_rotate', { defaultValue: 'Pivoter 90°' }), icon: <RotateCw size={16} />, disabled: !selectedId, onClick: () => { const el = selectedEl; if (el && 'rotation' in el) updateElement(selectedId!, { rotation: (((el as StickyNoteEl).rotation || 0) + 90) % 360 } as Partial<WbElement>) } },
+            { id: 'front', kind: 'button', size: 'small', label: t('wb_ctx_front', { defaultValue: 'Premier plan' }), icon: <BringToFrontIcon size={16} />, disabled: selectedIds.length === 0, onClick: () => selectedIds.forEach(bringToFront) },
+            { id: 'back', kind: 'button', size: 'small', label: t('wb_ctx_back', { defaultValue: 'Arrière-plan' }), icon: <SendToBackIcon size={16} />, disabled: selectedIds.length === 0, onClick: () => selectedIds.forEach(sendToBack) },
+            { id: 'rot', kind: 'button', size: 'small', label: t('wb_ctx_rotate', { defaultValue: 'Pivoter 90°' }), icon: <RotateRightIcon size={16} />, disabled: !selectedId, onClick: () => { const el = selectedEl; if (el && 'rotation' in el) updateElement(selectedId!, { rotation: (((el as StickyNoteEl).rotation || 0) + 90) % 360 } as Partial<WbElement>) } },
           ] },
           { id: 'align', label: t('wb_grp_align', { defaultValue: 'Alignement' }), items: [
-            { id: 'al-left', kind: 'button', size: 'small', label: t('wb_align_left', { defaultValue: 'Gauche' }), icon: <AlignStartVertical size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('left') },
-            { id: 'al-hcenter', kind: 'button', size: 'small', label: t('wb_align_hcenter', { defaultValue: 'Centre' }), icon: <AlignCenterVertical size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('hcenter') },
-            { id: 'al-right', kind: 'button', size: 'small', label: t('wb_align_right', { defaultValue: 'Droite' }), icon: <AlignEndVertical size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('right') },
-            { id: 'al-top', kind: 'button', size: 'small', label: t('wb_align_top', { defaultValue: 'Haut' }), icon: <AlignStartHorizontal size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('top') },
-            { id: 'al-vmiddle', kind: 'button', size: 'small', label: t('wb_align_vmiddle', { defaultValue: 'Milieu' }), icon: <AlignCenterHorizontal size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('vmiddle') },
-            { id: 'al-bottom', kind: 'button', size: 'small', label: t('wb_align_bottom', { defaultValue: 'Bas' }), icon: <AlignEndHorizontal size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('bottom') },
+            { id: 'al-left', kind: 'button', size: 'small', label: t('wb_align_left', { defaultValue: 'Gauche' }), icon: <ObjectAlignLeftIcon size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('left') },
+            { id: 'al-hcenter', kind: 'button', size: 'small', label: t('wb_align_hcenter', { defaultValue: 'Centre' }), icon: <ObjectAlignCenterIcon size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('hcenter') },
+            { id: 'al-right', kind: 'button', size: 'small', label: t('wb_align_right', { defaultValue: 'Droite' }), icon: <ObjectAlignRightIcon size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('right') },
+            { id: 'al-top', kind: 'button', size: 'small', label: t('wb_align_top', { defaultValue: 'Haut' }), icon: <ObjectAlignTopIcon size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('top') },
+            { id: 'al-vmiddle', kind: 'button', size: 'small', label: t('wb_align_vmiddle', { defaultValue: 'Milieu' }), icon: <ObjectAlignMiddleIcon size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('vmiddle') },
+            { id: 'al-bottom', kind: 'button', size: 'small', label: t('wb_align_bottom', { defaultValue: 'Bas' }), icon: <ObjectAlignBottomIcon size={16} />, disabled: selectedIds.length < 2, onClick: () => alignSelected('bottom') },
           ] },
           { id: 'distribute', label: t('wb_grp_distribute', { defaultValue: 'Répartition' }), items: [
-            { id: 'dist-h', kind: 'button', size: 'small', label: t('wb_distribute_h', { defaultValue: 'Horizontale' }), icon: <AlignHorizontalDistributeCenter size={16} />, disabled: selectedIds.length < 3, onClick: () => distributeSelected('h') },
-            { id: 'dist-v', kind: 'button', size: 'small', label: t('wb_distribute_v', { defaultValue: 'Verticale' }), icon: <AlignVerticalDistributeCenter size={16} />, disabled: selectedIds.length < 3, onClick: () => distributeSelected('v') },
+            { id: 'dist-h', kind: 'button', size: 'small', label: t('wb_distribute_h', { defaultValue: 'Horizontale' }), icon: <DistributeHorizontalIcon size={16} />, disabled: selectedIds.length < 3, onClick: () => distributeSelected('h') },
+            { id: 'dist-v', kind: 'button', size: 'small', label: t('wb_distribute_v', { defaultValue: 'Verticale' }), icon: <DistributeVerticalIcon size={16} />, disabled: selectedIds.length < 3, onClick: () => distributeSelected('v') },
           ] },
           { id: 'group', label: t('wb_grp_group', { defaultValue: 'Grouper' }), items: [
-            { id: 'grp', kind: 'button', size: 'small', label: t('wb_group', { defaultValue: 'Grouper' }), icon: <Group size={16} />, disabled: !canGroup, onClick: groupSelected },
-            { id: 'ungrp', kind: 'button', size: 'small', label: t('wb_ungroup', { defaultValue: 'Dissocier' }), icon: <Ungroup size={16} />, disabled: !canUngroup, onClick: ungroupSelected },
+            { id: 'grp', kind: 'button', size: 'small', label: t('wb_group', { defaultValue: 'Grouper' }), icon: <GroupIcon size={16} />, disabled: !canGroup, onClick: groupSelected },
+            { id: 'ungrp', kind: 'button', size: 'small', label: t('wb_ungroup', { defaultValue: 'Dissocier' }), icon: <UngroupIcon size={16} />, disabled: !canUngroup, onClick: ungroupSelected },
           ] },
         ] },
         // MOBILE : le rail d'outils de gauche n'est pas rendu → sélection / main /
         // stylo / gomme reviennent ici, avec l'accès aux panneaux et au fond.
         ...(isMobileView ? [{ id: 'tools', label: t('wb_grp_tools', { defaultValue: 'Outils' }), groups: [
           { id: 'wb-pick', label: t('wb_grp_tools', { defaultValue: 'Outils' }), items: [
-            { id: 't-select', kind: 'toggle' as const, paletteTile: true, icon: <MousePointer2 size={16} />, label: t('wb_tool_select', { defaultValue: 'Sélection' }), active: tool === 'select', onClick: () => setTool('select') },
-            { id: 't-hand', kind: 'toggle' as const, paletteTile: true, icon: <Hand size={16} />, label: t('wb_tool_hand', { defaultValue: 'Main' }), active: tool === 'hand', onClick: () => setTool('hand') },
-            { id: 't-pen', kind: 'toggle' as const, paletteTile: true, icon: <Pen size={16} />, label: t('wb_tool_pen', { defaultValue: 'Stylo' }), active: tool === 'pen', onClick: () => setTool('pen') },
-            { id: 't-eraser', kind: 'toggle' as const, paletteTile: true, icon: <Eraser size={16} />, label: t('wb_tool_eraser', { defaultValue: 'Gomme' }), active: tool === 'eraser', onClick: () => setTool('eraser') },
+            { id: 't-select', kind: 'toggle' as const, paletteTile: true, icon: <PointerIcon size={16} />, label: t('wb_tool_select', { defaultValue: 'Sélection' }), active: tool === 'select', onClick: () => setTool('select') },
+            { id: 't-hand', kind: 'toggle' as const, paletteTile: true, icon: <HandIcon size={16} />, label: t('wb_tool_hand', { defaultValue: 'Main' }), active: tool === 'hand', onClick: () => setTool('hand') },
+            { id: 't-pen', kind: 'toggle' as const, paletteTile: true, icon: <PencilIcon size={16} />, label: t('wb_tool_pen', { defaultValue: 'Stylo' }), active: tool === 'pen', onClick: () => setTool('pen') },
+            { id: 't-eraser', kind: 'toggle' as const, paletteTile: true, icon: <EraserIcon size={16} />, label: t('wb_tool_eraser', { defaultValue: 'Gomme' }), active: tool === 'eraser', onClick: () => setTool('eraser') },
           ] },
           { id: 'wb-panels', label: t('wb_grp_panels', { defaultValue: 'Panneaux' }), items: [
-            { id: 'p-props', kind: 'button' as const, icon: <SlidersHorizontal size={16} />, label: t('wb_panel_properties', { defaultValue: 'Propriétés' }), onClick: () => openWbPanel('properties') },
-            { id: 'p-layers', kind: 'button' as const, icon: <Layers size={16} />, label: t('wb_panel_layers', { defaultValue: 'Calques' }), onClick: () => openWbPanel('layers') },
+            { id: 'p-props', kind: 'button' as const, icon: <SlidersIcon size={16} />, label: t('wb_panel_properties', { defaultValue: 'Propriétés' }), onClick: () => openWbPanel('properties') },
+            { id: 'p-layers', kind: 'button' as const, icon: <LayersIcon size={16} />, label: t('wb_panel_layers', { defaultValue: 'Calques' }), onClick: () => openWbPanel('layers') },
           ] },
           { id: 'wb-bg', label: t('wb_grp_bg', { defaultValue: 'Fond' }), items: [
-            { id: 'bg', kind: 'dropdown' as const, icon: <Grid3x3 size={16} />, width: 150, value: background,
+            { id: 'bg', kind: 'dropdown' as const, icon: <Grid3Icon size={16} />, width: 150, value: background,
               options: [
                 { value: 'white', label: t('wb_bg_white') }, { value: 'dots', label: t('wb_bg_dots') },
                 { value: 'grid', label: t('wb_bg_grid') }, { value: 'lines', label: t('wb_bg_lines') },
@@ -1743,12 +1742,12 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
         ] }] : []),
         { id: 'view', label: t('wb_tab_view', { defaultValue: 'Affichage' }), groups: [
           { id: 'zoom', label: t('wb_grp_zoom', { defaultValue: 'Zoom' }), items: [
-            { id: 'zin', kind: 'button', size: 'small', label: t('wb_zoom_in', { defaultValue: 'Zoom avant' }), icon: <ZoomIn size={16} />, onClick: () => { viewportRef.current.zoomAt(1.25, window.innerWidth / 2, window.innerHeight / 2); setZoom(viewportRef.current.zoomPercent) } },
-            { id: 'zout', kind: 'button', size: 'small', label: t('wb_zoom_out', { defaultValue: 'Zoom arrière' }), icon: <ZoomOut size={16} />, onClick: () => { viewportRef.current.zoomAt(0.8, window.innerWidth / 2, window.innerHeight / 2); setZoom(viewportRef.current.zoomPercent) } },
-            { id: 'fit', kind: 'button', size: 'small', label: t('wb_ctx_fit', { defaultValue: 'Ajuster' }), icon: <Maximize2 size={16} />, onClick: () => { const c = canvasRef.current; if (c) { viewportRef.current.fitToElements(elements, c.width, c.height); setZoom(viewportRef.current.zoomPercent) } } },
+            { id: 'zin', kind: 'button', size: 'small', label: t('wb_zoom_in', { defaultValue: 'Zoom avant' }), icon: <ZoomInIcon size={16} />, onClick: () => { viewportRef.current.zoomAt(1.25, window.innerWidth / 2, window.innerHeight / 2); setZoom(viewportRef.current.zoomPercent) } },
+            { id: 'zout', kind: 'button', size: 'small', label: t('wb_zoom_out', { defaultValue: 'Zoom arrière' }), icon: <ZoomOutIcon size={16} />, onClick: () => { viewportRef.current.zoomAt(0.8, window.innerWidth / 2, window.innerHeight / 2); setZoom(viewportRef.current.zoomPercent) } },
+            { id: 'fit', kind: 'button', size: 'small', label: t('wb_ctx_fit', { defaultValue: 'Ajuster' }), icon: <MaximizeIcon size={16} />, onClick: () => { const c = canvasRef.current; if (c) { viewportRef.current.fitToElements(elements, c.width, c.height); setZoom(viewportRef.current.zoomPercent) } } },
           ] },
           { id: 'grid', label: t('wb_grp_grid', { defaultValue: 'Grille' }), items: [
-            { id: 'snap', kind: 'toggle', size: 'small', label: t('wb_snap_grid', { defaultValue: 'Aligner sur la grille' }), icon: <Grid3x3 size={16} />, active: snapGrid, onClick: () => setSnapGrid(s => !s) },
+            { id: 'snap', kind: 'toggle', size: 'small', label: t('wb_snap_grid', { defaultValue: 'Aligner sur la grille' }), icon: <Grid3Icon size={16} />, active: snapGrid, onClick: () => setSnapGrid(s => !s) },
           ] },
         ] },
         wbShapeTab,
@@ -1775,13 +1774,13 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
             <button onClick={() => setMode('edit')}
               className="flex items-center gap-1.5 h-8 px-3 rounded-md bg-white/15 text-white text-xs font-medium border border-white/25 hover:bg-white/25 transition-colors flex-shrink-0"
               title={t('common_edit', { defaultValue: 'Modifier' })}>
-              <PenLine size={15} /> {t('common_edit', { defaultValue: 'Modifier' })}
+              <EditLineIcon tone="mono" size={15} /> {t('common_edit', { defaultValue: 'Modifier' })}
             </button>
           ) : isMobileView && (
             <button onClick={() => setMode('read')}
               className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 text-white/90"
               title={t('doc_mode_read', { defaultValue: 'Lecture' })}>
-              <Eye size={16} />
+              <EyeIcon tone="mono" size={16} />
             </button>
           )}
           {!readMobile && <>
@@ -1793,7 +1792,7 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
             title={board?.is_starred ? t('wb_unstar', { defaultValue: 'Retirer des favoris' }) : t('wb_star', { defaultValue: 'Ajouter aux favoris' })}
             className={clsx('p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0', board?.is_starred ? 'text-warning' : 'text-white/90')}
           >
-            <Star size={15} fill={board?.is_starred ? 'currentColor' : 'none'} />
+            <StarToggleIcon size={15} on={!!(board?.is_starred)} tone="mono" />
           </button>
           </>}
         </>
@@ -1809,20 +1808,20 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
       topbarActions={readMobile ? (
         <button onClick={() => setShareOpen(true)} title={t('wb_share')}
           className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 text-white/90">
-          <Share2 size={16} />
+          <ShareIcon tone="mono" size={16} />
         </button>
       ) : (<>
         <PresenceAvatars awareness={awareness} selfClientId={awareness.clientID} />
         <button onClick={undo} className="p-1.5 rounded hover:bg-white/10 text-white/90" title={t('wb_undo_shortcut')}>
-          <RotateCcw size={16} />
+          <RotateLeftIcon tone="mono" size={16} />
         </button>
         <button onClick={redo} className="p-1.5 rounded hover:bg-white/10 text-white/90" title={t('wb_redo_shortcut')}>
-          <RotateCw size={16} />
+          <RotateRightIcon tone="mono" size={16} />
         </button>
         <div className="w-px h-5 bg-white/20 mx-1" />
         <button onClick={() => setShareOpen(true)}
           className="flex items-center gap-1.5 h-8 px-3 rounded-md bg-white/15 text-white text-sm font-medium border border-white/25 hover:bg-white/25 transition-colors">
-          <Share2 size={15} /> {t('wb_share')}
+          <ShareIcon tone="mono" size={15} /> {t('wb_share')}
         </button>
       </>)}
     >
@@ -1845,7 +1844,7 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
                         maison de 5 icônes lucide ne couvrait que 5 des 144 formes
                         et mentait donc dès qu'on en choisissait une autre. */}
                     <ShapeGlyph kind={shapeKind} width={18} height={18} fill="currentColor" stroke="none" strokeWidth={0} />
-                    <ChevronRight size={9} className="absolute bottom-0.5 right-0.5 opacity-50" />
+                    <ChevronRightIcon size={9} className="absolute bottom-0.5 right-0.5 opacity-50" />
                   </button>
                   {shapeMenuOpen && (
                     <>
@@ -1957,16 +1956,16 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
       {!isMobileView && <div className="flex items-center h-9 bg-white border-t border-[#e8eaed] px-3 gap-2 text-xs text-[#5f6368] shrink-0">
         <button onClick={() => { viewportRef.current.zoomAt(0.8, window.innerWidth / 2, window.innerHeight / 2); setZoom(viewportRef.current.zoomPercent) }}
           className="p-1 rounded hover:bg-[#f1f3f4]">
-          <ZoomOut size={14} />
+          <ZoomOutIcon size={14} />
         </button>
         <span className="w-12 text-center">{zoom}%</span>
         <button onClick={() => { viewportRef.current.zoomAt(1.25, window.innerWidth / 2, window.innerHeight / 2); setZoom(viewportRef.current.zoomPercent) }}
           className="p-1 rounded hover:bg-[#f1f3f4]">
-          <ZoomIn size={14} />
+          <ZoomInIcon size={14} />
         </button>
         <button onClick={() => { viewportRef.current.fitToElements(elements, canvasRef.current?.width ?? 800, canvasRef.current?.height ?? 600); setZoom(viewportRef.current.zoomPercent) }}
           className="p-1 rounded hover:bg-[#f1f3f4]">
-          <Maximize2 size={14} />
+          <MaximizeIcon size={14} />
         </button>
         <div className="flex-1" />
         <div className="w-px h-5 bg-[#dadce0] mx-1" />
@@ -2139,7 +2138,7 @@ function PropertiesPanel({ element: el, onUpdate, onDelete }: {
               <div>
                 <label className="text-[10px] text-[#5f6368] font-medium block mb-1">{t('wb_align', { defaultValue: 'Alignement' })}</label>
                 <div className="flex gap-1">
-                  {([['left', AlignLeft], ['center', AlignCenter], ['right', AlignRight]] as const).map(([a, Ic]) => (
+                  {([['left', AlignLeftIcon], ['center', AlignCenterIcon], ['right', AlignRightIcon]] as const).map(([a, Ic]) => (
                     <button key={a} onClick={() => onUpdate({ textAlign: a } as Partial<WbElement>)}
                       className={clsx('flex-1 h-8 rounded flex items-center justify-center border', ((el as TextBox).textAlign ?? 'left') === a ? 'bg-[#e8f0fe] text-[#1a73e8] border-[#1a73e8]' : 'text-[#5f6368] border-[#dadce0] hover:bg-[#f1f3f4]')}>
                       <Ic size={14} />
@@ -2153,7 +2152,7 @@ function PropertiesPanel({ element: el, onUpdate, onDelete }: {
                 <button onClick={() => onUpdate({ fontWeight: (el as TextBox).fontWeight === 'bold' ? 'normal' : 'bold' } as Partial<WbElement>)}
                   title={t('wb_bold', { defaultValue: 'Gras' })}
                   className={clsx('w-8 h-8 rounded flex items-center justify-center border', (el as TextBox).fontWeight === 'bold' ? 'bg-[#e8f0fe] text-[#1a73e8] border-[#1a73e8]' : 'text-[#5f6368] border-[#dadce0] hover:bg-[#f1f3f4]')}>
-                  <Bold size={14} />
+                  <BoldIcon size={14} />
                 </button>
                 <input type="color" value={(el as TextBox).color ?? '#202124'}
                   onChange={e => onUpdate({ color: e.target.value } as Partial<WbElement>)}
@@ -2191,7 +2190,7 @@ function PropertiesPanel({ element: el, onUpdate, onDelete }: {
                 className="h-8 text-xs flex-1" />
               <button onClick={() => onUpdate({ rotation: ((((el as StickyNoteEl).rotation || 0) + 90) % 360) } as Partial<WbElement>)}
                 title={t('wb_ctx_rotate', { defaultValue: 'Pivoter de 90°' })}
-                className="p-1.5 rounded border border-[#dadce0] hover:bg-[#f1f3f4] text-[#5f6368] shrink-0"><RotateCw size={14} /></button>
+                className="p-1.5 rounded border border-[#dadce0] hover:bg-[#f1f3f4] text-[#5f6368] shrink-0"><RotateRightIcon size={14} /></button>
             </div>
           </div>
         )}
@@ -2212,7 +2211,7 @@ function PropertiesPanel({ element: el, onUpdate, onDelete }: {
 
         {/* Actions */}
         <div className="flex gap-2 pt-2 border-t border-[#f1f3f4]">
-          <Button variant="danger" icon={<Trash2 size={13} />} onClick={onDelete} className="flex-1 text-xs">
+          <Button variant="danger" icon={<DeleteIcon size={13} />} onClick={onDelete} className="flex-1 text-xs">
             {t('common_delete')}
           </Button>
         </div>
@@ -2244,12 +2243,12 @@ function LayersPanel({ elements, selectedIds, onSelect, onToggleLock, onDelete, 
   const { t } = useTranslation('office')
   const typeIcon = (el: WbElement) => {
     switch (el.type) {
-      case 'sticky': return <StickyNote size={13} />
-      case 'text':   return <Type size={13} />
-      case 'shape':  return <Square size={13} />
-      case 'arrow':  return <ArrowRight size={13} />
-      case 'frame':  return <Square size={13} />
-      default:       return <Square size={13} />
+      case 'sticky': return <StickyNoteIcon size={13} />
+      case 'text':   return <FontIcon size={13} />
+      case 'shape':  return <SquareIcon size={13} />
+      case 'arrow':  return <ArrowRightIcon size={13} />
+      case 'frame':  return <SquareIcon size={13} />
+      default:       return <SquareIcon size={13} />
     }
   }
   const label = (el: WbElement) => {
@@ -2272,15 +2271,15 @@ function LayersPanel({ elements, selectedIds, onSelect, onToggleLock, onDelete, 
               active ? 'bg-[#e8f0fe] text-[#1a73e8]' : 'text-[#202124] hover:bg-[#f8f9fa]')}>
             <span className="shrink-0 opacity-70">{typeIcon(el)}</span>
             <span className="flex-1 truncate">{label(el)}</span>
-            {el.groupId && <span className="shrink-0 opacity-40" title={t('wb_group', { defaultValue: 'Grouper' })}><Group size={12} /></span>}
+            {el.groupId && <span className="shrink-0 opacity-40" title={t('wb_group', { defaultValue: 'Grouper' })}><GroupIcon size={12} /></span>}
             <button onClick={e => { e.stopPropagation(); onFront(el.id) }} title={t('wb_ctx_front', { defaultValue: 'Premier plan' })}
-              className="p-1 rounded opacity-0 group-hover:opacity-60 hover:opacity-100 hover:bg-black/5"><BringToFront size={12} /></button>
+              className="p-1 rounded opacity-0 group-hover:opacity-60 hover:opacity-100 hover:bg-black/5"><BringToFrontIcon size={12} /></button>
             <button onClick={e => { e.stopPropagation(); onBack(el.id) }} title={t('wb_ctx_back', { defaultValue: 'Arrière-plan' })}
-              className="p-1 rounded opacity-0 group-hover:opacity-60 hover:opacity-100 hover:bg-black/5"><SendToBack size={12} /></button>
+              className="p-1 rounded opacity-0 group-hover:opacity-60 hover:opacity-100 hover:bg-black/5"><SendToBackIcon size={12} /></button>
             <button onClick={e => { e.stopPropagation(); onToggleLock(el.id, !locked) }} title={locked ? t('wb_ctx_unlock', { defaultValue: 'Déverrouiller' }) : t('wb_ctx_lock', { defaultValue: 'Verrouiller' })}
-              className={clsx('p-1 rounded hover:bg-black/5', locked ? 'opacity-80' : 'opacity-0 group-hover:opacity-60 hover:opacity-100')}>{locked ? <Lock size={12} /> : <Unlock size={12} />}</button>
+              className={clsx('p-1 rounded hover:bg-black/5', locked ? 'opacity-80' : 'opacity-0 group-hover:opacity-60 hover:opacity-100')}>{locked ? <LockIcon size={12} /> : <UnlockIcon size={12} />}</button>
             <button onClick={e => { e.stopPropagation(); onDelete(el.id) }} title={t('common_delete', { defaultValue: 'Supprimer' })}
-              className="p-1 rounded opacity-0 group-hover:opacity-60 hover:opacity-100 hover:text-danger hover:bg-danger/10"><Trash2 size={12} /></button>
+              className="p-1 rounded opacity-0 group-hover:opacity-60 hover:opacity-100 hover:text-danger hover:bg-danger/10"><DeleteIcon size={12} /></button>
           </div>
         )
       })}
@@ -2291,15 +2290,15 @@ function LayersPanel({ elements, selectedIds, onSelect, onToggleLock, onDelete, 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 const TOOLS: { id: string; Icon: React.ComponentType<{ size: number }>; titleKey: string; shortcut: string }[] = [
-  { id: 'select',  Icon: MousePointer2, titleKey: 'wb_tool_select', shortcut: 'V' },
-  { id: 'hand',    Icon: Hand,          titleKey: 'wb_tool_hand',   shortcut: 'H' },
-  { id: 'sticky',  Icon: StickyNote,    titleKey: 'wb_tool_sticky', shortcut: 'S' },
-  { id: 'text',    Icon: Type,          titleKey: 'wb_tool_text',   shortcut: 'T' },
-  { id: 'shape',   Icon: Square,        titleKey: 'wb_tool_shape',  shortcut: 'R' },
-  { id: 'arrow',   Icon: ArrowRight,    titleKey: 'wb_tool_arrow',  shortcut: 'A' },
-  { id: 'pen',     Icon: Pen,           titleKey: 'wb_tool_pen',    shortcut: 'P' },
-  { id: 'eraser',  Icon: Eraser,        titleKey: 'wb_tool_eraser', shortcut: 'E' },
-  { id: 'frame',   Icon: FrameIcon,     titleKey: 'wb_tool_frame',  shortcut: 'F' },
+  { id: 'select',  Icon: PointerIcon, titleKey: 'wb_tool_select', shortcut: 'V' },
+  { id: 'hand',    Icon: HandIcon,          titleKey: 'wb_tool_hand',   shortcut: 'H' },
+  { id: 'sticky',  Icon: StickyNoteIcon,    titleKey: 'wb_tool_sticky', shortcut: 'S' },
+  { id: 'text',    Icon: FontIcon,          titleKey: 'wb_tool_text',   shortcut: 'T' },
+  { id: 'shape',   Icon: SquareIcon,        titleKey: 'wb_tool_shape',  shortcut: 'R' },
+  { id: 'arrow',   Icon: ArrowRightIcon,    titleKey: 'wb_tool_arrow',  shortcut: 'A' },
+  { id: 'pen',     Icon: PencilIcon,           titleKey: 'wb_tool_pen',    shortcut: 'P' },
+  { id: 'eraser',  Icon: EraserIcon,        titleKey: 'wb_tool_eraser', shortcut: 'E' },
+  { id: 'frame',   Icon: ArtboardIcon,     titleKey: 'wb_tool_frame',  shortcut: 'F' },
 ]
 
 // Kinds the one-key shortcuts arm. The picker itself is the SHARED gallery

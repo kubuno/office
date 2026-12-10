@@ -7,7 +7,7 @@
 // - Chevron: expands the bar for multi-line editing; the bar's bottom edge can
 //   also be dragged (see BarResizeEdge).
 
-import { Check, ChevronDown, ChevronUp, GripVertical, X } from 'lucide-react'
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CloseIcon, GripVerticalIcon } from '../icons'
 
 const BTN = 'flex items-center justify-center h-full px-1.5 disabled:opacity-40 disabled:hover:bg-transparent'
 
@@ -37,7 +37,7 @@ export function BarGrip({ onDrag, onDragEnd, title }: BarGripProps) {
       title={title}
       className="flex h-full flex-shrink-0 cursor-col-resize items-center justify-center px-0.5 text-text-tertiary hover:text-primary"
     >
-      <GripVertical size={12} />
+      <GripVerticalIcon size={12} />
     </div>
   )
 }
@@ -61,14 +61,14 @@ export function EditActions({ editing, onCancel, onConfirm, onFx, t }: EditActio
         title={tr('sheet_fb_cancel', 'Annuler (Échap)')} aria-label={tr('sheet_fb_cancel', 'Annuler')}
         className={`${BTN} text-text-tertiary hover:bg-[#fce8e6] hover:text-[#d93025]`}
       >
-        <X size={14} />
+        <CloseIcon size={14} />
       </button>
       <button
         type="button" disabled={!editing} onMouseDown={e => e.preventDefault()} onClick={onConfirm}
         title={tr('sheet_fb_confirm', 'Valider (Entrée)')} aria-label={tr('sheet_fb_confirm', 'Valider')}
         className={`${BTN} text-text-tertiary hover:bg-[#e6f4ea] hover:text-[#188038]`}
       >
-        <Check size={14} />
+        <CheckIcon size={14} />
       </button>
       <button
         type="button" onClick={onFx}
@@ -99,7 +99,7 @@ export function ExpandToggle({ expanded, onToggle, t }: ExpandToggleProps) {
       title={label} aria-label={label} aria-expanded={expanded}
       className="flex h-full flex-shrink-0 items-center justify-center border-l border-[#e2e4e6] px-1.5 text-text-tertiary hover:bg-[#e8f0fe] hover:text-primary"
     >
-      {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+      {expanded ? <ChevronUpIcon size={14} /> : <ChevronDownIcon size={14} />}
     </button>
   )
 }

@@ -8,7 +8,7 @@
 // its own canvas (draw the box) is its business.
 
 import { useRef, useState } from 'react'
-import { Shapes, ChevronDown } from 'lucide-react'
+import { ChevronDownIcon, ShapesIcon } from '../icons'
 import type { TFunction } from 'i18next'
 import { AnchoredPopover } from '@ui'
 import type { RibbonGroup, RibbonItem } from '../ribbon/types'
@@ -44,8 +44,8 @@ export function ShapesInsertButton({ onPick, t, current, label }: ShapesInsertBu
           open ? 'bg-[#e8f0fe] text-primary' : ''
         }`}
       >
-        <Shapes size={16} />
-        <span className="text-[10px] flex items-center">{text} <ChevronDown size={9} /></span>
+        <ShapesIcon size={16} />
+        <span className="text-[10px] flex items-center">{text} <ChevronDownIcon size={9} /></span>
       </button>
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <ShapeGallery current={current} t={t} onPick={k => { onPick(k); setOpen(false) }} />
@@ -83,7 +83,7 @@ export function shapesIllustrationGroup(a: ShapesIllustrationArgs): RibbonGroup 
         id: 'shapes',
         kind: 'menu',
         size: 'large',
-        icon: <Shapes size={22} />,
+        icon: <ShapesIcon size={22} />,
         label: a.label ?? (a.t ? a.t('sheet_shapes', { defaultValue: 'Formes' }) : 'Formes'),
         active: !!a.current,
         menuRender: (close: () => void) => (

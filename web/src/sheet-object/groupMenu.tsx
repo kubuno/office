@@ -17,12 +17,11 @@
 // mixed group has no common style to show.
 
 import {
-  Scissors, Copy, Clipboard, CopyPlus, Trash2, Paintbrush, Settings2,
-  RotateCw, BringToFront, SendToBack,
-  AlignStartVertical, AlignCenterVertical, AlignEndVertical,
-  AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal,
-  AlignHorizontalSpaceAround, AlignVerticalSpaceAround, PaintBucket, Square,
-} from 'lucide-react'
+  BringToFrontIcon, CopyIcon, CutIcon, DeleteIcon, DistributeHorizontalIcon, DistributeVerticalIcon,
+  DuplicateIcon, FillColorIcon, FormatPainterIcon, ObjectAlignBottomIcon, ObjectAlignCenterIcon,
+  ObjectAlignLeftIcon, ObjectAlignMiddleIcon, ObjectAlignRightIcon, ObjectAlignTopIcon, PasteIcon,
+  RotateRightIcon, SendToBackIcon, SlidersIcon, SquareIcon,
+} from '../icons'
 import type { ReactNode } from 'react'
 import type { TFunction } from 'i18next'
 import type { MenuItem, MenuTheme } from '@ui'
@@ -76,13 +75,13 @@ export interface GroupMenuArgs {
 function groupIconRow(a: GroupMenuArgs): MenuIconAction[] {
   const { t } = a
   return [
-    { id: 'cut', label: t('sheet_obj_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', icon: <Scissors size={16} />, onClick: a.cut },
-    { id: 'copy', label: t('sheet_obj_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <Copy size={16} />, onClick: a.copy },
-    { id: 'paste', label: t('sheet_obj_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', icon: <Clipboard size={16} />, disabled: !a.canPaste, onClick: a.paste },
+    { id: 'cut', label: t('sheet_obj_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', icon: <CutIcon size={16} />, onClick: a.cut },
+    { id: 'copy', label: t('sheet_obj_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <CopyIcon size={16} />, onClick: a.copy },
+    { id: 'paste', label: t('sheet_obj_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', icon: <PasteIcon size={16} />, disabled: !a.canPaste, onClick: a.paste },
     ...(a.duplicate
-      ? [{ id: 'dup', label: t('sheet_obj_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyPlus size={16} />, onClick: () => a.duplicate?.() }]
+      ? [{ id: 'dup', label: t('sheet_obj_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={16} />, onClick: () => a.duplicate?.() }]
       : []),
-    { id: 'del', label: t('sheet_obj_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', icon: <Trash2 size={16} />, danger: true, onClick: a.remove },
+    { id: 'del', label: t('sheet_obj_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', icon: <DeleteIcon size={16} />, danger: true, onClick: a.remove },
   ]
 }
 
@@ -94,25 +93,25 @@ export function alignItem(a: GroupMenuArgs): MenuItem {
   return {
     type: 'submenu',
     label: t('sheet_obj_align_menu', { defaultValue: 'Aligner' }),
-    icon: <AlignCenterHorizontal size={15} />,
+    icon: <ObjectAlignMiddleIcon size={15} />,
     items: [
-      entry('left', 'sheet_obj_align_left', 'Aligner à gauche', <AlignStartVertical size={15} />),
-      entry('centerH', 'sheet_obj_align_center', 'Centrer', <AlignCenterVertical size={15} />),
-      entry('right', 'sheet_obj_align_right', 'Aligner à droite', <AlignEndVertical size={15} />),
+      entry('left', 'sheet_obj_align_left', 'Aligner à gauche', <ObjectAlignLeftIcon size={15} />),
+      entry('centerH', 'sheet_obj_align_center', 'Centrer', <ObjectAlignCenterIcon size={15} />),
+      entry('right', 'sheet_obj_align_right', 'Aligner à droite', <ObjectAlignRightIcon size={15} />),
       { type: 'separator' },
-      entry('top', 'sheet_obj_align_top', 'Aligner en haut', <AlignStartHorizontal size={15} />),
-      entry('middleV', 'sheet_obj_align_middle', 'Centrer verticalement', <AlignCenterHorizontal size={15} />),
-      entry('bottom', 'sheet_obj_align_bottom', 'Aligner en bas', <AlignEndHorizontal size={15} />),
+      entry('top', 'sheet_obj_align_top', 'Aligner en haut', <ObjectAlignTopIcon size={15} />),
+      entry('middleV', 'sheet_obj_align_middle', 'Centrer verticalement', <ObjectAlignMiddleIcon size={15} />),
+      entry('bottom', 'sheet_obj_align_bottom', 'Aligner en bas', <ObjectAlignBottomIcon size={15} />),
       { type: 'separator' },
       // Distribution needs three objects to have any effect; below that Excel
       // greys the entries out rather than hiding them.
       {
         type: 'action', label: t('sheet_obj_dist_h', { defaultValue: 'Distribuer horizontalement' }),
-        icon: <AlignHorizontalSpaceAround size={15} />, disabled: a.count < 3, onClick: () => a.align('distH'),
+        icon: <DistributeHorizontalIcon size={15} />, disabled: a.count < 3, onClick: () => a.align('distH'),
       },
       {
         type: 'action', label: t('sheet_obj_dist_v', { defaultValue: 'Distribuer verticalement' }),
-        icon: <AlignVerticalSpaceAround size={15} />, disabled: a.count < 3, onClick: () => a.align('distV'),
+        icon: <DistributeVerticalIcon size={15} />, disabled: a.count < 3, onClick: () => a.align('distV'),
       },
     ],
   }
@@ -124,11 +123,11 @@ function orderItems(a: GroupMenuArgs): MenuItem[] {
   const entry = (key: string, def: string, op: ObjOrderOp): MenuItem =>
     ({ type: 'action', label: t(key, { defaultValue: def }), onClick: () => a.order(op) })
   return [
-    { type: 'submenu', label: t('sheet_obj_front_menu', { defaultValue: 'Premier plan' }), icon: <BringToFront size={15} />, items: [
+    { type: 'submenu', label: t('sheet_obj_front_menu', { defaultValue: 'Premier plan' }), icon: <BringToFrontIcon size={15} />, items: [
       entry('sheet_obj_order_front', 'Mettre au premier plan', 'front'),
       entry('sheet_obj_order_forward', 'Avancer d’un plan', 'forward'),
     ] },
-    { type: 'submenu', label: t('sheet_obj_back_menu', { defaultValue: 'Arrière-plan' }), icon: <SendToBack size={15} />, items: [
+    { type: 'submenu', label: t('sheet_obj_back_menu', { defaultValue: 'Arrière-plan' }), icon: <SendToBackIcon size={15} />, items: [
       entry('sheet_obj_order_back', 'Mettre en arrière-plan', 'back'),
       entry('sheet_obj_order_backward', 'Reculer d’un plan', 'backward'),
     ] },
@@ -162,7 +161,7 @@ export function buildGroupMenu(a: GroupMenuArgs): MenuItem[] {
     alignItem(a),
     ...orderItems(a),
     {
-      type: 'submenu', label: t('sheet_obj_rotate_menu', { defaultValue: 'Rotation' }), icon: <RotateCw size={15} />,
+      type: 'submenu', label: t('sheet_obj_rotate_menu', { defaultValue: 'Rotation' }), icon: <RotateRightIcon size={15} />,
       items: [
         { type: 'action', label: t('sheet_obj_rotate_right', { defaultValue: 'Pivoter à droite 90°' }), onClick: () => a.rotate(90) },
         { type: 'action', label: t('sheet_obj_rotate_left', { defaultValue: 'Pivoter à gauche 90°' }), onClick: () => a.rotate(-90) },
@@ -175,18 +174,18 @@ export function buildGroupMenu(a: GroupMenuArgs): MenuItem[] {
     {
       type: 'action',
       label: t('sheet_obj_size_props_of', { defaultValue: 'Taille et propriétés… ({{name}})', name: a.activeLabel }),
-      icon: <Settings2 size={15} />, onClick: a.openSizeProps,
+      icon: <SlidersIcon size={15} />, onClick: a.openSizeProps,
     },
     {
       type: 'action',
       label: t('sheet_obj_format_of', { defaultValue: 'Format de l’objet… ({{name}})', name: a.activeLabel }),
-      icon: <Paintbrush size={15} />, onClick: a.openFormat,
+      icon: <FormatPainterIcon size={15} />, onClick: a.openFormat,
     },
 
     { type: 'separator' },
     {
       type: 'action', label: t('sheet_obj_delete_group', { defaultValue: 'Supprimer les objets' }),
-      icon: <Trash2 size={15} />, danger: true, shortcut: 'Suppr', onClick: a.remove,
+      icon: <DeleteIcon size={15} />, danger: true, shortcut: 'Suppr', onClick: a.remove,
     },
   ]
 }
@@ -204,7 +203,7 @@ export function groupMiniControls(a: GroupMenuArgs): MiniControl[] {
       controls.push({
         id: 'fill', kind: 'color',
         label: t('sheet_obj_fill', { defaultValue: 'Remplissage' }),
-        icon: <PaintBucket size={14} />,
+        icon: <FillColorIcon size={14} />,
         color: a.style?.fill ?? '',
         onPick: hex => a.setStyle?.({ fill: hex }),
         noneLabel: t('sheet_obj_no_fill', { defaultValue: 'Aucun remplissage' }),
@@ -214,7 +213,7 @@ export function groupMiniControls(a: GroupMenuArgs): MiniControl[] {
     controls.push({
       id: 'border', kind: 'color',
       label: t('sheet_obj_outline', { defaultValue: 'Contour' }),
-      icon: <Square size={14} />,
+      icon: <SquareIcon size={14} />,
       color: a.style?.border ?? '',
       onPick: hex => a.setStyle?.({ border: hex }),
       noneLabel: t('sheet_obj_no_outline', { defaultValue: 'Aucun contour' }),
@@ -225,16 +224,16 @@ export function groupMiniControls(a: GroupMenuArgs): MiniControl[] {
   controls.push({
     id: 'align', kind: 'menu',
     label: t('sheet_obj_align_menu', { defaultValue: 'Aligner' }),
-    icon: <AlignCenterHorizontal size={14} />,
+    icon: <ObjectAlignMiddleIcon size={14} />,
     render: close => (
       <div className="flex flex-col min-w-[196px]" role="group">
         {([
-          ['left', 'sheet_obj_align_left', 'Aligner à gauche', <AlignStartVertical key="i" size={15} />],
-          ['centerH', 'sheet_obj_align_center', 'Centrer', <AlignCenterVertical key="i" size={15} />],
-          ['right', 'sheet_obj_align_right', 'Aligner à droite', <AlignEndVertical key="i" size={15} />],
-          ['top', 'sheet_obj_align_top', 'Aligner en haut', <AlignStartHorizontal key="i" size={15} />],
-          ['middleV', 'sheet_obj_align_middle', 'Centrer verticalement', <AlignCenterHorizontal key="i" size={15} />],
-          ['bottom', 'sheet_obj_align_bottom', 'Aligner en bas', <AlignEndHorizontal key="i" size={15} />],
+          ['left', 'sheet_obj_align_left', 'Aligner à gauche', <ObjectAlignLeftIcon key="i" size={15} />],
+          ['centerH', 'sheet_obj_align_center', 'Centrer', <ObjectAlignCenterIcon key="i" size={15} />],
+          ['right', 'sheet_obj_align_right', 'Aligner à droite', <ObjectAlignRightIcon key="i" size={15} />],
+          ['top', 'sheet_obj_align_top', 'Aligner en haut', <ObjectAlignTopIcon key="i" size={15} />],
+          ['middleV', 'sheet_obj_align_middle', 'Centrer verticalement', <ObjectAlignMiddleIcon key="i" size={15} />],
+          ['bottom', 'sheet_obj_align_bottom', 'Aligner en bas', <ObjectAlignBottomIcon key="i" size={15} />],
         ] as [AlignMode, string, string, React.ReactNode][]).map(([mode, key, def, icon]) => (
           <button
             key={mode}

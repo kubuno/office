@@ -9,7 +9,7 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { BarChart3 } from 'lucide-react'
+import { ChartColumnIcon } from '../icons'
 import { Button, FloatingWindow } from '@ui'
 import type { SheetChart } from './../api'
 import { DLG_BTN } from './../lib'
@@ -67,7 +67,7 @@ export function ChartWizard({ initial, getCell, onPickRange, onConfirm, onCancel
 
   return (
     <FloatingWindow
-      title={<span className="flex items-center gap-2"><BarChart3 size={16} /> {t('sheet_chart_wizard_title', { defaultValue: 'Assistant de diagramme' })}</span>}
+      title={<span className="flex items-center gap-2"><ChartColumnIcon size={16} /> {t('sheet_chart_wizard_title', { defaultValue: 'Assistant de diagramme' })}</span>}
       onClose={onCancel} defaultWidth={880} backdrop>
       <div className="flex" style={{ height: 420 }}>
         {/* Roadmap (free navigation, like the Calc wizard) */}

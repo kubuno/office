@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
-  Network, AlertTriangle, Package, ListTree, ShieldCheck, RefreshCw, CheckCircle2, Search,
-} from 'lucide-react'
+  AlertTriangleIcon, CheckCircleIcon, FindIcon, ListTreeIcon, OrgChartIcon, PackageIcon, RefreshIcon,
+  ShieldCheckIcon,
+} from '../icons'
 import { Button, Badge, Callout, Checkbox, EmptyState, ProgressBar, Tooltip, useIsMobile } from '@ui'
 import { projectsApi, type Requirement, type RequirementPriority } from '../api'
 import { PriorityBadge, REQ_PRIORITIES, STATUS_BADGE, useScopeLabels } from './RequirementsView'
@@ -154,12 +155,12 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <Network size={20} className="text-text-secondary shrink-0" />
+          <OrgChartIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('trace_title', { defaultValue: 'Matrice de traçabilité' })}
           </h1>
           <div className="flex-1" />
-          <Button size="sm" variant="secondary" icon={<RefreshCw size={14} />} loading={isFetching} onClick={refresh}>
+          <Button size="sm" variant="secondary" icon={<RefreshIcon size={14} />} loading={isFetching} onClick={refresh}>
             {t('common_refresh', { defaultValue: 'Actualiser' })}
           </Button>
         </div>
@@ -167,7 +168,7 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
         {summary.total === 0 ? (
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
-              icon={<Network size={26} />}
+              icon={<OrgChartIcon size={26} />}
               variant="first-use"
               title={t('trace_empty_title', { defaultValue: 'Aucune exigence saisie' })}
               description={t('trace_empty_desc', { defaultValue: 'La matrice de traçabilité relie chaque exigence à ce qui la réalise - livrables et lots de travail - et met en évidence les deux angles morts : les exigences que rien ne réalise, et les livrables qu’aucune exigence ne justifie. Saisissez des exigences dans le registre pour la remplir.' })}
@@ -200,7 +201,7 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
                 <Stat label={t('trace_stat_untraced', { defaultValue: 'Non tracées' })} value={summary.untraced}
                   tone={summary.untraced > 0 ? 'danger' : 'success'} />
                 <Stat label={t('trace_stat_verified', { defaultValue: 'Vérifiées' })} value={summary.verified}
-                  icon={<ShieldCheck size={14} />} />
+                  icon={<ShieldCheckIcon size={14} />} />
               </div>
 
               <div>
@@ -213,7 +214,7 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
 
             {/* ── Les angles morts ── */}
             {clean ? (
-              <Callout variant="success" icon={<CheckCircle2 size={16} />}
+              <Callout variant="success" icon={<CheckCircleIcon size={16} />}
                 title={t('trace_clean_title', { defaultValue: 'Couverture complète' })}>
                 {t('trace_clean', { defaultValue: 'Chaque exigence est réalisée par au moins un livrable ou un lot de travail, et chaque livrable répond à au moins une exigence. Rien n’est laissé de côté, rien n’est produit sans raison.' })}
               </Callout>
@@ -222,7 +223,7 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
                 {/* Requirements nothing realises. */}
                 <div className="bg-surface-0 border border-border rounded-xl p-5">
                   <div className="flex items-center gap-2 mb-1">
-                    <AlertTriangle size={17} className="shrink-0" style={{ color: 'var(--color-danger)' }} />
+                    <AlertTriangleIcon size={17} className="shrink-0" style={{ color: 'var(--color-danger)' }} />
                     <h2 className="text-sm font-semibold text-text-primary">
                       {t('trace_orphan_reqs_title', { defaultValue: 'Exigences que rien ne réalise' })}
                     </h2>
@@ -258,7 +259,7 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
                 {/* Deliverables no requirement justifies. */}
                 <div className="bg-surface-0 border border-border rounded-xl p-5">
                   <div className="flex items-center gap-2 mb-1">
-                    <Package size={17} className="shrink-0" style={{ color: 'var(--color-warning)' }} />
+                    <PackageIcon size={17} className="shrink-0" style={{ color: 'var(--color-warning)' }} />
                     <h2 className="text-sm font-semibold text-text-primary">
                       {t('trace_orphan_dels_title', { defaultValue: 'Livrables qu’aucune exigence ne justifie' })}
                     </h2>
@@ -277,7 +278,7 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
                     <ul className="space-y-1.5">
                       {orphans.deliverables.map(d => (
                         <li key={d.id} className="flex items-center gap-2 rounded-lg px-2 py-1.5">
-                          <Package size={14} className="text-text-secondary shrink-0" />
+                          <PackageIcon size={14} className="text-text-secondary shrink-0" />
                           <span className="text-sm text-text-primary truncate flex-1 min-w-0">
                             {d.code ? `${d.code} · ${d.name}` : d.name}
                           </span>
@@ -305,7 +306,7 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
 
               {rows.length === 0 ? (
                 <EmptyState
-                  icon={<Search size={26} />}
+                  icon={<FindIcon size={26} />}
                   variant="no-results"
                   compact
                   title={t('trace_filter_empty', { defaultValue: 'Aucune exigence non tracée' })}
@@ -347,7 +348,7 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
                               {untraced && (
                                 <span className="flex items-center gap-1 mt-1"
                                   style={{ color: 'var(--color-danger)' }}>
-                                  <AlertTriangle size={13} className="shrink-0" />
+                                  <AlertTriangleIcon size={13} className="shrink-0" />
                                   <span className="text-sm">
                                     {t('trace_row_untraced', { defaultValue: 'Rien ne la réalise' })}
                                   </span>
@@ -358,11 +359,11 @@ export default function TraceabilityView({ projectId, onOpenRequirement }: {
                               <PriorityBadge priority={r.priority} label={labels.priority[r.priority]} />
                             </td>
                             <td className={td}>
-                              <TargetCell items={dels} icon={<Package size={13} />}
+                              <TargetCell items={dels} icon={<PackageIcon size={13} />}
                                 emptyLabel={t('trace_no_deliverable', { defaultValue: 'Aucun livrable' })} />
                             </td>
                             <td className={td}>
-                              <TargetCell items={tks} icon={<ListTree size={13} />}
+                              <TargetCell items={tks} icon={<ListTreeIcon size={13} />}
                                 emptyLabel={t('trace_no_task', { defaultValue: 'Aucun lot de travail' })} />
                             </td>
                           </tr>

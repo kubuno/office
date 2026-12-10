@@ -6,7 +6,7 @@
 // passes its label ("Graphique 1"), so the box doubles as an object read-out.
 
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDownIcon } from '../icons'
 import { NAME_BOX_DEFAULT } from './geometry'
 
 export interface NameBoxEntry {
@@ -85,7 +85,7 @@ export function NameBox({
           onMouseDown={e => { e.preventDefault(); if (entries.length) setOpen(o => !o) }}
           className="flex items-center justify-center h-full px-1 text-text-tertiary hover:text-primary disabled:opacity-40 disabled:hover:text-text-tertiary"
         >
-          <ChevronDown size={12} />
+          <ChevronDownIcon size={12} />
         </button>
       </div>
 

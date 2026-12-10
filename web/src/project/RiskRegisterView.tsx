@@ -3,9 +3,9 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useConfirm } from '@kubuno/sdk'
 import {
-  ShieldAlert, Plus, Trash2, ChevronRight, ChevronDown, Search, Siren,
-  GitBranch, TrendingUp, TrendingDown, Coins, Grid3x3, X,
-} from 'lucide-react'
+  BranchIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon, CoinsIcon, DeleteIcon, FindIcon, Grid3Icon,
+  PlusIcon, ShieldAlertIcon, SirenIcon, TrendDownIcon, TrendUpIcon,
+} from '../icons'
 import {
   Button, Input, Textarea, Dropdown, Badge, Callout, Tooltip, EmptyState,
   FloatingWindow, ConfirmDialog, useIsMobile, type DropdownOption,
@@ -504,7 +504,7 @@ function RiskRow({ risk, canEdit, isMobile, expanded, onToggle, ownerOptions, co
               title={t('risk_toggle_detail', { defaultValue: 'Détail du risque' })}
               className="p-1 rounded text-text-tertiary hover:bg-surface-2 shrink-0"
             >
-              {expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
+              {expanded ? <ChevronDownIcon size={15} /> : <ChevronRightIcon size={15} />}
             </button>
             <InlineText
               value={risk.code}
@@ -524,7 +524,7 @@ function RiskRow({ risk, canEdit, isMobile, expanded, onToggle, ownerOptions, co
                 {/* Wrapped: `Tooltip` clones its child to inject handlers, and a
                     plain icon element forwards them fine. */}
                 <span className="inline-flex text-text-tertiary shrink-0">
-                  <GitBranch size={14} />
+                  <BranchIcon size={14} />
                 </span>
               </Tooltip>
             )}
@@ -635,7 +635,7 @@ function RiskRow({ risk, canEdit, isMobile, expanded, onToggle, ownerOptions, co
               title={t('risk_materialize', { defaultValue: 'Ce risque s’est produit' })}
               className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
             >
-              <Siren size={15} />
+              <SirenIcon size={15} />
             </button>
           )}
           {canEdit && (
@@ -644,7 +644,7 @@ function RiskRow({ risk, canEdit, isMobile, expanded, onToggle, ownerOptions, co
               title={t('common_delete', { defaultValue: 'Supprimer' })}
               className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
             >
-              <Trash2 size={15} />
+              <DeleteIcon size={15} />
             </button>
           )}
         </td>
@@ -655,7 +655,7 @@ function RiskRow({ risk, canEdit, isMobile, expanded, onToggle, ownerOptions, co
           <td colSpan={colCount} className="p-4">
             <div className="space-y-3">
               {risk.parent_risk_id && (
-                <Callout variant="info" icon={<GitBranch size={16} />}
+                <Callout variant="info" icon={<BranchIcon size={16} />}
                   title={t('risk_secondary_title', { defaultValue: 'Risque secondaire' })}>
                   {t('risk_secondary_body', {
                     defaultValue: 'Il découle de la réponse apportée au risque {{code}} - {{title}}.',
@@ -814,7 +814,7 @@ function CreateDialog({ onClose, onCreate, pending }: {
   return (
     <FloatingWindow
       title={t('risk_new_title', { defaultValue: 'Nouveau risque' })}
-      icon={<ShieldAlert size={16} />}
+      icon={<ShieldAlertIcon size={16} />}
       onClose={onClose}
       defaultWidth={540} defaultHeight={440} padding={16} t={t}
       actions={{
@@ -1099,7 +1099,7 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <ShieldAlert size={20} className="text-text-secondary shrink-0" />
+          <ShieldAlertIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('risk_title', { defaultValue: 'Registre des risques' })}
           </h1>
@@ -1113,7 +1113,7 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
           )}
           <div className="flex-1" />
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreating(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreating(true)}>
               {t('risk_new', { defaultValue: 'Nouveau risque' })}
             </Button>
           )}
@@ -1126,7 +1126,7 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
         {notice && (
           <Callout
             variant="info"
-            icon={<Siren size={16} />}
+            icon={<SirenIcon size={16} />}
             dismissible
             onDismiss={() => setNotice(null)}
             action={notice.offerIssues && onOpenIssues
@@ -1144,14 +1144,14 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
         ) : all.length === 0 ? (
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
-              icon={<ShieldAlert size={26} />}
+              icon={<ShieldAlertIcon size={26} />}
               variant="first-use"
               title={t('risk_empty_title', { defaultValue: 'Aucun risque recensé' })}
               description={t('risk_empty_desc', { defaultValue: 'Le registre recense ce qui peut encore arriver au projet - menaces comme opportunités -, le positionne dans la matrice probabilité/impact et attribue à chacun une stratégie de réponse et un responsable.' })}
               action={canEdit ? {
                 label: t('risk_new', { defaultValue: 'Nouveau risque' }),
                 onClick: () => setCreating(true),
-                icon: <Plus size={15} />,
+                icon: <PlusIcon size={15} />,
               } : undefined}
               t={t}
             />
@@ -1165,7 +1165,7 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
                   <Stat
                     label={t('risk_stat_total', { defaultValue: 'Risques' })}
                     value={summary.total}
-                    icon={<Grid3x3 size={14} />}
+                    icon={<Grid3Icon size={14} />}
                   />
                   <Stat
                     label={t('risk_stat_open', { defaultValue: 'Encore ouverts' })}
@@ -1177,7 +1177,7 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
                     label={t('risk_stat_occurred', { defaultValue: 'Survenus' })}
                     value={summary.occurred}
                     tone={summary.occurred > 0 ? 'danger' : 'muted'}
-                    icon={<Siren size={14} />}
+                    icon={<SirenIcon size={14} />}
                     active={statusFilter === 'occurred'}
                     title={statusFilter === 'occurred'
                       ? t('risk_stat_occurred_off', { defaultValue: 'Afficher de nouveau tous les statuts' })
@@ -1193,20 +1193,20 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
                     label={t('risk_stat_threats', { defaultValue: 'Menaces' })}
                     value={summary.threats}
                     tone="danger"
-                    icon={<TrendingDown size={14} />}
+                    icon={<TrendDownIcon size={14} />}
                   />
                   <Stat
                     label={t('risk_stat_opportunities', { defaultValue: 'Opportunités' })}
                     value={summary.opportunities}
                     tone="success"
-                    icon={<TrendingUp size={14} />}
+                    icon={<TrendUpIcon size={14} />}
                   />
                 </div>
 
                 {/* EMV is a provision, so it is stated in words, never as a bare number. */}
                 <div className="rounded-lg border border-border bg-surface-0 px-4 py-3">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <Coins size={16} className="text-text-secondary shrink-0" />
+                    <CoinsIcon size={16} className="text-text-secondary shrink-0" />
                     <span className="text-sm text-text-secondary">
                       {t('risk_emv_total_label', { defaultValue: 'Valeur monétaire attendue du portefeuille' })}
                     </span>
@@ -1268,7 +1268,7 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
                       title={t('risk_cell_filter_clear', { defaultValue: 'Retirer ce filtre' })}
                       className="p-1 rounded-full text-text-tertiary hover:text-danger hover:bg-surface-3"
                     >
-                      <X size={13} />
+                      <CloseIcon size={13} />
                     </button>
                   </span>
                 </div>
@@ -1280,7 +1280,7 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
               <Input
                 className="w-64"
                 value={search}
-                leftIcon={<Search size={15} />}
+                leftIcon={<FindIcon size={15} />}
                 placeholder={t('risk_search_ph', { defaultValue: 'Rechercher un risque…' })}
                 onChange={e => setSearch(e.target.value)}
               />
@@ -1312,7 +1312,7 @@ export default function RiskRegisterView({ projectId, canEdit = true, onOpenIssu
             {filtered.length === 0 ? (
               <div className="bg-surface-0 border border-border rounded-xl">
                 <EmptyState
-                  icon={<Search size={26} />}
+                  icon={<FindIcon size={26} />}
                   variant="no-results"
                   title={t('risk_no_results', { defaultValue: 'Aucun risque ne correspond' })}
                   description={t('risk_no_results_desc', { defaultValue: 'Les filtres actifs excluent tous les risques du registre.' })}

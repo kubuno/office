@@ -14,7 +14,7 @@
 import { useState } from 'react'
 import type { TFunction } from 'i18next'
 import { FloatingWindow, Radio } from '@ui'
-import { Move } from 'lucide-react'
+import { MoveIcon } from '../icons'
 import { DialogFooter, Section } from './dialogFields'
 
 /** One candidate destination. */
@@ -51,7 +51,7 @@ export function MoveObjectDialog({
   return (
     <FloatingWindow
       title={title ? `${head} - ${title}` : head}
-      icon={<Move size={16} />}
+      icon={<MoveIcon size={16} />}
       onClose={onCancel}
       defaultWidth={420}
       backdrop

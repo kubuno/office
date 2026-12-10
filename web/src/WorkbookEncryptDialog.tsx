@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { FloatingWindow, Button } from '@ui'
-import { ShieldCheck, ShieldOff, KeyRound, Loader2 } from 'lucide-react'
+import { KeyIcon, ShieldCheckIcon, ShieldOffIcon, SpinnerIcon } from './icons'
 
 interface Props {
   mode: 'encrypt' | 'decrypt' | 'unlock'
@@ -28,7 +28,7 @@ export default function WorkbookEncryptDialog({ mode, onSubmit, onClose, onCance
     : mode === 'decrypt'
       ? t('enc_dec_title', { defaultValue: 'Déchiffrer le classeur' })
       : t('enc_unlock_title', { defaultValue: 'Classeur chiffré - mot de passe requis' })
-  const icon = encrypt ? <ShieldCheck size={16} /> : mode === 'decrypt' ? <ShieldOff size={16} /> : <KeyRound size={16} />
+  const icon = encrypt ? <ShieldCheckIcon size={16} /> : mode === 'decrypt' ? <ShieldOffIcon size={16} /> : <KeyIcon size={16} />
 
   const submit = async () => {
     setError('')
@@ -74,7 +74,7 @@ export default function WorkbookEncryptDialog({ mode, onSubmit, onClose, onCance
         {error && <div className="text-xs text-danger">{error}</div>}
         <div className="flex justify-end gap-2 pt-1">
           <Button className={DLG_BTN} variant="primary" onClick={submit} disabled={busy}>
-            {busy && <Loader2 size={14} className="mr-1 animate-spin" />}
+            {busy && <SpinnerIcon size={14} className="mr-1 animate-spin" />}
             {encrypt ? t('enc_do', { defaultValue: 'Chiffrer' }) : mode === 'decrypt' ? t('enc_dec_do', { defaultValue: 'Déchiffrer' }) : t('enc_unlock_do', { defaultValue: 'Déverrouiller' })}
           </Button>
           <Button className={DLG_BTN} variant="ghost" onClick={onCancel ?? onClose} disabled={busy}>{t('enc_cancel', { defaultValue: 'Annuler' })}</Button>

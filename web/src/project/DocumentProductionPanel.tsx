@@ -2,9 +2,9 @@ import React, { useMemo, useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
-  AlertTriangle, ClipboardCheck, FileCheck2, FileText, GraduationCap,
-  Layers, ListTree, ShieldAlert, Sparkles,
-} from 'lucide-react'
+  AlertTriangleIcon, ClipboardCheckIcon, FileCheckIcon, FileTextIcon, GraduationIcon, LayersIcon,
+  ListTreeIcon, ShieldAlertIcon, SparklesIcon,
+} from '../icons'
 import { Badge, Button, Callout, EmptyState, Tooltip, useIsMobile } from '@ui'
 import { projectsApi, type ProducibleDoc, type ProducibleDocKind } from '../api'
 
@@ -60,42 +60,42 @@ export default function DocumentProductionPanel({ projectId, onOpenDocument }: P
   // contains - in the intended reading order.
   const META = useMemo<Record<ProducibleDocKind, DocMeta>>(() => ({
     charter: {
-      icon: <FileText size={20} />,
+      icon: <FileTextIcon size={20} />,
       title: t('docprod.charter.title', { defaultValue: 'Charte du projet' }),
       description: t('docprod.charter.desc', { defaultValue: 'Objet, sponsor, objectifs et critères de succès du projet.' }),
     },
     status_report: {
-      icon: <ClipboardCheck size={20} />,
+      icon: <ClipboardCheckIcon size={20} />,
       title: t('docprod.status_report.title', { defaultValue: 'Rapport d’avancement' }),
       description: t('docprod.status_report.desc', { defaultValue: 'L’état à aujourd’hui : avancement, retards, risques et incidents.' }),
     },
     closure_report: {
-      icon: <FileCheck2 size={20} />,
+      icon: <FileCheckIcon size={20} />,
       title: t('docprod.closure_report.title', { defaultValue: 'Rapport de clôture' }),
       description: t('docprod.closure_report.desc', { defaultValue: 'Objectifs atteints, réception, transfert et points en suspens.' }),
     },
     risk_register: {
-      icon: <ShieldAlert size={20} />,
+      icon: <ShieldAlertIcon size={20} />,
       title: t('docprod.risk_register.title', { defaultValue: 'Registre des risques' }),
       description: t('docprod.risk_register.desc', { defaultValue: 'Le tableau des risques, cotés et triés.' }),
     },
     lessons_register: {
-      icon: <GraduationCap size={20} />,
+      icon: <GraduationIcon size={20} />,
       title: t('docprod.lessons_register.title', { defaultValue: 'Enseignements tirés' }),
       description: t('docprod.lessons_register.desc', { defaultValue: 'Pour chaque enseignement : situation, ce qui s’est passé, recommandation.' }),
     },
     traceability_matrix: {
-      icon: <ListTree size={20} />,
+      icon: <ListTreeIcon size={20} />,
       title: t('docprod.traceability_matrix.title', { defaultValue: 'Matrice de traçabilité' }),
       description: t('docprod.traceability_matrix.desc', { defaultValue: 'Chaque exigence et ce qui la réalise.' }),
     },
     wbs_dictionary: {
-      icon: <Layers size={20} />,
+      icon: <LayersIcon size={20} />,
       title: t('docprod.wbs_dictionary.title', { defaultValue: 'Dictionnaire du WBS' }),
       description: t('docprod.wbs_dictionary.desc', { defaultValue: 'Chaque lot de travail : énoncé, critères d’acceptation, hors périmètre.' }),
     },
     management_plan: {
-      icon: <FileText size={20} />,
+      icon: <FileTextIcon size={20} />,
       title: t('docprod.management_plan.title', { defaultValue: 'Plan de management du projet' }),
       description: t('docprod.management_plan.desc', { defaultValue: 'Le document intégrateur qui rassemble les plans subsidiaires.' }),
     },
@@ -120,7 +120,7 @@ export default function DocumentProductionPanel({ projectId, onOpenDocument }: P
       <div className="p-4">
         <EmptyState
           variant="error"
-          icon={<AlertTriangle size={26} />}
+          icon={<AlertTriangleIcon size={26} />}
           title={t('docprod.load_error.title', { defaultValue: 'Documents productibles indisponibles' })}
           description={t('docprod.load_error.desc', { defaultValue: 'La liste des documents n’a pas pu être chargée.' })}
           action={{
@@ -138,7 +138,7 @@ export default function DocumentProductionPanel({ projectId, onOpenDocument }: P
       {/* What this screen is, and what makes it different from an "Export to PDF". */}
       <header className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <Sparkles size={18} className="text-[var(--color-primary)]" />
+          <SparklesIcon size={18} className="text-[var(--color-primary)]" />
           <h2 className="text-base font-semibold">
             {t('docprod.heading', { defaultValue: 'Produire des documents' })}
           </h2>
@@ -170,7 +170,7 @@ export default function DocumentProductionPanel({ projectId, onOpenDocument }: P
       ) : items.length === 0 ? (
         <EmptyState
           variant="unavailable"
-          icon={<FileText size={26} />}
+          icon={<FileTextIcon size={26} />}
           title={t('docprod.empty.title', { defaultValue: 'Aucun document productible' })}
           description={t('docprod.empty.desc', { defaultValue: 'Ce projet ne propose encore aucun document à produire.' })}
           t={t}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate, toDate, prompt, useConfirm } from '@kubuno/sdk'
-import { PackageCheck, Plus, Trash2, CheckCircle2, XCircle, Undo2 } from 'lucide-react'
+import { CheckCircleIcon, CloseCircleIcon, DeleteIcon, PackageCheckIcon, PlusIcon, UndoIcon } from '../icons'
 import {
   Button, Input, Dropdown, DataTable, Badge, Callout, EmptyState, ProgressBar,
   FloatingWindow, ConfirmDialog,
@@ -274,13 +274,13 @@ export default function DeliverablesView({ projectId, isOwner = false, canEdit =
           {/* Owner only: the server answers 403 to anyone else, so offering the
               buttons at all would only produce failures. */}
           {isOwner && d.status !== 'accepted' && (
-            <Button size="sm" variant="secondary" icon={<CheckCircle2 size={14} />}
+            <Button size="sm" variant="secondary" icon={<CheckCircleIcon size={14} />}
               onClick={() => { void askAccept(d) }}>
               {t('proj_deliv_accept', { defaultValue: 'Accepter' })}
             </Button>
           )}
           {isOwner && d.status !== 'rejected' && (
-            <Button size="sm" variant="text" icon={<XCircle size={14} />}
+            <Button size="sm" variant="text" icon={<CloseCircleIcon size={14} />}
               title={t('proj_deliv_reject', { defaultValue: 'Refuser' })}
               onClick={() => { void askReject(d) }}>
               {t('proj_deliv_reject', { defaultValue: 'Refuser' })}
@@ -289,7 +289,7 @@ export default function DeliverablesView({ projectId, isOwner = false, canEdit =
           {/* A verdict must not be a dead end: sending a rejected deliverable back
               into the flow clears the reason (and an acceptance, its signature). */}
           {canEdit && isTerminal(d.status) && (
-            <Button size="sm" variant="ghost" icon={<Undo2 size={14} />}
+            <Button size="sm" variant="ghost" icon={<UndoIcon size={14} />}
               title={t('proj_deliv_reopen_hint', { defaultValue: 'Remettre le livrable en circulation (efface le motif de refus ou la réception).' })}
               onClick={() => patch(d.id, { status: 'delivered' })}>
               {t('proj_deliv_reopen', { defaultValue: 'Rouvrir' })}
@@ -307,11 +307,11 @@ export default function DeliverablesView({ projectId, isOwner = false, canEdit =
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <PackageCheck size={20} className="text-text-secondary shrink-0" />
+          <PackageCheckIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">{t('proj_deliv_title', { defaultValue: 'Livrables' })}</h1>
           <div className="flex-1" />
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreateOpen(true)}>
               {t('proj_deliv_new', { defaultValue: 'Nouveau livrable' })}
             </Button>
           )}
@@ -354,19 +354,19 @@ export default function DeliverablesView({ projectId, isOwner = false, canEdit =
           rowActions={canEdit ? [{
             id: 'delete',
             label: t('common_delete', { defaultValue: 'Supprimer' }),
-            icon: <Trash2 size={14} />,
+            icon: <DeleteIcon size={14} />,
             danger: true,
             onClick: d => { void askDelete(d) },
           }] : undefined}
           emptyState={
             <EmptyState
               variant="first-use"
-              icon={<PackageCheck size={26} />}
+              icon={<PackageCheckIcon size={26} />}
               title={t('proj_deliv_empty_title', { defaultValue: 'Aucun livrable' })}
               description={t('proj_deliv_empty', { defaultValue: 'Un livrable est ce que le projet remet : un document, un lot logiciel, une formation. Il n’est terminé que lorsque quelqu’un l’accepte.' })}
               action={canEdit ? {
                 label: t('proj_deliv_new', { defaultValue: 'Nouveau livrable' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCreateOpen(true),
               } : undefined}
               t={t}
@@ -379,7 +379,7 @@ export default function DeliverablesView({ projectId, isOwner = false, canEdit =
       {createOpen && (
         <FloatingWindow
           title={t('proj_deliv_new', { defaultValue: 'Nouveau livrable' })}
-          icon={<PackageCheck size={16} />}
+          icon={<PackageCheckIcon size={16} />}
           onClose={() => setCreateOpen(false)}
           defaultWidth={480} defaultHeight={400} padding={16} t={t}
           actions={{

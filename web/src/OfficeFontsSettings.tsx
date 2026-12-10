@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { Type, Plus, Trash2, ExternalLink, HardDrive } from 'lucide-react'
+import { DeleteIcon, FontIcon, HardDriveIcon, OpenExternalIcon, PlusIcon } from './icons'
 import { fontsApi } from './api'
 import { ModuleServiceRegistry, api, signedUrl } from '@kubuno/sdk'
 import { Button, Input, Spinner } from '@ui'
@@ -148,7 +148,7 @@ function AddFontForm({ onAdded }: { onAdded: () => void }) {
                 : 'border-border text-text-secondary hover:bg-surface-1'
             }`}
           >
-            {s === 'drive' && <HardDrive size={10} className="inline mr-1" />}
+            {s === 'drive' && <HardDriveIcon size={10} className="inline mr-1" />}
             {SOURCE_LABELS[s]}
           </button>
         ))}
@@ -162,7 +162,7 @@ function AddFontForm({ onAdded }: { onAdded: () => void }) {
             onClick={openDriveDialog}
             className="w-full flex items-center justify-center gap-2 px-3 py-2 border border-dashed border-border rounded-lg text-sm text-text-secondary hover:bg-surface-1 transition-colors"
           >
-            <HardDrive size={14} />
+            <HardDriveIcon size={14} />
             {driveUrl ? t('fonts_change_file') : t('fonts_browse_files')}
           </button>
           {driveUrl && (
@@ -191,7 +191,7 @@ function AddFontForm({ onAdded }: { onAdded: () => void }) {
         <div>
           <label className="text-xs text-text-tertiary mb-1 block flex items-center gap-1">
             {t('fonts_css_url_label')}
-            <ExternalLink size={10} />
+            <OpenExternalIcon size={10} />
           </label>
           <Input
             type="url"
@@ -232,7 +232,7 @@ function AddFontForm({ onAdded }: { onAdded: () => void }) {
         )}
         <Button
           className="flex-1"
-          icon={<Plus size={13} />}
+          icon={<PlusIcon size={13} />}
           onClick={() => { if (canAdd) mutate() }}
           disabled={!canAdd}
           loading={isPending}
@@ -268,7 +268,7 @@ export default function OfficeFontsSettings() {
   return (
     <div className="max-w-xl mx-auto px-6 py-8">
       <div className="flex items-center gap-2 mb-6">
-        <Type size={20} className="text-primary" />
+        <FontIcon size={20} className="text-primary" />
         <h1 className="text-xl font-semibold text-text-primary">{t('fonts_title')}</h1>
       </div>
       <p className="text-sm text-text-secondary mb-6">
@@ -319,7 +319,7 @@ export default function OfficeFontsSettings() {
                 >
                   {deleting && deletingId === font.id
                     ? <Spinner size="xs" />
-                    : <Trash2 size={14} />}
+                    : <DeleteIcon size={14} />}
                 </button>
               </div>
             ))}
@@ -330,7 +330,7 @@ export default function OfficeFontsSettings() {
       {/* Add font */}
       <div className="border border-border rounded-xl p-5 bg-surface-1/50">
         <h2 className="text-xs font-semibold text-text-tertiary uppercase tracking-wider mb-4 flex items-center gap-1.5">
-          <Plus size={11} /> {t('fonts_add_section')}
+          <PlusIcon size={11} /> {t('fonts_add_section')}
         </h2>
         <AddFontForm onAdded={() => {}} />
       </div>

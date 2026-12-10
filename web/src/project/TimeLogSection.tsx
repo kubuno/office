@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate } from '@kubuno/sdk'
-import { Plus, Trash2, Clock } from 'lucide-react'
+import { ClockIcon, DeleteIcon, PlusIcon } from '../icons'
 import { Input, Dropdown, Button } from '@ui'
 import { projectsApi, type TimeActivity } from '../api'
 
@@ -44,7 +44,7 @@ export default function TimeLogSection({ projectId, taskId }: { projectId: strin
   return (
     <div>
       <div className="flex items-center gap-1.5 mb-2">
-        <Clock size={13} className="text-text-tertiary" />
+        <ClockIcon size={13} className="text-text-tertiary" />
         <label className="text-xs text-text-tertiary">{t('proj_time_log', { defaultValue: 'Journal de temps' })}</label>
         {total > 0 && <span className="text-xs text-text-secondary ml-auto">{t('proj_time_total', { defaultValue: '{{h}} h au total', h: total })}</span>}
       </div>
@@ -57,7 +57,7 @@ export default function TimeLogSection({ projectId, taskId }: { projectId: strin
               <span className="font-medium text-text-primary tabular-nums shrink-0">{e.hours} h</span>
               <span className="text-text-secondary shrink-0">{activityLabel(e.activity)}</span>
               {e.comment && <span className="text-text-tertiary truncate">· {e.comment}</span>}
-              <button onClick={() => deleteMut.mutate(e.id)} className="ml-auto p-0.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger shrink-0" aria-label={t('common_delete', { defaultValue: 'Supprimer' })}><Trash2 size={13} /></button>
+              <button onClick={() => deleteMut.mutate(e.id)} className="ml-auto p-0.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger shrink-0" aria-label={t('common_delete', { defaultValue: 'Supprimer' })}><DeleteIcon size={13} /></button>
             </li>
           ))}
         </ul>
@@ -71,7 +71,7 @@ export default function TimeLogSection({ projectId, taskId }: { projectId: strin
           options={ACTIVITIES.map(a => ({ value: a, label: activityLabel(a) }))} />
         <Input placeholder={t('proj_comment_placeholder', { defaultValue: 'Commentaire' })} value={comment} onChange={e => setComment(e.target.value)} />
       </div>
-      <Button size="sm" variant="secondary" icon={<Plus size={14} />} className="mt-1.5 w-full justify-center"
+      <Button size="sm" variant="secondary" icon={<PlusIcon size={14} />} className="mt-1.5 w-full justify-center"
         disabled={!(parseFloat(hours) > 0)} loading={createMut.isPending} onClick={() => createMut.mutate()}>
         {t('proj_time_add', { defaultValue: 'Enregistrer le temps' })}
       </Button>

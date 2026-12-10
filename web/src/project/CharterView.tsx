@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate, toDate, prompt, useConfirm } from '@kubuno/sdk'
-import { ScrollText, Milestone, Plus, Trash2, History, Wand2, Lock, CheckCircle2 } from 'lucide-react'
+import {
+  CheckCircleIcon, DeleteIcon, HistoryIcon, LockIcon, MagicWandIcon, MilestoneIcon, PlusIcon,
+  ScrollIcon,
+} from '../icons'
 import { Button, Input, Textarea, Badge, Callout, Accordion, FloatingWindow, ConfirmDialog, useIsMobile, type AccordionItemDef } from '@ui'
 import { projectsApi, type CharterEdit, type CharterMilestone } from '../api'
 
@@ -79,7 +82,7 @@ function MilestoneRow({ milestone, disabled, onRename, onSetDate, onDelete }: {
   useEffect(() => { setDraft(milestone.name) }, [milestone.name])
   return (
     <li className="flex items-center gap-2">
-      <Milestone size={15} className="text-text-secondary shrink-0" />
+      <MilestoneIcon size={15} className="text-text-secondary shrink-0" />
       <Input
         className="flex-1 min-w-0"
         value={draft}
@@ -106,7 +109,7 @@ function MilestoneRow({ milestone, disabled, onRename, onSetDate, onDelete }: {
         title={t('common_delete', { defaultValue: 'Supprimer' })}
         className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger disabled:opacity-40 disabled:pointer-events-none"
       >
-        <Trash2 size={15} />
+        <DeleteIcon size={15} />
       </button>
     </li>
   )
@@ -289,7 +292,7 @@ export default function CharterView({ projectId, isOwner, canEdit = true }: {
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3">
-          <ScrollText size={20} className="text-text-secondary shrink-0" />
+          <ScrollIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">{t('proj_charter_title', { defaultValue: 'Charte du projet' })}</h1>
           <Badge variant={approved ? 'success' : 'neutral'}>
             {approved
@@ -299,7 +302,7 @@ export default function CharterView({ projectId, isOwner, canEdit = true }: {
         </div>
 
         {/* State banner - the one thing that changes what this page lets you do. */}
-        <Callout variant={approved ? 'success' : 'info'} icon={approved ? <Lock size={16} /> : <ScrollText size={16} />}
+        <Callout variant={approved ? 'success' : 'info'} icon={approved ? <LockIcon size={16} /> : <ScrollIcon size={16} />}
           title={approved
             ? t('proj_charter_locked_title', { defaultValue: 'Charte approuvée - lecture seule' })
             : t('proj_charter_draft_title', { defaultValue: 'Brouillon' })}>
@@ -313,7 +316,7 @@ export default function CharterView({ projectId, isOwner, canEdit = true }: {
             </span>
             <div className="flex-1" />
             {revisionCount > 0 && (
-              <Button size="sm" variant="secondary" icon={<History size={14} />} onClick={() => setHistoryOpen(true)}>
+              <Button size="sm" variant="secondary" icon={<HistoryIcon size={14} />} onClick={() => setHistoryOpen(true)}>
                 {t('proj_charter_history', { defaultValue: 'Historique ({{n}})', n: revisionCount })}
               </Button>
             )}
@@ -322,7 +325,7 @@ export default function CharterView({ projectId, isOwner, canEdit = true }: {
                 {t('proj_charter_reopen_action', { defaultValue: 'Rouvrir pour modifier' })}
               </Button>
             ) : (
-              <Button size="sm" icon={<CheckCircle2 size={14} />} loading={approveMut.isPending} onClick={() => { void askApprove() }}>
+              <Button size="sm" icon={<CheckCircleIcon size={14} />} loading={approveMut.isPending} onClick={() => { void askApprove() }}>
                 {t('proj_charter_approve_action', { defaultValue: 'Approuver la charte' })}
               </Button>
             ))}
@@ -406,7 +409,7 @@ export default function CharterView({ projectId, isOwner, canEdit = true }: {
           <div className="flex items-center gap-3 mb-3">
             <h2 className="text-sm font-semibold text-text-primary">{t('proj_charter_milestones', { defaultValue: 'Jalons' })}</h2>
             <div className="flex-1" />
-            <Button size="sm" variant="secondary" icon={<Wand2 size={14} />} loading={generateMut.isPending}
+            <Button size="sm" variant="secondary" icon={<MagicWandIcon size={14} />} loading={generateMut.isPending}
               disabled={milestones.length === 0}
               title={t('proj_charter_generate_hint', { defaultValue: 'Crée dans le planning un jalon par jalon de la charte. Relancer met à jour ceux déjà créés.' })}
               onClick={() => generateMut.mutate()}>
@@ -442,7 +445,7 @@ export default function CharterView({ projectId, isOwner, canEdit = true }: {
                 onChange={e => setNewMs(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addMilestone() } }}
               />
-              <Button size="sm" icon={<Plus size={14} />} loading={addMsMut.isPending} disabled={!newMs.trim()} onClick={addMilestone}>
+              <Button size="sm" icon={<PlusIcon size={14} />} loading={addMsMut.isPending} disabled={!newMs.trim()} onClick={addMilestone}>
                 {t('proj_charter_ms_add', { defaultValue: 'Ajouter' })}
               </Button>
             </div>
@@ -453,7 +456,7 @@ export default function CharterView({ projectId, isOwner, canEdit = true }: {
       {historyOpen && (
         <FloatingWindow
           title={t('proj_charter_history_title', { defaultValue: 'Révisions de la charte' })}
-          icon={<History size={16} />}
+          icon={<HistoryIcon size={16} />}
           onClose={() => setHistoryOpen(false)}
           defaultWidth={560} defaultHeight={440} padding={16} t={t}
           actions={{ cancel: { label: t('common_close', { defaultValue: 'Fermer' }) } }}

@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useState, type ComponentProps } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Trash2, Maximize2, Minimize2 } from 'lucide-react'
+import { DeleteIcon, IconThemeContext, MaximizeIcon, MinimizeIcon } from '../icons'
 import { WorkspaceShell, WORKSPACE_OFFICE, useSidebarStore, useConfirm } from '@kubuno/sdk'
 import { useIsMobile, ConfirmDialog } from '@ui'
 import { Ribbon, RibbonTabStrip } from '../ribbon/Ribbon'
@@ -31,7 +31,7 @@ function ensureFullscreenView(
   if (!tabs.length) return tabs
   const fsBtn: RibbonItem = {
     id: 'fullscreen', kind: 'toggle', size: 'large',
-    icon: isFullscreen ? <Minimize2 size={22} /> : <Maximize2 size={22} />,
+    icon: isFullscreen ? <MinimizeIcon size={22} /> : <MaximizeIcon size={22} />,
     // `shortcut` ajoute déjà « · F11 » à l'infobulle → tooltip = juste le libellé.
     label: labels.full, tooltip: labels.full, shortcut: 'F11',
     active: isFullscreen, onClick: toggle,
@@ -163,7 +163,7 @@ export function OfficeShell({ ribbon, activeTabId, onTabChange, hideHeaderAction
       {onDelete && (
         <button onClick={triggerDelete} title={deleteTitle}
           className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 text-white/90">
-          <Trash2 size={15} />
+          <DeleteIcon tone="mono" size={15} />
         </button>
       )}
     </>
@@ -224,11 +224,12 @@ export function OfficeShell({ ribbon, activeTabId, onTabChange, hideHeaderAction
     />
   )
   // Corbeille du ruban (desktop) → confirmation via ConfirmDialog (jamais de dialog navigateur).
+  // A workspace that is dark by design keeps the dark icon palette on a light page.
   const withConfirm = (
-    <>
+    <IconThemeContext.Provider value={theme.dark ? 'dark' : undefined}>
       {shell}
       {confirmState && <ConfirmDialog {...confirmState} onConfirm={handleConfirm} onCancel={handleCancel} />}
-    </>
+    </IconThemeContext.Provider>
   )
   if (!isMobile) return withConfirm
   // Mobile : la barre de commandes du ruban est FIXE en bas de l'écran - on

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Minus, Plus } from 'lucide-react'
+import { MinusIcon, PlusIcon } from '../icons'
 import { RangeSlider, useIsMobile } from '@ui'
 
 // Shared status-bar primitives for the Office sub-modules (Word-like bottom bar).
@@ -54,14 +54,14 @@ export function StatusZoom({ zoom, onZoom, min = 0.25, max = 3, sliderMin = 50, 
   return (
     <>
       <button type="button" onClick={() => step(-0.1)} title="Zoom arrière"
-        className="flex items-center px-1.5 text-text-secondary hover:bg-black/5"><Minus size={14} /></button>
+        className="flex items-center px-1.5 text-text-secondary hover:bg-black/5"><MinusIcon size={14} /></button>
       <div className="flex items-center px-1">
         <RangeSlider min={sliderMin} max={sliderMax} step={10} value={Math.min(sliderMax, Math.max(sliderMin, pct))}
           onChange={v => onZoom(v / 100)}
           className="w-28" aria-label={`Zoom ${pct} %`} />
       </div>
       <button type="button" onClick={() => step(0.1)} title="Zoom avant"
-        className="flex items-center px-1.5 text-text-secondary hover:bg-black/5"><Plus size={14} /></button>
+        className="flex items-center px-1.5 text-text-secondary hover:bg-black/5"><PlusIcon size={14} /></button>
       <button type="button" onClick={() => onZoom(1)} title="Rétablir à 100 %"
         className="flex items-center px-2 text-text-secondary hover:bg-black/5 tabular-nums w-14 justify-center">{pct} %</button>
     </>

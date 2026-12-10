@@ -5,7 +5,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Home, Info, FileDown, Printer, X, FilePlus, FileText, FileType2 } from 'lucide-react'
+import { FilePlus } from 'lucide-react'
+import {
+  CloseIcon, FileDownloadIcon, FileFontIcon, FileTextIcon, HomeIcon, InfoIcon, PrintIcon,
+} from './icons'
 import { formatDate, WORKSPACE_OFFICE } from '@kubuno/sdk'
 import { OfficeShell } from './shell/OfficeShell'
 import { Backstage } from './ribbon/Backstage'
@@ -46,7 +49,7 @@ export function useDocumentsBackstageSections(doc?: DocBackstageDoc): BackstageS
   const fmt = (d?: string) => (d ? formatDate(new Date(d), { dateStyle: 'long', timeStyle: 'short' }) : '-')
 
   const sections: BackstageSection[] = [
-    { id: 'home', label: t('doc_bs_home', { defaultValue: 'Accueil' }), icon: <Home size={17} />,
+    { id: 'home', label: t('doc_bs_home', { defaultValue: 'Accueil' }), icon: <HomeIcon size={17} />,
       content: <div className="h-full overflow-auto"><DocumentsStartContent /></div> },
   ]
   if (!doc) return sections
@@ -59,7 +62,7 @@ export function useDocumentsBackstageSections(doc?: DocBackstageDoc): BackstageS
   )
 
   sections.push(
-    { id: 'info', label: t('doc_bs_info', { defaultValue: 'Informations' }), icon: <Info size={17} />, separated: true,
+    { id: 'info', label: t('doc_bs_info', { defaultValue: 'Informations' }), icon: <InfoIcon size={17} />, separated: true,
       content: (
         <BackstageInfo
           title={doc.title || t('common_untitled')}
@@ -78,7 +81,7 @@ export function useDocumentsBackstageSections(doc?: DocBackstageDoc): BackstageS
           ]}
         />
       ) },
-    { id: 'export', label: t('doc_bs_export', { defaultValue: 'Exporter' }), icon: <FileDown size={17} />,
+    { id: 'export', label: t('doc_bs_export', { defaultValue: 'Exporter' }), icon: <FileDownloadIcon size={17} />,
       content: (
         <div className="p-8">
           <h2 className="text-xl font-semibold text-text-primary mb-6">{t('doc_bs_export', { defaultValue: 'Exporter' })}</h2>
@@ -88,7 +91,7 @@ export function useDocumentsBackstageSections(doc?: DocBackstageDoc): BackstageS
                 because it is the default action for such a document. */}
             {doc.onSaveToSource && doc.sourceFormat && (
               <ExportBtn
-                icon={<FileText size={20} />}
+                icon={<FileTextIcon size={20} />}
                 label={t('doc_bs_save_source', {
                   defaultValue: 'Enregistrer ({{fmt}})',
                   fmt: defaultSaveFormat(doc.sourceFormat).toUpperCase(),
@@ -105,15 +108,15 @@ export function useDocumentsBackstageSections(doc?: DocBackstageDoc): BackstageS
                 onClick={doc.onSaveToSource}
               />
             )}
-            <ExportBtn icon={<FileType2 size={20} />} label="PDF" sub={t('doc_bs_export_pdf', { defaultValue: 'Document PDF (mise en page fidèle)' })} onClick={doc.onExportPdf} />
-            <ExportBtn icon={<FileText size={20} />} label={t('doc_bs_export_docx', { defaultValue: 'Word (DOCX)' })} sub={t('doc_bs_export_docx_sub', { defaultValue: 'Format Microsoft Word' })} onClick={() => doc.onExportServer('docx')} />
-            <ExportBtn icon={<FileText size={20} />} label={t('doc_bs_export_odt', { defaultValue: 'OpenDocument (ODT)' })} sub={t('doc_bs_export_odt_sub', { defaultValue: 'Format ouvert OpenDocument' })} onClick={() => doc.onExportServer('odt')} />
-            <ExportBtn icon={<FileText size={20} />} label={t('doc_bs_export_txt', { defaultValue: 'Texte (TXT)' })} sub={t('doc_bs_export_txt_sub', { defaultValue: 'Texte brut sans mise en forme' })} onClick={doc.onExportTxt} />
+            <ExportBtn icon={<FileFontIcon size={20} />} label="PDF" sub={t('doc_bs_export_pdf', { defaultValue: 'Document PDF (mise en page fidèle)' })} onClick={doc.onExportPdf} />
+            <ExportBtn icon={<FileTextIcon size={20} />} label={t('doc_bs_export_docx', { defaultValue: 'Word (DOCX)' })} sub={t('doc_bs_export_docx_sub', { defaultValue: 'Format Microsoft Word' })} onClick={() => doc.onExportServer('docx')} />
+            <ExportBtn icon={<FileTextIcon size={20} />} label={t('doc_bs_export_odt', { defaultValue: 'OpenDocument (ODT)' })} sub={t('doc_bs_export_odt_sub', { defaultValue: 'Format ouvert OpenDocument' })} onClick={() => doc.onExportServer('odt')} />
+            <ExportBtn icon={<FileTextIcon size={20} />} label={t('doc_bs_export_txt', { defaultValue: 'Texte (TXT)' })} sub={t('doc_bs_export_txt_sub', { defaultValue: 'Texte brut sans mise en forme' })} onClick={doc.onExportTxt} />
           </div>
         </div>
       ) },
-    { id: 'print', label: t('common_print'), icon: <Printer size={17} />, onSelect: doc.onPrint },
-    { id: 'close', label: t('common_close'), icon: <X size={17} />, onSelect: doc.onClose, separated: true },
+    { id: 'print', label: t('common_print'), icon: <PrintIcon size={17} />, onSelect: doc.onPrint },
+    { id: 'close', label: t('common_close'), icon: <CloseIcon size={17} />, onSelect: doc.onClose, separated: true },
   )
   return sections
 }

@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate, addDays, toDate } from '@kubuno/sdk'
-import { AlertTriangle, CalendarCheck, Coins, Gauge, LineChart, Receipt, Settings2, Target } from 'lucide-react'
+import {
+  AlertTriangleIcon, CalendarCheckIcon, ChartLineIcon, CoinsIcon, GaugeIcon, ReceiptIcon, SlidersIcon,
+  TargetIcon,
+} from '../icons'
 import {
   Badge, Button, Callout, Card, DataTable, Dropdown, EmptyState, Input, Separator, Spinner, Tooltip,
   useIsMobile, type DataTableColumn, type DropdownOption,
@@ -557,7 +560,7 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
         <div className="p-6">
           <EmptyState
             variant="error"
-            icon={<AlertTriangle size={26} />}
+            icon={<AlertTriangleIcon size={26} />}
             title={t('proj_ev_load_error_title', { defaultValue: 'Mesure indisponible' })}
             description={t('proj_ev_load_error', { defaultValue: 'La valeur acquise n’a pas pu être calculée.' })}
             action={{ label: t('common_retry', { defaultValue: 'Réessayer' }), onClick: () => { void refetch() } }}
@@ -684,13 +687,13 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <Gauge size={20} className="text-text-secondary shrink-0" />
+          <GaugeIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_ev_title', { defaultValue: 'Valeur acquise' })}
           </h1>
           <div className="flex-1" />
           {onOpenEntries && (
-            <Button size="sm" variant="secondary" icon={<Receipt size={14} />} onClick={onOpenEntries}>
+            <Button size="sm" variant="secondary" icon={<ReceiptIcon size={14} />} onClick={onOpenEntries}>
               {t('proj_ev_open_entries', { defaultValue: 'Dépenses saisies' })}
             </Button>
           )}
@@ -699,7 +702,7 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
         {/* The status date is not a setting, it is the premise: "sommes-nous en
             retard ?" means nothing without saying at which date we stand. */}
         <div className="flex items-center gap-3 flex-wrap bg-surface-0 border border-border rounded-xl px-4 py-3">
-          <CalendarCheck size={16} className="text-text-secondary shrink-0" />
+          <CalendarCheckIcon size={16} className="text-text-secondary shrink-0" />
           <span className="text-sm text-text-secondary">
             {t('proj_ev_status_date_label', { defaultValue: 'Mesure arrêtée au' })}
           </span>
@@ -755,7 +758,7 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
         )}
 
         {/* ── Verdict ── */}
-        <Card title={t('proj_ev_verdict_title', { defaultValue: 'Où en est le projet ?' })} icon={<Target size={16} />}>
+        <Card title={t('proj_ev_verdict_title', { defaultValue: 'Où en est le projet ?' })} icon={<TargetIcon size={16} />}>
           {nothingToMeasure ? (
             <p className="text-sm text-text-secondary">
               {t('proj_ev_verdict_no_bac', { defaultValue: 'Aucun lot de travail n’a de budget : le budget à l’achèvement est nul, donc il n’y a rien à mesurer. Attribuez un coût budgété aux lots pour que la valeur acquise ait un sens.' })}
@@ -808,7 +811,7 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
         </Card>
 
         {/* ── The four measures, then what they imply ── */}
-        <Card title={t('proj_ev_measures_title', { defaultValue: 'Les mesures' })} icon={<Coins size={16} />}>
+        <Card title={t('proj_ev_measures_title', { defaultValue: 'Les mesures' })} icon={<CoinsIcon size={16} />}>
           <div className={`grid gap-4 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
             <Figure label={t('proj_ev_bac', { defaultValue: 'BAC - budget à l’achèvement' })} value={money.full(totals.bac)}
               hint={t('proj_ev_bac_hint', { defaultValue: 'Le total budgété des lots.' })} />
@@ -839,12 +842,12 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
         </Card>
 
         {/* ── The S-curve ── */}
-        <Card title={t('proj_ev_curve_title', { defaultValue: 'Courbe en S' })} icon={<LineChart size={16} />}>
+        <Card title={t('proj_ev_curve_title', { defaultValue: 'Courbe en S' })} icon={<ChartLineIcon size={16} />}>
           {curveUseless ? (
             <EmptyState
               variant="unavailable"
               compact
-              icon={<LineChart size={26} />}
+              icon={<ChartLineIcon size={26} />}
               title={t('proj_ev_curve_empty_title', { defaultValue: 'Rien à tracer' })}
               description={nothingToMeasure
                 ? t('proj_ev_curve_empty_bac', { defaultValue: 'Aucun lot n’a de budget : les trois courbes seraient plates à zéro, ce qui ne dirait rien. Budgétez les lots pour voir la valeur planifiée se dessiner.' })
@@ -865,7 +868,7 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
         </Card>
 
         {/* ── Forecast ── */}
-        <Card title={t('proj_ev_forecast_title', { defaultValue: 'Atterrissage' })} icon={<Gauge size={16} />}>
+        <Card title={t('proj_ev_forecast_title', { defaultValue: 'Atterrissage' })} icon={<GaugeIcon size={16} />}>
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <span className="text-sm text-text-secondary">
               {t('proj_ev_method_label', { defaultValue: 'Méthode d’estimation' })}
@@ -952,7 +955,7 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
             emptyState={
               <EmptyState
                 variant="first-use"
-                icon={<Coins size={26} />}
+                icon={<CoinsIcon size={26} />}
                 title={t('proj_ev_tasks_empty_title', { defaultValue: 'Aucun lot mesurable' })}
                 description={t('proj_ev_tasks_empty', { defaultValue: 'La valeur acquise se calcule lot par lot : créez des lots de travail et donnez-leur un budget.' })}
                 t={t}
@@ -963,7 +966,7 @@ export default function EarnedValueView({ projectId, canEdit = true, onOpenEntri
         </Card>
 
         {/* ── Measurement settings ── */}
-        <Card title={t('proj_ev_settings_title', { defaultValue: 'Réglages de la mesure' })} icon={<Settings2 size={16} />} dense>
+        <Card title={t('proj_ev_settings_title', { defaultValue: 'Réglages de la mesure' })} icon={<SlidersIcon size={16} />} dense>
           <div className={`grid gap-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
             <div>
               <label className="block text-xs text-text-secondary mb-1">

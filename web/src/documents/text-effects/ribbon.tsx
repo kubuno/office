@@ -15,7 +15,10 @@ import { useEffect, useRef, useState } from 'react'
 import type { Editor } from '@tiptap/core'
 import { MenuDropdown, ColorSwatchPicker, useAppPickerTheme } from '@ui'
 import type { MenuItem } from '@ui'
-import { ChevronDown, PenTool, Copy, FlipVertical, Sparkles, Hash, Type, WandSparkles } from 'lucide-react'
+import {
+  ChevronDownIcon, CopyIcon, FlipVerticalIcon, FontIcon, HashIcon, MagicWandIcon, PenNibIcon,
+  SparklesIcon,
+} from '../../icons'
 import {
   applyEffect, currentEffect, fontFeatureSettings, visualOf, VISUAL_RESET,
   WORDART_PRESETS, SHADOW_PRESETS, REFLECTION_PRESETS, GLOW_RADII, GLOW_COLORS,
@@ -267,7 +270,7 @@ function buildItems(editor: Editor | null, close: () => void): MenuItem[] {
 
     // 2) Outline (Contour).
     {
-      type: 'submenu', label: 'Contour', icon: <PenTool size={15} />, items: [
+      type: 'submenu', label: 'Contour', icon: <PenNibIcon size={15} />, items: [
         { type: 'custom', render: () => <ColorSubPicker current={cur.outline?.color ?? '#000000'} onPick={hex => { applyEffect(editor, { outline: outlineWith({ color: hex }) }); close() }} /> },
         { type: 'separator' },
         { type: 'action', label: 'Sans contour', onClick: () => { applyEffect(editor, { outline: null }); close() } },
@@ -289,7 +292,7 @@ function buildItems(editor: Editor | null, close: () => void): MenuItem[] {
 
     // 3) Shadow (Ombre).
     {
-      type: 'submenu', label: 'Ombre', icon: <Copy size={15} />, items: [
+      type: 'submenu', label: 'Ombre', icon: <CopyIcon size={15} />, items: [
         { type: 'action', label: 'Aucune ombre', onClick: () => { applyEffect(editor, { shadow: null }); close() } },
         { type: 'custom', render: (c) => <ShadowGroup editor={editor} close={c} group="outer" title="Externe" /> },
         { type: 'custom', render: (c) => <ShadowGroup editor={editor} close={c} group="inner" title="Interne" /> },
@@ -301,7 +304,7 @@ function buildItems(editor: Editor | null, close: () => void): MenuItem[] {
 
     // 4) Reflection (Reflet).
     {
-      type: 'submenu', label: 'Reflet', icon: <FlipVertical size={15} />, items: [
+      type: 'submenu', label: 'Reflet', icon: <FlipVerticalIcon size={15} />, items: [
         { type: 'action', label: 'Aucun reflet', onClick: () => { applyEffect(editor, { reflection: null }); close() } },
         { type: 'custom', render: (c) => <ReflectionGallery editor={editor} close={c} /> },
         { type: 'separator' },
@@ -311,7 +314,7 @@ function buildItems(editor: Editor | null, close: () => void): MenuItem[] {
 
     // 5) Glow (Éclat).
     {
-      type: 'submenu', label: 'Éclat', icon: <Sparkles size={15} />, items: [
+      type: 'submenu', label: 'Éclat', icon: <SparklesIcon size={15} />, items: [
         { type: 'action', label: 'Aucun éclat', onClick: () => { applyEffect(editor, { glow: null }); close() } },
         { type: 'custom', render: (c) => <GlowGallery editor={editor} close={c} /> },
         { type: 'separator' },
@@ -324,19 +327,19 @@ function buildItems(editor: Editor | null, close: () => void): MenuItem[] {
 
     // 6) Number styles (Styles de nombres).
     {
-      type: 'submenu', label: 'Styles de nombres', icon: <Hash size={15} />,
+      type: 'submenu', label: 'Styles de nombres', icon: <HashIcon size={15} />,
       items: [{ type: 'custom', render: (c) => <NumberStylesList editor={editor} close={c} /> }],
     },
 
     // 7) Ligatures.
     {
-      type: 'submenu', label: 'Ligatures', icon: <Type size={15} />,
+      type: 'submenu', label: 'Ligatures', icon: <FontIcon size={15} />,
       items: [{ type: 'custom', render: (c) => <LigaturesList editor={editor} close={c} /> }],
     },
 
     // 8) Stylistic sets (Jeux stylistiques).
     {
-      type: 'submenu', label: 'Jeux stylistiques', icon: <WandSparkles size={15} />,
+      type: 'submenu', label: 'Jeux stylistiques', icon: <MagicWandIcon size={15} />,
       items: [{ type: 'custom', render: (c) => <StylisticSetsList editor={editor} close={c} /> }],
     },
   ]
@@ -364,7 +367,7 @@ export function TextEffectsButton({ editor }: { editor: Editor | null }): React.
       <button ref={ref} onMouseDown={e => e.preventDefault()} onClick={() => (pos ? close() : openMenu())}
         title="Effets de texte et typographie"
         className="flex items-center justify-center gap-0.5 h-[22px] px-1 rounded-xs text-text-secondary hover:bg-hover">
-        <span style={BUTTON_A_STYLE}>A</span><ChevronDown size={11} />
+        <span style={BUTTON_A_STYLE}>A</span><ChevronDownIcon size={11} />
       </button>
       {pos && (
         <MenuDropdown items={buildItems(editor, close)} pos={{ ...pos, minWidth: 300 }} onClose={close} />

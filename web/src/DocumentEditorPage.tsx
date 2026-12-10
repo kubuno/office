@@ -77,7 +77,6 @@ import {
   DEFAULT_REFERENCES, type AuthorityCategory, type ReferencesSettings, type TableKind, type TocSettings,
 } from './documents/references/types'
 import { ReviewPane } from './documents/ReviewPane'
-import * as DocIcon from './documents/ribbon-icons'
 import { captureFormat, applyFormat, PAINT_CURSOR, type CapturedFormat } from './documents/format-painter'
 import { suppressTableSelectionWarning } from './documents/pm-warning-filter'
 import { TextEffect } from './documents/text-effects/model'
@@ -97,28 +96,30 @@ import Highlight from '@tiptap/extension-highlight'
 import { TextStyle } from '@tiptap/extension-text-style'
 import Color from '@tiptap/extension-color'
 import CharacterCount from '@tiptap/extension-character-count'
+import { FileText } from 'lucide-react'
 import {
-  Bold, Italic, UnderlineIcon, Strikethrough, CheckSquare,
-  List, ListOrdered, Type, Eraser,
-  AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal,
-  AlignLeft, AlignCenter, AlignRight, AlignJustify,
-  Link as LinkIcon, Highlighter,
-  FileText, RotateCcw, RotateCw,
-  Minus, Plus, Star, UserPlus,
-  IndentIncrease, IndentDecrease, Image as ImageIcon, ChevronDown, X,
-  LayoutTemplate,
-  Scissors, Copy, ClipboardPaste, Table as TableIcon, Square, Hash,
-  Eye, PenLine, Mic, Settings as SettingsIcon, Delete as DeleteIcon, Keyboard, ChevronLeft,
-  Ruler as RulerIcon, PanelLeft, Sigma, ListTree, ListChecks,
-  SplitSquareVertical, Superscript, Subscript, SpellCheck,
-  MessageSquare, MessageSquarePlus, Check, Trash2, Send, CornerDownRight,
-  Rows3, Columns3, Combine, Paintbrush, Pencil, BookMarked,
-  Languages, Accessibility, BookOpen, SlidersHorizontal, Monitor, Volume2,
-  ZoomIn, MoveHorizontal, Files, CloudOff,
-  Stamp, SquareDashed,
-  CaseSensitive, CalendarClock, ArrowDownAZ, ArrowUpAZ, Bookmark, Pilcrow, Frame, Quote, WrapText, Omega,
-  GripHorizontal, ArrowDownWideNarrow, Pin, Move, ChevronRight, PlaySquare, Info,
-} from 'lucide-react'
+  AccessibilityIcon, AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, ArrowCornerIcon,
+  ArtboardIcon, AutofitIcon, BackspaceIcon, BlockQuoteIcon, BoldIcon, BookIcon, BookOpenIcon,
+  BookmarkIcon, CalendarClockIcon, CalendarIcon, CaptionIcon, CheckIcon, CheckboxIcon, ChevronDownIcon,
+  ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, CloseIcon, CloudOffIcon, CodeBlockIcon,
+  ColumnDeleteIcon, ColumnInsertLeftIcon, ColumnInsertRightIcon, CommentAddIcon, CommentIcon, CopyIcon,
+  CoverPageIcon, CutIcon, DeleteIcon, DistributeColumnsIcon, DistributeRowsIcon, DropCapIcon,
+  EditLineIcon, EndnoteIcon, EraserIcon, EyeIcon, FileEditIcon, FileTextIcon, FilesIcon, FontCaseIcon,
+  FontIcon, FooterIcon, FootnoteIcon, FormatPainterIcon, GoToIcon, GripHorizontalIcon, HashIcon,
+  HeaderIcon, HeadingNumberingIcon, HighlightIcon, HorizontalRuleIcon, ImageIcon, IndentDecreaseIcon,
+  IndentFirstLineIcon, IndentHangingIcon, IndentIncreaseIcon, InfoIcon, ItalicIcon, KeyboardIcon,
+  LayoutIcon, LineSpacingIcon, LinkIcon, ListBulletsIcon, ListChecksIcon, ListNumbersIcon, MarginsIcon,
+  MergeCellsIcon, MicrophoneIcon, MinusIcon, MoveIcon, ObjectAlignBottomIcon, ObjectAlignMiddleIcon,
+  ObjectAlignTopIcon, OmegaIcon, PageBreakIcon, PageFirstIcon, PageNumberIcon, PageWidthIcon,
+  PanelLeftIcon, PasteIcon, PencilIcon, PilcrowIcon, PinIcon, PlusIcon, RefreshIcon, RotateLeftIcon,
+  RotateRightIcon, RowDeleteIcon, RowInsertAboveIcon, RowInsertBelowIcon, RulerIcon, SectionBreakIcon,
+  SelectionIcon, SendIcon, SettingsIcon, SigmaIcon, SignatureIcon, SlidersIcon, SlideshowIcon,
+  SortAscendingIcon, SortBySizeIcon, SortDescendingIcon, SpellCheckIcon, SplitCellsIcon,
+  SplitTableIcon, SplitViewIcon, StampIcon, StarToggleIcon, StrikethroughIcon, SubscriptIcon,
+  SuperscriptIcon, SymbolIcon, TableDeleteIcon, TableIcon, TableOfContentsIcon, TableToTextIcon,
+  TextBoxIcon, TextToTableIcon, TranslateIcon, UnderlineIcon, UserAddIcon, VolumeIcon, WordCountIcon,
+  WrapTextIcon, ZoomInIcon,
+} from './icons'
 import { Dropdown, MenuDropdown, Button, Checkbox, Radio, Toggle, NumberInput, ColorField, GradientField, gradientToCss, DEFAULT_GRADIENT, ColorSwatchPicker, AnchoredPopover, RangeSlider, FontPicker, FontSizeField, FloatingWindow, Tabs, useAppPickerTheme, useIsMobile, useSaveShortcut } from '@ui'
 import type { MenuItem, Gradient } from '@ui'
 import { OfficeShell } from './shell/OfficeShell'
@@ -1818,7 +1819,7 @@ function FormattingMiniBar({ editor, left, top, rootRef, onAddComment, caretMode
       <button title={title} onMouseDown={e => { e.preventDefault(); e.stopPropagation() }} onClick={onMain}
         className={`flex items-center justify-center w-7 h-7 rounded-l ${active ? 'bg-primary-light text-primary' : 'text-text-secondary hover:bg-surface-2'}`}>{main}</button>
       <button title={title} onMouseDown={e => { e.preventDefault(); e.stopPropagation() }} onClick={() => toggleMenu(menuKey)}
-        className="flex items-center justify-center w-3.5 h-7 rounded-r text-text-secondary hover:bg-surface-2"><ChevronDown size={10} /></button>
+        className="flex items-center justify-center w-3.5 h-7 rounded-r text-text-secondary hover:bg-surface-2"><ChevronDownIcon size={10} /></button>
       {openMenu === menuKey && menu}
     </span>
   )
@@ -1850,7 +1851,7 @@ function FormattingMiniBar({ editor, left, top, rootRef, onAddComment, caretMode
         <div ref={setRefs} style={{ position: 'fixed', left: left + dx, top: Math.max(8, top - 58), transform: 'translateX(-50%)', zIndex: 60, transition: 'opacity 90ms linear' }}
           onMouseDown={e => e.preventDefault()}
           className="flex items-center gap-0.5 bg-white border border-border rounded-full shadow-lg px-1.5 py-1">
-          {!readOnly && <MobItem icon={<ClipboardPaste size={15} />} label={t('common_paste', { defaultValue: 'Coller' })} onDo={run(() => { void doPaste() })} />}
+          {!readOnly && <MobItem icon={<PasteIcon size={15} />} label={t('common_paste', { defaultValue: 'Coller' })} onDo={run(() => { void doPaste() })} />}
           <MobItem label={t('doc_select_all', { defaultValue: 'Tout sélectionner' })}
             onDo={run(() => onSelectAll?.(), true)} />
         </div>, document.body)
@@ -1859,11 +1860,11 @@ function FormattingMiniBar({ editor, left, top, rootRef, onAddComment, caretMode
       <div ref={setRefs} style={{ position: 'fixed', left: left + dx, top: Math.max(8, top - 58), transform: 'translateX(-50%)', zIndex: 60, transition: 'opacity 90ms linear' }}
         onMouseDown={e => e.preventDefault()}
         className="flex items-center gap-0.5 bg-white border border-border rounded-full shadow-lg px-1.5 py-1">
-        {!readOnly && <MobItem icon={<Scissors size={15} />} label={t('common_cut', { defaultValue: 'Couper' })} onDo={run(doCut)} />}
-        <MobItem icon={<Copy size={15} />}           label={t('common_copy',  { defaultValue: 'Copier' })} onDo={run(doCopy)} />
-        {!readOnly && <MobItem icon={<ClipboardPaste size={15} />} label={t('common_paste', { defaultValue: 'Coller' })} onDo={run(() => { void doPaste() })} />}
+        {!readOnly && <MobItem icon={<CutIcon size={15} />} label={t('common_cut', { defaultValue: 'Couper' })} onDo={run(doCut)} />}
+        <MobItem icon={<CopyIcon size={15} />}           label={t('common_copy',  { defaultValue: 'Copier' })} onDo={run(doCopy)} />
+        {!readOnly && <MobItem icon={<PasteIcon size={15} />} label={t('common_paste', { defaultValue: 'Coller' })} onDo={run(() => { void doPaste() })} />}
         {!readOnly && onAddComment && (
-          <MobItem icon={<MessageSquarePlus size={15} />} label={t('doc_comment_short', { defaultValue: 'Commentaire' })} onDo={run(onAddComment)} />
+          <MobItem icon={<CommentAddIcon size={15} />} label={t('doc_comment_short', { defaultValue: 'Commentaire' })} onDo={run(onAddComment)} />
         )}
       </div>, document.body)
   }
@@ -1877,7 +1878,7 @@ function FormattingMiniBar({ editor, left, top, rootRef, onAddComment, caretMode
         className="flex items-center gap-0.5 bg-white border border-border rounded-lg shadow-lg px-1.5 py-1">
         <button onMouseDown={e => { e.preventDefault(); e.stopPropagation() }} onClick={doCopy}
           className="flex items-center gap-1.5 h-8 px-2.5 rounded text-xs text-text-primary hover:bg-surface-2 whitespace-nowrap">
-          <Copy size={15} className="text-text-secondary" />{t('common_copy', { defaultValue: 'Copier' })}
+          <CopyIcon size={15} className="text-text-secondary" />{t('common_copy', { defaultValue: 'Copier' })}
         </button>
       </div>, document.body)
   }
@@ -1897,13 +1898,13 @@ function FormattingMiniBar({ editor, left, top, rootRef, onAddComment, caretMode
           sizes={SIZES} height={28} fontWidth={132} sizeWidth={58} fontSize={13} />
         <MiniBtn title={t('doc_increase_font', { defaultValue: 'Agrandir la police' })} onDo={() => bump(1)}><StepA up /></MiniBtn>
         <MiniBtn title={t('doc_decrease_font', { defaultValue: 'Réduire la police' })} onDo={() => bump(-1)}><StepA up={false} /></MiniBtn>
-        <MiniBtn title={t('doc_clear_formatting', { defaultValue: 'Effacer la mise en forme' })} onDo={() => editor.chain().focus().unsetAllMarks().clearNodes().run()}><Eraser size={15} /></MiniBtn>
+        <MiniBtn title={t('doc_clear_formatting', { defaultValue: 'Effacer la mise en forme' })} onDo={() => editor.chain().focus().unsetAllMarks().clearNodes().run()}><EraserIcon size={15} /></MiniBtn>
         <Sep />
         {/* Styles */}
         <span className="relative flex items-center">
           <button title={t('doc_grp_styles', { defaultValue: 'Styles' })} onMouseDown={e => { e.preventDefault(); e.stopPropagation() }} onClick={() => toggleMenu('styles')}
             className="flex items-center gap-1 h-7 px-1.5 rounded text-text-secondary hover:bg-surface-2">
-            <span className="font-semibold" style={{ fontSize: 13 }}>{curStyle.label}</span><ChevronDown size={11} />
+            <span className="font-semibold" style={{ fontSize: 13 }}>{curStyle.label}</span><ChevronDownIcon size={11} />
           </button>
           {openMenu === 'styles' && (
             <div className="absolute bg-white border border-border rounded-lg shadow-lg py-1 min-w-36" style={{ top: '112%', left: 0, zIndex: 61 }}>
@@ -1921,22 +1922,22 @@ function FormattingMiniBar({ editor, left, top, rootRef, onAddComment, caretMode
             <Sep />
             <button title={t('doc_new_comment', { defaultValue: 'Nouveau commentaire' })} onMouseDown={e => { e.preventDefault(); e.stopPropagation() }} onClick={onAddComment}
               className="flex items-center gap-1 h-7 px-1.5 rounded text-text-secondary hover:bg-surface-2">
-              <MessageSquarePlus size={16} /><span style={{ fontSize: 12 }}>{t('doc_comment_short', { defaultValue: 'Commentaire' })}</span>
+              <CommentAddIcon size={16} /><span style={{ fontSize: 12 }}>{t('doc_comment_short', { defaultValue: 'Commentaire' })}</span>
             </button>
           </>
         )}
       </div>
       {/* Ligne 2 : styles de caractère · surlignage · couleur · listes */}
       <div className="flex items-center gap-0.5">
-        <MiniBtn title={t('doc_bold')}      active={editor.isActive('bold')}      onDo={() => editor.chain().focus().toggleBold().run()}><Bold size={15} /></MiniBtn>
-        <MiniBtn title={t('doc_italic')}    active={editor.isActive('italic')}    onDo={() => editor.chain().focus().toggleItalic().run()}><Italic size={15} /></MiniBtn>
+        <MiniBtn title={t('doc_bold')}      active={editor.isActive('bold')}      onDo={() => editor.chain().focus().toggleBold().run()}><BoldIcon size={15} /></MiniBtn>
+        <MiniBtn title={t('doc_italic')}    active={editor.isActive('italic')}    onDo={() => editor.chain().focus().toggleItalic().run()}><ItalicIcon size={15} /></MiniBtn>
         <MiniBtn title={t('doc_underline')} active={editor.isActive('underline')} onDo={() => editor.chain().focus().toggleUnderline().run()}><UnderlineIcon size={15} /></MiniBtn>
-        <MiniBtn title={t('doc_strikethrough', { defaultValue: 'Barré' })} active={editor.isActive('strike')} onDo={() => editor.chain().focus().toggleStrike().run()}><Strikethrough size={15} /></MiniBtn>
+        <MiniBtn title={t('doc_strikethrough', { defaultValue: 'Barré' })} active={editor.isActive('strike')} onDo={() => editor.chain().focus().toggleStrike().run()}><StrikethroughIcon size={15} /></MiniBtn>
         <Sep />
         {/* Surlignage (split : bascule + palette) */}
         <Split title={t('doc_highlight', { defaultValue: 'Surlignage' })} active={editor.isActive('highlight')} menuKey="hl"
           onMain={() => editor.chain().focus().toggleHighlight({ color: curHl }).run()}
-          main={<span className="flex flex-col items-center justify-center leading-none"><Highlighter size={14} /><span style={{ width: 15, height: 3, background: curHl, marginTop: 1 }} /></span>}
+          main={<span className="flex flex-col items-center justify-center leading-none"><HighlightIcon size={14} /><span style={{ width: 15, height: 3, background: curHl, marginTop: 1 }} /></span>}
           menu={swatchGrid(HL_SWATCHES, c => editor.chain().focus().setHighlight({ color: c }).run())} />
         {/* Couleur du texte (split : applique la couleur courante + palette) */}
         <Split title={t('doc_text_color', { defaultValue: 'Couleur du texte' })} menuKey="color"
@@ -1944,8 +1945,8 @@ function FormattingMiniBar({ editor, left, top, rootRef, onAddComment, caretMode
           main={<span className="flex flex-col items-center justify-center leading-none"><span style={{ fontSize: 13, lineHeight: 1 }}>A</span><span style={{ width: 15, height: 3, background: curColor, marginTop: 1 }} /></span>}
           menu={swatchGrid(SWATCHES, c => editor.chain().focus().setColor(c).run())} />
         <Sep />
-        <MiniBtn title={t('doc_bullet_list', { defaultValue: 'Liste à puces' })}   active={editor.isActive('bulletList')}  onDo={() => editor.chain().focus().toggleBulletList().run()}><List size={15} /></MiniBtn>
-        <MiniBtn title={t('doc_ordered_list', { defaultValue: 'Liste numérotée' })} active={editor.isActive('orderedList')} onDo={() => editor.chain().focus().toggleOrderedList().run()}><ListOrdered size={15} /></MiniBtn>
+        <MiniBtn title={t('doc_bullet_list', { defaultValue: 'Liste à puces' })}   active={editor.isActive('bulletList')}  onDo={() => editor.chain().focus().toggleBulletList().run()}><ListBulletsIcon size={15} /></MiniBtn>
+        <MiniBtn title={t('doc_ordered_list', { defaultValue: 'Liste numérotée' })} active={editor.isActive('orderedList')} onDo={() => editor.chain().focus().toggleOrderedList().run()}><ListNumbersIcon size={15} /></MiniBtn>
       </div>
     </div>, document.body)
 }
@@ -3117,7 +3118,7 @@ function NavPane({ editor, opsRef, onClose }: {
     <div className="w-60 flex-shrink-0 border-r border-[#dadce0] bg-white flex flex-col min-h-0">
       <div className="flex items-center justify-between px-3 py-2 border-b border-border">
         <span className="text-xs font-semibold text-text-primary">{t('doc_nav_pane', { defaultValue: 'Volet de navigation' })}</span>
-        <button onClick={onClose} className="p-1 rounded hover:bg-surface-2 text-text-secondary"><X size={13} /></button>
+        <button onClick={onClose} className="p-1 rounded hover:bg-surface-2 text-text-secondary"><CloseIcon size={13} /></button>
       </div>
       <div className="flex-1 overflow-y-auto py-1">
         {items.length === 0 && (
@@ -3253,7 +3254,7 @@ function WrapOptionsPanel({ wrap, moveWithText, left, top, onChange, onMoveMode,
       onMouseDown={e => e.stopPropagation()}>
       <div className="flex items-center justify-between mb-2">
         <span className="text-sm font-semibold text-primary">{t('doc_layout_options', { defaultValue: 'Options de disposition' })}</span>
-        <button onMouseDown={e => { e.preventDefault(); onClose() }} className="p-0.5 rounded hover:bg-surface-2 text-text-secondary"><X size={14} /></button>
+        <button onMouseDown={e => { e.preventDefault(); onClose() }} className="p-0.5 rounded hover:bg-surface-2 text-text-secondary"><CloseIcon size={14} /></button>
       </div>
       <div className="text-[11px] font-medium text-text-tertiary mb-1">{t('doc_wrap_inline_group', { defaultValue: 'Aligné sur le texte' })}</div>
       <div className="grid grid-cols-3 gap-1 mb-2">
@@ -3281,7 +3282,7 @@ function WrapOptionsPanel({ wrap, moveWithText, left, top, onChange, onMoveMode,
             <Radio checked={!posDisabled && moveWithText === val} disabled={posDisabled}
               onChange={() => { if (!posDisabled) onMoveMode(val) }} />
             <span className="flex-1 text-text-primary">{lbl}</span>
-            <span title={hint} className="text-text-tertiary shrink-0 inline-flex"><Info size={13} /></span>
+            <span title={hint} className="text-text-tertiary shrink-0 inline-flex"><InfoIcon size={13} /></span>
           </label>
         ))}
         <button type="button" onMouseDown={e => { e.preventDefault(); onMore() }}
@@ -3312,7 +3313,7 @@ function ZoomDialog({ zoom, onPick, onFit, onClose }: {
   const apply = (z: number) => { onPick(Math.min(3, Math.max(0.25, z))); onClose() }
   const btn = 'rounded-md border border-border px-3 py-2 text-sm text-text-primary hover:border-primary hover:bg-primary/5 transition-colors'
   return (
-    <FloatingWindow title={<span className="flex items-center gap-2"><ZoomIn size={16} className="text-primary" /> {t('doc_zoom', { defaultValue: 'Zoom' })}</span>} onClose={onClose} defaultWidth={360} backdrop>
+    <FloatingWindow title={<span className="flex items-center gap-2"><ZoomInIcon size={16} className="text-primary" /> {t('doc_zoom', { defaultValue: 'Zoom' })}</span>} onClose={onClose} defaultWidth={360} backdrop>
       <div data-module="office">
         <div className="flex flex-col gap-3 p-4">
           <div className="grid grid-cols-3 gap-2">
@@ -4167,7 +4168,7 @@ function DocGoToDialog({ editor, opsRef, onClose }: {
         {!!bookmarks.length && <div className="px-1 py-1 mt-1 text-[11px] uppercase tracking-wide text-text-tertiary border-t border-border">{t('doc_goto_bookmarks', { defaultValue: 'Signets' })}</div>}
         {bookmarks.map((b, i) => (
           <button key={'b' + i} onClick={() => go(b.pos)} className="w-full text-left px-2 py-1.5 rounded hover:bg-hover text-sm text-text-secondary flex items-center gap-2">
-            <Bookmark size={13} className="text-accent flex-shrink-0" /><span className="truncate">{b.name}</span>
+            <BookmarkIcon size={13} className="text-accent flex-shrink-0" /><span className="truncate">{b.name}</span>
           </button>
         ))}
       </div>
@@ -4394,7 +4395,7 @@ function TablePropertiesDialog({ editor, rect, onClose, pageBorder, onPageBorder
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2 border-b border-border pb-2">
                 <button onClick={() => setSub(null)} className="p-1 rounded hover:bg-hover text-text-secondary" aria-label={t('common_back', { defaultValue: 'Retour' })}>
-                  <ChevronLeft size={16} />
+                  <ChevronLeftIcon size={16} />
                 </button>
                 <span className="font-medium">{title}</span>
               </div>
@@ -4701,7 +4702,7 @@ function TrashedDocActions({ docId }: { docId: string }) {
         onClick={async () => { await restoreDoc(docId); navigate(`/office/documents/${docId}`) }}
         className="text-xs text-primary hover:underline flex items-center gap-1"
       >
-        <RotateCcw size={11} /> {t('doc_restore')}
+        <RotateLeftIcon size={11} /> {t('doc_restore')}
       </button>
       <button
         onClick={async () => { await deleteDoc(docId); navigate('/office/documents') }}
@@ -9913,7 +9914,7 @@ function PaginatedEditor({ initialDoc, ydoc, awareness, collabEmpty, section, zo
               title={isCol ? t('doc_col_move', { defaultValue: 'Déplacer la colonne' }) : t('doc_row_move', { defaultValue: 'Déplacer la ligne' })}
               onMouseDown={e => e.preventDefault()}
               onPointerDown={e => bandDragStart(e, bar)}>
-              <GripHorizontal size={14} />
+              <GripHorizontalIcon size={14} />
             </button>
             {isCol ? (
               /* Tri de la colonne survolée. */
@@ -9922,7 +9923,7 @@ function PaginatedEditor({ initialDoc, ydoc, awareness, collabEmpty, section, zo
                 title={t('doc_col_sort', { defaultValue: 'Trier' })}
                 onMouseDown={e => e.preventDefault()}
                 onClick={e => { const r = e.currentTarget.getBoundingClientRect(); setBandSortMenu({ top: r.bottom + 4, left: r.left, tableStart: bar.tableStart, col: bar.idx }) }}>
-                <ArrowDownWideNarrow size={14} />
+                <SortBySizeIcon size={14} />
               </button>
             ) : (
               /* Épingler l'en-tête jusqu'à cette ligne (bascule). */
@@ -9932,7 +9933,7 @@ function PaginatedEditor({ initialDoc, ydoc, awareness, collabEmpty, section, zo
                 title={t('doc_row_pin', { defaultValue: 'Épingler l’en-tête jusqu’à cette ligne' })}
                 onMouseDown={e => e.preventDefault()}
                 onClick={() => { const e2 = focusTableAt(bar.tableStart); if (e2) setHeaderRows(e2, pinned === wantPin ? 0 : wantPin) }}>
-                <Pin size={14} />
+                <PinIcon size={14} />
               </button>
             )}
             {/* Insertion d'une colonne à DROITE / d'une ligne EN DESSOUS. */}
@@ -9946,7 +9947,7 @@ function PaginatedEditor({ initialDoc, ydoc, awareness, collabEmpty, section, zo
                 if (isCol) insertColAt(e2, at); else insertRowAt(e2, at)
                 setBandBars([])
               }}>
-              <Plus size={14} />
+              <PlusIcon size={14} />
             </button>
           </div>
         )
@@ -10017,7 +10018,7 @@ function PaginatedEditor({ initialDoc, ydoc, awareness, collabEmpty, section, zo
                      width: TBL_HANDLE, height: TBL_HANDLE, zIndex: 24, padding: 0, lineHeight: 0,
                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'move',
                      background: '#fff', border: '1px solid #9aa0a6', color: '#3c4043' }}>
-            <Move size={11} />
+            <MoveIcon size={11} />
           </button>
           <div
             role="button"
@@ -10262,7 +10263,7 @@ function PaginatedEditor({ initialDoc, ydoc, awareness, collabEmpty, section, zo
                   touchAction: 'none',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', color: HANDLE_BLUE,
                 }}>
-                <RotateCw size={13} style={{ pointerEvents: 'none' }} />
+                <RotateRightIcon size={13} style={{ pointerEvents: 'none' }} />
               </div>
               {/* Poignées d'AJUSTEMENT (pastilles jaunes) - moteur partagé
                   shapes/adjust, comme le tableur et les présentations. Elles
@@ -10288,11 +10289,11 @@ function PaginatedEditor({ initialDoc, ydoc, awareness, collabEmpty, section, zo
             <div style={{ position: 'absolute', left: imgSel.cx, top: imgSel.cy + imgSel.h / 2 + 10, transform: 'translateX(-50%)', zIndex: 31 }}
               className="flex items-center gap-0.5 bg-white border border-border rounded-lg shadow px-1 py-0.5"
               onMouseDown={e => e.preventDefault()}>
-              <ToolBtn onClick={() => imgAlign('left')}   title={t('doc_align_left')}><AlignLeft size={14} /></ToolBtn>
-              <ToolBtn onClick={() => imgAlign('center')} title={t('doc_align_center')}><AlignCenter size={14} /></ToolBtn>
-              <ToolBtn onClick={() => imgAlign('right')}  title={t('doc_align_right')}><AlignRight size={14} /></ToolBtn>
+              <ToolBtn onClick={() => imgAlign('left')}   title={t('doc_align_left')}><AlignLeftIcon size={14} /></ToolBtn>
+              <ToolBtn onClick={() => imgAlign('center')} title={t('doc_align_center')}><AlignCenterIcon size={14} /></ToolBtn>
+              <ToolBtn onClick={() => imgAlign('right')}  title={t('doc_align_right')}><AlignRightIcon size={14} /></ToolBtn>
               <Sep />
-              <ToolBtn onClick={imgReset} title={t('doc_reset_image')}><RotateCcw size={13} /></ToolBtn>
+              <ToolBtn onClick={imgReset} title={t('doc_reset_image')}><RotateLeftIcon size={13} /></ToolBtn>
             </div>
 
             {/* Bouton « Options de disposition » (façon Word) - coin haut-droit de l'objet */}
@@ -10301,7 +10302,7 @@ function PaginatedEditor({ initialDoc, ydoc, awareness, collabEmpty, section, zo
               style={{ position: 'absolute', left: imgSel.cx + imgSel.w / 2 + 8, top: imgSel.cy - imgSel.h / 2, zIndex: 32 }}
               className="flex items-center justify-center w-7 h-7 bg-white border border-border rounded-md shadow hover:bg-surface-2 text-text-secondary"
               title={t('doc_layout_options', { defaultValue: 'Options de disposition' })}>
-              <LayoutTemplate size={15} />
+              <LayoutIcon size={15} />
             </button>
 
             {/* Panneau d'habillage du texte */}
@@ -10499,9 +10500,9 @@ function DocFindPanel({ onClose: _onClose }: { onClose: () => void }) {
           {matches.length ? `${safeIdx + 1} / ${matches.length}` : t('doc_no_match', { defaultValue: 'Aucun résultat' })}
         </span>
         <button onClick={() => go(safeIdx - 1)} disabled={!matches.length} title={t('doc_previous')}
-          className="w-8 h-8 flex items-center justify-center rounded-full text-text-secondary hover:bg-surface-2 disabled:opacity-30 flex-shrink-0"><ChevronUpIcon /></button>
+          className="w-8 h-8 flex items-center justify-center rounded-full text-text-secondary hover:bg-surface-2 disabled:opacity-30 flex-shrink-0"><ChevronUpIcon size={14} /></button>
         <button onClick={() => go(safeIdx + 1)} disabled={!matches.length} title={t('doc_next')}
-          className="w-8 h-8 flex items-center justify-center rounded-full text-text-secondary hover:bg-surface-2 disabled:opacity-30 flex-shrink-0"><ChevronDown size={16} /></button>
+          className="w-8 h-8 flex items-center justify-center rounded-full text-text-secondary hover:bg-surface-2 disabled:opacity-30 flex-shrink-0"><ChevronDownIcon size={16} /></button>
       </div>
       {/* Remplacer */}
       <div className="flex items-center gap-1.5">
@@ -10584,7 +10585,7 @@ function SpecialCharsBar({ editor, onClose }: { editor: Editor; onClose: () => v
       onKeyDown={e => { if (e.key === 'Escape') onClose() }}>
       <div className="flex items-center justify-between mb-1.5 px-1">
         <span className="text-xs font-medium text-text-secondary">{t('doc_special_chars')}</span>
-        <button onClick={onClose} className="p-0.5 rounded hover:bg-surface-2 text-text-secondary"><X size={14} /></button>
+        <button onClick={onClose} className="p-0.5 rounded hover:bg-surface-2 text-text-secondary"><CloseIcon size={14} /></button>
       </div>
       <div className="grid gap-0.5" style={{ gridTemplateColumns: 'repeat(10, 1fr)' }}>
         {SPECIAL_CHARS.map((c, i) => (
@@ -10601,10 +10602,6 @@ function SpecialCharsBar({ editor, onClose }: { editor: Editor; onClose: () => v
   )
 }
 
-// petite flèche haut (lucide n'est pas importé pour ChevronUp → SVG inline)
-function ChevronUpIcon() {
-  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 15-6-6-6 6" /></svg>
-}
 
 // ── Document editor area ──────────────────────────────────────────────────────
 
@@ -10633,7 +10630,7 @@ function RibbonColorBtn({ editor, kind, cellRanges }: { editor: Editor | null; k
       <button ref={ref} onMouseDown={e => e.preventDefault()} onClick={() => setOpen(o => !o)}
         className="w-7 h-[22px] flex flex-col items-center justify-center rounded hover:bg-surface-2 text-text-secondary"
         title={kind === 'text' ? t('doc_text_color') : t('doc_highlight')}>
-        {kind === 'text' ? <Type size={14} /> : <Highlighter size={14} />}
+        {kind === 'text' ? <FontIcon size={14} /> : <HighlightIcon size={14} />}
         <div className="w-4 h-1 rounded-sm" style={{ background: cur }} />
       </button>
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
@@ -10683,7 +10680,7 @@ function RibbonWatermarkBtn({ value, onChange }: { value: WatermarkDef | null; o
   const PRESETS = ['CONFIDENTIEL', 'BROUILLON', 'URGENT', 'NE PAS COPIER', 'ÉCHANTILLON', 'ORIGINAL']
   return (
     <>
-      <RibbonLargeBtn btnRef={ref} icon={<Stamp size={20} />} active={!!value}
+      <RibbonLargeBtn btnRef={ref} icon={<StampIcon size={20} />} active={!!value}
         label={t('doc_watermark', { defaultValue: 'Filigrane' })} onClick={() => setOpen(o => !o)} />
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <div className="p-3 w-72 flex flex-col gap-2.5 text-sm bg-white border border-border rounded-lg shadow-lg">
@@ -10738,7 +10735,7 @@ function RibbonPageBorderBtn({ value, onChange }: { value: PageBorderDef | null;
   ]
   return (
     <>
-      <RibbonLargeBtn btnRef={ref} icon={<SquareDashed size={20} />} active={!!value}
+      <RibbonLargeBtn btnRef={ref} icon={<SelectionIcon size={20} />} active={!!value}
         label={t('doc_page_border', { defaultValue: 'Bordure' })} onClick={() => setOpen(o => !o)} />
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <div className="p-3 w-64 flex flex-col gap-2.5 text-sm bg-white border border-border rounded-lg shadow-lg">
@@ -10782,7 +10779,7 @@ function RibbonLineNumbersBtn({ value, onChange }: { value: LineNumbersDef | nul
   ]
   return (
     <>
-      <RibbonLargeBtn btnRef={ref} icon={<ListOrdered size={20} />} active={!!value}
+      <RibbonLargeBtn btnRef={ref} icon={<ListNumbersIcon size={20} />} active={!!value}
         label={t('doc_line_numbers', { defaultValue: 'Numéros de lignes' })} onClick={() => setOpen(o => !o)} />
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <div className="p-2 w-60 flex flex-col gap-0.5 text-sm bg-white border border-border rounded-lg shadow-lg">
@@ -10791,7 +10788,7 @@ function RibbonLineNumbersBtn({ value, onChange }: { value: LineNumbersDef | nul
             return (
               <button key={m} onClick={() => { onChange(m === 'none' ? null : { ...cur, mode: m as LineNumbersDef['mode'] }); if (m === 'none') setOpen(false) }}
                 className={`flex items-center gap-2 px-2 py-1.5 rounded text-left ${active ? 'bg-accent/15 text-accent' : 'text-text-secondary hover:bg-hover'}`}>
-                <Check size={14} className={active ? 'opacity-100' : 'opacity-0'} />
+                <CheckIcon size={14} className={active ? 'opacity-100' : 'opacity-0'} />
                 <span>{label}</span>
               </button>
             )
@@ -10825,9 +10822,9 @@ function RibbonParaShadeBtn({ shading, border, onShading, onBorder }: {
     <>
       <button ref={ref} onClick={() => setOpen(o => !o)} title={t('doc_para_shading', { defaultValue: 'Trame et bordure' })}
         className="flex items-center gap-0.5 h-7 px-1.5 rounded text-text-secondary hover:bg-hover">
-        <Paintbrush size={15} />
+        <FormatPainterIcon size={15} />
         <span className="w-3 h-1 rounded-sm" style={{ background: shading || '#dadce0' }} />
-        <ChevronDown size={12} />
+        <ChevronDownIcon size={12} />
       </button>
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <div className="p-3 w-64 flex flex-col gap-2 text-sm bg-white border border-border rounded-lg shadow-lg">
@@ -10903,7 +10900,7 @@ function RibbonPageNumFormatBtn({ format, start, onFormat, onStart }: {
     <>
       <button ref={ref} onClick={() => setOpen(o => !o)} title={t('doc_pagenum_format', { defaultValue: 'Format des numéros de page' })}
         className="flex items-center gap-0.5 h-7 px-1.5 rounded text-text-secondary hover:bg-hover text-[11px]">
-        <Hash size={14} />{formatPageNumber(start, format)}<ChevronDown size={12} />
+        <HashIcon size={14} />{formatPageNumber(start, format)}<ChevronDownIcon size={12} />
       </button>
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <div className="p-3 w-56 flex flex-col gap-2 text-sm bg-white border border-border rounded-lg shadow-lg">
@@ -10937,7 +10934,7 @@ function RibbonParaFlowBtn({ attrs, onSet }: { attrs: Record<string, unknown>; o
     <>
       <button ref={ref} onClick={() => setOpen(o => !o)} title={t('doc_para_flow', { defaultValue: 'Enchaînements' })}
         className="flex items-center gap-0.5 h-7 px-1.5 rounded text-text-secondary hover:bg-hover">
-        <WrapText size={15} /><ChevronDown size={12} />
+        <WrapTextIcon size={15} /><ChevronDownIcon size={12} />
       </button>
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <div className="p-2 w-72 flex flex-col gap-0.5 text-sm bg-white border border-border rounded-lg shadow-lg">
@@ -10999,7 +10996,7 @@ function RibbonStyleGallery({ styles, curId, onApply, onManage, onClear }: {
       </div>
       <button onClick={() => setOpen(o => !o)} title={t('doc_styles_more', { defaultValue: 'Autres styles' })}
         className="flex items-center justify-center w-5 self-stretch rounded-xs border-l border-border text-text-secondary hover:bg-hover">
-        <ChevronDown size={13} />
+        <ChevronDownIcon size={13} />
       </button>
       {/* Déroulé ancré sur la BOÎTE (bord gauche), pas sur le chevron → aligné à gauche. */}
       <AnchoredPopover anchorRef={wrapRef} open={open} onClose={() => setOpen(false)}>
@@ -11009,13 +11006,13 @@ function RibbonStyleGallery({ styles, curId, onApply, onManage, onClear }: {
           </div>
           <div className="border-t border-border mt-2 pt-1 flex flex-col">
             <button onClick={() => { setOpen(false); onManage() }} className="flex items-center gap-2 px-2 py-1.5 rounded text-sm text-text-primary hover:bg-hover text-left">
-              <Plus size={15} /> {t('doc_create_style', { defaultValue: 'Créer un style' })}
+              <PlusIcon size={15} /> {t('doc_create_style', { defaultValue: 'Créer un style' })}
             </button>
             <button onClick={() => { setOpen(false); onClear() }} className="flex items-center gap-2 px-2 py-1.5 rounded text-sm text-text-primary hover:bg-hover text-left">
-              <Eraser size={15} /> {t('doc_clear_formatting', { defaultValue: 'Effacer la mise en forme' })}
+              <EraserIcon size={15} /> {t('doc_clear_formatting', { defaultValue: 'Effacer la mise en forme' })}
             </button>
             <button onClick={() => { setOpen(false); onManage() }} className="flex items-center gap-2 px-2 py-1.5 rounded text-sm text-text-primary hover:bg-hover text-left">
-              <Pencil size={15} /> {t('doc_apply_styles', { defaultValue: 'Appliquer les styles…' })}
+              <PencilIcon size={15} /> {t('doc_apply_styles', { defaultValue: 'Appliquer les styles…' })}
             </button>
           </div>
         </div>
@@ -11052,7 +11049,7 @@ function FGCaseMenu({ onCase, onSmallCaps, onSpacing }: { onCase: (m: CaseMode) 
     <>
       <button ref={ref} onMouseDown={e => e.preventDefault()} onClick={() => setOpen(o => !o)} title={t('doc_change_case', { defaultValue: 'Modifier la casse' })}
         className="flex items-center justify-center gap-0.5 h-[22px] px-1 rounded-xs text-text-secondary hover:bg-hover">
-        <CaseSensitive size={16} /><ChevronDown size={11} />
+        <FontCaseIcon size={16} /><ChevronDownIcon size={11} />
       </button>
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <div className="bg-white border border-border rounded-lg shadow-lg p-1 flex flex-col min-w-[210px]">
@@ -12006,21 +12003,21 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
         extraItems: [
           // « Reproduire la mise en forme » (Format Painter façon Word) : simple clic =
           // une fois, double clic = mode collant (jusqu'à Échap ou re-clic).
-          { id: 'fmtpainter', kind: 'toggle', icon: <DocIcon.FormatPainterIcon size={15} />,
+          { id: 'fmtpainter', kind: 'toggle', icon: <FormatPainterIcon size={15} />,
             label: t('doc_format_painter', { defaultValue: 'Reproduire la mise en forme' }),
             tooltip: t('doc_format_painter_tip', { defaultValue: 'Reproduire la mise en forme (Alt+Ctrl+C, Alt+Ctrl+V). Simple clic pour l’appliquer une fois, double clic pour l’appliquer à plusieurs endroits.' }),
             shortcut: 'Alt+Ctrl+C', active: c.formatPainterActive,
             onClick: c.onFormatPainter, onDoubleClick: c.onFormatPainterSticky },
-          { id: 'clear', kind: 'button', icon: <Eraser size={15} />, label: t('doc_clear_formatting'), onClick: () => fmt?.chain().focus().clearNodes().unsetAllMarks().run() },
+          { id: 'clear', kind: 'button', icon: <EraserIcon size={15} />, label: t('doc_clear_formatting'), onClick: () => fmt?.chain().focus().clearNodes().unsetAllMarks().run() },
         ],
       }),
       // Barre rapide mobile façon Word : B/I/U/S + couleur/surlignage à un tap
       // (le rendu desktop du groupe reste le bloc custom 2 rangées ci-dessous).
       { id: 'font', label: t('doc_grp_font', { defaultValue: 'Police' }), mobileQuick: [
-        { id: 'mq-b', kind: 'toggle', icon: <Bold size={16} />, tooltip: t('doc_bold'), active: isA('bold'), onClick: () => fmt && applyInlineFormat(fmt, { b: !isA('bold') }, cr) },
-        { id: 'mq-i', kind: 'toggle', icon: <Italic size={16} />, tooltip: t('doc_italic'), active: isA('italic'), onClick: () => fmt && applyInlineFormat(fmt, { i: !isA('italic') }, cr) },
+        { id: 'mq-b', kind: 'toggle', icon: <BoldIcon size={16} />, tooltip: t('doc_bold'), active: isA('bold'), onClick: () => fmt && applyInlineFormat(fmt, { b: !isA('bold') }, cr) },
+        { id: 'mq-i', kind: 'toggle', icon: <ItalicIcon size={16} />, tooltip: t('doc_italic'), active: isA('italic'), onClick: () => fmt && applyInlineFormat(fmt, { i: !isA('italic') }, cr) },
         { id: 'mq-u', kind: 'toggle', icon: <UnderlineIcon size={16} />, tooltip: t('doc_underline'), active: isA('underline'), onClick: () => fmt && applyInlineFormat(fmt, { u: !isA('underline') }, cr) },
-        { id: 'mq-s', kind: 'toggle', icon: <Strikethrough size={16} />, tooltip: t('doc_strikethrough'), active: isA('strike'), onClick: () => fmt && applyInlineFormat(fmt, { s: !isA('strike') }, cr) },
+        { id: 'mq-s', kind: 'toggle', icon: <StrikethroughIcon size={16} />, tooltip: t('doc_strikethrough'), active: isA('strike'), onClick: () => fmt && applyInlineFormat(fmt, { s: !isA('strike') }, cr) },
         { id: 'mq-color', kind: 'custom', render: <RibbonColorBtn editor={fmt} kind="text" cellRanges={cr} /> },
         { id: 'mq-highlight', kind: 'custom', render: <RibbonColorBtn editor={fmt} kind="highlight" cellRanges={cr} /> },
       ], items: [
@@ -12035,12 +12032,12 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
                 sizes={[8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72]}
                 height={26} fontWidth={105} sizeWidth={54} fontSize={11} />
               <div className="flex items-center gap-0.5">
-                <FGBtn icon={<Bold size={15} />} active={isA('bold')} title={t('doc_bold')} onClick={() => fmt && applyInlineFormat(fmt, { b: !isA('bold') }, cr)} />
-                <FGBtn icon={<Italic size={15} />} active={isA('italic')} title={t('doc_italic')} onClick={() => fmt && applyInlineFormat(fmt, { i: !isA('italic') }, cr)} />
+                <FGBtn icon={<BoldIcon size={15} />} active={isA('bold')} title={t('doc_bold')} onClick={() => fmt && applyInlineFormat(fmt, { b: !isA('bold') }, cr)} />
+                <FGBtn icon={<ItalicIcon size={15} />} active={isA('italic')} title={t('doc_italic')} onClick={() => fmt && applyInlineFormat(fmt, { i: !isA('italic') }, cr)} />
                 <FGBtn icon={<UnderlineIcon size={15} />} active={isA('underline')} title={t('doc_underline')} onClick={() => fmt && applyInlineFormat(fmt, { u: !isA('underline') }, cr)} />
-                <FGBtn icon={<Strikethrough size={15} />} active={isA('strike')} title={t('doc_strikethrough')} onClick={() => fmt && applyInlineFormat(fmt, { s: !isA('strike') }, cr)} />
-                <FGBtn icon={<Subscript size={15} />} active={isA('subscript')} title={t('doc_subscript', { defaultValue: 'Indice' })} onClick={() => fmt?.chain().focus().toggleMark('subscript').run()} />
-                <FGBtn icon={<Superscript size={15} />} active={isA('superscript')} title={t('doc_superscript', { defaultValue: 'Exposant' })} onClick={() => fmt?.chain().focus().toggleMark('superscript').run()} />
+                <FGBtn icon={<StrikethroughIcon size={15} />} active={isA('strike')} title={t('doc_strikethrough')} onClick={() => fmt && applyInlineFormat(fmt, { s: !isA('strike') }, cr)} />
+                <FGBtn icon={<SubscriptIcon size={15} />} active={isA('subscript')} title={t('doc_subscript', { defaultValue: 'Indice' })} onClick={() => fmt?.chain().focus().toggleMark('subscript').run()} />
+                <FGBtn icon={<SuperscriptIcon size={15} />} active={isA('superscript')} title={t('doc_superscript', { defaultValue: 'Exposant' })} onClick={() => fmt?.chain().focus().toggleMark('superscript').run()} />
               </div>
             </div>
             <div className="flex flex-col justify-center gap-1">
@@ -12062,27 +12059,27 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
         // Réorganisé en colonnes propres de 3 (sans séparateurs, qui gaspillaient de la
         // largeur et créaient une colonne orpheline « justifier ») : listes · alignement
         // + retraits · interligne · tri/num · retraits 1ʳᵉ ligne · trame · flux.
-        { id: 'ul', kind: 'toggle', icon: <DocIcon.BulletListIcon size={15} />, tooltip: t('doc_bullet_list'), active: isA('bulletList'), onClick: () => fmt?.chain().focus().toggleBulletList().run() },
-        { id: 'ol', kind: 'toggle', icon: <DocIcon.NumberListIcon size={15} />, tooltip: t('doc_numbered_list'), active: isA('orderedList'), onClick: () => fmt?.chain().focus().toggleOrderedList().run() },
-        { id: 'task', kind: 'toggle', icon: <CheckSquare size={15} />, tooltip: t('doc_task_list'), active: isA('taskList'), onClick: () => fmt?.chain().focus().toggleTaskList().run() },
-        align('left', <AlignLeft size={15} />, t('doc_align_left')),
-        align('center', <AlignCenter size={15} />, t('doc_align_center')),
-        align('right', <AlignRight size={15} />, t('doc_align_right')),
-        align('justify', <AlignJustify size={15} />, t('doc_align_justify')),
-        { id: 'ind-', kind: 'button', icon: <IndentDecrease size={15} />, tooltip: t('doc_decrease_indent'), onClick: () => indent(-1) },
-        { id: 'ind+', kind: 'button', icon: <IndentIncrease size={15} />, tooltip: t('doc_increase_indent'), onClick: () => indent(1) },
-        { id: 'ls', kind: 'split', icon: <SplitSquareVertical size={15} />, tooltip: t('doc_line_spacing'),
+        { id: 'ul', kind: 'toggle', icon: <ListBulletsIcon size={15} />, tooltip: t('doc_bullet_list'), active: isA('bulletList'), onClick: () => fmt?.chain().focus().toggleBulletList().run() },
+        { id: 'ol', kind: 'toggle', icon: <ListNumbersIcon size={15} />, tooltip: t('doc_numbered_list'), active: isA('orderedList'), onClick: () => fmt?.chain().focus().toggleOrderedList().run() },
+        { id: 'task', kind: 'toggle', icon: <CheckboxIcon size={15} />, tooltip: t('doc_task_list'), active: isA('taskList'), onClick: () => fmt?.chain().focus().toggleTaskList().run() },
+        align('left', <AlignLeftIcon size={15} />, t('doc_align_left')),
+        align('center', <AlignCenterIcon size={15} />, t('doc_align_center')),
+        align('right', <AlignRightIcon size={15} />, t('doc_align_right')),
+        align('justify', <AlignJustifyIcon size={15} />, t('doc_align_justify')),
+        { id: 'ind-', kind: 'button', icon: <IndentDecreaseIcon size={15} />, tooltip: t('doc_decrease_indent'), onClick: () => indent(-1) },
+        { id: 'ind+', kind: 'button', icon: <IndentIncreaseIcon size={15} />, tooltip: t('doc_increase_indent'), onClick: () => indent(1) },
+        { id: 'ls', kind: 'split', icon: <LineSpacingIcon size={15} />, tooltip: t('doc_line_spacing'),
           splitItems: [
             ...[[t('doc_spacing_single'), 1.0], ['1,15', 1.15], ['1,5', 1.5], [t('doc_spacing_double'), 2.0], ['2,5', 2.5], ['3,0', 3.0]].map(([lbl, lh]) => ({ id: 'ls' + lh, kind: 'button' as const, label: String(lbl), active: curLs === lh, onClick: () => setLs(lh as number) })),
             { id: 'ls-sep', kind: 'separator' as const },
             { id: 'sp-before', kind: 'button' as const, label: spBefore > 0 ? t('doc_remove_space_before', { defaultValue: 'Supprimer l’espace avant' }) : t('doc_add_space_before', { defaultValue: 'Ajouter un espace avant' }), onClick: () => setParaAttr({ spaceBefore: spBefore > 0 ? 0 : 12 }) },
             { id: 'sp-after', kind: 'button' as const, label: spAfter > 0 ? t('doc_remove_space_after', { defaultValue: 'Supprimer l’espace après' }) : t('doc_add_space_after', { defaultValue: 'Ajouter un espace après' }), onClick: () => setParaAttr({ spaceAfter: spAfter > 0 ? 0 : 12 }) },
           ] },
-        { id: 'sortasc', kind: 'button', icon: <ArrowDownAZ size={15} />, tooltip: t('doc_sort_asc', { defaultValue: 'Trier A → Z' }), onClick: () => c.onSortParas('asc') },
-        { id: 'sortdesc', kind: 'button', icon: <ArrowUpAZ size={15} />, tooltip: t('doc_sort_desc', { defaultValue: 'Trier Z → A' }), onClick: () => c.onSortParas('desc') },
-        { id: 'hnum', kind: 'toggle', icon: <ListTree size={15} />, tooltip: t('doc_heading_numbers', { defaultValue: 'Numéroter les titres (1., 1.1, …)' }), active: c.headingNumbers, onClick: c.onToggleHeadingNumbers },
-        { id: 'firstline', kind: 'toggle', icon: <Pilcrow size={14} className="opacity-70" />, tooltip: t('doc_first_line_indent', { defaultValue: 'Retrait de première ligne' }), active: ((paraAttrs.indentFirstLine as number) ?? 0) > 0, onClick: () => setParaAttr({ indentFirstLine: ((paraAttrs.indentFirstLine as number) ?? 0) > 0 ? 0 : 36 }) },
-        { id: 'hanging', kind: 'toggle', icon: <IndentDecrease size={14} className="opacity-70" />, tooltip: t('doc_hanging_indent', { defaultValue: 'Retrait négatif (suspendu)' }), active: ((paraAttrs.indentFirstLine as number) ?? 0) < 0, onClick: () => { const on = ((paraAttrs.indentFirstLine as number) ?? 0) < 0; setParaAttr({ indentFirstLine: on ? 0 : -36, indentLeft: on ? ((paraAttrs.indentLeft as number) ?? 0) : Math.max(36, (paraAttrs.indentLeft as number) ?? 0) }) } },
+        { id: 'sortasc', kind: 'button', icon: <SortAscendingIcon size={15} />, tooltip: t('doc_sort_asc', { defaultValue: 'Trier A → Z' }), onClick: () => c.onSortParas('asc') },
+        { id: 'sortdesc', kind: 'button', icon: <SortDescendingIcon size={15} />, tooltip: t('doc_sort_desc', { defaultValue: 'Trier Z → A' }), onClick: () => c.onSortParas('desc') },
+        { id: 'hnum', kind: 'toggle', icon: <HeadingNumberingIcon size={15} />, tooltip: t('doc_heading_numbers', { defaultValue: 'Numéroter les titres (1., 1.1, …)' }), active: c.headingNumbers, onClick: c.onToggleHeadingNumbers },
+        { id: 'firstline', kind: 'toggle', icon: <IndentFirstLineIcon size={14} className="opacity-70" />, tooltip: t('doc_first_line_indent', { defaultValue: 'Retrait de première ligne' }), active: ((paraAttrs.indentFirstLine as number) ?? 0) > 0, onClick: () => setParaAttr({ indentFirstLine: ((paraAttrs.indentFirstLine as number) ?? 0) > 0 ? 0 : 36 }) },
+        { id: 'hanging', kind: 'toggle', icon: <IndentHangingIcon size={14} className="opacity-70" />, tooltip: t('doc_hanging_indent', { defaultValue: 'Retrait négatif (suspendu)' }), active: ((paraAttrs.indentFirstLine as number) ?? 0) < 0, onClick: () => { const on = ((paraAttrs.indentFirstLine as number) ?? 0) < 0; setParaAttr({ indentFirstLine: on ? 0 : -36, indentLeft: on ? ((paraAttrs.indentLeft as number) ?? 0) : Math.max(36, (paraAttrs.indentLeft as number) ?? 0) }) } },
         { id: 'parashade', kind: 'custom', render: <RibbonParaShadeBtn shading={curShading} border={curParaBorder} onShading={col => setParaAttr({ shading: col })} onBorder={b => setParaAttr({ paraBorder: b })} /> },
         { id: 'paraflow', kind: 'custom', render: <RibbonParaFlowBtn attrs={paraAttrs} onSet={setParaAttr} /> },
       ] },
@@ -12092,16 +12089,16 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
             onManage={c.onEditStyles} onClear={c.onClearAllFormatting} /> },
       ] },
       { id: 'edit', label: t('doc_grp_editing', { defaultValue: 'Édition' }), items: [
-        { id: 'link', kind: 'split', icon: <DocIcon.LinkIcon size={15} />, label: t('doc_insert_link'), active: isA('link'), onClick: c.onLink,
+        { id: 'link', kind: 'split', icon: <LinkIcon size={15} />, label: t('doc_insert_link'), active: isA('link'), onClick: c.onLink,
           splitItems: [
             { id: 'link-web', kind: 'button' as const, label: t('doc_insert_link', { defaultValue: 'Lien hypertexte' }), onClick: c.onLink },
             { id: 'link-mail', kind: 'button' as const, label: t('doc_email_link', { defaultValue: 'Lien e-mail' }), onClick: c.onEmailLink },
             { id: 'link-rm', kind: 'button' as const, label: t('doc_remove_links', { defaultValue: 'Supprimer tous les liens' }), onClick: c.onRemoveLinks },
           ] },
-        { id: 'bookmark', kind: 'button', icon: <DocIcon.BookmarkIcon size={15} />, label: t('doc_bookmark', { defaultValue: 'Signet' }), onClick: c.onInsertBookmark },
-        { id: 'goto', kind: 'button', icon: <CornerDownRight size={15} />, label: t('doc_go_to', { defaultValue: 'Atteindre' }), onClick: c.onGoTo },
-        { id: 'wordcount', kind: 'button', icon: <Hash size={15} />, label: t('doc_word_count', { defaultValue: 'Statistiques' }), onClick: c.onWordCount },
-        { id: 'texttools', kind: 'split', icon: <Eraser size={15} />, tooltip: t('doc_text_tools', { defaultValue: 'Outils de texte' }),
+        { id: 'bookmark', kind: 'button', icon: <BookmarkIcon size={15} />, label: t('doc_bookmark', { defaultValue: 'Signet' }), onClick: c.onInsertBookmark },
+        { id: 'goto', kind: 'button', icon: <GoToIcon size={15} />, label: t('doc_go_to', { defaultValue: 'Atteindre' }), onClick: c.onGoTo },
+        { id: 'wordcount', kind: 'button', icon: <WordCountIcon size={15} />, label: t('doc_word_count', { defaultValue: 'Statistiques' }), onClick: c.onWordCount },
+        { id: 'texttools', kind: 'split', icon: <FontCaseIcon size={15} />, tooltip: t('doc_text_tools', { defaultValue: 'Outils de texte' }),
           splitItems: [
             { id: 'tt-empties', kind: 'button' as const, label: t('doc_tt_empties', { defaultValue: 'Supprimer les lignes vides' }), onClick: () => c.onTextTool('empties') },
             { id: 'tt-spaces', kind: 'button' as const, label: t('doc_tt_spaces', { defaultValue: 'Réduire les espaces multiples' }), onClick: () => c.onTextTool('spaces') },
@@ -12115,7 +12112,7 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
             { id: 'tt-title', kind: 'button' as const, label: t('doc_insert_title_text', { defaultValue: 'Insérer le titre du document' }), onClick: c.onInsertTitle },
             { id: 'tt-clear', kind: 'button' as const, label: t('doc_clear_all_fmt', { defaultValue: 'Effacer toute la mise en forme' }), onClick: c.onClearAllFormatting },
           ] },
-        { id: 'details', kind: 'button', icon: <FileText size={15} />, label: t('doc_details', { defaultValue: 'Détails' }), onClick: c.onDetails },
+        { id: 'details', kind: 'button', icon: <FileTextIcon size={15} />, label: t('doc_details', { defaultValue: 'Détails' }), onClick: c.onDetails },
       ] },
     ],
   }
@@ -12124,18 +12121,18 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
     id: 'insert', label: t('doc_tab_insert', { defaultValue: 'Insertion' }),
     groups: [
       { id: 'pages', label: t('doc_grp_pages', { defaultValue: 'Pages' }), items: [
-        { id: 'cover', kind: 'split', icon: <DocIcon.CoverPageIcon size={15} />, tooltip: t('doc_cover_page', { defaultValue: 'Page de garde' }),
+        { id: 'cover', kind: 'split', icon: <CoverPageIcon size={15} />, tooltip: t('doc_cover_page', { defaultValue: 'Page de garde' }),
           splitItems: [
             { id: 'cover1', kind: 'button' as const, label: t('doc_cover_centered', { defaultValue: 'Centrée' }), onClick: () => c.onInsertCoverPage(1) },
             { id: 'cover2', kind: 'button' as const, label: t('doc_cover_left', { defaultValue: 'Alignée à gauche' }), onClick: () => c.onInsertCoverPage(2) },
           ] },
-        { id: 'pb', kind: 'button', icon: <DocIcon.PageBreakIcon size={15} />, label: t('doc_page_break'), onClick: c.onPageBreak },
-        { id: 'sb', kind: 'button', icon: <SplitSquareVertical size={15} />, label: t('doc_section_break_next_page', { defaultValue: 'Saut de section' }), onClick: c.onSectionBreak },
+        { id: 'pb', kind: 'button', icon: <PageBreakIcon size={15} />, label: t('doc_page_break'), onClick: c.onPageBreak },
+        { id: 'sb', kind: 'button', icon: <SectionBreakIcon size={15} />, label: t('doc_section_break_next_page', { defaultValue: 'Saut de section' }), onClick: c.onSectionBreak },
       ] },
       { id: 'tables', label: t('doc_grp_tables', { defaultValue: 'Tableaux' }), items: [
         // Gros bouton à menu (façon Word) : grille de survol pour les petits
         // tableaux + repli en saisie libre et conversion depuis du texte.
-        { id: 'table', kind: 'menu', size: 'large', icon: <DocIcon.TableIcon size={32} />, label: t('doc_table', { defaultValue: 'Tableau' }),
+        { id: 'table', kind: 'menu', size: 'large', icon: <TableIcon size={32} />, label: t('doc_table', { defaultValue: 'Tableau' }),
           menuRender: close => (
             <div className="min-w-[210px]">
               <TableGridPicker
@@ -12154,8 +12151,8 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
               </div>
             </div>
           ) },
-        { id: 'txt2tbl', kind: 'button', icon: <TableIcon size={14} />, label: t('doc_text_to_table', { defaultValue: 'Texte → tableau' }), onClick: c.onConvertTextTable },
-        { id: 'tbl2txt', kind: 'button', icon: <WrapText size={14} />, label: t('doc_table_to_text', { defaultValue: 'Tableau → texte' }), onClick: c.onConvertTableText },
+        { id: 'txt2tbl', kind: 'button', icon: <TextToTableIcon size={14} />, label: t('doc_text_to_table', { defaultValue: 'Texte → tableau' }), onClick: c.onConvertTextTable },
+        { id: 'tbl2txt', kind: 'button', icon: <TableToTextIcon size={14} />, label: t('doc_table_to_text', { defaultValue: 'Tableau → texte' }), onClick: c.onConvertTableText },
       ] },
       // Groupe « Illustrations » PARTAGÉ (galerie de formes commune à toute la
       // suite) : « Image » et « Zone de texte » l'encadrent, la galerie ARME le
@@ -12165,35 +12162,35 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
         armed: c.armedShape,
         onArm: c.onArmShape,
         groupLabel: t('doc_grp_illustrations', { defaultValue: 'Illustrations' }),
-        imageItem: { id: 'img', kind: 'button', size: 'large', icon: <DocIcon.ImageIcon size={32} />, label: t('doc_image', { defaultValue: 'Image' }), onClick: c.onInsertImage },
-        textBoxItem: { id: 'textbox', kind: 'button', icon: <DocIcon.TextBoxIcon size={14} />, label: t('doc_text_box', { defaultValue: 'Zone de texte' }), onClick: c.onInsertTextBox },
+        imageItem: { id: 'img', kind: 'button', size: 'large', icon: <ImageIcon size={32} />, label: t('doc_image', { defaultValue: 'Image' }), onClick: c.onInsertImage },
+        textBoxItem: { id: 'textbox', kind: 'button', icon: <TextBoxIcon size={14} />, label: t('doc_text_box', { defaultValue: 'Zone de texte' }), onClick: c.onInsertTextBox },
       }),
       { id: 'hf', label: t('doc_grp_header_footer', { defaultValue: 'En-tête et pied' }), items: [
-        { id: 'header', kind: 'button', icon: <DocIcon.HeaderIcon size={15} />, label: t('doc_header', { defaultValue: 'En-tête' }), onClick: c.onSetHeader },
-        { id: 'footer', kind: 'button', icon: <DocIcon.FooterIcon size={15} />, label: t('doc_footer', { defaultValue: 'Pied de page' }), onClick: c.onSetFooter },
+        { id: 'header', kind: 'button', icon: <HeaderIcon size={15} />, label: t('doc_header', { defaultValue: 'En-tête' }), onClick: c.onSetHeader },
+        { id: 'footer', kind: 'button', icon: <FooterIcon size={15} />, label: t('doc_footer', { defaultValue: 'Pied de page' }), onClick: c.onSetFooter },
         { id: 'pgnum', kind: 'dropdown', value: c.pageNumbers, width: 120, options: ([['none', 'Aucun'], ['footer-right', 'Pied · droite'], ['footer-center', 'Pied · centre'], ['header-right', 'Haut · droite'], ['header-center', 'Haut · centre']] as Array<[PageNumbers, string]>).map(([v, l]) => ({ value: v, label: l })), onChange: v => c.onPageNumbers(v as PageNumbers) },
         { id: 'pgnumfmt', kind: 'custom', render: c.pageNumFormatNode },
       ] },
       { id: 'text', label: t('doc_grp_text', { defaultValue: 'Texte' }), items: [
-        { id: 'toc', kind: 'split', icon: <DocIcon.TocIcon size={15} />, tooltip: t('doc_toc', { defaultValue: 'Table des matières' }),
+        { id: 'toc', kind: 'split', icon: <TableOfContentsIcon size={15} />, tooltip: t('doc_toc', { defaultValue: 'Table des matières' }),
           splitItems: [
             { id: 'toc-ins', kind: 'button' as const, label: t('doc_toc_insert', { defaultValue: 'Insérer la table des matières…' }), onClick: c.onInsertToc },
             { id: 'toc-upd', kind: 'button' as const, label: t('doc_toc_update', { defaultValue: 'Mettre à jour la table' }), onClick: c.onTocUpdate },
           ] },
-        { id: 'fld-upd', kind: 'button', icon: <RotateCw size={15} />, label: t('doc_fields_update', { defaultValue: 'Actualiser les champs' }), onClick: c.onFieldsUpdate },
-        { id: 'special', kind: 'button', icon: <DocIcon.SymbolIcon size={15} />, label: t('doc_special_chars', { defaultValue: 'Caractères spéciaux' }), onClick: c.onSpecialChars },
-        { id: 'datetime', kind: 'split', icon: <DocIcon.DateTimeIcon size={15} />, tooltip: t('doc_insert_datetime', { defaultValue: 'Date et heure' }),
+        { id: 'fld-upd', kind: 'button', icon: <RefreshIcon size={15} />, label: t('doc_fields_update', { defaultValue: 'Actualiser les champs' }), onClick: c.onFieldsUpdate },
+        { id: 'special', kind: 'button', icon: <SymbolIcon size={15} />, label: t('doc_special_chars', { defaultValue: 'Caractères spéciaux' }), onClick: c.onSpecialChars },
+        { id: 'datetime', kind: 'split', icon: <CalendarClockIcon size={15} />, tooltip: t('doc_insert_datetime', { defaultValue: 'Date et heure' }),
           splitItems: ([['date', t('doc_field_date', { defaultValue: 'Date' })], ['time', t('doc_field_time', { defaultValue: 'Heure' })], ['datetime', t('doc_field_datetime', { defaultValue: 'Date et heure' })]] as Array<['date' | 'time' | 'datetime', string]>).map(([k, lbl]) => ({ id: 'fld-' + k, kind: 'button' as const, label: lbl, onClick: () => c.onInsertField(k) })) },
-        { id: 'caption', kind: 'button', icon: <DocIcon.CaptionIcon size={15} />, label: t('doc_caption', { defaultValue: 'Légende' }), onClick: c.onInsertCaption },
-        { id: 'hr', kind: 'button', icon: <DocIcon.HorizontalRuleIcon size={15} />, label: t('doc_horizontal_rule', { defaultValue: 'Trait horizontal' }), onClick: c.onInsertHr },
-        { id: 'quote', kind: 'toggle', icon: <DocIcon.QuoteIcon size={15} />, label: t('doc_blockquote', { defaultValue: 'Citation' }), active: isA('blockquote'), onClick: () => fmt?.chain().focus().toggleBlockquote().run() },
-        { id: 'code', kind: 'toggle', icon: <DocIcon.CodeBlockIcon size={15} />, label: t('doc_code_block', { defaultValue: 'Bloc de code' }), active: isA('codeBlock'), onClick: () => fmt?.chain().focus().toggleCodeBlock().run() },
-        { id: 'footnote', kind: 'button', icon: <DocIcon.FootnoteIcon size={15} />, label: t('doc_footnote', { defaultValue: 'Note de bas de page' }), onClick: c.onInsertFootnote },
-        { id: 'endnote', kind: 'button', icon: <DocIcon.EndnoteIcon size={15} />, label: t('doc_endnote', { defaultValue: 'Note de fin' }), onClick: c.onInsertEndnote },
-        { id: 'dropcap', kind: 'toggle', icon: <Type size={15} />, label: t('doc_drop_cap', { defaultValue: 'Lettrine' }), active: !!fmt?.getAttributes('paragraph').dropCap, onClick: () => { const cur = !!fmt?.getAttributes('paragraph').dropCap; fmt?.chain().focus().updateAttributes('paragraph', { dropCap: !cur }).run() } },
-        { id: 'sign', kind: 'button', icon: <Pencil size={15} />, label: t('doc_signature_line', { defaultValue: 'Ligne de signature' }), onClick: c.onSignatureLine },
-        { id: 'pagexy', kind: 'button', icon: <Hash size={15} />, label: t('doc_page_x_of_y_btn', { defaultValue: 'Page X sur Y' }), onClick: c.onPageXofY },
-        { id: 'symbols', kind: 'split', icon: <Omega size={15} />, tooltip: t('doc_symbols', { defaultValue: 'Symboles' }),
+        { id: 'caption', kind: 'button', icon: <CaptionIcon size={15} />, label: t('doc_caption', { defaultValue: 'Légende' }), onClick: c.onInsertCaption },
+        { id: 'hr', kind: 'button', icon: <HorizontalRuleIcon size={15} />, label: t('doc_horizontal_rule', { defaultValue: 'Trait horizontal' }), onClick: c.onInsertHr },
+        { id: 'quote', kind: 'toggle', icon: <BlockQuoteIcon size={15} />, label: t('doc_blockquote', { defaultValue: 'Citation' }), active: isA('blockquote'), onClick: () => fmt?.chain().focus().toggleBlockquote().run() },
+        { id: 'code', kind: 'toggle', icon: <CodeBlockIcon size={15} />, label: t('doc_code_block', { defaultValue: 'Bloc de code' }), active: isA('codeBlock'), onClick: () => fmt?.chain().focus().toggleCodeBlock().run() },
+        { id: 'footnote', kind: 'button', icon: <FootnoteIcon size={15} />, label: t('doc_footnote', { defaultValue: 'Note de bas de page' }), onClick: c.onInsertFootnote },
+        { id: 'endnote', kind: 'button', icon: <EndnoteIcon size={15} />, label: t('doc_endnote', { defaultValue: 'Note de fin' }), onClick: c.onInsertEndnote },
+        { id: 'dropcap', kind: 'toggle', icon: <DropCapIcon size={15} />, label: t('doc_drop_cap', { defaultValue: 'Lettrine' }), active: !!fmt?.getAttributes('paragraph').dropCap, onClick: () => { const cur = !!fmt?.getAttributes('paragraph').dropCap; fmt?.chain().focus().updateAttributes('paragraph', { dropCap: !cur }).run() } },
+        { id: 'sign', kind: 'button', icon: <SignatureIcon size={15} />, label: t('doc_signature_line', { defaultValue: 'Ligne de signature' }), onClick: c.onSignatureLine },
+        { id: 'pagexy', kind: 'button', icon: <PageNumberIcon size={15} />, label: t('doc_page_x_of_y_btn', { defaultValue: 'Page X sur Y' }), onClick: c.onPageXofY },
+        { id: 'symbols', kind: 'split', icon: <OmegaIcon size={15} />, tooltip: t('doc_symbols', { defaultValue: 'Symboles' }),
           splitItems: ([
             ['\u2014', t('doc_sym_emdash', { defaultValue: 'Tiret cadratin' })], ['–', t('doc_sym_endash', { defaultValue: 'Tiret demi-cadratin' })],
             ['…', t('doc_sym_ellipsis', { defaultValue: 'Points de suspension' })], [' ', t('doc_sym_nbsp', { defaultValue: 'Espace insécable' })],
@@ -12213,7 +12210,7 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
     id: 'layout', label: t('doc_tab_layout', { defaultValue: 'Mise en page' }),
     groups: [
       { id: 'setup', label: t('doc_grp_pagesetup', { defaultValue: 'Mise en page' }), items: [
-        { id: 'margins', kind: 'split', icon: <SquareDashed size={15} />, tooltip: t('doc_margins', { defaultValue: 'Marges' }),
+        { id: 'margins', kind: 'split', icon: <MarginsIcon size={15} />, tooltip: t('doc_margins', { defaultValue: 'Marges' }),
           splitItems: ([['normal', t('doc_margins_normal', { defaultValue: 'Normales' })], ['narrow', t('doc_margins_narrow', { defaultValue: 'Étroites' })], ['moderate', t('doc_margins_moderate', { defaultValue: 'Modérées' })], ['wide', t('doc_margins_wide', { defaultValue: 'Larges' })]] as Array<['normal' | 'narrow' | 'moderate' | 'wide', string]>).map(([p, lbl]) => ({ id: 'mg-' + p, kind: 'button' as const, label: lbl, onClick: () => c.onMarginsPreset(p) })) },
         { id: 'orient', kind: 'dropdown', value: c.orientation, width: 110, options: [{ value: 'portrait', label: t('doc_portrait', { defaultValue: 'Portrait' }) }, { value: 'landscape', label: t('doc_landscape', { defaultValue: 'Paysage' }) }], onChange: v => c.onOrientation(v as Orientation) },
         { id: 'paper', kind: 'dropdown', value: c.paperSize, width: 84, options: (['a4', 'a5', 'a3', 'letter', 'legal'] as PaperSize[]).map(p => ({ value: p, label: p.toUpperCase() })), onChange: v => c.onPaperSize(v as PaperSize) },
@@ -12235,38 +12232,38 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
     id: 'view', label: t('doc_tab_view', { defaultValue: 'Affichage' }),
     groups: [
       { id: 'modes', label: t('doc_grp_views', { defaultValue: 'Modes' }), items: [
-        { id: 'edit', kind: 'toggle', size: 'large', icon: <FileText size={32} />, label: t('doc_mode_edit', { defaultValue: 'Édition' }), active: c.mode === 'edit', onClick: () => c.onMode('edit') },
-        { id: 'read', kind: 'toggle', size: 'large', icon: <Eye size={32} />, label: t('doc_mode_read', { defaultValue: 'Lecture' }), active: c.mode === 'read', onClick: () => c.onMode('read') },
+        { id: 'edit', kind: 'toggle', size: 'large', icon: <FileEditIcon size={32} />, label: t('doc_mode_edit', { defaultValue: 'Édition' }), active: c.mode === 'edit', onClick: () => c.onMode('edit') },
+        { id: 'read', kind: 'toggle', size: 'large', icon: <EyeIcon size={32} />, label: t('doc_mode_read', { defaultValue: 'Lecture' }), active: c.mode === 'read', onClick: () => c.onMode('read') },
       ] },
       { id: 'show', label: t('doc_grp_show', { defaultValue: 'Afficher' }), items: [
         { id: 'ruler', kind: 'toggle', icon: <RulerIcon size={15} />, label: t('doc_ruler', { defaultValue: 'Règle' }), active: c.showRuler, onClick: c.onToggleRuler },
-        { id: 'nav', kind: 'toggle', icon: <PanelLeft size={15} />, label: t('doc_nav_pane', { defaultValue: 'Volet de navigation' }), active: c.navOpen, onClick: c.onToggleNav },
-        { id: 'bounds', kind: 'toggle', icon: <Frame size={15} />, label: t('doc_text_boundaries', { defaultValue: 'Limites du texte' }), active: c.showBoundaries, onClick: c.onToggleBoundaries },
-        { id: 'marks', kind: 'toggle', icon: <Pilcrow size={15} />, label: t('doc_formatting_marks', { defaultValue: 'Marques ¶' }), active: c.showMarks, onClick: c.onToggleMarks },
-        { id: 'outarrows', kind: 'toggle', icon: <ChevronRight size={15} />, label: t('doc_collapsible_headings', { defaultValue: 'Titres repliables' }), active: c.outlineArrows, onClick: c.onToggleOutlineArrows },
+        { id: 'nav', kind: 'toggle', icon: <PanelLeftIcon size={15} />, label: t('doc_nav_pane', { defaultValue: 'Volet de navigation' }), active: c.navOpen, onClick: c.onToggleNav },
+        { id: 'bounds', kind: 'toggle', icon: <ArtboardIcon size={15} />, label: t('doc_text_boundaries', { defaultValue: 'Limites du texte' }), active: c.showBoundaries, onClick: c.onToggleBoundaries },
+        { id: 'marks', kind: 'toggle', icon: <PilcrowIcon size={15} />, label: t('doc_formatting_marks', { defaultValue: 'Marques ¶' }), active: c.showMarks, onClick: c.onToggleMarks },
+        { id: 'outarrows', kind: 'toggle', icon: <ChevronRightIcon size={15} />, label: t('doc_collapsible_headings', { defaultValue: 'Titres repliables' }), active: c.outlineArrows, onClick: c.onToggleOutlineArrows },
       ] },
       // Groupe Zoom façon Word : deux gros boutons (Zoom, 100 %) puis les trois
       // ajustements empilés. Le curseur −/+ n'y est pas - il vit dans la barre
       // d'état, exactement comme chez Word.
       { id: 'zoom', label: t('doc_grp_zoom', { defaultValue: 'Zoom' }), items: [
-        { id: 'zdlg', kind: 'button', size: 'large', icon: <ZoomIn size={32} />, label: t('doc_zoom', { defaultValue: 'Zoom' }), tooltip: t('doc_zoom_dialog', { defaultValue: 'Boîte de dialogue Zoom' }), onClick: c.onZoomDialog },
+        { id: 'zdlg', kind: 'button', size: 'large', icon: <ZoomInIcon size={32} />, label: t('doc_zoom', { defaultValue: 'Zoom' }), tooltip: t('doc_zoom_dialog', { defaultValue: 'Boîte de dialogue Zoom' }), onClick: c.onZoomDialog },
         { id: 'z100', kind: 'button', size: 'large', label: t('doc_zoom_100', { defaultValue: '100 %' }),
           icon: (
             <span className="relative inline-flex items-center justify-center" style={{ width: 32, height: 32 }}>
-              <FileText size={32} />
+              <FileTextIcon size={32} />
               <span style={{ position: 'absolute', right: -4, bottom: -1, fontSize: 8, fontWeight: 700,
                              background: '#1a73e8', color: '#fff', borderRadius: 2, padding: '0 2px', lineHeight: '10px' }}>100</span>
             </span>
           ),
           onClick: () => c.onZoom(1) },
-        { id: 'z1p', kind: 'button', icon: <FileText size={15} />, label: t('doc_zoom_one_page', { defaultValue: 'Une page' }), onClick: () => c.onZoomFit('page') },
-        { id: 'zmp', kind: 'button', icon: <Files size={15} />, label: t('doc_zoom_multi_page', { defaultValue: 'Plusieurs pages' }), onClick: () => c.onZoomFit('multi') },
-        { id: 'zpw', kind: 'button', icon: <MoveHorizontal size={15} />, label: t('doc_zoom_page_width', { defaultValue: 'Largeur de la page' }), onClick: () => c.onZoomFit('width') },
+        { id: 'z1p', kind: 'button', icon: <FileTextIcon size={15} />, label: t('doc_zoom_one_page', { defaultValue: 'Une page' }), onClick: () => c.onZoomFit('page') },
+        { id: 'zmp', kind: 'button', icon: <FilesIcon size={15} />, label: t('doc_zoom_multi_page', { defaultValue: 'Plusieurs pages' }), onClick: () => c.onZoomFit('multi') },
+        { id: 'zpw', kind: 'button', icon: <PageWidthIcon size={15} />, label: t('doc_zoom_page_width', { defaultValue: 'Largeur de la page' }), onClick: () => c.onZoomFit('width') },
       ] },
       // Groupe « Macros » façon Word : un gros bouton à menu, dont la 3ᵉ entrée
       // n'est active QUE pendant un enregistrement.
       { id: 'macros', label: t('macros_title', { defaultValue: 'Macros' }), items: [
-        { id: 'macros', kind: 'menu', size: 'large', icon: <PlaySquare size={32} />,
+        { id: 'macros', kind: 'menu', size: 'large', icon: <SlideshowIcon size={32} />,
           label: t('macros_title', { defaultValue: 'Macros' }),
           splitItems: [
             { id: 'mac-show', kind: 'button' as const, label: t('macros_show', { defaultValue: 'Afficher les macros' }), onClick: c.onShowMacros },
@@ -12305,12 +12302,12 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
         // Alignement et habillage n'ont de sens que pour un objet de BLOC : une
         // image alignée sur le texte est un caractère, elle suit son paragraphe.
         ...(isInlineImg ? [] : [
-          { id: 'ial', kind: 'button' as const, icon: <AlignLeft size={15} />, label: t('doc_align_left'), onClick: () => imgAttr({ align: 'left' }) },
-          { id: 'iac', kind: 'button' as const, icon: <AlignCenter size={15} />, label: t('doc_align_center'), onClick: () => imgAttr({ align: 'center' }) },
-          { id: 'iar', kind: 'button' as const, icon: <AlignRight size={15} />, label: t('doc_align_right'), onClick: () => imgAttr({ align: 'right' }) },
+          { id: 'ial', kind: 'button' as const, icon: <AlignLeftIcon size={15} />, label: t('doc_align_left'), onClick: () => imgAttr({ align: 'left' }) },
+          { id: 'iac', kind: 'button' as const, icon: <AlignCenterIcon size={15} />, label: t('doc_align_center'), onClick: () => imgAttr({ align: 'center' }) },
+          { id: 'iar', kind: 'button' as const, icon: <AlignRightIcon size={15} />, label: t('doc_align_right'), onClick: () => imgAttr({ align: 'right' }) },
           { id: 'iwrap', kind: 'dropdown' as const, value: (selNode?.attrs.wrap as string) || 'inline', width: 120, options: [['inline', 'Aligné texte'], ['square', 'Carré'], ['topBottom', 'Haut et bas'], ['behind', 'Derrière'], ['front', 'Devant']].map(([v, l]) => ({ value: v, label: l })), onChange: (v: string) => imgAttr({ wrap: v }) },
         ]),
-        { id: 'ireset', kind: 'button', icon: <RotateCcw size={15} />, label: t('doc_reset_image', { defaultValue: 'Réinitialiser' }), onClick: () => imgAttr({ width: 0, height: 0, rotation: 0 }) },
+        { id: 'ireset', kind: 'button', icon: <RotateLeftIcon size={15} />, label: t('doc_reset_image', { defaultValue: 'Réinitialiser' }), onClick: () => imgAttr({ width: 0, height: 0, rotation: 0 }) },
       ] },
     ],
   }
@@ -12338,18 +12335,18 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
     id: 'ctx-hf', label: t('doc_tab_hf', { defaultValue: 'En-tête et pied de page' }), contextual: { accent: '#1a73e8' }, visible: !!c.hf,
     groups: [
       { id: 'hffields', label: t('doc_grp_fields', { defaultValue: 'Champs' }), items: [
-        { id: 'fp', kind: 'button', icon: <Hash size={15} />, label: t('doc_field_page', { defaultValue: 'N° de page' }), onClick: () => c.onHFField('{page}') },
-        { id: 'fpp', kind: 'button', icon: <Hash size={15} />, label: t('doc_field_pages', { defaultValue: 'Nb pages' }), onClick: () => c.onHFField('{pages}') },
-        { id: 'fd', kind: 'button', icon: <FileText size={15} />, label: t('doc_field_date', { defaultValue: 'Date' }), onClick: () => c.onHFField('{date}') },
-        { id: 'ft', kind: 'button', icon: <FileText size={15} />, label: t('doc_field_title', { defaultValue: 'Titre' }), onClick: () => c.onHFField('{titre}') },
+        { id: 'fp', kind: 'button', icon: <PageNumberIcon size={15} />, label: t('doc_field_page', { defaultValue: 'N° de page' }), onClick: () => c.onHFField('{page}') },
+        { id: 'fpp', kind: 'button', icon: <HashIcon size={15} />, label: t('doc_field_pages', { defaultValue: 'Nb pages' }), onClick: () => c.onHFField('{pages}') },
+        { id: 'fd', kind: 'button', icon: <CalendarIcon size={15} />, label: t('doc_field_date', { defaultValue: 'Date' }), onClick: () => c.onHFField('{date}') },
+        { id: 'ft', kind: 'button', icon: <FontIcon size={15} />, label: t('doc_field_title', { defaultValue: 'Titre' }), onClick: () => c.onHFField('{titre}') },
       ] },
       { id: 'hfnav', label: t('doc_grp_navigation', { defaultValue: 'Navigation' }), items: [
-        { id: 'hfswitch', kind: 'button', size: 'large', icon: <SplitSquareVertical size={32} />, label: c.hf?.band === 'header' ? t('doc_goto_footer', { defaultValue: 'Aller au pied' }) : t('doc_goto_header', { defaultValue: "Aller à l'en-tête" }), onClick: c.onHFSwitch },
-        { id: 'hffirst', kind: 'toggle', icon: <FileText size={15} />, label: t('doc_first_page_diff', { defaultValue: '1ʳᵉ page différente' }), active: !!c.hf?.firstPage, onClick: () => c.onHFFirstPage(!c.hf?.firstPage) },
+        { id: 'hfswitch', kind: 'button', size: 'large', icon: <SplitViewIcon size={32} />, label: c.hf?.band === 'header' ? t('doc_goto_footer', { defaultValue: 'Aller au pied' }) : t('doc_goto_header', { defaultValue: "Aller à l'en-tête" }), onClick: c.onHFSwitch },
+        { id: 'hffirst', kind: 'toggle', icon: <PageFirstIcon size={15} />, label: t('doc_first_page_diff', { defaultValue: '1ʳᵉ page différente' }), active: !!c.hf?.firstPage, onClick: () => c.onHFFirstPage(!c.hf?.firstPage) },
         { id: 'hflink', kind: 'toggle', icon: <LinkIcon size={15} />, label: t('doc_link_previous', { defaultValue: 'Lier au précédent' }), disabled: !c.hf?.canLink, active: !!c.hf?.linked, onClick: () => c.onHFLinked(!c.hf?.linked) },
       ] },
       { id: 'hfclose', label: t('doc_grp_close', { defaultValue: 'Fermer' }), items: [
-        { id: 'hfx', kind: 'button', size: 'large', icon: <X size={32} />, label: t('doc_close_hf', { defaultValue: 'Fermer' }), onClick: c.onHFClose },
+        { id: 'hfx', kind: 'button', size: 'large', icon: <CloseIcon size={32} />, label: t('doc_close_hf', { defaultValue: 'Fermer' }), onClick: c.onHFClose },
       ] },
     ],
   }
@@ -12358,19 +12355,19 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
     id: 'review', label: t('doc_tab_review', { defaultValue: 'Révision' }),
     groups: [
       { id: 'proofing', label: t('doc_grp_proofing', { defaultValue: 'Vérification' }), items: [
-        { id: 'spell', kind: 'toggle', size: 'large', icon: <SpellCheck size={32} />,
+        { id: 'spell', kind: 'toggle', size: 'large', icon: <SpellCheckIcon size={32} />,
           label: c.spellOn ? `${t('doc_spell', { defaultValue: 'Orthographe' })}${c.spellCount ? ` (${c.spellCount})` : ''}` : t('doc_spell_off', { defaultValue: 'Désactivé' }),
           active: c.spellOn, onClick: c.onToggleSpell },
-        { id: 'spelldict', kind: 'button', icon: <BookMarked size={15} />, label: t('doc_spell_dictionary', { defaultValue: 'Dictionnaire personnel' }), onClick: c.onSpellDictionary },
+        { id: 'spelldict', kind: 'button', icon: <BookIcon size={15} />, label: t('doc_spell_dictionary', { defaultValue: 'Dictionnaire personnel' }), onClick: c.onSpellDictionary },
       ] },
       { id: 'tracking', label: t('doc_grp_tracking', { defaultValue: 'Suivi' }), items: [
-        { id: 'trackchanges', kind: 'toggle', size: 'large', icon: <PenLine size={32} />, label: t('doc_track_changes', { defaultValue: 'Suivi des modifications' }), active: c.trackChanges, onClick: c.onToggleTrackChanges },
-        { id: 'reviewpane', kind: 'toggle', icon: <ListChecks size={15} />, label: t('doc_review_pane', { defaultValue: 'Volet Vérifications' }), active: c.reviewOpen, onClick: c.onToggleReview },
-        { id: 'revfinal', kind: 'toggle', icon: <Eye size={15} />, label: t('doc_review_show_final', { defaultValue: 'Afficher le document final' }), active: c.revFinal, onClick: c.onToggleRevFinal },
+        { id: 'trackchanges', kind: 'toggle', size: 'large', icon: <EditLineIcon size={32} />, label: t('doc_track_changes', { defaultValue: 'Suivi des modifications' }), active: c.trackChanges, onClick: c.onToggleTrackChanges },
+        { id: 'reviewpane', kind: 'toggle', icon: <ListChecksIcon size={15} />, label: t('doc_review_pane', { defaultValue: 'Volet Vérifications' }), active: c.reviewOpen, onClick: c.onToggleReview },
+        { id: 'revfinal', kind: 'toggle', icon: <EyeIcon size={15} />, label: t('doc_review_show_final', { defaultValue: 'Afficher le document final' }), active: c.revFinal, onClick: c.onToggleRevFinal },
       ] },
       { id: 'comments', label: t('doc_grp_comments', { defaultValue: 'Commentaires' }), items: [
-        { id: 'addcomment', kind: 'button', size: 'large', icon: <DocIcon.CommentIcon size={32} />, label: t('doc_new_comment', { defaultValue: 'Nouveau commentaire' }), onClick: c.onAddComment },
-        { id: 'showcomments', kind: 'toggle', icon: <MessageSquare size={15} />,
+        { id: 'addcomment', kind: 'button', size: 'large', icon: <CommentIcon size={32} />, label: t('doc_new_comment', { defaultValue: 'Nouveau commentaire' }), onClick: c.onAddComment },
+        { id: 'showcomments', kind: 'toggle', icon: <CommentIcon size={15} />,
           label: `${t('doc_comments', { defaultValue: 'Commentaires' })}${c.commentCount ? ` (${c.commentCount})` : ''}`,
           active: c.commentsOpen, onClick: c.onToggleComments },
       ] },
@@ -12382,27 +12379,27 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
     id: 'ctx-table', label: t('doc_tab_table', { defaultValue: 'Tableau' }), contextual: { accent: '#00897b' }, visible: !!c.table,
     groups: c.table ? [
       { id: 'trows', label: t('doc_grp_rows_cols', { defaultValue: 'Lignes et colonnes' }), items: [
-        { id: 'rabove', kind: 'button', icon: <Rows3 size={15} />, label: t('doc_insert_row_above', { defaultValue: 'Ligne au-dessus' }), onClick: c.table.onRowAbove },
-        { id: 'rbelow', kind: 'button', icon: <Rows3 size={15} />, label: t('doc_insert_row_below', { defaultValue: 'Ligne en dessous' }), onClick: c.table.onRowBelow },
-        { id: 'cleft', kind: 'button', icon: <Columns3 size={15} />, label: t('doc_insert_column_left', { defaultValue: 'Colonne à gauche' }), onClick: c.table.onColLeft },
-        { id: 'cright', kind: 'button', icon: <Columns3 size={15} />, label: t('doc_insert_column_right', { defaultValue: 'Colonne à droite' }), onClick: c.table.onColRight },
+        { id: 'rabove', kind: 'button', icon: <RowInsertAboveIcon size={15} />, label: t('doc_insert_row_above', { defaultValue: 'Ligne au-dessus' }), onClick: c.table.onRowAbove },
+        { id: 'rbelow', kind: 'button', icon: <RowInsertBelowIcon size={15} />, label: t('doc_insert_row_below', { defaultValue: 'Ligne en dessous' }), onClick: c.table.onRowBelow },
+        { id: 'cleft', kind: 'button', icon: <ColumnInsertLeftIcon size={15} />, label: t('doc_insert_column_left', { defaultValue: 'Colonne à gauche' }), onClick: c.table.onColLeft },
+        { id: 'cright', kind: 'button', icon: <ColumnInsertRightIcon size={15} />, label: t('doc_insert_column_right', { defaultValue: 'Colonne à droite' }), onClick: c.table.onColRight },
         { id: 'sep', kind: 'separator' },
-        { id: 'drow', kind: 'button', icon: <Trash2 size={15} />, label: t('doc_delete_row', { defaultValue: 'Supprimer la ligne' }), onClick: c.table.onDeleteRow },
-        { id: 'dcol', kind: 'button', icon: <Trash2 size={15} />, label: t('doc_delete_column', { defaultValue: 'Supprimer la colonne' }), onClick: c.table.onDeleteCol },
+        { id: 'drow', kind: 'button', icon: <RowDeleteIcon size={15} />, label: t('doc_delete_row', { defaultValue: 'Supprimer la ligne' }), onClick: c.table.onDeleteRow },
+        { id: 'dcol', kind: 'button', icon: <ColumnDeleteIcon size={15} />, label: t('doc_delete_column', { defaultValue: 'Supprimer la colonne' }), onClick: c.table.onDeleteCol },
       ] },
       { id: 'tmerge', label: t('doc_grp_merge', { defaultValue: 'Fusion' }), items: [
-        { id: 'merge', kind: 'button', size: 'large', icon: <Combine size={32} />, label: t('doc_merge_cells', { defaultValue: 'Fusionner' }), disabled: !c.table.canMerge, onClick: c.table.onMerge },
-        { id: 'split', kind: 'button', icon: <SplitSquareVertical size={15} />, label: t('doc_split_cell', { defaultValue: 'Fractionner' }), onClick: c.table.onSplit },
+        { id: 'merge', kind: 'button', size: 'large', icon: <MergeCellsIcon size={32} />, label: t('doc_merge_cells', { defaultValue: 'Fusionner' }), disabled: !c.table.canMerge, onClick: c.table.onMerge },
+        { id: 'split', kind: 'button', icon: <SplitCellsIcon size={15} />, label: t('doc_split_cell', { defaultValue: 'Fractionner' }), onClick: c.table.onSplit },
       ] },
       { id: 'tstyle', label: t('doc_grp_table_style', { defaultValue: 'Style' }), items: [
         { id: 'tst', kind: 'dropdown', value: c.table.curStyle, width: 130, options: ([['grid', 'Grille'], ['header', 'En-tête'], ['striped', 'Bandes'], ['plain', 'Sans bordure']] as Array<[string, string]>).map(([v, l]) => ({ value: v, label: t(`doc_tstyle_${v}`, { defaultValue: l }) })), onChange: v => c.table!.onStyle(v) },
         { id: 'cellcolor', kind: 'custom', render: c.table.cellColorNode },
-        { id: 'dtable', kind: 'button', icon: <Trash2 size={15} />, label: t('doc_delete_table', { defaultValue: 'Supprimer le tableau' }), onClick: c.table.onDeleteTable },
+        { id: 'dtable', kind: 'button', icon: <TableDeleteIcon size={15} />, label: t('doc_delete_table', { defaultValue: 'Supprimer le tableau' }), onClick: c.table.onDeleteTable },
       ] },
       { id: 'tvalign', label: t('doc_grp_cell_align', { defaultValue: 'Alignement' }), items: [
-        { id: 'vtop', kind: 'toggle', icon: <AlignStartHorizontal size={15} />, tooltip: t('doc_valign_top', { defaultValue: 'Aligner en haut' }), active: c.table.curCellVAlign === 'top', onClick: () => c.table!.onCellVAlign('top') },
-        { id: 'vmid', kind: 'toggle', icon: <AlignCenterHorizontal size={15} />, tooltip: t('doc_valign_center', { defaultValue: 'Centrer verticalement' }), active: c.table.curCellVAlign === 'center', onClick: () => c.table!.onCellVAlign('center') },
-        { id: 'vbot', kind: 'toggle', icon: <AlignEndHorizontal size={15} />, tooltip: t('doc_valign_bottom', { defaultValue: 'Aligner en bas' }), active: c.table.curCellVAlign === 'bottom', onClick: () => c.table!.onCellVAlign('bottom') },
+        { id: 'vtop', kind: 'toggle', icon: <ObjectAlignTopIcon size={15} />, tooltip: t('doc_valign_top', { defaultValue: 'Aligner en haut' }), active: c.table.curCellVAlign === 'top', onClick: () => c.table!.onCellVAlign('top') },
+        { id: 'vmid', kind: 'toggle', icon: <ObjectAlignMiddleIcon size={15} />, tooltip: t('doc_valign_center', { defaultValue: 'Centrer verticalement' }), active: c.table.curCellVAlign === 'center', onClick: () => c.table!.onCellVAlign('center') },
+        { id: 'vbot', kind: 'toggle', icon: <ObjectAlignBottomIcon size={15} />, tooltip: t('doc_valign_bottom', { defaultValue: 'Aligner en bas' }), active: c.table.curCellVAlign === 'bottom', onClick: () => c.table!.onCellVAlign('bottom') },
       ] },
       { id: 'tborders', label: t('doc_grp_table_borders', { defaultValue: 'Bordures' }), items: [
         { id: 'bcolor', kind: 'custom', render: c.table.borderColorNode },
@@ -12410,18 +12407,18 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
         { id: 'bstyle', kind: 'dropdown', value: c.table.curBorderStyle, width: 96, options: ([['solid', 'Plein'], ['dashed', 'Tirets'], ['dotted', 'Points']] as Array<[string, string]>).map(([v, l]) => ({ value: v, label: t(`doc_bstyle_${v}`, { defaultValue: l }) })), onChange: v => c.table!.onBorder({ tableBorderStyle: v === 'solid' ? null : v }) },
       ] },
       { id: 'tlayout', label: t('doc_grp_table_layout', { defaultValue: 'Disposition' }), items: [
-        { id: 'tsortaz', kind: 'button', icon: <ArrowDownAZ size={15} />, label: t('doc_table_sort_az', { defaultValue: 'Trier A → Z' }), onClick: () => c.table!.onSort('asc') },
-        { id: 'tsortza', kind: 'button', icon: <ArrowUpAZ size={15} />, label: t('doc_table_sort_za', { defaultValue: 'Trier Z → A' }), onClick: () => c.table!.onSort('desc') },
-        { id: 'tdistr', kind: 'button', icon: <Rows3 size={15} />, label: t('doc_distribute_rows', { defaultValue: 'Uniformiser les lignes' }), onClick: () => c.table!.onDistribute('rows') },
-        { id: 'tdistc', kind: 'button', icon: <Columns3 size={15} />, label: t('doc_distribute_cols', { defaultValue: 'Uniformiser les colonnes' }), onClick: () => c.table!.onDistribute('cols') },
-        { id: 'tfit', kind: 'split', icon: <SquareDashed size={15} />, tooltip: t('doc_autofit', { defaultValue: 'Ajustement automatique' }),
+        { id: 'tsortaz', kind: 'button', icon: <SortAscendingIcon size={15} />, label: t('doc_table_sort_az', { defaultValue: 'Trier A → Z' }), onClick: () => c.table!.onSort('asc') },
+        { id: 'tsortza', kind: 'button', icon: <SortDescendingIcon size={15} />, label: t('doc_table_sort_za', { defaultValue: 'Trier Z → A' }), onClick: () => c.table!.onSort('desc') },
+        { id: 'tdistr', kind: 'button', icon: <DistributeRowsIcon size={15} />, label: t('doc_distribute_rows', { defaultValue: 'Uniformiser les lignes' }), onClick: () => c.table!.onDistribute('rows') },
+        { id: 'tdistc', kind: 'button', icon: <DistributeColumnsIcon size={15} />, label: t('doc_distribute_cols', { defaultValue: 'Uniformiser les colonnes' }), onClick: () => c.table!.onDistribute('cols') },
+        { id: 'tfit', kind: 'split', icon: <AutofitIcon size={15} />, tooltip: t('doc_autofit', { defaultValue: 'Ajustement automatique' }),
           splitItems: [
             { id: 'fitc', kind: 'button' as const, label: t('doc_autofit_content', { defaultValue: 'Ajuster au contenu' }), onClick: () => c.table!.onAutoFit('content') },
             { id: 'fitw', kind: 'button' as const, label: t('doc_autofit_window', { defaultValue: 'Ajuster à la fenêtre' }), onClick: () => c.table!.onAutoFit('window') },
             { id: 'fitf', kind: 'button' as const, label: t('doc_autofit_fixed', { defaultValue: 'Largeur de colonne fixe' }), onClick: () => c.table!.onAutoFit('fixed') },
           ] },
-        { id: 'tsplit', kind: 'button', icon: <SplitSquareVertical size={15} />, label: t('doc_split_table', { defaultValue: 'Fractionner le tableau' }), onClick: c.table.onSplitTable },
-        { id: 'tsum', kind: 'split', icon: <Sigma size={15} />, tooltip: t('doc_table_formula', { defaultValue: 'Formule' }),
+        { id: 'tsplit', kind: 'button', icon: <SplitTableIcon size={15} />, label: t('doc_split_table', { defaultValue: 'Fractionner le tableau' }), onClick: c.table.onSplitTable },
+        { id: 'tsum', kind: 'split', icon: <SigmaIcon size={15} />, tooltip: t('doc_table_formula', { defaultValue: 'Formule' }),
           splitItems: [
             { id: 'suma', kind: 'button' as const, label: t('doc_sum_above', { defaultValue: 'Somme au-dessus (=SUM(ABOVE))' }), onClick: () => c.table!.onSum('above') },
             { id: 'suml', kind: 'button' as const, label: t('doc_sum_left', { defaultValue: 'Somme à gauche (=SUM(LEFT))' }), onClick: () => c.table!.onSum('left') },
@@ -12638,8 +12635,8 @@ function CommentCard({ th, commentsMap, editor, user, active, onActivate, autoMo
               {relTime(r.createdAt, t)}
               {r.authorId === user.id && editingReply !== i && (
                 <span className="hidden group-hover/reply:flex items-center gap-0.5" onClick={e => e.stopPropagation()}>
-                  <button title={t('doc_comment_edit', { defaultValue: 'Modifier' })} onClick={() => setEditingReply(i)} className="p-0.5 rounded hover:bg-surface-2"><Pencil size={11} /></button>
-                  <button title={t('common_delete', { defaultValue: 'Supprimer' })} onClick={() => removeReply(i)} className="p-0.5 rounded hover:bg-surface-2 text-danger"><Trash2 size={11} /></button>
+                  <button title={t('doc_comment_edit', { defaultValue: 'Modifier' })} onClick={() => setEditingReply(i)} className="p-0.5 rounded hover:bg-surface-2"><PencilIcon size={11} /></button>
+                  <button title={t('common_delete', { defaultValue: 'Supprimer' })} onClick={() => removeReply(i)} className="p-0.5 rounded hover:bg-surface-2 text-danger"><DeleteIcon size={11} /></button>
                 </span>
               )}
             </span>
@@ -12655,14 +12652,14 @@ function CommentCard({ th, commentsMap, editor, user, active, onActivate, autoMo
             onKeyDown={e => { if (e.key === 'Enter') sendReply(); if (e.key === 'Escape') { setReplying(false); setReplyText('') } }}
             placeholder={t('doc_reply_placeholder', { defaultValue: 'Répondre…' })}
             className="flex-1 min-w-0 h-7 px-2 text-xs border border-border rounded outline-none focus:border-primary" />
-          <button onClick={sendReply} className="p-1.5 rounded bg-primary text-white hover:bg-primary-hover"><Send size={12} /></button>
+          <button onClick={sendReply} className="p-1.5 rounded bg-primary text-white hover:bg-primary-hover"><SendIcon tone="mono" size={12} /></button>
         </div>
       ) : !editingMain && (
         <div className="mt-2 flex items-center gap-0.5 text-text-secondary" onClick={e => e.stopPropagation()}>
-          <button onClick={() => { setReplying(true); setReplyText('') }} className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded hover:bg-surface-2"><CornerDownRight size={12} /> {t('doc_reply', { defaultValue: 'Répondre' })}</button>
-          <button onClick={resolve} className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded hover:bg-surface-2"><Check size={12} /> {th.resolved ? t('doc_reopen', { defaultValue: 'Rouvrir' }) : t('doc_resolve', { defaultValue: 'Résoudre' })}</button>
-          {mine && <button title={t('doc_comment_edit', { defaultValue: 'Modifier' })} onClick={() => setEditingMain(true)} className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded hover:bg-surface-2"><Pencil size={12} /></button>}
-          {mine && <button onClick={remove} className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded hover:bg-surface-2 text-danger ml-auto"><Trash2 size={12} /></button>}
+          <button onClick={() => { setReplying(true); setReplyText('') }} className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded hover:bg-surface-2"><ArrowCornerIcon size={12} /> {t('doc_reply', { defaultValue: 'Répondre' })}</button>
+          <button onClick={resolve} className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded hover:bg-surface-2"><CheckIcon size={12} /> {th.resolved ? t('doc_reopen', { defaultValue: 'Rouvrir' }) : t('doc_resolve', { defaultValue: 'Résoudre' })}</button>
+          {mine && <button title={t('doc_comment_edit', { defaultValue: 'Modifier' })} onClick={() => setEditingMain(true)} className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded hover:bg-surface-2"><PencilIcon size={12} /></button>}
+          {mine && <button onClick={remove} className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded hover:bg-surface-2 text-danger ml-auto"><DeleteIcon size={12} /></button>}
         </div>
       )}
       {menu && <MenuDropdown items={menuItems} pos={{ top: menu.y, left: menu.x, minWidth: 220 }} onClose={() => setMenu(null)} />}
@@ -12790,7 +12787,7 @@ function RibbonCellColorBtn({ editor, onPick, title }: { editor: Editor | null; 
       <button ref={ref} onMouseDown={e => e.preventDefault()} onClick={() => setOpen(o => !o)}
         className="w-7 h-[22px] flex flex-col items-center justify-center rounded hover:bg-surface-2 text-text-secondary"
         title={title ?? t('doc_cell_shading', { defaultValue: 'Trame de fond' })}>
-        <Paintbrush size={14} />
+        <FormatPainterIcon size={14} />
         <div className="w-4 h-1 rounded-sm border border-border/40" style={{ background: cur ?? 'transparent' }} />
       </button>
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
@@ -12865,12 +12862,12 @@ function StylesEditorDialog({ styles, initialId, onSave, onClose }: {
             </label>
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={() => upd({ bold: !draft.bold })} className={`w-8 h-8 rounded border ${draft.bold ? 'bg-primary/15 border-primary text-primary' : 'border-border text-text-secondary'}`}><Bold size={15} className="mx-auto" /></button>
-            <button onClick={() => upd({ italic: !draft.italic })} className={`w-8 h-8 rounded border ${draft.italic ? 'bg-primary/15 border-primary text-primary' : 'border-border text-text-secondary'}`}><Italic size={15} className="mx-auto" /></button>
+            <button onClick={() => upd({ bold: !draft.bold })} className={`w-8 h-8 rounded border ${draft.bold ? 'bg-primary/15 border-primary text-primary' : 'border-border text-text-secondary'}`}><BoldIcon size={15} className="mx-auto" /></button>
+            <button onClick={() => upd({ italic: !draft.italic })} className={`w-8 h-8 rounded border ${draft.italic ? 'bg-primary/15 border-primary text-primary' : 'border-border text-text-secondary'}`}><ItalicIcon size={15} className="mx-auto" /></button>
             <div className="flex items-center gap-1.5 ml-1">
               {(['left', 'center', 'right', 'justify'] as const).map(a => (
                 <button key={a} onClick={() => upd({ align: a })} className={`w-8 h-8 rounded border ${draft.align === a ? 'bg-primary/15 border-primary text-primary' : 'border-border text-text-secondary'}`}>
-                  {a === 'left' ? <AlignLeft size={15} className="mx-auto" /> : a === 'center' ? <AlignCenter size={15} className="mx-auto" /> : a === 'right' ? <AlignRight size={15} className="mx-auto" /> : <AlignJustify size={15} className="mx-auto" />}
+                  {a === 'left' ? <AlignLeftIcon size={15} className="mx-auto" /> : a === 'center' ? <AlignCenterIcon size={15} className="mx-auto" /> : a === 'right' ? <AlignRightIcon size={15} className="mx-auto" /> : <AlignJustifyIcon size={15} className="mx-auto" />}
                 </button>
               ))}
             </div>
@@ -12967,7 +12964,7 @@ function LanguageTab({ lang, onLang, auto, onAuto, check, onCheck, scope, onScop
               className={`flex items-center gap-2 w-full text-left px-3 py-1.5 text-sm border-b border-border/60 last:border-b-0
                 ${lang === code ? 'bg-primary text-white' : 'text-text-primary hover:bg-black/5'}`}>
               <span className="w-4 flex-shrink-0 flex justify-center">
-                {has && <SpellCheck size={13} className={lang === code ? 'text-white' : 'text-primary'} />}
+                {has && <SpellCheckIcon size={13} tone={lang === code ? 'mono' : undefined} />}
               </span>
               {langCatalogLabel(code)}
             </button>
@@ -13019,7 +13016,7 @@ function PersonalDictTab({ onChange }: { onChange: () => void }) {
           <div key={w} className="flex items-center justify-between px-3 py-1.5">
             <span className="text-sm text-text-primary truncate">{w}</span>
             <button onClick={() => remove(w)} title={t('doc_spell_remove_word', { defaultValue: 'Retirer' })}
-              className="p-1 rounded hover:bg-danger-light text-text-tertiary hover:text-danger flex-shrink-0"><Trash2 size={14} /></button>
+              className="p-1 rounded hover:bg-danger-light text-text-tertiary hover:text-danger flex-shrink-0"><DeleteIcon size={14} /></button>
           </div>
         ))}
       </div>
@@ -13116,7 +13113,7 @@ function GrammarCheckTab({ issue, editor, onCorrect, onIgnoreOnce, onDisableRule
           {ctx && <>{ctx.text.slice(0, ctx.hFrom)}<span className="text-primary underline decoration-wavy">{ctx.text.slice(ctx.hFrom, ctx.hTo)}</span>{ctx.text.slice(ctx.hTo)}</>}
         </p>
         <button type="button" onClick={speak} title={t('doc_grammar_read', { defaultValue: 'Lire à voix haute' })}
-          className="flex-shrink-0 p-1 rounded text-text-tertiary hover:text-text-primary hover:bg-surface-2"><Volume2 size={16} /></button>
+          className="flex-shrink-0 p-1 rounded text-text-tertiary hover:text-text-primary hover:bg-surface-2"><VolumeIcon size={16} /></button>
       </div>
       {/* Suggestions */}
       <div className="flex-1 min-h-0 flex flex-col">
@@ -13310,21 +13307,21 @@ function DocStatusBar({ editor, pages, current, zoom, onZoom, mode, onMode,
         title={spellCount > 0
           ? t('doc_status_spell_n', { count: spellCount, defaultValue: `${spellCount} faute(s) - ouvrir le correcteur` })
           : t('doc_status_spell_ok', { defaultValue: 'Aucune faute - dictionnaire personnel' })}>
-        <SpellCheck size={14} />
+        <SpellCheckIcon size={14} />
         {spellCount > 0 && <span className="font-medium">{spellCount}</span>}
       </StatusButton>
       <StatusButton onClick={onOpenSpell}
         title={spellAuto
           ? t('doc_status_lang_auto', { lang: langLabel, defaultValue: `Langue de vérification : ${langLabel} (détection automatique)` })
           : t('doc_status_lang_title', { lang: langLabel, defaultValue: `Langue de vérification : ${langLabel}` })}>
-        <Languages size={14} /> {langLabel}
+        <TranslateIcon size={14} /> {langLabel}
       </StatusButton>
       {/* Accessibilité : affiché UNIQUEMENT quand il reste des problèmes (pas de
           « vérification terminée » qui encombre la barre quand tout est correct). */}
       {a11y > 0 && (
         <StatusButton active
           title={t('doc_status_a11y_issues', { count: a11y, defaultValue: `${a11y} image(s) sans texte alternatif` })}>
-          <Accessibility size={14} />
+          <AccessibilityIcon size={14} />
           <span className="hidden sm:inline">
             {t('doc_status_a11y_short', { count: a11y, defaultValue: `Accessibilité : ${a11y} à corriger` })}
           </span>
@@ -13336,25 +13333,25 @@ function DocStatusBar({ editor, pages, current, zoom, onZoom, mode, onMode,
       {/* ── Droite ─────────────────────────────────────────────────────────── */}
       <StatusButton onClick={e => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); setSettingsAt({ top: r.top, left: r.left }) }}
         title={t('doc_status_display', { defaultValue: 'Paramètres d\'affichage' })}>
-        <SlidersHorizontal size={14} /> <span className="hidden md:inline">{t('doc_status_display', { defaultValue: 'Paramètres d\'affichage' })}</span>
+        <SlidersIcon size={14} /> <span className="hidden md:inline">{t('doc_status_display', { defaultValue: 'Paramètres d\'affichage' })}</span>
       </StatusButton>
       <div className="w-px my-1.5 bg-[#dadce0]" />
       {/* Modes d'affichage */}
       <StatusButton active={mode === 'edit'} onClick={() => onMode('edit')}
-        title={t('doc_status_mode_print', { defaultValue: 'Mode Page' })}><FileText size={14} /></StatusButton>
+        title={t('doc_status_mode_print', { defaultValue: 'Mode Page' })}><FileTextIcon size={14} /></StatusButton>
       <StatusButton active={mode === 'read'} onClick={() => onMode('read')}
-        title={t('doc_status_mode_read', { defaultValue: 'Mode Lecture' })}><BookOpen size={14} /></StatusButton>
+        title={t('doc_status_mode_read', { defaultValue: 'Mode Lecture' })}><BookOpenIcon size={14} /></StatusButton>
       <div className="w-px my-1.5 bg-[#dadce0]" />
       {/* Zoom */}
       <button type="button" onClick={() => stepZoom(-0.1)} title={t('doc_zoom_out', { defaultValue: 'Zoom arrière' })}
-        className="flex items-center px-1.5 text-text-secondary hover:bg-black/5"><Minus size={14} /></button>
+        className="flex items-center px-1.5 text-text-secondary hover:bg-black/5"><MinusIcon size={14} /></button>
       <div className="flex items-center px-1">
         <RangeSlider min={50} max={200} step={10} value={Math.min(200, Math.max(50, pct))}
           onChange={v => onZoom(v / 100)}
           className="w-28" aria-label={`${t('doc_zoom_label', { defaultValue: 'Zoom' })} ${pct} %`} />
       </div>
       <button type="button" onClick={() => stepZoom(0.1)} title={t('doc_zoom_in', { defaultValue: 'Zoom avant' })}
-        className="flex items-center px-1.5 text-text-secondary hover:bg-black/5"><Plus size={14} /></button>
+        className="flex items-center px-1.5 text-text-secondary hover:bg-black/5"><PlusIcon size={14} /></button>
       <button type="button" onClick={() => onZoom(1)} title={t('doc_status_zoom_reset', { defaultValue: 'Rétablir à 100 %' })}
         className="flex items-center px-2 text-text-secondary hover:bg-black/5 tabular-nums w-14 justify-center">{pct} %</button>
 
@@ -13538,7 +13535,7 @@ function DictationFab({ editorRef, lang }: { editorRef: React.RefObject<Editor |
         aria-label={t('doc_dictate', { defaultValue: 'Dicter' })} title={t('doc_dictate', { defaultValue: 'Dicter' })}
         className="lg:hidden fixed right-4 z-[46] w-12 h-12 rounded-full flex items-center justify-center shadow-lg"
         style={{ bottom, background: error ? '#ea4335' : '#1a73e8', color: '#fff' }}>
-        <Mic size={20} />
+        <MicrophoneIcon size={20} />
       </button>, document.body)
   }
 
@@ -13580,7 +13577,7 @@ function DictationFab({ editorRef, lang }: { editorRef: React.RefObject<Editor |
         <div className="flex flex-col">
           <button onMouseDown={stopMd} onClick={() => setShowSettings(false)}
             className="flex items-center gap-1.5 h-11 px-3 text-accent text-xs font-medium border-b border-border">
-            <ChevronLeft size={18} /> {t('doc_dictate_settings', { defaultValue: 'Paramètres de dictée' })}
+            <ChevronLeftIcon size={18} /> {t('doc_dictate_settings', { defaultValue: 'Paramètres de dictée' })}
           </button>
           {/* Langue parlée : Dropdown primitif @ui (menu porté, thème cohérent). */}
           <div className="flex items-center justify-between px-4 h-14 border-b border-border" onMouseDown={stopMd}>
@@ -13630,10 +13627,10 @@ function DictationFab({ editorRef, lang }: { editorRef: React.RefObject<Editor |
               {phase === 'listening' && (
                 <span className="absolute inset-0 rounded-full pointer-events-none" style={{ background: 'rgba(26,115,232,0.28)', transform: `scale(${1 + Math.min(level, 1) * 1.2})`, transition: 'transform 90ms ease-out' }} />
               )}
-              <Mic size={28} className="relative" style={{ color: phase === 'listening' ? '#fff' : '#1a73e8' }} />
+              <MicrophoneIcon size={28} className="relative" style={{ color: phase === 'listening' ? '#fff' : '#1a73e8' }} />
             </button>
             <RoundBtn onDo={backspace} label={t('doc_dictate_backspace', { defaultValue: 'Retour arrière' })}>
-              <DeleteIcon size={24} />
+              <BackspaceIcon size={24} />
             </RoundBtn>
           </div>
         </div>
@@ -13642,7 +13639,7 @@ function DictationFab({ editorRef, lang }: { editorRef: React.RefObject<Editor |
       <button onMouseDown={stopMd} onClick={close} style={{ WebkitTapHighlightColor: 'transparent' }}
         className="absolute -top-14 right-4 w-12 h-12 rounded-full bg-white border border-border shadow-lg flex items-center justify-center text-text-secondary active:bg-surface-2 active:scale-90 transition-transform duration-75 touch-manipulation"
         aria-label={t('doc_dictate_close', { defaultValue: 'Fermer la dictée' })}>
-        <Keyboard size={22} />
+        <KeyboardIcon size={22} />
       </button>
     </div>, document.body)
 }
@@ -15857,7 +15854,7 @@ function DocumentEditorArea({ docId, onReplaced, minEpoch = 0 }: { docId: string
           // Immersion lecture : Partager en icône seule (le reste passe en édition).
           <button onClick={openDocShare} title={t('share_button', 'Partager')}
             className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 text-white/90">
-            <UserPlus size={16} />
+            <UserAddIcon tone="mono" size={16} />
           </button>
         ) : (
         <div className="flex items-center gap-2">
@@ -15865,7 +15862,7 @@ function DocumentEditorArea({ docId, onReplaced, minEpoch = 0 }: { docId: string
           {!online && (
             <span className="flex items-center gap-1.5 h-8 px-3 rounded-full bg-amber-500/15 text-amber-700 text-xs font-medium whitespace-nowrap"
               title={t('doc_offline_hint', { defaultValue: 'Vos modifications sont enregistrées localement et seront synchronisées au retour de la connexion.' })}>
-              <CloudOff size={14} /> {t('doc_offline_badge', { defaultValue: 'Hors-ligne' })}
+              <CloudOffIcon size={14} /> {t('doc_offline_badge', { defaultValue: 'Hors-ligne' })}
             </span>
           )}
           <PresenceAvatars awareness={awareness} selfClientId={awareness.clientID} />
@@ -15882,13 +15879,13 @@ function DocumentEditorArea({ docId, onReplaced, minEpoch = 0 }: { docId: string
             <button onClick={() => setMode('edit')}
               className="flex items-center gap-1.5 h-8 px-3 rounded-md bg-white/15 text-white text-sm font-medium border border-white/25 hover:bg-white/25 transition-colors flex-shrink-0"
               title={t('common_edit', { defaultValue: 'Modifier' })}>
-              <PenLine size={15} /> {t('common_edit', { defaultValue: 'Modifier' })}
+              <EditLineIcon tone="mono" size={15} /> {t('common_edit', { defaultValue: 'Modifier' })}
             </button>
           ) : isMobileView && (
             <button onClick={() => setMode(mode === 'read' ? 'edit' : 'read')}
               className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 text-white/90"
               title={mode === 'read' ? t('doc_mode_edit', { defaultValue: 'Modifier' }) : t('doc_mode_read', { defaultValue: 'Lecture' })}>
-              {mode === 'read' ? <PenLine size={16} /> : <Eye size={16} />}
+              {mode === 'read' ? <EditLineIcon tone="mono" size={16} /> : <EyeIcon tone="mono" size={16} />}
             </button>
           )}
           {(!isMobileView || mode === 'edit') && <>
@@ -15901,9 +15898,7 @@ function DocumentEditorArea({ docId, onReplaced, minEpoch = 0 }: { docId: string
             <button onClick={() => starDoc(docId, !activeDoc.is_starred)}
               className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0"
               title={activeDoc.is_starred ? t('doc_remove_favorite') : t('doc_add_favorite')}>
-              <Star size={15}
-                fill={activeDoc.is_starred ? 'currentColor' : 'none'}
-                className={activeDoc.is_starred ? 'text-warning' : 'text-white/90'} />
+              <StarToggleIcon size={15} on={!!(activeDoc.is_starred)} tone="mono" />
             </button>
           </>}
         </>
@@ -16083,10 +16078,10 @@ function DocumentEditorArea({ docId, onReplaced, minEpoch = 0 }: { docId: string
             droite de chaque page via CommentGutter, façon Word). */}
         {commentsOpen && (
           <div className="absolute top-2 right-3 z-30 flex items-center gap-2 bg-surface-1 border border-border rounded-full shadow-sm pl-3 pr-1.5 h-8">
-            <MessageSquare size={14} className="text-text-secondary" />
+            <CommentIcon size={14} className="text-text-secondary" />
             <span className="text-xs font-medium text-text-primary">{t('doc_comments', { defaultValue: 'Commentaires' })}{commentIds.length ? ` (${commentIds.length})` : ''}</span>
             <button onClick={() => { setCommentsOpen(false); setActiveCommentId(null) }}
-              className="p-1 rounded-full hover:bg-surface-2 text-text-secondary" title={t('common_close', { defaultValue: 'Fermer' })}><X size={14} /></button>
+              className="p-1 rounded-full hover:bg-surface-2 text-text-secondary" title={t('common_close', { defaultValue: 'Fermer' })}><CloseIcon size={14} /></button>
           </div>
         )}
       </div>

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { FileText, Star } from 'lucide-react'
+import { FileTextIcon, StarIcon } from './icons'
 import { useTranslation } from 'react-i18next'
 import { officeApi } from './api'
 import { DashboardWidget, formatRelative, toDate } from '@kubuno/sdk'
@@ -18,7 +18,7 @@ export default function OfficeRecentWidget() {
   return (
     <DashboardWidget
       title={t('shell_recent_documents')}
-      icon={<FileText size={15} className="text-blue-500" />}
+      icon={<FileTextIcon size={15} className="text-blue-500" />}
       link="/office/recent"
     >
       {isLoading ? (
@@ -39,7 +39,7 @@ export default function OfficeRecentWidget() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1">
                     <p className="text-sm text-text-primary truncate">{doc.title || t('common_untitled')}</p>
-                    {doc.is_starred && <Star size={11} className="text-amber-400 fill-amber-400 shrink-0" />}
+                    {doc.is_starred && <StarIcon size={11} className="shrink-0" />}
                   </div>
                   <p className="text-xs text-text-tertiary mt-0.5">
                     {formatRelative(toDate(doc.updated_at))}

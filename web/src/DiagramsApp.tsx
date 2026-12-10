@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { Network } from 'lucide-react'
 import {
-  Network, Plus, Search, Star, Trash2, MoreVertical,
-  RotateCcw, Loader2, Copy,
-} from 'lucide-react'
+  CopyIcon, DeleteIcon, FindIcon, MoreVerticalIcon, OrgChartIcon, PlusIcon, RotateLeftIcon,
+  SpinnerIcon, StarIcon, StarToggleIcon,
+} from './icons'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { diagramsApi, type Diagram } from './api'
@@ -53,7 +54,7 @@ function DiagramCard({ d, trashed, onOpen, onStar, onDuplicate, onTrash, onResto
         style={{ background: '#f8f9ff' }}
         onClick={onOpen}
       >
-        <Network size={36} className="text-primary/40" strokeWidth={1.5} />
+        <OrgChartIcon size={36} className="text-primary/40" />
       </div>
 
       {/* Footer */}
@@ -74,7 +75,7 @@ function DiagramCard({ d, trashed, onOpen, onStar, onDuplicate, onTrash, onResto
                            rounded hover:bg-surface-2 text-text-secondary transition-all shrink-0"
                 onClick={(e) => e.stopPropagation()}
               >
-                <MoreVertical size={15} />
+                <MoreVerticalIcon size={15} />
               </button>
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
@@ -90,14 +91,14 @@ function DiagramCard({ d, trashed, onOpen, onStar, onDuplicate, onTrash, onResto
                       onSelect={onStar}
                       className="flex items-center gap-2.5 px-3 py-2 text-sm text-text-primary hover:bg-surface-1 cursor-pointer outline-none"
                     >
-                      <Star size={14} className={d.is_starred ? 'text-warning fill-warning' : 'text-text-secondary'} />
+                      <StarToggleIcon size={14} on={!!(d.is_starred)} />
                       {d.is_starred ? t('diagrams_unstar') : t('diagrams_star')}
                     </DropdownMenu.Item>
                     <DropdownMenu.Item
                       onSelect={onDuplicate}
                       className="flex items-center gap-2.5 px-3 py-2 text-sm text-text-primary hover:bg-surface-1 cursor-pointer outline-none"
                     >
-                      <Copy size={14} className="text-text-secondary" />
+                      <CopyIcon size={14} className="text-text-secondary" />
                       {t('common_duplicate')}
                     </DropdownMenu.Item>
                     <DropdownMenu.Separator className="my-1 h-px bg-border mx-2" />
@@ -105,7 +106,7 @@ function DiagramCard({ d, trashed, onOpen, onStar, onDuplicate, onTrash, onResto
                       onSelect={onTrash}
                       className="flex items-center gap-2.5 px-3 py-2 text-sm text-danger hover:bg-danger-light cursor-pointer outline-none"
                     >
-                      <Trash2 size={14} />
+                      <DeleteIcon size={14} />
                       {t('diagrams_move_to_trash')}
                     </DropdownMenu.Item>
                   </>
@@ -115,14 +116,14 @@ function DiagramCard({ d, trashed, onOpen, onStar, onDuplicate, onTrash, onResto
                       onSelect={onRestore}
                       className="flex items-center gap-2.5 px-3 py-2 text-sm text-text-primary hover:bg-surface-1 cursor-pointer outline-none"
                     >
-                      <RotateCcw size={14} className="text-text-secondary" />
+                      <RotateLeftIcon size={14} className="text-text-secondary" />
                       {t('diagrams_restore')}
                     </DropdownMenu.Item>
                     <DropdownMenu.Item
                       onSelect={onDelete}
                       className="flex items-center gap-2.5 px-3 py-2 text-sm text-danger hover:bg-danger-light cursor-pointer outline-none"
                     >
-                      <Trash2 size={14} />
+                      <DeleteIcon size={14} />
                       {t('diagrams_delete_permanently')}
                     </DropdownMenu.Item>
                   </>
@@ -133,7 +134,7 @@ function DiagramCard({ d, trashed, onOpen, onStar, onDuplicate, onTrash, onResto
         </div>
 
         {d.is_starred && !trashed && (
-          <Star size={10} className="absolute top-2 right-2 text-warning fill-warning" />
+          <StarIcon size={10} className="absolute top-2 right-2" />
         )}
       </div>
     </div>
@@ -214,7 +215,7 @@ export default function DiagramsApp({ recent, starred, trashed }: Props) {
       <div className="flex items-center justify-between px-6 pt-5 pb-3 flex-shrink-0">
         <h1 className="text-xl font-medium text-text-primary">{title}</h1>
         {!trashed && (
-          <Button icon={<Plus size={14} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
+          <Button icon={<PlusIcon size={14} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
             {t('diagrams_new')}
           </Button>
         )}
@@ -223,7 +224,7 @@ export default function DiagramsApp({ recent, starred, trashed }: Props) {
       {/* Search */}
       <div className="px-6 pb-4 flex-shrink-0">
         <div className="relative max-w-xs">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary" />
+          <FindIcon size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -238,12 +239,12 @@ export default function DiagramsApp({ recent, starred, trashed }: Props) {
       <div className="flex-1 overflow-y-auto px-6 pb-6">
         {isLoading ? (
           <div className="flex items-center justify-center h-32 text-text-tertiary text-sm gap-2">
-            <Loader2 size={16} className="animate-spin" />
+            <SpinnerIcon size={16} className="animate-spin" />
             {t('common_loading')}
           </div>
         ) : diagrams.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-64 text-center">
-            <Network size={48} className="text-text-tertiary mb-4" strokeWidth={1.5} />
+            <OrgChartIcon size={48} className="text-text-tertiary mb-4" />
             <p className="text-text-secondary font-medium">
               {trashed ? t('diagrams_trash_empty') : starred ? t('diagrams_starred_empty') : t('diagrams_empty_title')}
             </p>

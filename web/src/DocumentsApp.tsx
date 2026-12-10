@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { FileText, Plus, ExternalLink, Loader2, Upload, Trash2, FileDown, X } from 'lucide-react'
+import {
+  DeleteIcon, FileDownloadIcon, FileTextIcon, OpenExternalIcon, PlusIcon, SpinnerIcon, UploadIcon,
+} from './icons'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Button, StartPage } from '@ui'
 import type { StartPageRecentItem, StartPageTab } from '@ui'
@@ -143,7 +145,7 @@ export function ModelsTab() {
         <Button
           size="sm"
           variant="secondary"
-          icon={importing ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+          icon={importing ? <SpinnerIcon size={14} className="animate-spin" /> : <UploadIcon size={14} />}
           onClick={() => importRef.current?.click()}
           disabled={importing}
         >
@@ -155,12 +157,12 @@ export function ModelsTab() {
       <div className="flex-1 min-h-0 overflow-y-auto px-6 pb-6">
         {isLoading ? (
           <div className="flex items-center gap-2 text-text-secondary text-sm py-16 justify-center">
-            <Loader2 size={18} className="animate-spin" />
+            <SpinnerIcon size={18} className="animate-spin" />
             {t('common_loading')}
           </div>
         ) : templates.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 text-center gap-3">
-            <FileText size={48} className="text-text-tertiary opacity-30" />
+            <FileTextIcon size={48} className="text-text-tertiary opacity-30" />
             <p className="text-text-secondary font-medium">{t('documents_templates_empty_title')}</p>
             <p className="text-text-tertiary text-xs">
               {t('documents_templates_empty_hint')}
@@ -205,7 +207,7 @@ export function ModelsTab() {
                 <div className="flex items-center gap-1.5 px-3 pb-3 w-full">
                   <Button
                     size="sm"
-                    icon={<FileDown size={12} />}
+                    icon={<FileDownloadIcon size={12} />}
                     onClick={() => handleUseTemplate(tpl)}
                     className="flex-1"
                   >
@@ -216,7 +218,7 @@ export function ModelsTab() {
                     className="p-1.5 rounded-lg hover:bg-danger/10 text-text-tertiary hover:text-danger transition-colors"
                     title={t('documents_templates_delete_tooltip')}
                   >
-                    <Trash2 size={14} />
+                    <DeleteIcon size={14} />
                   </button>
                 </div>
               </div>
@@ -279,10 +281,10 @@ export function DocumentsStartContent() {
     id:       doc.id,
     name:     doc.title,
     subtitle: formatDate(new Date(doc.updated_at), { day: 'numeric', month: 'short' }),
-    icon:     <FileText size={18} className="text-blue-500" />,
+    icon:     <FileTextIcon size={18} className="text-blue-500" />,
     onClick:  () => openDoc(doc.id),
     actions: [
-      { id: 'open', label: t('documents_open_in_editor'), icon: <ExternalLink size={15} />, onClick: () => openDoc(doc.id) },
+      { id: 'open', label: t('documents_open_in_editor'), icon: <OpenExternalIcon size={15} />, onClick: () => openDoc(doc.id) },
     ],
   }))
 
@@ -297,7 +299,7 @@ export function DocumentsStartContent() {
           onOpenFile={handleOpenFile}
           fileTypeModuleId="office-documents"
           toolbarContent={
-            <Button size="sm" icon={<Plus size={15} />} onClick={handleNew}>
+            <Button size="sm" icon={<PlusIcon size={15} />} onClick={handleNew}>
               {t('documents_new')}
             </Button>
           }
@@ -305,7 +307,7 @@ export function DocumentsStartContent() {
             {
               id:      'open-editor',
               label:   t('documents_open_in_editor'),
-              icon:    ExternalLink,
+              icon:    OpenExternalIcon,
               visible: (f) =>
                 !!(f.metadata as Record<string, unknown>)?.office_doc_id ||
                 EDITABLE_IMPORT_MIME_TYPES.includes(f.mime_type),
@@ -314,7 +316,7 @@ export function DocumentsStartContent() {
           ]}
           emptyState={
             <div className="flex flex-col items-center justify-center py-24 text-center">
-              <FileText size={48} className="text-text-tertiary mb-4 opacity-30" />
+              <FileTextIcon size={48} className="text-text-tertiary mb-4 opacity-30" />
               <p className="text-text-secondary font-medium mb-1">{t('documents_empty_title')}</p>
               <div className="flex items-center gap-3 mt-3">
                 <button onClick={handleNew} className="text-sm text-primary hover:underline">
@@ -337,7 +339,7 @@ export function DocumentsStartContent() {
       recentItems={recentItems}
       recentEmpty={
         <div className="flex flex-col items-center gap-2">
-          <FileText size={32} className="text-text-tertiary opacity-30" />
+          <FileTextIcon size={32} className="text-text-tertiary opacity-30" />
           <p className="text-text-tertiary text-xs">{t('documents_recent_empty_hint')}</p>
         </div>
       }

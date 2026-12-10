@@ -15,7 +15,7 @@
 // The tabs are built here rather than inline in the editor so the rule lives in one
 // place and the 8000-line host does not grow another 200 lines.
 
-import { Crop, RefreshCw, Table2, PenLine, Sigma } from 'lucide-react'
+import { CropIcon, EditLineIcon, RefreshIcon, SigmaIcon, TableIcon } from '../icons'
 import type { TFunction } from 'i18next'
 import type { RibbonTab } from '../ribbon/types'
 import type { ObjKind, ObjOrderOp, ObjStyle } from './types'
@@ -83,7 +83,7 @@ export function objectRibbonTabs(a: ObjectRibbonArgs): RibbonTab[] {
         id: 'img_crop', label: t('sheet_grp_crop', { defaultValue: 'Rogner' }),
         items: [
           {
-            id: 'crop', kind: 'toggle', icon: <Crop size={15} />, size: 'large',
+            id: 'crop', kind: 'toggle', icon: <CropIcon size={15} />, size: 'large',
             label: t('sheet_img_crop', { defaultValue: 'Rogner' }),
             active: !!a.cropping,
             // Cropping is a per-picture gesture: it needs one picture, not a group.
@@ -91,7 +91,7 @@ export function objectRibbonTabs(a: ObjectRibbonArgs): RibbonTab[] {
             onClick: () => a.onCrop?.(),
           },
           {
-            id: 'reset', kind: 'button', icon: <RefreshCw size={15} />,
+            id: 'reset', kind: 'button', icon: <RefreshIcon size={15} />,
             label: t('sheet_img_reset', { defaultValue: 'Réinitialiser' }),
             disabled: !a.onResetImage,
             onClick: () => a.onResetImage?.(),
@@ -124,13 +124,13 @@ export function objectRibbonTabs(a: ObjectRibbonArgs): RibbonTab[] {
         id: 'chart_edit', label: t('sheet_grp_chart_data', { defaultValue: 'Données' }),
         items: [
           {
-            id: 'cdata', kind: 'button', icon: <Table2 size={18} />, size: 'large',
+            id: 'cdata', kind: 'button', icon: <TableIcon size={18} />, size: 'large',
             label: t('sheet_chart_edit_data', { defaultValue: 'Modifier les données' }),
             disabled: !single || !a.onEditChartData,
             onClick: () => a.onEditChartData?.(),
           },
           {
-            id: 'ctype', kind: 'button', icon: <PenLine size={15} />,
+            id: 'ctype', kind: 'button', icon: <EditLineIcon size={15} />,
             label: t('sheet_chart_edit_type', { defaultValue: 'Type de graphique' }),
             disabled: !single || !a.onEditChartType,
             onClick: () => a.onEditChartType?.(),
@@ -152,7 +152,7 @@ export function objectRibbonTabs(a: ObjectRibbonArgs): RibbonTab[] {
         id: 'eq_edit', label: t('sheet_grp_formula', { defaultValue: 'Formule' }),
         items: [
           {
-            id: 'eqedit', kind: 'button', icon: <Sigma size={18} />, size: 'large',
+            id: 'eqedit', kind: 'button', icon: <SigmaIcon size={18} />, size: 'large',
             label: t('sheet_eq_edit', { defaultValue: 'Modifier la formule' }),
             disabled: !single || !a.onEditEquation,
             onClick: () => a.onEditEquation?.(),

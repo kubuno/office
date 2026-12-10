@@ -1,7 +1,15 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Plus, Minus, Sigma, Trash2, ExternalLink, Copy, Code2, MousePointerSquareDashed, Palette, ChevronDown, Check, ArrowUp, ArrowDown, LineChart, RotateCw, X as XIcon, FilePlus, CopyPlus, Star, Search, Type, AlignLeft, AlignCenter, AlignRight, ListOrdered, Heading1, Heading2, Grid3x3, Maximize2, Calculator, Sparkles, Target, Table, Expand, Parentheses, AreaChart, Spline, Baseline, Waypoints, Package } from 'lucide-react'
+import { Sigma } from 'lucide-react'
+import {
+  AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowDownIcon, ArrowUpIcon, CalculatorIcon,
+  ChartAreaIcon, ChartLineIcon, CheckIcon, ChevronDownIcon, CloseIcon, CodeIcon, CopyIcon, CurveIcon,
+  DeleteIcon, DuplicateIcon, FileAddIcon, FindIcon, FontColorIcon, FontIcon, FullscreenIcon, Grid3Icon,
+  Heading1Icon, Heading2Icon, ListNumbersIcon, MaximizeIcon, MinusIcon, OpenExternalIcon, PackageIcon,
+  PaletteIcon, ParenthesesIcon, PlusIcon, RotateRightIcon, SelectAreaIcon, SigmaIcon, SparklesIcon,
+  StarToggleIcon, TableIcon, TargetIcon, WaypointsIcon,
+} from './icons'
 import type { RibbonTab, RibbonItem } from './ribbon/types'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
@@ -897,7 +905,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
               {(['left', 'center', 'right'] as BlockAlign[]).map(a => (
                 <button key={a} title={a} onClick={() => setBlocks(bs => bs.map(x => x.id === b.id && x.type === 'formula' ? { ...x, align: a } : x))}
                   className={`p-1.5 rounded border ${(b.align ?? 'center') === a ? 'border-primary/50 bg-primary/5 text-primary' : 'border-border text-text-secondary hover:bg-surface-1'}`}>
-                  {a === 'left' ? <AlignLeft size={13} /> : a === 'right' ? <AlignRight size={13} /> : <AlignCenter size={13} />}
+                  {a === 'left' ? <AlignLeftIcon size={13} /> : a === 'right' ? <AlignRightIcon size={13} /> : <AlignCenterIcon size={13} />}
                 </button>
               ))}
               <label className="flex items-center gap-1.5 ml-2 cursor-pointer text-text-secondary">
@@ -934,11 +942,11 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
   }
   // Draggable object catalogue: drag a card onto the sheet to create the block there.
   const OBJECT_ITEMS: { kind: ObjectKind; icon: React.ReactNode; label: string }[] = [
-    { kind: 'formula', icon: <Sigma size={18} />, label: t('math_add_formula', { defaultValue: 'Formule' }) },
-    { kind: 'graph', icon: <LineChart size={18} />, label: t('math_add_graph', { defaultValue: 'Graphe' }) },
-    { kind: 'h1', icon: <Heading1 size={18} />, label: t('math_text_h1', { defaultValue: 'Titre' }) },
-    { kind: 'h2', icon: <Heading2 size={18} />, label: t('math_text_h2', { defaultValue: 'Sous-titre' }) },
-    { kind: 'p', icon: <Type size={18} />, label: t('math_text_p', { defaultValue: 'Paragraphe' }) },
+    { kind: 'formula', icon: <SigmaIcon size={18} />, label: t('math_add_formula', { defaultValue: 'Formule' }) },
+    { kind: 'graph', icon: <ChartLineIcon size={18} />, label: t('math_add_graph', { defaultValue: 'Graphe' }) },
+    { kind: 'h1', icon: <Heading1Icon size={18} />, label: t('math_text_h1', { defaultValue: 'Titre' }) },
+    { kind: 'h2', icon: <Heading2Icon size={18} />, label: t('math_text_h2', { defaultValue: 'Sous-titre' }) },
+    { kind: 'p', icon: <FontIcon size={18} />, label: t('math_text_p', { defaultValue: 'Paragraphe' }) },
   ]
   const dockPanels: Record<string, DockPanel> = {
     objects: {
@@ -974,13 +982,13 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
         <div className="h-full flex flex-col overflow-hidden bg-white">
           <div className="p-2 border-b border-border flex-shrink-0 flex flex-col gap-2">
             <div className="relative">
-              <Search size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
+              <FindIcon size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
               <input value={query} onChange={e => setQuery(e.target.value)}
                 placeholder={t('math_search', { defaultValue: 'Rechercher un symbole…' })}
                 className="w-full h-7 pl-7 pr-6 text-xs border border-border rounded bg-surface-1 focus:bg-white outline-none focus:border-primary/50 text-text-primary" />
               {query && (
                 <button onClick={() => setQuery('')} className="absolute right-1.5 top-1/2 -translate-y-1/2 text-text-tertiary hover:text-text-primary">
-                  <XIcon size={12} />
+                  <CloseIcon size={12} />
                 </button>
               )}
             </div>
@@ -1208,24 +1216,24 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
   const curAlign: BlockAlign = selFormula?.align ?? 'center'
   const selScale = selBlock && selBlock.type !== 'graph' ? (selBlock.scale ?? 1) : 1
   const textSplit: RibbonItem = {
-    id: 'ins-text', kind: 'split', icon: <Type size={15} />, label: t('math_ins_text', { defaultValue: 'Texte' }),
+    id: 'ins-text', kind: 'split', icon: <FontIcon size={15} />, label: t('math_ins_text', { defaultValue: 'Texte' }),
     onClick: () => addBlockBottom('p'),
     splitItems: [
-      { id: 'ins-h1', kind: 'button', icon: <Heading1 size={15} />, label: t('math_style_title', { defaultValue: 'Titre' }), onClick: () => addBlockBottom('h1') },
-      { id: 'ins-h2', kind: 'button', icon: <Heading2 size={15} />, label: t('math_style_subtitle', { defaultValue: 'Sous-titre' }), onClick: () => addBlockBottom('h2') },
-      { id: 'ins-p', kind: 'button', icon: <Type size={15} />, label: t('math_style_paragraph', { defaultValue: 'Paragraphe' }), onClick: () => addBlockBottom('p') },
+      { id: 'ins-h1', kind: 'button', icon: <Heading1Icon size={15} />, label: t('math_style_title', { defaultValue: 'Titre' }), onClick: () => addBlockBottom('h1') },
+      { id: 'ins-h2', kind: 'button', icon: <Heading2Icon size={15} />, label: t('math_style_subtitle', { defaultValue: 'Sous-titre' }), onClick: () => addBlockBottom('h2') },
+      { id: 'ins-p', kind: 'button', icon: <FontIcon size={15} />, label: t('math_style_paragraph', { defaultValue: 'Paragraphe' }), onClick: () => addBlockBottom('p') },
     ],
   }
   const insertBlocksGroup = {
     id: 'ins-blocks', label: t('math_grp_blocks', { defaultValue: 'Blocs' }), items: [
-      { id: 'ins-formula', kind: 'button' as const, size: 'large' as const, icon: <Sigma size={20} />, label: t('math_ins_formula', { defaultValue: 'Formule' }), onClick: addFormulaBlock },
-      { id: 'ins-graph', kind: 'button' as const, icon: <LineChart size={15} />, label: t('math_ins_graph', { defaultValue: 'Graphe' }), onClick: addGraphBlock },
+      { id: 'ins-formula', kind: 'button' as const, size: 'large' as const, icon: <SigmaIcon size={20} />, label: t('math_ins_formula', { defaultValue: 'Formule' }), onClick: addFormulaBlock },
+      { id: 'ins-graph', kind: 'button' as const, icon: <ChartLineIcon size={15} />, label: t('math_ins_graph', { defaultValue: 'Graphe' }), onClick: addGraphBlock },
       textSplit,
     ],
   }
   const viewToggles = [
-    { id: 'm-visual', kind: 'toggle' as const, icon: <MousePointerSquareDashed size={15} />, label: t('math_mode_visual', { defaultValue: 'Visuel' }), active: mode === 'visual', onClick: () => setMode('visual') },
-    { id: 'm-code', kind: 'toggle' as const, icon: <Code2 size={15} />, label: t('math_mode_code', { defaultValue: 'Code' }), active: mode === 'code', onClick: () => setMode('code') },
+    { id: 'm-visual', kind: 'toggle' as const, icon: <SelectAreaIcon size={15} />, label: t('math_mode_visual', { defaultValue: 'Visuel' }), active: mode === 'visual', onClick: () => setMode('visual') },
+    { id: 'm-code', kind: 'toggle' as const, icon: <CodeIcon size={15} />, label: t('math_mode_code', { defaultValue: 'Code' }), active: mode === 'code', onClick: () => setMode('code') },
   ]
   const zoomLevels = [50, 75, 100, 125, 150, 200].map(z => ({ value: String(z), label: `${z} %` }))
 
@@ -1234,16 +1242,16 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
     { id: 'home', label: t('doc_tab_home', { defaultValue: 'Accueil' }), groups: [
       genericClipboardGroup(t),
       { id: 'doc', label: t('math_grp_doc', { defaultValue: 'Document' }), items: [
-        { id: 'new', kind: 'button', size: 'large', icon: <FilePlus size={20} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => onNew?.() },
-        { id: 'dup', kind: 'button', icon: <CopyPlus size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => onDuplicate?.() },
+        { id: 'new', kind: 'button', size: 'large', icon: <FileAddIcon size={20} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => onNew?.() },
+        { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => onDuplicate?.() },
       ] },
       insertBlocksGroup,
       { id: 'block', label: t('math_grp_block', { defaultValue: 'Bloc' }), items: [
-        { id: 'b-dup', kind: 'button', icon: <Copy size={15} />, label: t('math_block_dup', { defaultValue: 'Dupliquer' }), disabled: !hasSel, shortcut: 'Ctrl+D', onClick: () => activeBlockId && duplicateBlock(activeBlockId) },
-        { id: 'b-kb', kind: 'button', icon: <Package size={15} />, label: t('math_block_copy_kubuno', { defaultValue: 'Copier pour Kubuno' }), onClick: () => copyForKubunoRef.current() },
-        { id: 'b-del', kind: 'button', icon: <Trash2 size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), disabled: !hasSel, onClick: () => activeBlockId && removeBlock(activeBlockId) },
-        { id: 'b-fwd', kind: 'button', icon: <ArrowUp size={15} />, label: t('math_block_forward', { defaultValue: 'Avancer' }), disabled: !hasSel, onClick: () => activeBlockId && moveBlock(activeBlockId, 1) },
-        { id: 'b-bwd', kind: 'button', icon: <ArrowDown size={15} />, label: t('math_block_backward', { defaultValue: 'Reculer' }), disabled: !hasSel, onClick: () => activeBlockId && moveBlock(activeBlockId, -1) },
+        { id: 'b-dup', kind: 'button', icon: <CopyIcon size={15} />, label: t('math_block_dup', { defaultValue: 'Dupliquer' }), disabled: !hasSel, shortcut: 'Ctrl+D', onClick: () => activeBlockId && duplicateBlock(activeBlockId) },
+        { id: 'b-kb', kind: 'button', icon: <PackageIcon size={15} />, label: t('math_block_copy_kubuno', { defaultValue: 'Copier pour Kubuno' }), onClick: () => copyForKubunoRef.current() },
+        { id: 'b-del', kind: 'button', icon: <DeleteIcon size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), disabled: !hasSel, onClick: () => activeBlockId && removeBlock(activeBlockId) },
+        { id: 'b-fwd', kind: 'button', icon: <ArrowUpIcon size={15} />, label: t('math_block_forward', { defaultValue: 'Avancer' }), disabled: !hasSel, onClick: () => activeBlockId && moveBlock(activeBlockId, 1) },
+        { id: 'b-bwd', kind: 'button', icon: <ArrowDownIcon size={15} />, label: t('math_block_backward', { defaultValue: 'Reculer' }), disabled: !hasSel, onClick: () => activeBlockId && moveBlock(activeBlockId, -1) },
       ] },
       { id: 'view', label: t('math_grp_view', { defaultValue: 'Vue' }), items: viewToggles },
     ] },
@@ -1253,7 +1261,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
       { id: 'ins-struct', label: t('math_grp_structures', { defaultValue: 'Structures' }), items: [eqGal('g-struct', eqOpts.struct, EQ_STRUCTURES)] },
       { id: 'ins-sym', label: t('math_grp_symbols', { defaultValue: 'Symboles' }), items: [symGal('g-greek0', eqOpts.greek)] },
       { id: 'ins-page', label: t('math_grp_page', { defaultValue: 'Page' }), items: [
-        { id: 'add-page', kind: 'button', size: 'large', icon: <Plus size={20} />, label: t('math_add_page', { defaultValue: 'Ajouter une page' }), onClick: addPage },
+        { id: 'add-page', kind: 'button', size: 'large', icon: <PlusIcon size={20} />, label: t('math_add_page', { defaultValue: 'Ajouter une page' }), onClick: addPage },
       ] },
     ] },
     // Équation : galleries complètes de structures et symboles (façon onglet Équation de Word).
@@ -1272,45 +1280,45 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
       { id: 'calc-analysis', label: t('math_grp_analysis', { defaultValue: 'Analyse' }), items: [
         { id: 'c-deriv', kind: 'button', size: 'large', icon: texIcon("\\tfrac{d}{dx}"), label: t('math_cas_derivative', { defaultValue: 'Dérivée' }), tooltip: t('math_cas_derivative_tip', { defaultValue: 'Dérivée symbolique par rapport à x' }), onClick: doDerivative },
         { id: 'c-integ', kind: 'button', icon: texIcon('\\int'), label: t('math_cas_integral', { defaultValue: 'Primitive' }), tooltip: t('math_cas_integral_tip', { defaultValue: 'Intégrale indéfinie ∫ f dx' }), onClick: doIntegral },
-        { id: 'c-area', kind: 'button', icon: <AreaChart size={15} />, label: t('math_cas_area', { defaultValue: 'Aire' }), tooltip: t('math_cas_area_tip', { defaultValue: 'Intégrale définie (aire sous la courbe)' }), onClick: doArea },
+        { id: 'c-area', kind: 'button', icon: <ChartAreaIcon size={15} />, label: t('math_cas_area', { defaultValue: 'Aire' }), tooltip: t('math_cas_area_tip', { defaultValue: 'Intégrale définie (aire sous la courbe)' }), onClick: doArea },
       ] },
       { id: 'calc-algebra', label: t('math_grp_algebra', { defaultValue: 'Algèbre' }), items: [
-        { id: 'c-simp', kind: 'button', icon: <Sparkles size={15} />, label: t('math_cas_simplify', { defaultValue: 'Simplifier' }), onClick: doSimplify },
-        { id: 'c-expand', kind: 'button', icon: <Expand size={15} />, label: t('math_cas_expand', { defaultValue: 'Développer' }), tooltip: t('math_cas_expand_tip', { defaultValue: 'Développer un produit de polynômes' }), onClick: doExpand },
-        { id: 'c-factor', kind: 'button', icon: <Parentheses size={15} />, label: t('math_cas_factor', { defaultValue: 'Factoriser' }), tooltip: t('math_cas_factor_tip', { defaultValue: 'Factoriser un polynôme (degré ≤ 2)' }), onClick: doFactor },
+        { id: 'c-simp', kind: 'button', icon: <SparklesIcon size={15} />, label: t('math_cas_simplify', { defaultValue: 'Simplifier' }), onClick: doSimplify },
+        { id: 'c-expand', kind: 'button', icon: <FullscreenIcon size={15} />, label: t('math_cas_expand', { defaultValue: 'Développer' }), tooltip: t('math_cas_expand_tip', { defaultValue: 'Développer un produit de polynômes' }), onClick: doExpand },
+        { id: 'c-factor', kind: 'button', icon: <ParenthesesIcon size={15} />, label: t('math_cas_factor', { defaultValue: 'Factoriser' }), tooltip: t('math_cas_factor_tip', { defaultValue: 'Factoriser un polynôme (degré ≤ 2)' }), onClick: doFactor },
       ] },
       { id: 'calc-solve', label: t('math_grp_solve', { defaultValue: 'Équations & séries' }), items: [
-        { id: 'c-solve', kind: 'button', icon: <Target size={15} />, label: t('math_cas_solve', { defaultValue: 'Résoudre' }), tooltip: t('math_cas_solve_tip', { defaultValue: 'Racines réelles de f(x)=0 sur [-10, 10]' }), onClick: doSolve },
+        { id: 'c-solve', kind: 'button', icon: <TargetIcon size={15} />, label: t('math_cas_solve', { defaultValue: 'Résoudre' }), tooltip: t('math_cas_solve_tip', { defaultValue: 'Racines réelles de f(x)=0 sur [-10, 10]' }), onClick: doSolve },
         { id: 'c-exact', kind: 'button', icon: texIcon('\\sqrt{\\Delta}'), label: t('math_cas_exact', { defaultValue: 'Racines exactes' }), tooltip: t('math_cas_exact_tip', { defaultValue: 'Racines exactes (radicaux/complexes, degré ≤ 2)' }), onClick: doSolveExact },
-        { id: 'c-taylor', kind: 'button', icon: <Spline size={15} />, label: t('math_cas_taylor', { defaultValue: 'Taylor' }), tooltip: t('math_cas_taylor_tip', { defaultValue: 'Développement de Taylor (ordre ; centre)' }), onClick: doTaylor },
+        { id: 'c-taylor', kind: 'button', icon: <CurveIcon size={15} />, label: t('math_cas_taylor', { defaultValue: 'Taylor' }), tooltip: t('math_cas_taylor_tip', { defaultValue: 'Développement de Taylor (ordre ; centre)' }), onClick: doTaylor },
       ] },
       { id: 'calc-series', label: t('math_grp_sums', { defaultValue: 'Sommation' }), items: [
         { id: 'c-sum', kind: 'button', icon: texIcon('\\sum'), label: t('math_cas_sum', { defaultValue: 'Somme' }), tooltip: t('math_cas_sum_tip', { defaultValue: 'Somme finie Σ sur x de a à b' }), onClick: () => doAccumulate(sumLatex, t('math_cas_sum_done', { defaultValue: 'Somme calculée' })) },
         { id: 'c-prod', kind: 'button', icon: texIcon('\\prod'), label: t('math_cas_prod', { defaultValue: 'Produit' }), tooltip: t('math_cas_prod_tip', { defaultValue: 'Produit fini Π sur x de a à b' }), onClick: () => doAccumulate(productLatex, t('math_cas_prod_done', { defaultValue: 'Produit calculé' })) },
       ] },
       { id: 'calc-values', label: t('math_grp_values', { defaultValue: 'Valeurs' }), items: [
-        { id: 'c-eval', kind: 'button', icon: <Calculator size={15} />, label: t('math_cas_eval', { defaultValue: 'Évaluer' }), tooltip: t('math_cas_eval_tip', { defaultValue: 'Insérer la valeur numérique' }), disabled: evalValue == null, onClick: insertResult },
+        { id: 'c-eval', kind: 'button', icon: <CalculatorIcon size={15} />, label: t('math_cas_eval', { defaultValue: 'Évaluer' }), tooltip: t('math_cas_eval_tip', { defaultValue: 'Insérer la valeur numérique' }), disabled: evalValue == null, onClick: insertResult },
         { id: 'c-evalpt', kind: 'button', icon: texIcon('f(a)'), label: t('math_cas_evalpt', { defaultValue: 'f(a)' }), tooltip: t('math_cas_evalpt_tip', { defaultValue: 'Évaluer f en un point donné' }), onClick: doEvalPoint },
-        { id: 'c-table', kind: 'button', icon: <Table size={15} />, label: t('math_cas_table_btn', { defaultValue: 'Table' }), tooltip: t('math_cas_table_tip', { defaultValue: 'Table de valeurs de −3 à 3' }), onClick: doTable },
+        { id: 'c-table', kind: 'button', icon: <TableIcon size={15} />, label: t('math_cas_table_btn', { defaultValue: 'Table' }), tooltip: t('math_cas_table_tip', { defaultValue: 'Table de valeurs de −3 à 3' }), onClick: doTable },
       ] },
       { id: 'calc-plot', label: t('math_grp_graph', { defaultValue: 'Graphe' }), items: [
-        { id: 'c-plot', kind: 'button', size: 'large', icon: <LineChart size={20} />, label: t('math_cas_plot', { defaultValue: 'Tracer la formule' }), onClick: plotFormula },
+        { id: 'c-plot', kind: 'button', size: 'large', icon: <ChartLineIcon size={20} />, label: t('math_cas_plot', { defaultValue: 'Tracer la formule' }), onClick: plotFormula },
       ] },
     ] },
     // Fonction : étude de fonction (dérivée 2nde, tangente, extrema, limite, comparaison f/f′).
     { id: 'func', label: t('math_tab_func', { defaultValue: 'Fonction' }), groups: [
       { id: 'fn-deriv', label: t('math_grp_derivation', { defaultValue: 'Dérivation' }), items: [
         { id: 'fn-d2', kind: 'button', size: 'large', icon: texIcon('\\tfrac{d^2}{dx^2}'), label: t('math_cas_d2', { defaultValue: 'Dérivée 2ⁿᵈᵉ' }), tooltip: t('math_cas_d2_tip', { defaultValue: 'Dérivée seconde' }), onClick: doSecondDeriv },
-        { id: 'fn-tan', kind: 'button', icon: <Baseline size={15} />, label: t('math_cas_tangent', { defaultValue: 'Tangente' }), tooltip: t('math_cas_tangent_tip', { defaultValue: 'Équation de la tangente en un point + tracé' }), onClick: doTangent },
+        { id: 'fn-tan', kind: 'button', icon: <FontColorIcon size={15} />, label: t('math_cas_tangent', { defaultValue: 'Tangente' }), tooltip: t('math_cas_tangent_tip', { defaultValue: 'Équation de la tangente en un point + tracé' }), onClick: doTangent },
       ] },
       { id: 'fn-var', label: t('math_grp_variations', { defaultValue: 'Variations' }), items: [
-        { id: 'fn-ext', kind: 'button', icon: <Waypoints size={15} />, label: t('math_cas_extrema', { defaultValue: 'Extrema' }), tooltip: t('math_cas_extrema_tip', { defaultValue: 'Points critiques (min/max) sur [-10, 10]' }), onClick: doExtrema },
+        { id: 'fn-ext', kind: 'button', icon: <WaypointsIcon size={15} />, label: t('math_cas_extrema', { defaultValue: 'Extrema' }), tooltip: t('math_cas_extrema_tip', { defaultValue: 'Points critiques (min/max) sur [-10, 10]' }), onClick: doExtrema },
         { id: 'fn-infl', kind: 'button', icon: texIcon("f''"), label: t('math_cas_inflection', { defaultValue: 'Inflexion' }), tooltip: t('math_cas_inflection_tip', { defaultValue: "Points d'inflexion (racines de f'')" }), onClick: doInflection },
         { id: 'fn-asym', kind: 'button', icon: texIcon('\\infty'), label: t('math_cas_asymptotes', { defaultValue: 'Asymptotes' }), tooltip: t('math_cas_asymptotes_tip', { defaultValue: 'Asymptotes horizontales et verticales' }), onClick: doAsymptotes },
         { id: 'fn-lim', kind: 'button', icon: texIcon('\\lim'), label: t('math_cas_limit', { defaultValue: 'Limite' }), tooltip: t('math_cas_limit_tip', { defaultValue: 'Limite en un point ou à l\'infini' }), onClick: doLimit },
       ] },
       { id: 'fn-cmp', label: t('math_grp_compare', { defaultValue: 'Comparaison' }), items: [
-        { id: 'fn-ff', kind: 'button', size: 'large', icon: <Spline size={20} />, label: t('math_cas_plot_ff', { defaultValue: 'Tracer f et f′' }), tooltip: t('math_cas_plot_ff_tip', { defaultValue: 'Courbe de f et de sa dérivée' }), onClick: plotWithDerivative },
+        { id: 'fn-ff', kind: 'button', size: 'large', icon: <CurveIcon size={20} />, label: t('math_cas_plot_ff', { defaultValue: 'Tracer f et f′' }), tooltip: t('math_cas_plot_ff_tip', { defaultValue: 'Courbe de f et de sa dérivée' }), onClick: plotWithDerivative },
       ] },
     ] },
     // Matrice : algèbre linéaire numérique sur le bloc matrice sélectionné.
@@ -1353,19 +1361,19 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
           { value: 'portrait', label: t('math_portrait', { defaultValue: 'Portrait' }) },
           { value: 'landscape', label: t('math_landscape', { defaultValue: 'Paysage' }) },
         ], onChange: (v) => setPageMeta({ orientation: v as Orientation }) },
-        { id: 'lay-addpage', kind: 'button', icon: <Plus size={15} />, label: t('math_add_page', { defaultValue: 'Ajouter une page' }), onClick: addPage },
-        { id: 'lay-delpage', kind: 'button', icon: <Trash2 size={15} />, label: t('math_del_page', { defaultValue: 'Supprimer la page' }), disabled: pages.length <= 1, onClick: () => deletePage(pageIdx) },
+        { id: 'lay-addpage', kind: 'button', icon: <PlusIcon size={15} />, label: t('math_add_page', { defaultValue: 'Ajouter une page' }), onClick: addPage },
+        { id: 'lay-delpage', kind: 'button', icon: <DeleteIcon size={15} />, label: t('math_del_page', { defaultValue: 'Supprimer la page' }), disabled: pages.length <= 1, onClick: () => deletePage(pageIdx) },
       ] },
       { id: 'lay-align', label: t('math_grp_align', { defaultValue: 'Alignement' }), items: [
-        { id: 'al-l', kind: 'toggle', icon: <AlignLeft size={15} />, tooltip: t('math_align_left', { defaultValue: 'Aligner à gauche' }), active: !!selFormula && curAlign === 'left', disabled: !selFormula, onClick: () => activeBlockId && setBlockAlign(activeBlockId, 'left') },
-        { id: 'al-c', kind: 'toggle', icon: <AlignCenter size={15} />, tooltip: t('math_align_center', { defaultValue: 'Centrer' }), active: !!selFormula && curAlign === 'center', disabled: !selFormula, onClick: () => activeBlockId && setBlockAlign(activeBlockId, 'center') },
-        { id: 'al-r', kind: 'toggle', icon: <AlignRight size={15} />, tooltip: t('math_align_right', { defaultValue: 'Aligner à droite' }), active: !!selFormula && curAlign === 'right', disabled: !selFormula, onClick: () => activeBlockId && setBlockAlign(activeBlockId, 'right') },
-        { id: 'al-num', kind: 'toggle', icon: <ListOrdered size={15} />, label: t('math_block_number', { defaultValue: 'Numéroter' }), active: !!selFormula && !!selFormula.numbered, disabled: !selFormula, onClick: () => activeBlockId && toggleNumbered(activeBlockId) },
+        { id: 'al-l', kind: 'toggle', icon: <AlignLeftIcon size={15} />, tooltip: t('math_align_left', { defaultValue: 'Aligner à gauche' }), active: !!selFormula && curAlign === 'left', disabled: !selFormula, onClick: () => activeBlockId && setBlockAlign(activeBlockId, 'left') },
+        { id: 'al-c', kind: 'toggle', icon: <AlignCenterIcon size={15} />, tooltip: t('math_align_center', { defaultValue: 'Centrer' }), active: !!selFormula && curAlign === 'center', disabled: !selFormula, onClick: () => activeBlockId && setBlockAlign(activeBlockId, 'center') },
+        { id: 'al-r', kind: 'toggle', icon: <AlignRightIcon size={15} />, tooltip: t('math_align_right', { defaultValue: 'Aligner à droite' }), active: !!selFormula && curAlign === 'right', disabled: !selFormula, onClick: () => activeBlockId && setBlockAlign(activeBlockId, 'right') },
+        { id: 'al-num', kind: 'toggle', icon: <ListNumbersIcon size={15} />, label: t('math_block_number', { defaultValue: 'Numéroter' }), active: !!selFormula && !!selFormula.numbered, disabled: !selFormula, onClick: () => activeBlockId && toggleNumbered(activeBlockId) },
       ] },
       { id: 'lay-arrange', label: t('math_grp_arrange', { defaultValue: 'Organiser' }), items: [
-        { id: 'ar-fwd', kind: 'button', icon: <ArrowUp size={15} />, label: t('math_block_forward', { defaultValue: 'Avancer' }), disabled: !hasSel, onClick: () => activeBlockId && moveBlock(activeBlockId, 1) },
-        { id: 'ar-bwd', kind: 'button', icon: <ArrowDown size={15} />, label: t('math_block_backward', { defaultValue: 'Reculer' }), disabled: !hasSel, onClick: () => activeBlockId && moveBlock(activeBlockId, -1) },
-        { id: 'ar-rot', kind: 'button', icon: <RotateCw size={15} />, label: t('math_reset_rotation', { defaultValue: 'Rotation 0°' }), disabled: !hasSel, onClick: () => activeBlockId && resetRotation(activeBlockId) },
+        { id: 'ar-fwd', kind: 'button', icon: <ArrowUpIcon size={15} />, label: t('math_block_forward', { defaultValue: 'Avancer' }), disabled: !hasSel, onClick: () => activeBlockId && moveBlock(activeBlockId, 1) },
+        { id: 'ar-bwd', kind: 'button', icon: <ArrowDownIcon size={15} />, label: t('math_block_backward', { defaultValue: 'Reculer' }), disabled: !hasSel, onClick: () => activeBlockId && moveBlock(activeBlockId, -1) },
+        { id: 'ar-rot', kind: 'button', icon: <RotateRightIcon size={15} />, label: t('math_reset_rotation', { defaultValue: 'Rotation 0°' }), disabled: !hasSel, onClick: () => activeBlockId && resetRotation(activeBlockId) },
       ] },
       { id: 'lay-size', label: t('math_grp_size', { defaultValue: 'Taille' }), items: [
         { id: 'scale', kind: 'dropdown', width: 96, value: String(Math.round(selScale * 100)), options: [50, 75, 100, 125, 150, 200].map(s => ({ value: String(s), label: `${s} %` })), onChange: (v) => activeBlockId && setBlockScale(activeBlockId, Number(v) / 100) },
@@ -1375,15 +1383,15 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
     { id: 'display', label: t('math_tab_view', { defaultValue: 'Affichage' }), groups: [
       { id: 'disp-views', label: t('math_grp_view', { defaultValue: 'Vue' }), items: viewToggles },
       { id: 'disp-zoom', label: t('math_grp_zoom', { defaultValue: 'Zoom' }), items: [
-        { id: 'z-out', kind: 'button', icon: <Minus size={15} />, tooltip: t('math_zoom_out', { defaultValue: 'Zoom arrière' }), onClick: () => applyZoom(zoom - 10) },
+        { id: 'z-out', kind: 'button', icon: <MinusIcon size={15} />, tooltip: t('math_zoom_out', { defaultValue: 'Zoom arrière' }), onClick: () => applyZoom(zoom - 10) },
         { id: 'z-lvl', kind: 'dropdown', width: 90, value: String(zoom), options: zoomLevels, onChange: (v) => applyZoom(Number(v)) },
-        { id: 'z-in', kind: 'button', icon: <Plus size={15} />, tooltip: t('math_zoom_in', { defaultValue: 'Zoom avant' }), onClick: () => applyZoom(zoom + 10) },
-        { id: 'z-fit', kind: 'button', icon: <Maximize2 size={15} />, label: t('math_fit_width', { defaultValue: 'Ajuster' }), onClick: fitToWidth },
+        { id: 'z-in', kind: 'button', icon: <PlusIcon size={15} />, tooltip: t('math_zoom_in', { defaultValue: 'Zoom avant' }), onClick: () => applyZoom(zoom + 10) },
+        { id: 'z-fit', kind: 'button', icon: <MaximizeIcon size={15} />, label: t('math_fit_width', { defaultValue: 'Ajuster' }), onClick: fitToWidth },
       ] },
       { id: 'disp-show', label: t('math_grp_show', { defaultValue: 'Afficher' }), items: [
-        { id: 'colorize', kind: 'toggle', icon: <Palette size={15} />, label: t('math_colorize', { defaultValue: 'Coloration' }), active: colorize, onClick: toggleColorize },
+        { id: 'colorize', kind: 'toggle', icon: <PaletteIcon size={15} />, label: t('math_colorize', { defaultValue: 'Coloration' }), active: colorize, onClick: toggleColorize },
         { id: 'theme', kind: 'dropdown', width: 150, value: themeId, options: MATH_THEMES.map(th => ({ value: th.id, label: th.name })), onChange: (v) => pickTheme(v) },
-        { id: 'grid', kind: 'toggle', icon: <Grid3x3 size={15} />, label: t('math_grid', { defaultValue: 'Grille' }), active: showGrid, onClick: toggleGrid },
+        { id: 'grid', kind: 'toggle', icon: <Grid3Icon size={15} />, label: t('math_grid', { defaultValue: 'Grille' }), active: showGrid, onClick: toggleGrid },
       ] },
     ] },
   ]
@@ -1400,7 +1408,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
       {casNote && (
         <div className="absolute left-1/2 -translate-x-1/2 top-3 z-[60] flex items-center gap-2 px-3.5 py-2 rounded-lg shadow-lg text-sm text-white"
           style={{ background: casNote.err ? '#d93025' : '#1a73e8' }}>
-          {casNote.err ? <XIcon size={15} /> : <Check size={15} />}
+          {casNote.err ? <CloseIcon size={15} /> : <CheckIcon size={15} />}
           <span className="whitespace-nowrap">{casNote.text}</span>
         </div>
       )}
@@ -1434,21 +1442,21 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
           {/* Bascule Visuel / Code */}
           <div className="flex items-center gap-1 px-3 h-9 bg-surface-2 border-b border-border flex-shrink-0">
             <button onClick={() => setMode('visual')} className={`flex items-center gap-1.5 h-7 px-2.5 rounded text-xs ${mode === 'visual' ? 'bg-white shadow-sm text-primary font-medium' : 'text-text-secondary hover:bg-white/60'}`}>
-              <MousePointerSquareDashed size={14} /> {t('math_mode_visual', { defaultValue: 'Visuel' })}
+              <SelectAreaIcon size={14} /> {t('math_mode_visual', { defaultValue: 'Visuel' })}
             </button>
             <button onClick={() => setMode('code')} className={`flex items-center gap-1.5 h-7 px-2.5 rounded text-xs ${mode === 'code' ? 'bg-white shadow-sm text-primary font-medium' : 'text-text-secondary hover:bg-white/60'}`}>
-              <Code2 size={14} /> {t('math_mode_code', { defaultValue: 'Code' })}
+              <CodeIcon size={14} /> {t('math_mode_code', { defaultValue: 'Code' })}
             </button>
             <div className="ml-auto relative flex items-center">
               <button onClick={toggleColorize} title={t('math_colorize_tip', { defaultValue: 'Activer / désactiver la coloration des formules' })}
                 aria-pressed={colorize}
                 className={`flex items-center gap-1.5 h-7 pl-2.5 pr-2 rounded-l text-xs ${colorize ? 'bg-white shadow-sm text-primary font-medium' : 'text-text-secondary hover:bg-white/60'}`}>
-                <Palette size={14} /> {t('math_colorize', { defaultValue: 'Coloration' })}
+                <PaletteIcon size={14} /> {t('math_colorize', { defaultValue: 'Coloration' })}
               </button>
               <button onClick={() => setThemeOpen(o => !o)} title={t('math_color_theme', { defaultValue: 'Choisir un thème de coloris' })}
                 aria-expanded={themeOpen}
                 className={`flex items-center h-7 px-1 rounded-r border-l border-black/5 ${themeOpen ? 'bg-white shadow-sm text-primary' : colorize ? 'bg-white shadow-sm text-primary/70 hover:text-primary' : 'text-text-secondary hover:bg-white/60'}`}>
-                <ChevronDown size={13} />
+                <ChevronDownIcon size={13} />
               </button>
               {themeOpen && (
                 <>
@@ -1456,7 +1464,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
                   <div className="absolute right-0 top-9 z-50 w-72 max-h-[70vh] overflow-y-auto bg-white border border-border rounded-lg shadow-xl p-3">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-semibold text-text-secondary uppercase tracking-wide">{t('math_color_theme', { defaultValue: 'Thème de coloris' })}</span>
-                      <button onClick={() => setThemeOpen(false)} className="text-text-tertiary hover:text-text-primary"><XIcon size={14} /></button>
+                      <button onClick={() => setThemeOpen(false)} className="text-text-tertiary hover:text-text-primary"><CloseIcon size={14} /></button>
                     </div>
                     <div className="grid grid-cols-1 gap-1">
                       {MATH_THEMES.map(th => (
@@ -1468,7 +1476,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
                             ))}
                           </span>
                           <span className="flex-1 truncate text-text-primary">{th.name}</span>
-                          {themeId === th.id && <Check size={13} className="text-primary flex-shrink-0" />}
+                          {themeId === th.id && <CheckIcon size={13} className="text-primary flex-shrink-0" />}
                         </button>
                       ))}
                     </div>
@@ -1568,11 +1576,11 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
                       <>
                         <button onClick={() => cycleAlign(b.id)} title={t('math_block_align', { defaultValue: 'Alignement' })}
                           className="p-1 text-text-tertiary hover:text-text-primary">
-                          {(b.align ?? 'center') === 'left' ? <AlignLeft size={13} /> : (b.align ?? 'center') === 'right' ? <AlignRight size={13} /> : <AlignCenter size={13} />}
+                          {(b.align ?? 'center') === 'left' ? <AlignLeftIcon size={13} /> : (b.align ?? 'center') === 'right' ? <AlignRightIcon size={13} /> : <AlignCenterIcon size={13} />}
                         </button>
                         <button onClick={() => toggleNumbered(b.id)} title={t('math_block_number', { defaultValue: 'Numéroter l\'équation' })}
                           className={`p-1 hover:text-text-primary ${b.numbered ? 'text-primary' : 'text-text-tertiary'}`}>
-                          <ListOrdered size={13} />
+                          <ListNumbersIcon size={13} />
                         </button>
                       </>
                     )}
@@ -1587,9 +1595,9 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
                         ))}
                       </>
                     )}
-                    <button disabled={bi === page.blocks.length - 1} onClick={() => moveBlock(b.id, 1)} title={t('math_block_front', { defaultValue: 'Avancer (premier plan)' })} className="p-1 text-text-tertiary hover:text-text-primary disabled:opacity-30"><ArrowUp size={13} /></button>
-                    <button disabled={bi === 0} onClick={() => moveBlock(b.id, -1)} title={t('math_block_back', { defaultValue: 'Reculer (arrière-plan)' })} className="p-1 text-text-tertiary hover:text-text-primary disabled:opacity-30"><ArrowDown size={13} /></button>
-                    <button disabled={page.blocks.length <= 1} onClick={() => removeBlock(b.id)} title={t('math_block_remove', { defaultValue: 'Supprimer le bloc' })} className="p-1 text-text-tertiary hover:text-danger disabled:opacity-30"><Trash2 size={13} /></button>
+                    <button disabled={bi === page.blocks.length - 1} onClick={() => moveBlock(b.id, 1)} title={t('math_block_front', { defaultValue: 'Avancer (premier plan)' })} className="p-1 text-text-tertiary hover:text-text-primary disabled:opacity-30"><ArrowUpIcon size={13} /></button>
+                    <button disabled={bi === 0} onClick={() => moveBlock(b.id, -1)} title={t('math_block_back', { defaultValue: 'Reculer (arrière-plan)' })} className="p-1 text-text-tertiary hover:text-text-primary disabled:opacity-30"><ArrowDownIcon size={13} /></button>
+                    <button disabled={page.blocks.length <= 1} onClick={() => removeBlock(b.id)} title={t('math_block_remove', { defaultValue: 'Supprimer le bloc' })} className="p-1 text-text-tertiary hover:text-danger disabled:opacity-30"><DeleteIcon size={13} /></button>
                   </div>
 
                   {b.type === 'graph' ? (
@@ -1624,7 +1632,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
                       <div {...manip(b.id, 'rotate')} title={t('math_block_rotate', { defaultValue: 'Pivoter (Maj = pas de 15°)' })}
                         className="absolute left-1/2 -translate-x-1/2 -top-9 w-5 h-5 rounded-full bg-white border-2 border-primary flex items-center justify-center cursor-grab active:cursor-grabbing touch-none"
                         style={{ pointerEvents: 'auto' }}>
-                        <RotateCw size={11} className="text-primary" />
+                        <RotateRightIcon size={11} className="text-primary" />
                       </div>
                       {/* Coins (cercles) */}
                       {([['nw', 'nwse-resize', { top: -5, left: -5 }], ['ne', 'nesw-resize', { top: -5, right: -5 }],
@@ -1656,13 +1664,13 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
             {/* Ajouter un bloc (placé sous le contenu existant) */}
             <div className="flex items-center justify-center gap-2 pt-3 pb-1">
               <button onClick={addFormulaBlock} className="flex items-center gap-1.5 h-8 px-3 rounded-lg border border-dashed border-border text-xs text-text-secondary bg-white hover:border-primary/50 hover:text-primary">
-                <Sigma size={14} /> {t('math_add_formula', { defaultValue: 'Formule' })}
+                <SigmaIcon size={14} /> {t('math_add_formula', { defaultValue: 'Formule' })}
               </button>
               <button onClick={addGraphBlock} className="flex items-center gap-1.5 h-8 px-3 rounded-lg border border-dashed border-border text-xs text-text-secondary bg-white hover:border-primary/50 hover:text-primary">
-                <LineChart size={14} /> {t('math_add_graph', { defaultValue: 'Graphe' })}
+                <ChartLineIcon size={14} /> {t('math_add_graph', { defaultValue: 'Graphe' })}
               </button>
               <button onClick={addTextBlock} className="flex items-center gap-1.5 h-8 px-3 rounded-lg border border-dashed border-border text-xs text-text-secondary bg-white hover:border-primary/50 hover:text-primary">
-                <Type size={14} /> {t('math_add_text', { defaultValue: 'Texte' })}
+                <FontIcon size={14} /> {t('math_add_text', { defaultValue: 'Texte' })}
               </button>
             </div>
           </div>
@@ -1701,10 +1709,10 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
                 <div key={i} onClick={() => setActive(i)} onDoubleClick={() => renamePage(i)}
                   className={`group flex items-center gap-1 h-6 pl-2.5 pr-1 rounded-t cursor-pointer whitespace-nowrap text-xs ${i === pageIdx ? 'bg-white text-primary font-medium shadow-sm' : 'text-text-secondary hover:bg-white/60'}`}>
                   {p.name}
-                  {pages.length > 1 && <button onClick={e => { e.stopPropagation(); deletePage(i) }} className="opacity-0 group-hover:opacity-100 hover:text-danger"><XIcon size={11} /></button>}
+                  {pages.length > 1 && <button onClick={e => { e.stopPropagation(); deletePage(i) }} className="opacity-0 group-hover:opacity-100 hover:text-danger"><CloseIcon size={11} /></button>}
                 </div>
               ))}
-              <button onClick={addPage} title={t('math_add_page', { defaultValue: 'Ajouter une page' })} className="flex items-center justify-center w-6 h-6 rounded hover:bg-white/70 text-text-secondary"><Plus size={14} /></button>
+              <button onClick={addPage} title={t('math_add_page', { defaultValue: 'Ajouter une page' })} className="flex items-center justify-center w-6 h-6 rounded hover:bg-white/70 text-text-secondary"><PlusIcon size={14} /></button>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0 pl-2">
               <Dropdown value={page.format} onChange={(v: string) => setPageMeta({ format: v })}
@@ -1733,11 +1741,11 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
             <StatusSep />
             <div className="flex items-center gap-0.5 px-1">
               <button onClick={() => applyZoom(zoom - 10)} title={t('math_zoom_out', { defaultValue: 'Zoom arrière' })}
-                className="flex items-center justify-center w-5 h-5 rounded hover:bg-surface-2 text-text-secondary"><Minus size={12} /></button>
+                className="flex items-center justify-center w-5 h-5 rounded hover:bg-surface-2 text-text-secondary"><MinusIcon size={12} /></button>
               <button onClick={() => applyZoom(100)} title={t('math_zoom_reset', { defaultValue: 'Réinitialiser le zoom' })}
                 className="px-1.5 h-5 rounded hover:bg-surface-2 text-text-secondary whitespace-nowrap tabular-nums">{zoom} %</button>
               <button onClick={() => applyZoom(zoom + 10)} title={t('math_zoom_in', { defaultValue: 'Zoom avant' })}
-                className="flex items-center justify-center w-5 h-5 rounded hover:bg-surface-2 text-text-secondary"><Plus size={12} /></button>
+                className="flex items-center justify-center w-5 h-5 rounded hover:bg-surface-2 text-text-secondary"><PlusIcon size={12} /></button>
             </div>
           </StatusBar>
         </div>
@@ -1803,7 +1811,7 @@ function MathsStartContent({ recentItems, onNew, onOpenFile }: {
       recentItems={recentItems}
       recentEmpty={
         <div className="flex flex-col items-center gap-2">
-          <Sigma size={32} className="text-text-tertiary opacity-30" strokeWidth={1.5} />
+          <SigmaIcon size={32} className="text-text-tertiary opacity-30" />
           <p className="text-text-tertiary text-xs">{t('math_select_or_create', { defaultValue: 'Créez une formule ou ouvrez-en une existante' })}</p>
         </div>
       }
@@ -1813,7 +1821,7 @@ function MathsStartContent({ recentItems, onNew, onOpenFile }: {
         fileTypeModuleId: 'office-maths',
         onOpenFile,
         toolbarContent: (
-          <Button icon={<Plus size={15} />} onClick={onNew}>
+          <Button icon={<PlusIcon size={15} />} onClick={onNew}>
             {t('math_new', { defaultValue: 'Nouvelle formule' })}
           </Button>
         ),
@@ -1938,12 +1946,12 @@ export default function MathsApp() {
     id:       f.id,
     name:     f.name,
     subtitle: formatDate(new Date(f.updated_at), { day: 'numeric', month: 'short' }),
-    icon:     <Sigma size={18} className="text-text-tertiary" strokeWidth={1.5} />,
+    icon:     <SigmaIcon size={18} className="text-text-tertiary" />,
     onClick:  () => setSelectedId(f.id),
     actions: [
-      { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <ExternalLink size={15} />, onClick: () => setSelectedId(f.id) },
-      { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }), icon: <Copy size={15} />, onClick: () => { formulasApi.duplicate(f.id).then(d => { upsert(d.formula); markLoaded(d.formula.id); setSelectedId(d.formula.id) }) } },
-      { id: 'trash', label: t('math_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <Trash2 size={15} />, danger: true, onClick: () => { formulasApi.trash(f.id).then(() => setFormulas(prev => prev.filter(x => x.id !== f.id))) } },
+      { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <OpenExternalIcon size={15} />, onClick: () => setSelectedId(f.id) },
+      { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyIcon size={15} />, onClick: () => { formulasApi.duplicate(f.id).then(d => { upsert(d.formula); markLoaded(d.formula.id); setSelectedId(d.formula.id) }) } },
+      { id: 'trash', label: t('math_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => { formulasApi.trash(f.id).then(() => setFormulas(prev => prev.filter(x => x.id !== f.id))) } },
     ],
   }))
 
@@ -2004,8 +2012,8 @@ export default function MathsApp() {
     <OfficeShell
       ribbon={[fileTab, ...(editorRibbon.length ? editorRibbon : [{ id: 'home', label: t('doc_tab_home', { defaultValue: 'Accueil' }),
         groups: [{ id: 'formula', label: t('math_title', { defaultValue: 'Formule' }), items: [
-          { id: 'new', kind: 'button' as const, icon: <FilePlus size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: handleNew },
-          { id: 'dup', kind: 'button' as const, icon: <CopyPlus size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: handleDuplicate },
+          { id: 'new', kind: 'button' as const, icon: <FileAddIcon size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: handleNew },
+          { id: 'dup', kind: 'button' as const, icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: handleDuplicate },
         ] }] }])]}
       activeTabId={activeTabId}
       onTabChange={onTabChange}
@@ -2028,7 +2036,7 @@ export default function MathsApp() {
           <button onClick={handleStar}
             className={`p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 ${selected.is_starred ? 'text-warning' : 'text-white/90'}`}
             title={selected.is_starred ? t('math_unstar', { defaultValue: 'Retirer des favoris' }) : t('math_star', { defaultValue: 'Ajouter aux favoris' })}>
-            <Star size={15} className={selected.is_starred ? 'fill-warning text-warning' : ''} />
+            <StarToggleIcon size={15} on={!!(selected.is_starred)} tone="mono" />
           </button>
         )}
       </>}

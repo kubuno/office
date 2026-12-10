@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate } from '@kubuno/sdk'
-import { ChevronRight, ChevronDown, Cloud, FolderKanban, Loader2, Search } from 'lucide-react'
+import { ChevronDownIcon, ChevronRightIcon, CloudIcon, FindIcon, FolderBoardIcon, SpinnerIcon } from './icons'
 import { Input } from '@ui'
 import { projectsApi, type Project } from './api'
 
@@ -64,7 +64,7 @@ export function ProjectTree() {
         <span className="text-xs text-text-tertiary">{all.length}</span>
         <div className="flex-1" />
         <Input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('common_search', { defaultValue: 'Rechercher' })}
-          leftIcon={<Search size={14} />} className="!rounded-full bg-surface-1 w-44" />
+          leftIcon={<FindIcon size={14} />} className="!rounded-full bg-surface-1 w-44" />
       </div>
 
       {/* Column header */}
@@ -77,19 +77,19 @@ export function ProjectTree() {
 
       <div className="flex-1 overflow-y-auto">
         {isLoading ? (
-          <div className="flex justify-center py-10"><Loader2 size={18} className="animate-spin text-text-tertiary" /></div>
+          <div className="flex justify-center py-10"><SpinnerIcon size={18} className="animate-spin text-text-tertiary" /></div>
         ) : rows.length === 0 ? (
           <p className="text-sm text-text-tertiary text-center py-10">{search ? t('proj_no_results', { defaultValue: 'Aucun résultat.' }) : t('proj_empty_yet', { defaultValue: 'Aucun projet.' })}</p>
         ) : rows.map(({ p, depth, hasKids }) => {
           const st = STATUS[p.status]
-          const TypeIcon = p.kind === 'cloud' ? Cloud : FolderKanban
+          const TypeIcon = p.kind === 'cloud' ? CloudIcon : FolderBoardIcon
           return (
             <div key={p.id} onClick={() => navigate(`/office/projects/${p.id}`)}
               className="flex items-center gap-2 px-4 py-1.5 border-b border-[#f1f3f4] hover:bg-surface-1 cursor-pointer text-sm">
               <div className="flex-1 flex items-center min-w-0" style={{ paddingLeft: depth * 18 }}>
                 {hasKids ? (
                   <button onClick={e => { e.stopPropagation(); toggle(p.id) }} className="p-0.5 text-text-tertiary hover:text-text-primary shrink-0">
-                    {collapsed.has(p.id) ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
+                    {collapsed.has(p.id) ? <ChevronRightIcon size={14} /> : <ChevronDownIcon size={14} />}
                   </button>
                 ) : <span className="w-[19px] shrink-0" />}
                 <TypeIcon size={14} className="text-text-tertiary shrink-0 mr-1.5" style={{ color: p.color }} />

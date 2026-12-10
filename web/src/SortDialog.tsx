@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { FloatingWindow, Button, Dropdown, Checkbox } from '@ui'
-import { ArrowDownUp, Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react'
+import { ArrowDownIcon, ArrowUpIcon, ArrowsVerticalIcon, DeleteIcon, PlusIcon } from './icons'
 
 export interface SortColumn { idx: number; letter: string; header: string }
 export interface SortLevel { col: number; asc: boolean }
@@ -42,7 +42,7 @@ export default function SortDialog({ columns, rangeLabel, initialHeaders, onSort
   return (
     <FloatingWindow
       title={t('sort_title', { defaultValue: 'Trier la plage' })}
-      icon={<ArrowDownUp size={16} />}
+      icon={<ArrowsVerticalIcon size={16} />}
       onClose={onClose} backdrop resizable
       defaultWidth={540} defaultHeight={400} minWidth={460} minHeight={300}
     >
@@ -63,13 +63,13 @@ export default function SortDialog({ columns, rangeLabel, initialHeaders, onSort
               <Dropdown width={176} value={lv.asc ? '1' : '0'} onChange={v => setLevel(i, { asc: v === '1' })}
                 options={[{ value: '1', label: t('sort_asc', { defaultValue: 'Croissant (A→Z, 0→9)' }) },
                           { value: '0', label: t('sort_desc', { defaultValue: 'Décroissant (Z→A, 9→0)' }) }]} />
-              <button className="p-1 rounded hover:bg-surface-2 text-text-secondary disabled:opacity-30" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp size={14} /></button>
-              <button className="p-1 rounded hover:bg-surface-2 text-text-secondary disabled:opacity-30" disabled={i === levels.length - 1} onClick={() => move(i, 1)}><ArrowDown size={14} /></button>
-              <button className="p-1 rounded hover:bg-danger-light text-danger disabled:opacity-30" disabled={levels.length <= 1} onClick={() => removeLevel(i)}><Trash2 size={14} /></button>
+              <button className="p-1 rounded hover:bg-surface-2 text-text-secondary disabled:opacity-30" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpIcon size={14} /></button>
+              <button className="p-1 rounded hover:bg-surface-2 text-text-secondary disabled:opacity-30" disabled={i === levels.length - 1} onClick={() => move(i, 1)}><ArrowDownIcon size={14} /></button>
+              <button className="p-1 rounded hover:bg-danger-light text-danger disabled:opacity-30" disabled={levels.length <= 1} onClick={() => removeLevel(i)}><DeleteIcon size={14} /></button>
             </div>
           ))}
           <button onClick={addLevel} disabled={levels.length >= columns.length} className="flex items-center gap-1.5 text-primary text-xs hover:underline disabled:opacity-40 disabled:no-underline mt-1">
-            <Plus size={14} /> {t('sort_add_level', { defaultValue: 'Ajouter un niveau' })}
+            <PlusIcon size={14} /> {t('sort_add_level', { defaultValue: 'Ajouter un niveau' })}
           </button>
         </div>
 

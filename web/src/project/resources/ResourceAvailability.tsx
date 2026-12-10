@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDate, toDate } from '@kubuno/sdk'
 import { Input, Button } from '@ui'
-import { CalendarOff, Plus, Trash2, UserRound } from 'lucide-react'
+import { CalendarOffIcon, DeleteIcon, PlusIcon, UserIcon } from '../../icons'
 import { projectsApi, type ResourceTimeOff, type ProjectResource } from '../../api'
 import type { ResourceViewProps } from './types'
 import { behaviorOf } from './types'
@@ -43,7 +43,7 @@ export default function ResourceAvailability({ projectId, resources, canEdit }: 
         {selected
           ? <TimeOffEditor key={selected.id} projectId={projectId} resource={selected} canEdit={canEdit} />
           : <div className="h-full flex items-center justify-center text-text-tertiary text-sm">
-              <UserRound size={18} className="mr-2 opacity-50" /> {t('res_avail_pick', { defaultValue: 'Choisissez une ressource.' })}
+              <UserIcon size={18} className="mr-2 opacity-50" /> {t('res_avail_pick', { defaultValue: 'Choisissez une ressource.' })}
             </div>}
       </div>
     </div>
@@ -72,7 +72,7 @@ function TimeOffEditor({ projectId, resource, canEdit }: { projectId: string; re
   return (
     <div className="max-w-xl">
       <div className="flex items-center gap-2 mb-3">
-        <CalendarOff size={16} className="text-text-secondary" />
+        <CalendarOffIcon size={16} className="text-text-secondary" />
         <h3 className="text-sm font-semibold text-text-primary">{t('res_avail_title', { defaultValue: 'Absences / congés' })} - {resource.name}</h3>
       </div>
 
@@ -90,7 +90,7 @@ function TimeOffEditor({ projectId, resource, canEdit }: { projectId: string; re
             <span className="block mb-1">{t('res_avail_reason', { defaultValue: 'Motif' })}</span>
             <Input type="text" value={reason} onChange={e => setReason(e.target.value)} placeholder={t('res_avail_reason_ph', { defaultValue: 'Congé, formation…' })} />
           </label>
-          <Button onClick={add} disabled={!from || !to} loading={busy}><Plus size={14} /> {t('common_add', { defaultValue: 'Ajouter' })}</Button>
+          <Button onClick={add} disabled={!from || !to} loading={busy}><PlusIcon size={14} /> {t('common_add', { defaultValue: 'Ajouter' })}</Button>
         </div>
       )}
 
@@ -99,12 +99,12 @@ function TimeOffEditor({ projectId, resource, canEdit }: { projectId: string; re
         : <div className="space-y-2">
             {entries.map(e => (
               <div key={e.id} className="flex items-center gap-3 p-2.5 rounded-lg border border-border bg-surface-1">
-                <CalendarOff size={14} className="text-text-tertiary shrink-0" />
+                <CalendarOffIcon size={14} className="text-text-tertiary shrink-0" />
                 <span className="flex-1 min-w-0">
                   <span className="text-sm text-text-primary">{formatDate(toDate(e.from_date), 'date')} → {formatDate(toDate(e.to_date), 'date')}</span>
                   {e.reason && <span className="block text-xs text-text-tertiary truncate">{e.reason}</span>}
                 </span>
-                {canEdit && <button onClick={() => remove(e.id)} className="text-text-tertiary hover:text-danger p-1 shrink-0"><Trash2 size={14} /></button>}
+                {canEdit && <button onClick={() => remove(e.id)} className="text-text-tertiary hover:text-danger p-1 shrink-0"><DeleteIcon size={14} /></button>}
               </div>
             ))}
           </div>}

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Search, Trash2, Users, Check } from 'lucide-react'
+import { CheckIcon, DeleteIcon, FindIcon, UsersIcon } from './icons'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { FloatingWindow, Dropdown, Spinner } from '@ui'
 import type { CollabPermission, Recipient, CollaboratorEntry } from './api'
@@ -99,7 +99,7 @@ export default function CollaboratorsDialog({ entityId, api, cacheKey, title, on
 
   return (
     <FloatingWindow
-      title={<span className="flex items-center gap-2"><Users size={16} /> {title ?? t('share_title', 'Partager le document')}</span>}
+      title={<span className="flex items-center gap-2"><UsersIcon size={16} /> {title ?? t('share_title', 'Partager le document')}</span>}
       onClose={onClose}
       defaultWidth={480}
       backdrop
@@ -108,7 +108,7 @@ export default function CollaboratorsDialog({ entityId, api, cacheKey, title, on
         <div ref={boxRef} className="relative">
           <div className="flex gap-2">
             <div className="flex-1 flex items-center gap-2 px-3 h-10 rounded border border-border focus-within:border-primary">
-              <Search size={16} className="text-text-tertiary" />
+              <FindIcon size={16} className="text-text-tertiary" />
               <input
                 value={search}
                 onChange={e => { setSearch(e.target.value); setOpen(true) }}
@@ -155,7 +155,7 @@ export default function CollaboratorsDialog({ entityId, api, cacheKey, title, on
                     <div className="text-sm truncate">{data.owner.display_name || data.owner.email}</div>
                     <div className="text-xs text-text-tertiary truncate">{data.owner.email}</div>
                   </div>
-                  <span className="text-xs text-text-tertiary flex items-center gap-1"><Check size={12} /> {t('share_owner', 'Propriétaire')}</span>
+                  <span className="text-xs text-text-tertiary flex items-center gap-1"><CheckIcon size={12} /> {t('share_owner', 'Propriétaire')}</span>
                 </div>
               )}
               {(data?.collaborators ?? []).map(c => (
@@ -175,7 +175,7 @@ export default function CollaboratorsDialog({ entityId, api, cacheKey, title, on
                   <button onClick={() => removeMut.mutate(c.user_id)} disabled={removeMut.isPending}
                     title={t('share_remove', 'Retirer')}
                     className="p-1.5 rounded hover:bg-danger-light text-text-tertiary hover:text-danger">
-                    <Trash2 size={15} />
+                    <DeleteIcon size={15} />
                   </button>
                 </div>
               ))}

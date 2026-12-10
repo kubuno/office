@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { addMonths, toISODate } from '@kubuno/sdk'
-import { CalendarPlus } from 'lucide-react'
+import { CalendarAddIcon } from '../icons'
 import { Button } from '@ui'
 import { useTranslation } from 'react-i18next'
 import { projectsApi, holidaysApi } from '../api'
@@ -144,7 +144,7 @@ export default function ProjectCalendarSection({ projectId }: { projectId: strin
       </p>
       <div className="mb-3">
         <Button
-          size="sm" variant="secondary" icon={<CalendarPlus size={14} />}
+          size="sm" variant="secondary" icon={<CalendarAddIcon size={14} />}
           loading={importMut.isPending}
           onClick={() => importMut.mutate()}
         >

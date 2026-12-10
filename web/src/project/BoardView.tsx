@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Milestone, Flag } from 'lucide-react'
+import { FlagIcon, MilestoneIcon } from '../icons'
 import { PROGRESS_CLR } from './GanttRenderer'
 import type { ProjectTask, ProjectResource } from '../api'
 
@@ -47,8 +47,8 @@ export default function BoardView({ tasks, resources, assignments, selectedId, o
                   onClick={() => onSelect(tk.id)} onContextMenu={e => onContextMenu(e, tk.id)}
                   className={`rounded-md border bg-surface-0 p-2 cursor-pointer transition-shadow hover:shadow-sm ${selectedId === tk.id ? 'border-primary ring-1 ring-primary/30' : 'border-border'}`}>
                   <div className="flex items-start gap-1.5">
-                    {tk.task_type === 'milestone' && <Milestone size={12} className="text-orange-500 mt-0.5 flex-shrink-0" />}
-                    <Flag size={11} className="mt-0.5 flex-shrink-0" style={{ color: PRIO_CLR[tk.priority] ?? '#9aa0a6' }} />
+                    {tk.task_type === 'milestone' && <MilestoneIcon size={12} className="text-orange-500 mt-0.5 flex-shrink-0" />}
+                    <FlagIcon size={11} className="mt-0.5 flex-shrink-0" style={{ color: PRIO_CLR[tk.priority] ?? '#9aa0a6' }} />
                     <span className="text-xs text-text-primary leading-snug flex-1">{tk.name}</span>
                   </div>
                   {(() => { const pct = progressMap.get(tk.id) ?? tk.progress; return pct > 0 && (

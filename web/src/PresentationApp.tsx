@@ -5,10 +5,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useConfirm } from '@kubuno/sdk'
 import { ConfirmDialog } from '@ui'
 import { useOpenError } from './ribbon/useOpenError'
+import { LayoutTemplate } from 'lucide-react'
 import {
-  Plus, Star, Trash2, MoreVertical, LayoutTemplate, Clock, Search,
-  RefreshCw, Copy,
-} from 'lucide-react'
+  ClockIcon, CopyIcon, DeleteIcon, FindIcon, LayoutIcon, MoreVerticalIcon, PlusIcon, RefreshIcon,
+  StarToggleIcon,
+} from './icons'
 import { presentationsApi, Presentation } from './api'
 import { Button, MenuDropdown, type MenuItem, type MenuDropdownPos } from '@ui'
 import type { FileItem } from '@kubuno/drive'
@@ -53,14 +54,14 @@ function PresentationCard({
 
   const menuItems: MenuItem[] = trashed
     ? [
-        { type: 'action', icon: <RefreshCw size={14} />, label: t('presentations_restore'), onClick: onRestore },
-        { type: 'action', icon: <Trash2 size={14} />, label: t('presentations_delete_permanently'), danger: true, onClick: onDelete },
+        { type: 'action', icon: <RefreshIcon size={14} />, label: t('presentations_restore'), onClick: onRestore },
+        { type: 'action', icon: <DeleteIcon size={14} />, label: t('presentations_delete_permanently'), danger: true, onClick: onDelete },
       ]
     : [
-        { type: 'action', icon: <Star size={14} className={pres.is_starred ? 'text-warning fill-warning' : undefined} />, label: pres.is_starred ? t('presentations_unstar') : t('presentations_star'), onClick: onStar },
-        { type: 'action', icon: <Copy size={14} />, label: t('common_duplicate'), onClick: onDuplicate },
+        { type: 'action', icon: <StarToggleIcon size={14} on={!!(pres.is_starred)} />, label: pres.is_starred ? t('presentations_unstar') : t('presentations_star'), onClick: onStar },
+        { type: 'action', icon: <CopyIcon size={14} />, label: t('common_duplicate'), onClick: onDuplicate },
         { type: 'separator' },
-        { type: 'action', icon: <Trash2 size={14} />, label: t('presentations_move_to_trash'), danger: true, onClick: onTrash },
+        { type: 'action', icon: <DeleteIcon size={14} />, label: t('presentations_move_to_trash'), danger: true, onClick: onTrash },
       ]
 
   return (
@@ -75,7 +76,7 @@ function PresentationCard({
           className="w-full h-full flex flex-col items-center justify-center gap-2"
           style={{ background: pres.theme?.bgColor ?? '#ffffff' }}
         >
-          <LayoutTemplate size={32} className="text-text-tertiary opacity-40" />
+          <LayoutIcon size={32} className="text-text-tertiary opacity-40" />
           <div className="text-center px-4">
             <p className="text-xs text-text-tertiary font-medium truncate max-w-[120px]">{pres.title}</p>
           </div>
@@ -90,7 +91,7 @@ function PresentationCard({
         <div className="flex-1 min-w-0" onClick={onOpen}>
           <p className="text-sm font-medium text-text-primary truncate">{pres.title}</p>
           <p className="text-xs text-text-tertiary mt-0.5 flex items-center gap-1">
-            <Clock size={10} />
+            <ClockIcon size={10} />
             {formatRelative(new Date(pres.updated_at))}
           </p>
         </div>
@@ -105,7 +106,7 @@ function PresentationCard({
             className="w-7 h-7 rounded-full flex items-center justify-center text-text-tertiary
                        hover:bg-surface-2 opacity-0 group-hover:opacity-100 transition-opacity"
           >
-            <MoreVertical size={15} />
+            <MoreVerticalIcon size={15} />
           </button>
 
           {menuPos && (
@@ -230,7 +231,7 @@ export default function PresentationApp({ recent, starred, trashed }: Presentati
         <div className="flex items-center gap-3">
           {/* Search */}
           <div className="relative">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary" />
+            <FindIcon size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary" />
             <input
               type="text"
               placeholder={t('common_search')}
@@ -241,7 +242,7 @@ export default function PresentationApp({ recent, starred, trashed }: Presentati
             />
           </div>
           {!trashed && (
-            <Button size="sm" icon={<Plus size={16} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
+            <Button size="sm" icon={<PlusIcon size={16} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
               {t('presentations_new')}
             </Button>
           )}
@@ -256,7 +257,7 @@ export default function PresentationApp({ recent, starred, trashed }: Presentati
           </div>
         ) : presentations.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-64 text-center">
-            <LayoutTemplate size={48} className="text-text-tertiary opacity-30 mb-4" />
+            <LayoutIcon size={48} className="text-text-tertiary opacity-30 mb-4" />
             <p className="text-text-secondary font-medium mb-1">
               {trashed ? t('presentations_trash_empty') : starred ? t('presentations_starred_empty') : t('presentations_empty_title')}
             </p>
@@ -266,7 +267,7 @@ export default function PresentationApp({ recent, starred, trashed }: Presentati
               </p>
             )}
             {!trashed && (
-              <Button icon={<Plus size={16} />} onClick={() => createMut.mutate()}>
+              <Button icon={<PlusIcon size={16} />} onClick={() => createMut.mutate()}>
                 {t('presentations_new')}
               </Button>
             )}

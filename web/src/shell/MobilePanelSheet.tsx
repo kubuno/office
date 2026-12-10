@@ -3,7 +3,7 @@
 // dans la zone de docking ; sur un téléphone, la même arborescence est rendue
 // telle quelle dans une feuille, sans dupliquer le contenu.
 import type { ReactNode } from 'react'
-import { X } from 'lucide-react'
+import { CloseIcon } from '../icons'
 
 export function MobilePanelSheet({ title, onClose, children, height = '62vh' }: {
   title: ReactNode
@@ -20,7 +20,7 @@ export function MobilePanelSheet({ title, onClose, children, height = '62vh' }: 
         <div className="flex items-center justify-between px-4 pt-3 pb-2 flex-shrink-0 border-b border-border">
           <span className="text-xs font-medium text-text-secondary uppercase tracking-wide">{title}</span>
           <button onClick={onClose} className="w-9 h-9 -mr-2 flex items-center justify-center rounded-full text-text-secondary active:bg-surface-2">
-            <X size={18} />
+            <CloseIcon size={18} />
           </button>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto">{children}</div>

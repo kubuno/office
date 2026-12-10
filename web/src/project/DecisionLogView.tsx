@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatDate, toDate, useConfirm } from '@kubuno/sdk'
 import {
-  ArrowUpRight, CheckCircle2, CornerDownRight, GitBranch, HelpCircle, Lightbulb,
-  ListTree, Plus, Scale, ShieldAlert, Trash2, User, Waypoints,
-} from 'lucide-react'
+  ArrowCornerIcon, ArrowUpRightIcon, BalanceIcon, BranchIcon, CheckCircleIcon, DeleteIcon, HelpIcon,
+  LightbulbIcon, ListTreeIcon, PlusIcon, ShieldAlertIcon, UserIcon, WaypointsIcon,
+} from '../icons'
 import {
   Badge, Button, Callout, ConfirmDialog, Dropdown, EmptyState, FloatingWindow,
   Input, Textarea, Tooltip, useIsMobile, type DropdownOption,
@@ -159,7 +159,7 @@ function ChainBanner({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
     <div className="px-4 py-2 border-b border-border bg-surface-1 flex flex-col gap-1">
       {successor && (
         <p className="text-sm text-text-secondary flex items-start gap-1.5 flex-wrap">
-          <CornerDownRight size={14} className="mt-[3px] shrink-0 text-text-tertiary" />
+          <ArrowCornerIcon size={14} className="mt-[3px] shrink-0 text-text-tertiary" />
           <span>
             {t('proj_dec_replaced_by', {
               defaultValue: 'Remplacée par une décision plus récente.',
@@ -171,13 +171,13 @@ function ChainBanner({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
             className="inline-flex items-center gap-1 text-primary hover:underline text-left"
           >
             {successor.code ? `${successor.code} - ${successor.title}` : successor.title}
-            <ArrowUpRight size={13} className="shrink-0" />
+            <ArrowUpRightIcon size={13} className="shrink-0" />
           </button>
         </p>
       )}
       {replaces && (
         <p className="text-sm text-text-secondary flex items-start gap-1.5 flex-wrap">
-          <GitBranch size={14} className="mt-[3px] shrink-0 text-text-tertiary" />
+          <BranchIcon size={14} className="mt-[3px] shrink-0 text-text-tertiary" />
           <span>{t('proj_dec_supersedes', { defaultValue: 'Remplace' })}</span>
           <button
             type="button"
@@ -185,7 +185,7 @@ function ChainBanner({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
             className="inline-flex items-center gap-1 text-primary hover:underline text-left"
           >
             {replaces.title}
-            <ArrowUpRight size={13} className="shrink-0" />
+            <ArrowUpRightIcon size={13} className="shrink-0" />
           </button>
         </p>
       )}
@@ -200,7 +200,7 @@ function CardMeta({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
   if (decision.stakeholder_name) {
     chips.push(
       <span key="who" className="inline-flex items-center gap-1 text-xs text-text-secondary">
-        <User size={12} className="text-text-tertiary" />
+        <UserIcon size={12} className="text-text-tertiary" />
         {t('proj_dec_decided_by', { defaultValue: 'tranchée par {{name}}', name: decision.stakeholder_name })}
       </span>,
     )
@@ -215,7 +215,7 @@ function CardMeta({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
         onClick={() => ctx.onOpenTask?.(taskId)}
         className="inline-flex items-center gap-1 text-xs text-primary hover:underline disabled:no-underline disabled:text-text-tertiary disabled:cursor-default"
       >
-        <ListTree size={12} />
+        <ListTreeIcon size={12} />
         {decision.task_name}
       </button>,
     )
@@ -229,7 +229,7 @@ function CardMeta({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
         onClick={() => ctx.onOpenRisks?.()}
         className="inline-flex items-center gap-1 text-xs text-primary hover:underline disabled:no-underline disabled:text-text-tertiary disabled:cursor-default"
       >
-        <ShieldAlert size={12} />
+        <ShieldAlertIcon size={12} />
         {t('proj_dec_from_risk', { defaultValue: 'risque {{code}}', code: decision.risk_code })}
       </button>,
     )
@@ -381,7 +381,7 @@ function DecisionCard({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
               title={t('common_delete', { defaultValue: 'Supprimer' })}
               className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
             >
-              <Trash2 size={15} />
+              <DeleteIcon size={15} />
             </button>
           </div>
         )}
@@ -397,7 +397,7 @@ function DecisionCard({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
         <div className="space-y-4 min-w-0">
           <RecordField
             label={t('proj_dec_context', { defaultValue: 'Contexte' })}
-            icon={<HelpCircle size={14} className="text-text-tertiary" />}
+            icon={<HelpIcon size={14} className="text-text-tertiary" />}
             hint={t('proj_dec_context_hint', { defaultValue: 'La question qu’il fallait trancher.' })}
             value={decision.context}
             placeholder={t('proj_dec_context_ph', { defaultValue: 'Ce qui a rendu cet arbitrage nécessaire…' })}
@@ -406,7 +406,7 @@ function DecisionCard({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
           />
           <RecordField
             label={t('proj_dec_decision', { defaultValue: 'Décision' })}
-            icon={<Scale size={14} className="text-text-tertiary" />}
+            icon={<BalanceIcon size={14} className="text-text-tertiary" />}
             hint={t('proj_dec_decision_hint', { defaultValue: 'Ce qui a été retenu.' })}
             value={decision.decision}
             placeholder={t('proj_dec_decision_ph', { defaultValue: 'La solution retenue, en une phrase…' })}
@@ -415,7 +415,7 @@ function DecisionCard({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
           />
           <RecordField
             label={t('proj_dec_rationale', { defaultValue: 'Justification' })}
-            icon={<Lightbulb size={14} className="text-text-tertiary" />}
+            icon={<LightbulbIcon size={14} className="text-text-tertiary" />}
             hint={t('proj_dec_rationale_hint', { defaultValue: 'Pourquoi celle-là. Sans cela, la décision ne pourra pas être réexaminée.' })}
             value={decision.rationale}
             placeholder={t('proj_dec_rationale_ph', { defaultValue: 'Les critères qui ont fait pencher la balance…' })}
@@ -436,7 +436,7 @@ function DecisionCard({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
           <div className="rounded-lg border border-border bg-surface-1 p-3">
             <RecordField
               label={t('proj_dec_alternatives', { defaultValue: 'Alternatives écartées' })}
-              icon={<Waypoints size={14} className="text-text-tertiary" />}
+              icon={<WaypointsIcon size={14} className="text-text-tertiary" />}
               hint={t('proj_dec_alternatives_hint', {
                 defaultValue: 'Ce qui a été envisagé puis écarté, et pour quelle raison. C’est la moitié qu’on oublie - et celle qui vaut le plus dans six mois.',
               })}
@@ -449,7 +449,7 @@ function DecisionCard({ decision, ctx }: { decision: Decision; ctx: CardCtx }) {
           </div>
           <RecordField
             label={t('proj_dec_consequences', { defaultValue: 'Conséquences' })}
-            icon={<CornerDownRight size={14} className="text-text-tertiary" />}
+            icon={<ArrowCornerIcon size={14} className="text-text-tertiary" />}
             hint={t('proj_dec_consequences_hint', { defaultValue: 'Ce que la décision entraîne - y compris ce qu’elle coûte.' })}
             value={decision.consequences}
             placeholder={t('proj_dec_consequences_ph', { defaultValue: 'Ce qu’il faudra assumer, refaire ou surveiller…' })}
@@ -683,7 +683,7 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <GitBranch size={20} className="text-text-secondary shrink-0" />
+          <BranchIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_dec_title', { defaultValue: 'Journal des décisions' })}
           </h1>
@@ -696,7 +696,7 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
             />
           )}
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreateOpen(true)}>
               {t('proj_dec_new', { defaultValue: 'Nouvelle décision' })}
             </Button>
           )}
@@ -709,7 +709,7 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
               tone={summary.pending > 0 ? undefined : 'muted'} />
             <Stat label={t('proj_dec_stat_decided', { defaultValue: 'Tranchées' })} value={summary.decided} />
             <Stat label={t('proj_dec_stat_superseded', { defaultValue: 'Remplacées' })} value={summary.superseded} tone="muted"
-              icon={<GitBranch size={14} />} />
+              icon={<BranchIcon size={14} />} />
           </div>
         )}
 
@@ -740,7 +740,7 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
                     >
                       {u.code && <span className="font-mono text-xs text-text-tertiary">{u.code}</span>}
                       <span className="truncate max-w-[22rem]">{u.title}</span>
-                      <ArrowUpRight size={13} className="text-text-tertiary shrink-0" />
+                      <ArrowUpRightIcon size={13} className="text-text-tertiary shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -749,7 +749,7 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
           ) : (
             <Callout
               variant="success"
-              icon={<CheckCircle2 size={16} />}
+              icon={<CheckCircleIcon size={16} />}
               title={t('proj_dec_gaps_none_title', { defaultValue: 'Chaque décision prise porte sa justification' })}
             >
               <span className="text-sm">
@@ -769,7 +769,7 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="error"
-              icon={<GitBranch size={26} />}
+              icon={<BranchIcon size={26} />}
               title={t('proj_dec_load_error', { defaultValue: 'Le journal n’a pas pu être chargé.' })}
               action={{ label: t('common_retry', { defaultValue: 'Réessayer' }), onClick: () => { void refetch() } }}
               t={t}
@@ -783,14 +783,14 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="first-use"
-              icon={<Scale size={26} />}
+              icon={<BalanceIcon size={26} />}
               title={t('proj_dec_empty_title', { defaultValue: 'Aucune décision consignée' })}
               description={t('proj_dec_empty', {
                 defaultValue: 'Un projet fait des choix qui survivent à leur raison : six mois plus tard, plus personne ne se souvient de ce qui avait été écarté, ni pourquoi. Consignez-en une dès qu’un arbitrage est tranché - avec sa justification et les options rejetées, qui sont ce que l’on relira vraiment.',
               })}
               action={canEdit ? {
                 label: t('proj_dec_new', { defaultValue: 'Nouvelle décision' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCreateOpen(true),
               } : undefined}
               t={t}
@@ -800,7 +800,7 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="no-results"
-              icon={<Scale size={26} />}
+              icon={<BalanceIcon size={26} />}
               title={t('proj_dec_filter_empty', { defaultValue: 'Aucune décision à ce statut' })}
               action={{
                 label: t('proj_dec_filter_clear', { defaultValue: 'Afficher tous les statuts' }),
@@ -821,7 +821,7 @@ export default function DecisionLogView({ projectId, canEdit = true, onOpenTask,
       {createOpen && (
         <FloatingWindow
           title={t('proj_dec_new', { defaultValue: 'Nouvelle décision' })}
-          icon={<Scale size={16} />}
+          icon={<BalanceIcon size={16} />}
           onClose={() => setCreateOpen(false)}
           defaultWidth={560} defaultHeight={draft.status === 'decided' ? 520 : 400} padding={16} t={t}
           actions={{

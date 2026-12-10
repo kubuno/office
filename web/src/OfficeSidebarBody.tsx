@@ -1,4 +1,4 @@
-import { Trash2, Star, Briefcase, Users2 } from 'lucide-react'
+import { BriefcaseIcon, DeleteIcon, StarIcon, UsersIcon } from './icons'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SidebarNavItem } from '@kubuno/sdk'
@@ -24,26 +24,26 @@ export default function OfficeSidebarBody({ collapsed = false }: { collapsed?: b
       <div className="flex-1 space-y-0.5">
         <SidebarNavItem collapsed={collapsed}
           label={t('sidebar_office')}
-          icon={<Briefcase className="w-4 h-4 flex-shrink-0" />}
+          icon={<BriefcaseIcon className="w-4 h-4 flex-shrink-0" />}
           active={isHome}
           to="/office"
         />
         <SidebarNavItem collapsed={collapsed}
           label={t('sidebar_starred')}
-          icon={<Star className="w-4 h-4 flex-shrink-0" />}
+          icon={<StarIcon className="w-4 h-4 flex-shrink-0" />}
           active={pathname === '/office/starred'}
           to="/office/starred"
         />
         {/* Projects someone else shared with me - the only entry point to that view. */}
         <SidebarNavItem collapsed={collapsed}
           label={t('sidebar_shared', { defaultValue: 'Partagés avec moi' })}
-          icon={<Users2 className="w-4 h-4 flex-shrink-0" />}
+          icon={<UsersIcon className="w-4 h-4 flex-shrink-0" />}
           active={pathname === '/office/projects/shared'}
           to="/office/projects/shared"
         />
         <SidebarNavItem collapsed={collapsed}
           label={t('sidebar_trash')}
-          icon={<Trash2 className="w-4 h-4 flex-shrink-0" />}
+          icon={<DeleteIcon className="w-4 h-4 flex-shrink-0" />}
           active={pathname === '/office/trash'}
           to="/office/trash"
         />

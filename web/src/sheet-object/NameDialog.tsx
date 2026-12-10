@@ -12,7 +12,7 @@
 import { useState } from 'react'
 import type { TFunction } from 'i18next'
 import { FloatingWindow } from '@ui'
-import { Save } from 'lucide-react'
+import { SaveIcon } from '../icons'
 import { DialogFooter, Section } from './dialogFields'
 
 export interface NameDialogProps {
@@ -40,7 +40,7 @@ export function NameDialog({ value, onSubmit, onCancel, title, label, help, t }:
       // once open it is noise, so it is dropped here rather than duplicating labels in
       // the 13 language blocks. Both the single character and the three dots.
       title={title.replace(/(…|\.\.\.)\s*$/, '')}
-      icon={<Save size={16} />}
+      icon={<SaveIcon size={16} />}
       onClose={onCancel}
       defaultWidth={420}
       backdrop

@@ -2,7 +2,7 @@
 // le tiers d'un écran de téléphone → feuille du bas, ouverte à la demande depuis
 // le ruban (onglet Accueil, groupe Affichage).
 import { useTranslation } from 'react-i18next'
-import { X } from 'lucide-react'
+import { CloseIcon } from '../icons'
 
 export function MobileNotesSheet({ notes, onChange, onClose }: {
   notes: string
@@ -20,7 +20,7 @@ export function MobileNotesSheet({ notes, onChange, onClose }: {
             {t('pres_presenter_notes', { defaultValue: 'Notes du présentateur' })}
           </span>
           <button onClick={onClose} className="w-9 h-9 -mr-2 flex items-center justify-center rounded-full text-text-secondary active:bg-surface-2">
-            <X size={18} />
+            <CloseIcon size={18} />
           </button>
         </div>
         <textarea

@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { BarChart3 } from 'lucide-react'
 import {
-  BarChart3, Plus, Trash2, Star, RefreshCw,
-  LayoutDashboard, Database, Network, Eye, Share2,
-  Table, TrendingUp, AlertCircle, Check, ExternalLink, Copy,
-} from 'lucide-react'
+  AlertCircleIcon, ChartColumnIcon, CheckIcon, CopyIcon, DashboardIcon, DatabaseIcon, DeleteIcon,
+  EyeIcon, OpenExternalIcon, OrgChartIcon, PlusIcon, RefreshIcon, ShareIcon, StarToggleIcon, TableIcon,
+  TrendUpIcon,
+} from './icons'
 import clsx from 'clsx'
 import { formatDate } from '@kubuno/sdk'
 import { Button, Input, Dropdown } from '@ui'
@@ -82,12 +83,12 @@ export function DataStartContent({ onOpenReport }: { onOpenReport: (id: string) 
     id:       r.id,
     name:     r.title,
     subtitle: formatDate(new Date(r.updated_at), { day: 'numeric', month: 'short' }),
-    icon:     <BarChart3 size={18} className="text-text-tertiary" strokeWidth={1.5} />,
+    icon:     <ChartColumnIcon size={18} className="text-text-tertiary" />,
     onClick:  () => onOpenReport(r.id),
     actions: [
-      { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <ExternalLink size={15} />, onClick: () => onOpenReport(r.id) },
-      { id: 'dup',   label: t('common_duplicate'),                        icon: <Copy size={15} />,         onClick: () => dupMut.mutate(r.id) },
-      { id: 'trash', label: t('data_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <Trash2 size={15} />, danger: true, onClick: () => trashMut.mutate(r.id) },
+      { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <OpenExternalIcon size={15} />, onClick: () => onOpenReport(r.id) },
+      { id: 'dup',   label: t('common_duplicate'),                        icon: <CopyIcon size={15} />,         onClick: () => dupMut.mutate(r.id) },
+      { id: 'trash', label: t('data_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => trashMut.mutate(r.id) },
     ],
   }))
 
@@ -97,7 +98,7 @@ export function DataStartContent({ onOpenReport }: { onOpenReport: (id: string) 
       recentItems={recentItems}
       recentEmpty={
         <div className="flex flex-col items-center gap-2">
-          <BarChart3 size={32} className="text-text-tertiary opacity-30" strokeWidth={1.5} />
+          <ChartColumnIcon size={32} className="text-text-tertiary opacity-30" />
           <p className="text-text-tertiary text-xs">{t('data_create_first_report')}</p>
         </div>
       }
@@ -106,7 +107,7 @@ export function DataStartContent({ onOpenReport }: { onOpenReport: (id: string) 
         title: t('data_title'),
         fileTypeModuleId: 'office-data',
         toolbarContent: (
-          <Button icon={<Plus size={15} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
+          <Button icon={<PlusIcon size={15} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
             {t('data_new_report')}
           </Button>
         ),
@@ -237,9 +238,9 @@ function DataReportShell({ reportId, view, onViewChange, onBack, onOpenReport }:
   }
 
   const TABS = [
-    { id: 'report' as DataView, icon: LayoutDashboard, label: t('data_tab_report') },
-    { id: 'query'  as DataView, icon: Database,        label: t('data_tab_data') },
-    { id: 'model'  as DataView, icon: Network,         label: t('data_tab_model') },
+    { id: 'report' as DataView, icon: DashboardIcon, label: t('data_tab_report') },
+    { id: 'query'  as DataView, icon: DatabaseIcon,        label: t('data_tab_data') },
+    { id: 'model'  as DataView, icon: OrgChartIcon,         label: t('data_tab_model') },
   ]
 
   // Single OfficeShell wrapper reused by all three views. The report editor builds
@@ -276,7 +277,7 @@ function DataReportShell({ reportId, view, onViewChange, onBack, onOpenReport }:
             title={report.is_starred ? t('data_unstar', { defaultValue: 'Retirer des favoris' }) : t('data_star', { defaultValue: 'Ajouter aux favoris' })}
             className={clsx('p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0', report.is_starred ? 'text-warning' : 'text-white/90')}
           >
-            <Star size={15} fill={report.is_starred ? 'currentColor' : 'none'} />
+            <StarToggleIcon size={15} on={!!(report.is_starred)} tone="mono" />
           </button>
         </>
       )}
@@ -307,10 +308,10 @@ function DataReportShell({ reportId, view, onViewChange, onBack, onOpenReport }:
           ))}
         </div>
         <button className="flex items-center gap-1.5 h-8 px-3 rounded-md bg-white/15 text-white text-sm font-medium border border-white/25 hover:bg-white/25 transition-colors">
-          <Eye size={15} /> {t('data_preview')}
+          <EyeIcon tone="mono" size={15} /> {t('data_preview')}
         </button>
         <button className="flex items-center gap-1.5 h-8 px-3 rounded-md bg-white/15 text-white text-sm font-medium border border-white/25 hover:bg-white/25 transition-colors">
-          <Share2 size={15} /> {t('data_share')}
+          <ShareIcon tone="mono" size={15} /> {t('data_share')}
         </button>
       </>}
     >
@@ -344,8 +345,8 @@ function DataReportShell({ reportId, view, onViewChange, onBack, onOpenReport }:
     groups: [clipboardGroup({ t }), {
       id: 'report', label: t('data_tab_report', { defaultValue: 'Rapport' }),
       items: [
-        { id: 'new', kind: 'button', icon: <Plus size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => createMut.mutate() },
-        { id: 'dup', kind: 'button', icon: <Copy size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => dupMut.mutate() },
+        { id: 'new', kind: 'button', icon: <PlusIcon size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => createMut.mutate() },
+        { id: 'dup', kind: 'button', icon: <CopyIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => dupMut.mutate() },
       ],
     }],
   }]
@@ -429,7 +430,7 @@ function DataQueryEditor({ reportId: _ }: { reportId: string }) {
         <div className="flex items-center justify-between px-3 py-2 border-b border-[#e8eaed]">
           <span className="text-xs font-medium text-[#5f6368] uppercase">{t('data_queries')}</span>
           <button onClick={() => createMut.mutate()} className="p-1 hover:bg-[#f1f3f4] rounded">
-            <Plus size={15} className="text-[#5f6368]" />
+            <PlusIcon size={15} className="text-[#5f6368]" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto py-1">
@@ -444,7 +445,7 @@ function DataQueryEditor({ reportId: _ }: { reportId: string }) {
                   : 'text-[#202124] hover:bg-[#f1f3f4]',
               )}
             >
-              <Table size={14} className="shrink-0 text-[#9aa0a6]" />
+              <TableIcon size={14} className="shrink-0 text-[#9aa0a6]" />
               <span className="truncate">{ds.name}</span>
               {ds.row_count != null && (
                 <span className="ml-auto text-[10px] text-[#9aa0a6] shrink-0">
@@ -462,7 +463,7 @@ function DataQueryEditor({ reportId: _ }: { reportId: string }) {
             onClick={() => createMut.mutate()}
             className="w-full flex items-center gap-2 px-2 py-1.5 text-sm text-[#1a73e8] hover:bg-[#e8f0fe] rounded-lg"
           >
-            <Plus size={14} />
+            <PlusIcon size={14} />
             {t('data_new_dataset')}
           </button>
         </div>
@@ -480,7 +481,7 @@ function DataQueryEditor({ reportId: _ }: { reportId: string }) {
               <Button
                 variant="secondary"
                 size="sm"
-                icon={<Check size={13} />}
+                icon={<CheckIcon size={13} />}
                 onClick={handleValidate}
                 disabled={validating}
                 className="text-xs"
@@ -498,7 +499,7 @@ function DataQueryEditor({ reportId: _ }: { reportId: string }) {
               <Button
                 variant="secondary"
                 size="sm"
-                icon={<Eye size={13} />}
+                icon={<EyeIcon size={13} />}
                 onClick={handlePreview}
                 className="text-xs"
               >
@@ -506,7 +507,7 @@ function DataQueryEditor({ reportId: _ }: { reportId: string }) {
               </Button>
               <Button
                 size="sm"
-                icon={<RefreshCw size={13} className={refreshMut.isPending ? 'animate-spin' : ''} />}
+                icon={<RefreshIcon size={13} className={refreshMut.isPending ? 'animate-spin' : ''} />}
                 onClick={() => refreshMut.mutate(activeDs.id)}
                 disabled={refreshMut.isPending}
                 className="text-xs"
@@ -531,7 +532,7 @@ function DataQueryEditor({ reportId: _ }: { reportId: string }) {
                   'flex items-center gap-2 px-4 py-2 text-xs shrink-0 border-t',
                   validErr ? 'bg-[#fce8e6] border-[#f28b82] text-[#d93025]' : 'bg-[#e6f4ea] border-[#81c995] text-[#137333]',
                 )}>
-                  {validErr ? <AlertCircle size={13} /> : <Check size={13} />}
+                  {validErr ? <AlertCircleIcon size={13} /> : <CheckIcon size={13} />}
                   {validErr || t('data_sql_valid')}
                 </div>
               )}
@@ -567,7 +568,7 @@ function DataQueryEditor({ reportId: _ }: { reportId: string }) {
           </>
         ) : (
           <div className="flex flex-col items-center justify-center h-full gap-3 text-[#9aa0a6]">
-            <Database size={48} className="opacity-30" />
+            <DatabaseIcon size={48} className="opacity-30" />
             <p className="text-sm">{t('data_select_or_create_dataset')}</p>
             <Button onClick={() => createMut.mutate()}>
               {t('data_new_dataset')}
@@ -609,7 +610,7 @@ function DataModelView({ reportId: _ }: { reportId: string }) {
         </h2>
         {datasets.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-60 gap-3 text-[#9aa0a6]">
-            <Network size={48} className="opacity-30" />
+            <OrgChartIcon size={48} className="opacity-30" />
             <p className="text-sm">{t('data_create_datasets_hint')}</p>
           </div>
         ) : (
@@ -617,7 +618,7 @@ function DataModelView({ reportId: _ }: { reportId: string }) {
             {datasets.map(ds => (
               <div key={ds.id} className="bg-white border border-[#e8eaed] rounded-xl p-4">
                 <div className="flex items-center gap-2 mb-3">
-                  <Table size={16} className="text-[#1a73e8]" />
+                  <TableIcon size={16} className="text-[#1a73e8]" />
                   <span className="text-sm font-medium text-[#202124]">{ds.name}</span>
                   <StatusBadge status={ds.status} />
                 </div>
@@ -636,9 +637,9 @@ function DataModelView({ reportId: _ }: { reportId: string }) {
                 {/* Measures of this dataset */}
                 {measures.filter(m => m.dataset_id === ds.id).map(m => (
                   <div key={m.id} className="flex items-center gap-1 mt-2 text-xs">
-                    <TrendingUp size={12} className="text-[#34a853]" />
+                    <TrendUpIcon size={12} className="text-[#34a853]" />
                     <span className="text-[#137333]">{m.name}</span>
-                    {!m.is_valid && <AlertCircle size={12} className="text-[#d93025]" />}
+                    {!m.is_valid && <AlertCircleIcon size={12} className="text-[#d93025]" />}
                   </div>
                 ))}
               </div>

@@ -2,7 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn, MenuDropdown, type MenuItem } from '@ui'
 import { prompt, formatDate, addDays, differenceInDays } from '@kubuno/sdk'
-import { LayoutGrid, Maximize, RotateCcw, Scissors, Timer, Link2, Magnet, CalendarClock } from 'lucide-react'
+import {
+  CalendarClockIcon, CutIcon, FullscreenIcon, LinkIcon, MagnetIcon, RotateLeftIcon, StopwatchIcon,
+  TilesIcon,
+} from '../icons'
 import { schedStart, schedEnd } from './schedule'
 import { CRITICAL_CLR, MILESTONE_CLR, TASK_COLOR } from './GanttRenderer'
 import { useModulePrefs } from '../userPrefs'
@@ -504,10 +507,10 @@ export default function NetworkView({
   })[ty]
   const edgeMenu = (d: TaskDependency): MenuItem[] => [
     { type: 'label', text: `${byId.get(d.from_task_id)?.name ?? '?'} → ${byId.get(d.to_task_id)?.name ?? '?'}` },
-    { type: 'submenu', label: t('proj_dep_type', { defaultValue: 'Type de liaison' }), icon: <Link2 size={14} />, items: DEP_TYPES.map((ty): MenuItem => ({
+    { type: 'submenu', label: t('proj_dep_type', { defaultValue: 'Type de liaison' }), icon: <LinkIcon size={14} />, items: DEP_TYPES.map((ty): MenuItem => ({
       type: 'action', label: depTypeLabel(ty), checked: d.dep_type === ty, disabled: !canEdit, onClick: () => { if (ty !== d.dep_type) onSetDep(d, { dep_type: ty }) },
     })) },
-    { type: 'action', label: t('proj_dep_lag_menu', { defaultValue: 'Décalage… ({{n}} j)', n: d.lag_days }), icon: <Timer size={14} />, disabled: !canEdit, onClick: () => {
+    { type: 'action', label: t('proj_dep_lag_menu', { defaultValue: 'Décalage… ({{n}} j)', n: d.lag_days }), icon: <StopwatchIcon size={14} />, disabled: !canEdit, onClick: () => {
       void (async () => {
         const v = await prompt({
           title: t('proj_dep_lag', { defaultValue: 'Décalage' }),
@@ -521,16 +524,16 @@ export default function NetworkView({
       })()
     } },
     { type: 'separator' },
-    { type: 'action', label: t('proj_dep_delete', { defaultValue: 'Supprimer la liaison' }), icon: <Scissors size={14} />, disabled: !canEdit, onClick: () => onDeleteDep(d) },
+    { type: 'action', label: t('proj_dep_delete', { defaultValue: 'Supprimer la liaison' }), icon: <CutIcon size={14} />, disabled: !canEdit, onClick: () => onDeleteDep(d) },
   ]
   const canvasMenu = (): MenuItem[] => [
-    { type: 'action', label: t('proj_net_timescale', { defaultValue: 'Échelle de temps' }), icon: <CalendarClock size={14} />, checked: timescale, onClick: toggleTimescale },
-    { type: 'action', label: t('proj_net_snap', { defaultValue: 'Magnétisme sur la grille' }), icon: <Magnet size={14} />, checked: snap, disabled: timescale, onClick: toggleSnap },
+    { type: 'action', label: t('proj_net_timescale', { defaultValue: 'Échelle de temps' }), icon: <CalendarClockIcon size={14} />, checked: timescale, onClick: toggleTimescale },
+    { type: 'action', label: t('proj_net_snap', { defaultValue: 'Magnétisme sur la grille' }), icon: <MagnetIcon size={14} />, checked: snap, disabled: timescale, onClick: toggleSnap },
     { type: 'separator' },
-    { type: 'action', label: t('proj_net_fit', { defaultValue: 'Ajuster à l’écran' }), icon: <Maximize size={14} />, onClick: fitToContent },
-    { type: 'action', label: t('proj_net_reset_view', { defaultValue: 'Réinitialiser la vue' }), icon: <RotateCcw size={14} />, onClick: () => setVp({ tx: 0, ty: 0, scale: 1 }) },
+    { type: 'action', label: t('proj_net_fit', { defaultValue: 'Ajuster à l’écran' }), icon: <FullscreenIcon size={14} />, onClick: fitToContent },
+    { type: 'action', label: t('proj_net_reset_view', { defaultValue: 'Réinitialiser la vue' }), icon: <RotateLeftIcon size={14} />, onClick: () => setVp({ tx: 0, ty: 0, scale: 1 }) },
     { type: 'separator' },
-    { type: 'action', label: t('proj_net_rearrange', { defaultValue: 'Réorganiser automatiquement' }), icon: <LayoutGrid size={14} />, disabled: timescale || !Object.keys(manual).length, onClick: () => persist({}) },
+    { type: 'action', label: t('proj_net_rearrange', { defaultValue: 'Réorganiser automatiquement' }), icon: <TilesIcon size={14} />, disabled: timescale || !Object.keys(manual).length, onClick: () => persist({}) },
   ]
 
   // ── Edge geometry ──
@@ -705,11 +708,11 @@ export default function NetworkView({
         <span className="w-10 text-center">{Math.round(vp.scale * 100)}%</span>
         <button className="px-1.5 hover:text-text-primary" onClick={() => zoomBy(1.1)}>+</button>
         <button className={cn('px-1.5 hover:text-text-primary', timescale && 'text-primary')} onClick={toggleTimescale} aria-pressed={timescale}
-          title={timescale ? t('proj_net_timescale_on', { defaultValue: 'Échelle de temps : activée' }) : t('proj_net_timescale_off', { defaultValue: 'Échelle de temps : positionner les tâches par date' })}><CalendarClock size={13} /></button>
+          title={timescale ? t('proj_net_timescale_on', { defaultValue: 'Échelle de temps : activée' }) : t('proj_net_timescale_off', { defaultValue: 'Échelle de temps : positionner les tâches par date' })}><CalendarClockIcon size={13} /></button>
         <button className={cn('px-1.5 hover:text-text-primary disabled:opacity-40', snap && !timescale && 'text-primary')} onClick={toggleSnap} disabled={timescale} aria-pressed={snap}
-          title={timescale ? t('proj_net_snap_na', { defaultValue: 'Magnétisme indisponible en échelle de temps' }) : snap ? t('proj_net_snap_on', { defaultValue: 'Magnétisme sur la grille : activé' }) : t('proj_net_snap_off', { defaultValue: 'Magnétisme sur la grille : désactivé' })}><Magnet size={13} /></button>
-        <button className="px-1.5 hover:text-text-primary" onClick={fitToContent} title={t('proj_net_fit', { defaultValue: 'Ajuster à l’écran' })}><Maximize size={13} /></button>
-        <button className="px-1.5 hover:text-text-primary disabled:opacity-40" disabled={timescale || !Object.keys(manual).length} onClick={() => persist({})} title={t('proj_net_rearrange', { defaultValue: 'Réorganiser automatiquement' })}><LayoutGrid size={13} /></button>
+          title={timescale ? t('proj_net_snap_na', { defaultValue: 'Magnétisme indisponible en échelle de temps' }) : snap ? t('proj_net_snap_on', { defaultValue: 'Magnétisme sur la grille : activé' }) : t('proj_net_snap_off', { defaultValue: 'Magnétisme sur la grille : désactivé' })}><MagnetIcon size={13} /></button>
+        <button className="px-1.5 hover:text-text-primary" onClick={fitToContent} title={t('proj_net_fit', { defaultValue: 'Ajuster à l’écran' })}><FullscreenIcon size={13} /></button>
+        <button className="px-1.5 hover:text-text-primary disabled:opacity-40" disabled={timescale || !Object.keys(manual).length} onClick={() => persist({})} title={t('proj_net_rearrange', { defaultValue: 'Réorganiser automatiquement' })}><TilesIcon size={13} /></button>
       </div>
 
       {menu && <MenuDropdown items={menu.items} pos={{ top: menu.y, left: menu.x }} onClose={() => setMenu(null)} />}

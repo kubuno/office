@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from '../lib'
-import { X } from 'lucide-react'
+import { CloseIcon } from '../icons'
 import { Checkbox } from '@ui'
 import type { DocMacro, FormControl } from '../script-api'
 
@@ -138,7 +138,7 @@ function FormModal({ req, onDone }: { req: ShowReq; onDone: () => void }) {
       <div className="rounded-lg shadow-2xl bg-[#f0f0f0] overflow-hidden" style={{ width: w + 2 }} onMouseDown={e => e.stopPropagation()}>
         <div className="flex items-center gap-2 px-3 h-8 bg-gradient-to-b from-[#5a8fd6] to-[#3f74bd] text-white text-sm font-medium select-none">
           <span className="flex-1 truncate">{form.name}</span>
-          <button onClick={() => close()} className="p-0.5 rounded hover:bg-white/20"><X size={14} /></button>
+          <button onClick={() => close()} className="p-0.5 rounded hover:bg-white/20"><CloseIcon size={14} /></button>
         </div>
         <div className="relative" style={{ width: w, height: h }}>
           {controls.map(c => <RuntimeControl key={c.id} c={c} values={values}

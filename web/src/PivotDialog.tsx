@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { FloatingWindow, Button, Input, Checkbox, Dropdown } from '@ui'
-import { Table2, Plus, X } from 'lucide-react'
+import { CloseIcon, PlusIcon, TableIcon } from './icons'
 import type { PivotAgg, PivotValueSpec, PivotFilterSpec } from './pivot-engine'
 import { AGG_LABEL } from './pivot-engine'
 
@@ -55,7 +55,7 @@ export default function PivotDialog({ columns, rangeLabel, defaultTarget, distin
   return (
     <FloatingWindow
       title={editMode ? t('pv_title_edit', { defaultValue: 'Modifier le tableau croisé dynamique' }) : t('pv_title', { defaultValue: 'Tableau croisé dynamique' })}
-      icon={<Table2 size={16} />}
+      icon={<TableIcon size={16} />}
       onClose={onClose} backdrop resizable
       defaultWidth={620} defaultHeight={540} minWidth={520} minHeight={380}
     >
@@ -89,7 +89,7 @@ export default function PivotDialog({ columns, rangeLabel, defaultTarget, distin
                     </div>
                     <button onClick={() => setFilters(fs => fs.filter((_, j) => j !== i))}
                       className="text-text-tertiary hover:text-danger" title={t('pv_filter_remove', { defaultValue: 'Retirer le filtre' })}>
-                      <X size={14} />
+                      <CloseIcon size={14} />
                     </button>
                   </div>
                   <div className="max-h-24 overflow-auto">
@@ -108,7 +108,7 @@ export default function PivotDialog({ columns, rangeLabel, defaultTarget, distin
               <button
                 onClick={() => setFilters(fs => [...fs, { field: columns[0]?.idx ?? 0, selected: [] }])}
                 className="flex items-center gap-1 text-xs text-primary hover:underline">
-                <Plus size={13} /> {t('pv_filter_add', { defaultValue: 'Ajouter un filtre' })}
+                <PlusIcon size={13} /> {t('pv_filter_add', { defaultValue: 'Ajouter un filtre' })}
               </button>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function PivotDialog({ columns, rangeLabel, defaultTarget, distin
                   {values.length > 1 && (
                     <button onClick={() => setValues(vs => vs.filter((_, j) => j !== i))}
                       className="text-text-tertiary hover:text-danger" title={t('pv_value_remove', { defaultValue: 'Retirer' })}>
-                      <X size={14} />
+                      <CloseIcon size={14} />
                     </button>
                   )}
                 </div>
@@ -143,7 +143,7 @@ export default function PivotDialog({ columns, rangeLabel, defaultTarget, distin
               <button
                 onClick={() => setValues(vs => [...vs, { field: columns[columns.length - 1]?.idx ?? 0, agg: 'sum' }])}
                 className="flex items-center gap-1 text-xs text-primary hover:underline">
-                <Plus size={13} /> {t('pv_value_add', { defaultValue: 'Ajouter une valeur' })}
+                <PlusIcon size={13} /> {t('pv_value_add', { defaultValue: 'Ajouter une valeur' })}
               </button>
             </div>
 

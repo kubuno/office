@@ -3,10 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate, useModulesStore, WaffleAppRegistry } from '@kubuno/sdk'
+import { Cloud } from 'lucide-react'
 import {
-  Cloud, LayoutDashboard, Users, Tag, Boxes, Gauge, UserPlus, Trash2, Plus,
-  Search, Star, Info, Check, ArrowRight, Loader2, FolderTree,
-} from 'lucide-react'
+  ArrowRightIcon, CheckIcon, DashboardIcon, DeleteIcon, FindIcon, FolderTreeIcon, GaugeIcon, InfoIcon,
+  PackagesIcon, PlusIcon, SpinnerIcon, StarToggleIcon, TagIcon, UserAddIcon, UsersIcon,
+} from './icons'
 import { Button, Input, Dropdown, Spinner } from '@ui'
 import { OfficeShell } from './shell/OfficeShell'
 import { THEME_PROJECTS } from './ribbon/officeThemes'
@@ -92,23 +93,23 @@ export default function CloudProjectPage({ id }: { id: string }) {
     },
   })
 
-  const PAGES: { id: View; Icon: typeof LayoutDashboard; label: string }[] = useMemo(() => [
-    { id: 'overview',  Icon: LayoutDashboard, label: t('proj_cloud_overview', { defaultValue: 'Tableau de bord' }) },
-    { id: 'access',    Icon: Users,           label: t('proj_cloud_access', { defaultValue: 'Accès' }) },
-    { id: 'labels',    Icon: Tag,             label: t('proj_cloud_labels', { defaultValue: 'Libellés' }) },
-    { id: 'resources', Icon: Boxes,           label: t('proj_cloud_resources', { defaultValue: 'Ressources' }) },
-    { id: 'usage',     Icon: Gauge,           label: t('proj_cloud_usage', { defaultValue: 'Consommation' }) },
+  const PAGES: { id: View; Icon: typeof DashboardIcon; label: string }[] = useMemo(() => [
+    { id: 'overview',  Icon: DashboardIcon, label: t('proj_cloud_overview', { defaultValue: 'Tableau de bord' }) },
+    { id: 'access',    Icon: UsersIcon,           label: t('proj_cloud_access', { defaultValue: 'Accès' }) },
+    { id: 'labels',    Icon: TagIcon,             label: t('proj_cloud_labels', { defaultValue: 'Libellés' }) },
+    { id: 'resources', Icon: PackagesIcon,           label: t('proj_cloud_resources', { defaultValue: 'Ressources' }) },
+    { id: 'usage',     Icon: GaugeIcon,           label: t('proj_cloud_usage', { defaultValue: 'Consommation' }) },
   ], [t])
 
   if (isLoading || !project) {
-    return <div className="flex items-center justify-center h-full"><Loader2 size={24} className="animate-spin text-text-tertiary" /></div>
+    return <div className="flex items-center justify-center h-full"><SpinnerIcon size={24} className="animate-spin text-text-tertiary" /></div>
   }
 
   const ribbon: RibbonTab[] = [
     { id: 'home', label: t('doc_tab_home', { defaultValue: 'Accueil' }), groups: [
       { id: 'project', label: t('proj_page_projects', { defaultValue: 'Projet' }), items: [
-        { id: 'access', kind: 'button', size: 'large', icon: <UserPlus size={18} />, label: t('proj_share', { defaultValue: 'Gérer l’accès' }), onClick: () => setView('access') },
-        { id: 'star', kind: 'toggle', icon: <Star size={18} />, label: t('proj_star', { defaultValue: 'Favori' }), active: project.is_starred, onClick: () => updateMut.mutate({ is_starred: !project.is_starred }) },
+        { id: 'access', kind: 'button', size: 'large', icon: <UserAddIcon size={18} />, label: t('proj_share', { defaultValue: 'Gérer l’accès' }), onClick: () => setView('access') },
+        { id: 'star', kind: 'toggle', icon: <StarToggleIcon size={18} on={!!project.is_starred} />, label: t('proj_star', { defaultValue: 'Favori' }), active: project.is_starred, onClick: () => updateMut.mutate({ is_starred: !project.is_starred }) },
       ] },
     ] },
     { id: 'view', label: t('office_tab_view', { defaultValue: 'Affichage' }), groups: [
@@ -153,7 +154,7 @@ export default function CloudProjectPage({ id }: { id: string }) {
         {view === 'access' && <AccessPage id={id} t={t} />}
         {view === 'labels' && <LabelsPage project={project} saving={updateMut.isPending} onSave={labels => updateMut.mutate({ labels })} t={t} />}
         {view === 'resources' && <ResourcesPage id={id} t={t} />}
-        {view === 'usage' && <PlaceholderPage Icon={Gauge} title={t('proj_cloud_usage', { defaultValue: 'Consommation' })} body={t('proj_cloud_usage_soon', { defaultValue: 'La consommation est aujourd’hui suivie par module et par compte, pas encore par projet. Le suivi par projet arrivera lorsque les modules déclareront leur usage à cette granularité.' })} />}
+        {view === 'usage' && <PlaceholderPage Icon={GaugeIcon} title={t('proj_cloud_usage', { defaultValue: 'Consommation' })} body={t('proj_cloud_usage_soon', { defaultValue: 'La consommation est aujourd’hui suivie par module et par compte, pas encore par projet. Le suivi par projet arrivera lorsque les modules déclareront leur usage à cette granularité.' })} />}
       </div>
     </OfficeShell>
   )
@@ -178,7 +179,7 @@ function PageShell({ title, subtitle, children, actions }: { title: string; subt
   )
 }
 
-function Card({ title, Icon, children, onManage, manageLabel }: { title: string; Icon: typeof Info; children: React.ReactNode; onManage?: () => void; manageLabel?: string }) {
+function Card({ title, Icon, children, onManage, manageLabel }: { title: string; Icon: typeof InfoIcon; children: React.ReactNode; onManage?: () => void; manageLabel?: string }) {
   return (
     <div className="bg-surface-0 border border-border rounded-xl p-5">
       <div className="flex items-center gap-2 mb-3">
@@ -186,7 +187,7 @@ function Card({ title, Icon, children, onManage, manageLabel }: { title: string;
         <h2 className="text-sm font-medium text-text-primary">{title}</h2>
         {onManage && (
           <button onClick={onManage} className="ml-auto text-xs text-[var(--color-primary)] hover:underline font-medium flex items-center gap-0.5">
-            {manageLabel} <ArrowRight size={12} />
+            {manageLabel} <ArrowRightIcon size={12} />
           </button>
         )}
       </div>
@@ -231,7 +232,7 @@ function OverviewPage({ project, locale, access, labelCount, memberCount, onGo, 
   return (
     <PageShell title={t('proj_cloud_overview', { defaultValue: 'Tableau de bord' })} subtitle={project.slug ?? undefined}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <Card title={t('proj_cloud_info', { defaultValue: 'Infos du projet' })} Icon={Info}>
+        <Card title={t('proj_cloud_info', { defaultValue: 'Infos du projet' })} Icon={InfoIcon}>
           <dl className="grid grid-cols-[minmax(0,7rem)_1fr] gap-x-3 gap-y-2 text-sm">
             {infoRows.map(([k, v]) => (
               <div key={k} className="contents">
@@ -242,7 +243,7 @@ function OverviewPage({ project, locale, access, labelCount, memberCount, onGo, 
           </dl>
         </Card>
 
-        <Card title={t('proj_cloud_access', { defaultValue: 'Accès' })} Icon={Users} onManage={() => onGo('access')} manageLabel={t('proj_share', { defaultValue: 'Gérer' })}>
+        <Card title={t('proj_cloud_access', { defaultValue: 'Accès' })} Icon={UsersIcon} onManage={() => onGo('access')} manageLabel={t('proj_share', { defaultValue: 'Gérer' })}>
           <div className="flex items-center gap-2">
             {access?.owner && <Avatar id={access.owner.id} name={access.owner.display_name || access.owner.email} url={access.owner.avatar_url} />}
             {(access?.collaborators ?? []).slice(0, 5).map(c => (
@@ -252,7 +253,7 @@ function OverviewPage({ project, locale, access, labelCount, memberCount, onGo, 
           <p className="text-xs text-text-tertiary mt-2">{t('proj_cloud_members_count', { defaultValue: '{{n}} personne(s) ont accès', n: memberCount })}</p>
         </Card>
 
-        <Card title={t('proj_cloud_labels', { defaultValue: 'Libellés' })} Icon={Tag} onManage={() => onGo('labels')} manageLabel={t('common_edit', { defaultValue: 'Modifier' })}>
+        <Card title={t('proj_cloud_labels', { defaultValue: 'Libellés' })} Icon={TagIcon} onManage={() => onGo('labels')} manageLabel={t('common_edit', { defaultValue: 'Modifier' })}>
           {labels.length === 0 ? (
             <p className="text-xs text-text-tertiary">{t('proj_cloud_labels_empty', { defaultValue: 'Aucun libellé.' })}</p>
           ) : (
@@ -269,7 +270,7 @@ function OverviewPage({ project, locale, access, labelCount, memberCount, onGo, 
 
         <HierarchyCard project={project} t={t} />
 
-        <Card title={t('proj_cloud_resources', { defaultValue: 'Ressources' })} Icon={Boxes} onManage={() => onGo('resources')} manageLabel={t('common_open', { defaultValue: 'Ouvrir' })}>
+        <Card title={t('proj_cloud_resources', { defaultValue: 'Ressources' })} Icon={PackagesIcon} onManage={() => onGo('resources')} manageLabel={t('common_open', { defaultValue: 'Ouvrir' })}>
           {(mods ?? []).length === 0 ? (
             <p className="text-xs text-text-tertiary">{t('proj_cloud_resources_empty_short', { defaultValue: 'Aucun module rattaché.' })}</p>
           ) : (
@@ -305,7 +306,7 @@ function HierarchyCard({ project, t }: { project: Project; t: TFn }) {
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['projects'] }); qc.invalidateQueries({ queryKey: ['project', project.id] }) },
   })
   return (
-    <Card title={t('proj_cloud_hierarchy', { defaultValue: 'Hiérarchie' })} Icon={FolderTree}>
+    <Card title={t('proj_cloud_hierarchy', { defaultValue: 'Hiérarchie' })} Icon={FolderTreeIcon}>
       <div className="flex items-center gap-2 mb-3">
         <span className="text-xs text-text-tertiary w-14 shrink-0">{t('proj_hier_parent', { defaultValue: 'Parent' })}</span>
         <Dropdown
@@ -321,7 +322,7 @@ function HierarchyCard({ project, t }: { project: Project; t: TFn }) {
         <div className="flex flex-col gap-0.5">
           {children.map(c => (
             <button key={c.id} onClick={() => navigate(`/office/projects/${c.id}`)} className="flex items-center gap-1.5 text-left text-sm text-[var(--color-primary)] hover:underline">
-              <FolderTree size={13} className="opacity-60" /> {c.title}
+              <FolderTreeIcon size={13} className="opacity-60" /> {c.title}
             </button>
           ))}
         </div>
@@ -380,7 +381,7 @@ function AccessPage({ id, t }: { id: string; t: TFn }) {
                 </div>
                 <Dropdown height={30} fontSize={13} value={c.permission} onChange={v => updateMut.mutate({ userId: c.user_id, perm: v as CollabPermission })} options={roleOptions} />
                 <button onClick={() => removeMut.mutate(c.user_id)} className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger" title={t('proj_access_remove', { defaultValue: 'Retirer l’accès' })}>
-                  <Trash2 size={15} />
+                  <DeleteIcon size={15} />
                 </button>
               </div>
             ))}
@@ -422,7 +423,7 @@ function AddPrincipal({ id, roleOptions, onAdd, adding, t }: {
           value={q}
           onChange={e => { setQ(e.target.value); setOpen(true) }}
           onFocus={() => setOpen(true)}
-          leftIcon={<Search size={14} />}
+          leftIcon={<FindIcon size={14} />}
           placeholder={t('proj_access_add_placeholder', { defaultValue: 'Ajouter une personne (nom ou e-mail)…' })}
         />
         {open && debounced.length >= 1 && (
@@ -437,7 +438,7 @@ function AddPrincipal({ id, roleOptions, onAdd, adding, t }: {
                   <p className="text-sm text-text-primary truncate">{r.display_name || r.email}</p>
                   <p className="text-xs text-text-tertiary truncate">{r.email}</p>
                 </div>
-                <Plus size={14} className="ml-auto text-text-tertiary" />
+                <PlusIcon size={14} className="ml-auto text-text-tertiary" />
               </button>
             ))}
           </div>
@@ -465,7 +466,7 @@ function LabelsPage({ project, saving, onSave, t }: { project: Project; saving: 
     <PageShell
       title={t('proj_cloud_labels', { defaultValue: 'Libellés' })}
       subtitle={t('proj_cloud_labels_sub', { defaultValue: 'Des paires clé/valeur pour organiser et filtrer vos projets.' })}
-      actions={dirty ? <Button size="sm" icon={<Check size={14} />} onClick={save} loading={saving}>{t('common_save', { defaultValue: 'Enregistrer' })}</Button> : undefined}
+      actions={dirty ? <Button size="sm" icon={<CheckIcon size={14} />} onClick={save} loading={saving}>{t('common_save', { defaultValue: 'Enregistrer' })}</Button> : undefined}
     >
       <div className="bg-surface-0 border border-border rounded-xl p-5 flex flex-col gap-2 max-w-xl">
         {rows.length === 0 && <p className="text-xs text-text-tertiary">{t('proj_cloud_labels_empty', { defaultValue: 'Aucun libellé.' })}</p>}
@@ -473,11 +474,11 @@ function LabelsPage({ project, saving, onSave, t }: { project: Project; saving: 
           <div key={i} className="group flex items-center gap-2">
             <Input value={k} onChange={e => setRow(i, e.target.value, v)} placeholder={t('proj_label_key', { defaultValue: 'clé' })} />
             <Input value={v} onChange={e => setRow(i, k, e.target.value)} placeholder={t('proj_label_value', { defaultValue: 'valeur' })} />
-            <button onClick={() => delRow(i)} className="p-1 rounded hover:bg-surface-2 text-text-tertiary opacity-0 group-hover:opacity-100"><Trash2 size={14} /></button>
+            <button onClick={() => delRow(i)} className="p-1 rounded hover:bg-surface-2 text-text-tertiary opacity-0 group-hover:opacity-100"><DeleteIcon size={14} /></button>
           </div>
         ))}
         <div className="pt-1">
-          <Button size="sm" variant="ghost" icon={<Plus size={14} />} onClick={addRow}>{t('proj_label_add', { defaultValue: 'Ajouter un libellé' })}</Button>
+          <Button size="sm" variant="ghost" icon={<PlusIcon size={14} />} onClick={addRow}>{t('proj_label_add', { defaultValue: 'Ajouter un libellé' })}</Button>
         </div>
       </div>
     </PageShell>
@@ -492,7 +493,7 @@ function LabelsPage({ project, saving, onSave, t }: { project: Project; saving: 
 function moduleMeta(moduleId: string): { label: string; Icon: React.ComponentType<{ size?: number; className?: string }> } {
   const entry = WaffleAppRegistry.get(moduleId)
   const root = entry?.apps.find(a => a.id === moduleId) ?? entry?.apps[0]
-  return { label: entry?.label ?? moduleId, Icon: root?.Icon ?? Boxes }
+  return { label: entry?.label ?? moduleId, Icon: root?.Icon ?? PackagesIcon }
 }
 
 function ResourcesPage({ id, t }: { id: string; t: TFn }) {
@@ -512,7 +513,7 @@ function ResourcesPage({ id, t }: { id: string; t: TFn }) {
     <PageShell
       title={t('proj_cloud_resources', { defaultValue: 'Ressources' })}
       subtitle={t('proj_cloud_resources_sub', { defaultValue: 'Les modules Kubuno rattachés à ce projet.' })}
-      actions={<Button size="sm" icon={<Plus size={14} />} onClick={() => setPicking(v => !v)}>{t('proj_res_add', { defaultValue: 'Ajouter une ressource' })}</Button>}
+      actions={<Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setPicking(v => !v)}>{t('proj_res_add', { defaultValue: 'Ajouter une ressource' })}</Button>}
     >
       {picking && (
         <div className="mb-4 bg-surface-0 border border-border rounded-xl p-4">
@@ -542,7 +543,7 @@ function ResourcesPage({ id, t }: { id: string; t: TFn }) {
           <div className="p-6 flex justify-center"><Spinner /></div>
         ) : (attached ?? []).length === 0 ? (
           <div className="p-10 flex flex-col items-center text-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-surface-2 flex items-center justify-center"><Boxes size={22} className="text-text-tertiary" /></div>
+            <div className="w-12 h-12 rounded-xl bg-surface-2 flex items-center justify-center"><PackagesIcon size={22} className="text-text-tertiary" /></div>
             <p className="text-sm text-text-secondary max-w-md">{t('proj_cloud_resources_empty', { defaultValue: 'Aucune ressource attachée. Rattachez des modules Kubuno pour les regrouper sous ce projet.' })}</p>
           </div>
         ) : (
@@ -556,7 +557,7 @@ function ResourcesPage({ id, t }: { id: string; t: TFn }) {
                   <p className="text-xs text-text-tertiary font-mono truncate">{m.module_id}</p>
                 </div>
                 <button onClick={() => detachMut.mutate(m.module_id)} className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger" title={t('proj_res_detach', { defaultValue: 'Détacher' })}>
-                  <Trash2 size={15} />
+                  <DeleteIcon size={15} />
                 </button>
               </div>
             )
@@ -569,7 +570,7 @@ function ResourcesPage({ id, t }: { id: string; t: TFn }) {
 
 // ── Placeholder pages (usage) ─────────────────────────────────────────────────
 
-function PlaceholderPage({ Icon, title, body }: { Icon: typeof Info; title: string; body: string }) {
+function PlaceholderPage({ Icon, title, body }: { Icon: typeof InfoIcon; title: string; body: string }) {
   return (
     <PageShell title={title}>
       <div className="bg-surface-0 border border-border rounded-xl p-10 flex flex-col items-center text-center gap-3">

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useRef, useEffect, useState, useMemo } from 'react'
 import { addDays, differenceInDays, formatDate } from '@kubuno/sdk'
-import { CalendarRange } from 'lucide-react'
+import { CalendarRangeIcon } from '../icons'
 import { CRITICAL_CLR, TASK_COLOR } from './GanttRenderer'
 import type { ProjectTask } from '../api'
 
@@ -178,7 +178,7 @@ export default function TimelineBand({ tasks, projectStart, totalDays, onSelect,
   return (
     <div className="shrink-0 border-b border-border bg-surface-1 px-4 py-2">
       <div className="flex items-center gap-2 mb-1 text-[10px] font-semibold text-text-tertiary uppercase tracking-wide">
-        <CalendarRange size={12} /> {t('proj_timeline', { defaultValue: 'Chronologie' })}
+        <CalendarRangeIcon size={12} /> {t('proj_timeline', { defaultValue: 'Chronologie' })}
       </div>
       <div ref={wrapRef} style={{ height: trackH }}>
         <canvas ref={canvasRef} onClick={onClick} className="cursor-pointer block" />

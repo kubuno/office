@@ -5,9 +5,7 @@ import {
   Input, Button, Dropdown, MenuDropdown, useMenuDropdown, Tooltip, ConfirmDialog,
   type MenuItem, type DropdownOption,
 } from '@ui'
-import {
-  UserRound, Trash2, Plus, X, Search, Layers, UsersRound,
-} from 'lucide-react'
+import { CloseIcon, DeleteIcon, FindIcon, LayersIcon, PlusIcon, UserIcon, UsersIcon } from '../../icons'
 import { projectsApi, type ProjectResource, type ResourceKind, type OrgMember } from '../../api'
 import type { ResourceViewProps } from './types'
 import { KIND_META, CATEGORY_GROUPS, behaviorOf, peakLoadByResource, taskCountByResource } from './types'
@@ -129,14 +127,14 @@ function SkillsCell({ skills, onChange, canEdit }: {
               className="shrink-0 text-text-tertiary hover:text-danger rounded-full"
               title={t('proj_res_skill_remove', { defaultValue: 'Retirer' })}
             >
-              <X size={11} />
+              <CloseIcon size={11} />
             </button>
           )}
         </span>
       ))}
       {canEdit && (
         <span className="inline-flex items-center rounded-full border border-dashed border-border px-1.5 py-0.5">
-          <Plus size={11} className="text-text-tertiary shrink-0" />
+          <PlusIcon size={11} className="text-text-tertiary shrink-0" />
           <input
             className="w-16 bg-transparent outline-none text-[11px] text-text-primary placeholder:text-text-tertiary"
             value={draft}
@@ -272,7 +270,7 @@ function ResourceRow({ r, taskCount, loadPct, canEdit, onPatch, onDelete }: {
             className="text-text-tertiary hover:text-danger p-1 rounded opacity-0 group-hover:opacity-100 focus:opacity-100"
             title={t('common_delete', { defaultValue: 'Supprimer' })}
           >
-            <Trash2 size={14} />
+            <DeleteIcon size={14} />
           </button>
         )}
       </div>
@@ -338,14 +336,14 @@ export default function ResourceRegistry(props: ResourceViewProps) {
         shortcut: m.email,
         icon: m.avatar_url
           ? <img src={m.avatar_url} alt="" className="w-4 h-4 rounded-full object-cover" />
-          : <UsersRound size={14} />,
+          : <UsersIcon size={14} />,
         onClick: () => void addResource({ name: m.display_name, user_id: m.id, kind: 'person', color: memberColor(m.id) }),
       }))
     : [{ type: 'action' as const, label: t('proj_no_org_members', { defaultValue: 'Aucun autre membre dans votre unité' }), disabled: true, onClick: () => {} }]
 
   const kindItem = (kind: string): MenuItem => {
     const meta = KIND_META[kind]
-    const Icon = KIND_ICON[kind] ?? UserRound
+    const Icon = KIND_ICON[kind] ?? UserIcon
     const label = t(`proj_res_kind_${kind}`, { defaultValue: meta.label })
     return {
       type: 'action',
@@ -359,7 +357,7 @@ export default function ResourceRegistry(props: ResourceViewProps) {
     }
   }
   const addItems: MenuItem[] = [
-    { type: 'submenu', label: t('proj_add_member_short', { defaultValue: 'Membre de mon unité' }), icon: <UsersRound size={14} />, items: memberItems },
+    { type: 'submenu', label: t('proj_add_member_short', { defaultValue: 'Membre de mon unité' }), icon: <UsersIcon size={14} />, items: memberItems },
     { type: 'separator' },
     ...CATEGORY_GROUPS.map(g => ({ type: 'submenu' as const, label: g.label, items: g.kinds.map(kindItem) })),
   ]
@@ -417,7 +415,7 @@ export default function ResourceRegistry(props: ResourceViewProps) {
         {canEdit && (
           <>
             <Button
-              icon={<Plus size={15} />}
+              icon={<PlusIcon size={15} />}
               onClick={e => addMenu.openAt(e.currentTarget.getBoundingClientRect().left, e.currentTarget.getBoundingClientRect().bottom + 4)}
             >
               {t('proj_res_add', { defaultValue: 'Ajouter' })}
@@ -427,7 +425,7 @@ export default function ResourceRegistry(props: ResourceViewProps) {
         )}
 
         <div className="flex items-center gap-1.5">
-          <Layers size={14} className="text-text-tertiary" />
+          <LayersIcon size={14} className="text-text-tertiary" />
           <span className="text-xs text-text-secondary">{t('proj_res_group_by', { defaultValue: 'Grouper par' })}</span>
           <Dropdown height={32} fontSize={13} value={groupBy} onChange={v => setGroupBy(v as GroupMode)} options={groupOptions} />
         </div>
@@ -435,7 +433,7 @@ export default function ResourceRegistry(props: ResourceViewProps) {
         <div className="flex-1 min-w-[160px] max-w-xs">
           <Input
             type="text"
-            leftIcon={<Search size={14} />}
+            leftIcon={<FindIcon size={14} />}
             placeholder={t('proj_res_search_ph', { defaultValue: 'Rechercher (nom, rôle, compétence)…' })}
             value={query}
             onChange={e => setQuery(e.target.value)}
@@ -466,7 +464,7 @@ export default function ResourceRegistry(props: ResourceViewProps) {
           {/* Rows */}
           {filtered.length === 0 ? (
             <div className="text-center py-16 px-4">
-              <UsersRound size={30} className="mx-auto text-text-tertiary opacity-40 mb-2" />
+              <UsersIcon size={30} className="mx-auto text-text-tertiary opacity-40 mb-2" />
               <p className="text-sm text-text-secondary">
                 {resources.length === 0
                   ? t('proj_res_empty', { defaultValue: 'Aucune ressource pour l’instant' })

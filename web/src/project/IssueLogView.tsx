@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatDate, toDate, toISODate, prompt, useConfirm } from '@kubuno/sdk'
 import {
-  AlertOctagon, AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Flame,
-  ListTree, Plus, ShieldAlert, Trash2,
-} from 'lucide-react'
+  AlertOctagonIcon, AlertTriangleIcon, CheckCircleIcon, ChevronDownIcon, ChevronRightIcon, DeleteIcon,
+  FlameIcon, ListTreeIcon, PlusIcon, ShieldAlertIcon,
+} from '../icons'
 import {
   Button, Input, Textarea, Dropdown, Badge, Callout, EmptyState, FloatingWindow,
   ConfirmDialog, Tooltip, useIsMobile, type DropdownOption,
@@ -119,7 +119,7 @@ function SeverityScale({ value, label, disabled, onChange }: {
           })}
         </div>
         <span className="text-sm font-semibold tabular-nums" style={{ color }}>{level}</span>
-        {level === 5 && <Flame size={13} style={{ color }} />}
+        {level === 5 && <FlameIcon size={13} style={{ color }} />}
       </div>
     </Tooltip>
   )
@@ -216,7 +216,7 @@ function RiskLink({ issue, ctx }: { issue: Issue; ctx: RowCtx }) {
         onClick={() => ctx.onOpenRisks?.()}
         className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline disabled:no-underline disabled:text-text-tertiary disabled:cursor-default"
       >
-        <ShieldAlert size={12} />
+        <ShieldAlertIcon size={12} />
         {text}
       </button>
     </Tooltip>
@@ -237,7 +237,7 @@ function DueCell({ issue, ctx }: { issue: Issue; ctx: RowCtx }) {
         />
         {late && issue.due_date && (
           <span className="inline-flex items-center gap-1 text-[11px] text-danger">
-            <AlertTriangle size={11} />
+            <AlertTriangleIcon size={11} />
             {ctx.t('proj_issue_late_by', { defaultValue: 'en retard de {{n}} j', n: ctx.daysLate(issue.due_date) })}
           </span>
         )}
@@ -284,7 +284,7 @@ function DetailPanel({ issue, ctx }: { issue: Issue; ctx: RowCtx }) {
             />
           ) : (
             <p className="text-sm text-text-primary flex items-center gap-1.5 h-9">
-              <ListTree size={14} className="text-text-tertiary" />
+              <ListTreeIcon size={14} className="text-text-tertiary" />
               {issue.task_name ?? t('proj_issue_no_task', { defaultValue: '- Aucun lot -' })}
             </p>
           )}
@@ -328,7 +328,7 @@ function RowActions({ issue, ctx }: { issue: Issue; ctx: RowCtx }) {
     <div className="flex items-center gap-1 justify-end">
       {issue.status !== 'closed' && (
         <Button
-          size="sm" variant="text" icon={<CheckCircle2 size={14} />}
+          size="sm" variant="text" icon={<CheckCircleIcon size={14} />}
           title={t('proj_issue_close_hint', { defaultValue: 'Clore l’incident - la résolution sera demandée si elle manque.' })}
           onClick={() => ctx.askClose(issue)}
         >
@@ -341,7 +341,7 @@ function RowActions({ issue, ctx }: { issue: Issue; ctx: RowCtx }) {
         title={t('common_delete', { defaultValue: 'Supprimer' })}
         className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
       >
-        <Trash2 size={15} />
+        <DeleteIcon size={15} />
       </button>
     </div>
   )
@@ -358,7 +358,7 @@ function ExpandToggle({ issue, ctx }: { issue: Issue; ctx: RowCtx }) {
         : ctx.t('proj_issue_expand', { defaultValue: 'Voir le détail' })}
       className="p-1 rounded hover:bg-surface-2 text-text-tertiary"
     >
-      {open ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+      {open ? <ChevronDownIcon size={16} /> : <ChevronRightIcon size={16} />}
     </button>
   )
 }
@@ -442,7 +442,7 @@ function MobileRow({ issue, ctx }: { issue: Issue; ctx: RowCtx }) {
           </span>
           {issue.due_date && (late ? (
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-danger">
-              <AlertTriangle size={12} />
+              <AlertTriangleIcon size={12} />
               {t('proj_issue_late_since', { defaultValue: 'en retard depuis le {{date}}', date: ctx.fmtDate(issue.due_date) })}
             </span>
           ) : (
@@ -677,13 +677,13 @@ export default function IssueLogView({ projectId, canEdit = true, onOpenRisks }:
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <AlertOctagon size={20} className="text-text-secondary shrink-0" />
+          <AlertOctagonIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_issue_title', { defaultValue: 'Journal des incidents' })}
           </h1>
           <div className="flex-1" />
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreateOpen(true)}>
               {t('proj_issue_new', { defaultValue: 'Nouvel incident' })}
             </Button>
           )}
@@ -700,7 +700,7 @@ export default function IssueLogView({ projectId, canEdit = true, onOpenRisks }:
                 // The one number that is an instruction, not a statistic.
                 <div className="flex-1 min-w-[8rem] rounded-lg border px-3 py-2" style={{ borderColor: 'var(--color-danger)' }}>
                   <div className="flex items-center gap-1.5 text-sm mb-0.5" style={{ color: 'var(--color-danger)' }}>
-                    <AlertTriangle size={14} />
+                    <AlertTriangleIcon size={14} />
                     <span className="truncate">{t('proj_issue_stat_overdue', { defaultValue: 'En retard' })}</span>
                   </div>
                   <p className="text-xl font-semibold" style={{ color: 'var(--color-danger)' }}>{summary.overdue}</p>
@@ -709,7 +709,7 @@ export default function IssueLogView({ projectId, canEdit = true, onOpenRisks }:
                 // Nothing late is news worth saying, not a zero worth printing.
                 <div className="flex-1 min-w-[8rem] rounded-lg bg-surface-1 border border-border px-3 py-2">
                   <div className="flex items-center gap-1.5 text-sm mb-0.5" style={{ color: 'var(--color-success)' }}>
-                    <CheckCircle2 size={14} />
+                    <CheckCircleIcon size={14} />
                     <span className="truncate">{t('proj_issue_stat_overdue', { defaultValue: 'En retard' })}</span>
                   </div>
                   <p className="text-sm font-medium" style={{ color: 'var(--color-success)' }}>
@@ -752,7 +752,7 @@ export default function IssueLogView({ projectId, canEdit = true, onOpenRisks }:
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="error"
-              icon={<AlertOctagon size={26} />}
+              icon={<AlertOctagonIcon size={26} />}
               title={t('proj_issue_load_error', { defaultValue: 'Le journal n’a pas pu être chargé.' })}
               action={{ label: t('common_retry', { defaultValue: 'Réessayer' }), onClick: () => { void refetch() } }}
               t={t}
@@ -766,12 +766,12 @@ export default function IssueLogView({ projectId, canEdit = true, onOpenRisks }:
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="first-use"
-              icon={<CheckCircle2 size={26} />}
+              icon={<CheckCircleIcon size={26} />}
               title={t('proj_issue_empty_title', { defaultValue: 'Aucun incident - bonne nouvelle' })}
               description={t('proj_issue_empty', { defaultValue: 'Le journal recense ce qui a déjà mal tourné : un problème constaté, qui a un responsable, une échéance et une résolution. Tant qu’il reste vide, rien ne bloque le projet - ouvrez-en un dès qu’un obstacle apparaît, plutôt que de le laisser vivre dans une conversation.' })}
               action={canEdit ? {
                 label: t('proj_issue_new', { defaultValue: 'Nouvel incident' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCreateOpen(true),
               } : undefined}
               t={t}
@@ -808,7 +808,7 @@ export default function IssueLogView({ projectId, canEdit = true, onOpenRisks }:
       {createOpen && (
         <FloatingWindow
           title={t('proj_issue_new', { defaultValue: 'Nouvel incident' })}
-          icon={<AlertOctagon size={16} />}
+          icon={<AlertOctagonIcon size={16} />}
           onClose={() => setCreateOpen(false)}
           defaultWidth={480} defaultHeight={360} padding={16} t={t}
           actions={{

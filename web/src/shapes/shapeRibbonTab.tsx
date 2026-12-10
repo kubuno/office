@@ -11,12 +11,11 @@
 
 import type { ReactNode } from 'react'
 import {
-  RotateCcw, RotateCw, BringToFront, SendToBack, Trash2,
-  Paintbrush, Settings2, Type, PaintBucket, Square,
-  AlignStartVertical, AlignCenterVertical, AlignEndVertical,
-  AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal,
-  AlignHorizontalSpaceAround, AlignVerticalSpaceAround,
-} from 'lucide-react'
+  BringToFrontIcon, DeleteIcon, DistributeHorizontalIcon, DistributeVerticalIcon, FillColorIcon,
+  FontIcon, FormatPainterIcon, ObjectAlignBottomIcon, ObjectAlignCenterIcon, ObjectAlignLeftIcon,
+  ObjectAlignMiddleIcon, ObjectAlignRightIcon, ObjectAlignTopIcon, RotateLeftIcon, RotateRightIcon,
+  SendToBackIcon, SlidersIcon, SquareIcon,
+} from '../icons'
 import type { TFunction } from 'i18next'
 import { ColorSwatchPicker } from '@ui'
 import type { RibbonGroup, RibbonItem, RibbonTab } from '../ribbon/types'
@@ -107,19 +106,19 @@ export function arrangeGroup(a: ArrangeToolArgs): RibbonGroup {
     items: [
       {
         id: 'align', kind: 'menu', size: 'large',
-        icon: <AlignCenterHorizontal size={18} />,
+        icon: <ObjectAlignMiddleIcon size={18} />,
         label: t('sheet_obj_align_menu', { defaultValue: 'Aligner' }),
         // Alignment is relative to the selection's bounding box: from two objects up.
         disabled: a.count < 2,
         menuRender: close => (
           <div className="flex flex-col min-w-[220px] p-1">
             {([
-              ['left', 'sheet_obj_align_left', 'Aligner à gauche', <AlignStartVertical key="i" size={15} />],
-              ['centerH', 'sheet_obj_align_center', 'Centrer', <AlignCenterVertical key="i" size={15} />],
-              ['right', 'sheet_obj_align_right', 'Aligner à droite', <AlignEndVertical key="i" size={15} />],
-              ['top', 'sheet_obj_align_top', 'Aligner en haut', <AlignStartHorizontal key="i" size={15} />],
-              ['middleV', 'sheet_obj_align_middle', 'Centrer verticalement', <AlignCenterHorizontal key="i" size={15} />],
-              ['bottom', 'sheet_obj_align_bottom', 'Aligner en bas', <AlignEndHorizontal key="i" size={15} />],
+              ['left', 'sheet_obj_align_left', 'Aligner à gauche', <ObjectAlignLeftIcon key="i" size={15} />],
+              ['centerH', 'sheet_obj_align_center', 'Centrer', <ObjectAlignCenterIcon key="i" size={15} />],
+              ['right', 'sheet_obj_align_right', 'Aligner à droite', <ObjectAlignRightIcon key="i" size={15} />],
+              ['top', 'sheet_obj_align_top', 'Aligner en haut', <ObjectAlignTopIcon key="i" size={15} />],
+              ['middleV', 'sheet_obj_align_middle', 'Centrer verticalement', <ObjectAlignMiddleIcon key="i" size={15} />],
+              ['bottom', 'sheet_obj_align_bottom', 'Aligner en bas', <ObjectAlignBottomIcon key="i" size={15} />],
             ] as [ShapeAlignMode, string, string, ReactNode][]).map(([mode, key, def, icon]) => (
               <button
                 key={mode} type="button"
@@ -131,8 +130,8 @@ export function arrangeGroup(a: ArrangeToolArgs): RibbonGroup {
             ))}
             <div className="my-1 h-px bg-border" />
             {([
-              ['distH', 'sheet_obj_dist_h', 'Distribuer horizontalement', <AlignHorizontalSpaceAround key="i" size={15} />],
-              ['distV', 'sheet_obj_dist_v', 'Distribuer verticalement', <AlignVerticalSpaceAround key="i" size={15} />],
+              ['distH', 'sheet_obj_dist_h', 'Distribuer horizontalement', <DistributeHorizontalIcon key="i" size={15} />],
+              ['distV', 'sheet_obj_dist_v', 'Distribuer verticalement', <DistributeVerticalIcon key="i" size={15} />],
             ] as [ShapeAlignMode, string, string, ReactNode][]).map(([mode, key, def, icon]) => (
               <button
                 key={mode} type="button" disabled={a.count < 3}
@@ -145,11 +144,11 @@ export function arrangeGroup(a: ArrangeToolArgs): RibbonGroup {
           </div>
         ),
       },
-      { id: 'front', kind: 'button', icon: <BringToFront size={15} />, label: t('sheet_img_front', { defaultValue: 'Avancer' }), onClick: () => a.order('front') },
-      { id: 'back', kind: 'button', icon: <SendToBack size={15} />, label: t('sheet_img_back', { defaultValue: 'Reculer' }), onClick: () => a.order('back') },
+      { id: 'front', kind: 'button', icon: <BringToFrontIcon size={15} />, label: t('sheet_img_front', { defaultValue: 'Avancer' }), onClick: () => a.order('front') },
+      { id: 'back', kind: 'button', icon: <SendToBackIcon size={15} />, label: t('sheet_img_back', { defaultValue: 'Reculer' }), onClick: () => a.order('back') },
       { id: 'sep1', kind: 'separator' },
-      { id: 'rotl', kind: 'button', icon: <RotateCcw size={15} />, label: t('sheet_img_rot_left', { defaultValue: 'Gauche 90°' }), onClick: () => a.rotate(-90) },
-      { id: 'rotr', kind: 'button', icon: <RotateCw size={15} />, label: t('sheet_img_rot_right', { defaultValue: 'Droite 90°' }), onClick: () => a.rotate(90) },
+      { id: 'rotl', kind: 'button', icon: <RotateLeftIcon size={15} />, label: t('sheet_img_rot_left', { defaultValue: 'Gauche 90°' }), onClick: () => a.rotate(-90) },
+      { id: 'rotr', kind: 'button', icon: <RotateRightIcon size={15} />, label: t('sheet_img_rot_right', { defaultValue: 'Droite 90°' }), onClick: () => a.rotate(90) },
     ],
   }
 }
@@ -160,7 +159,7 @@ export function objectGroup(a: ObjectToolArgs): RibbonGroup {
   const items: RibbonItem[] = []
   if (a.openFormat) {
     items.push({
-      id: 'format', kind: 'button', size: 'large', icon: <Paintbrush size={18} />,
+      id: 'format', kind: 'button', size: 'large', icon: <FormatPainterIcon size={18} />,
       label: t('sheet_obj_format_short', { defaultValue: 'Format' }),
       // The dialog edits ONE object; with a group selected it acts on the active one.
       tooltip: many ? t('sheet_obj_active_only', { defaultValue: 'S’applique à l’objet actif' }) : undefined,
@@ -169,14 +168,14 @@ export function objectGroup(a: ObjectToolArgs): RibbonGroup {
   }
   if (a.openSizeProps) {
     items.push({
-      id: 'sizeprops', kind: 'button', icon: <Settings2 size={15} />,
+      id: 'sizeprops', kind: 'button', icon: <SlidersIcon size={15} />,
       label: t('sheet_obj_size_props_short', { defaultValue: 'Taille et propriétés' }),
       tooltip: many ? t('sheet_obj_active_only', { defaultValue: 'S’applique à l’objet actif' }) : undefined,
       onClick: a.openSizeProps,
     })
   }
   items.push({
-    id: 'del', kind: 'button', icon: <Trash2 size={15} />,
+    id: 'del', kind: 'button', icon: <DeleteIcon size={15} />,
     label: many
       ? t('sheet_obj_delete_group', { defaultValue: 'Supprimer les objets' })
       : t('sheet_obj_delete', { defaultValue: 'Supprimer' }),
@@ -191,13 +190,13 @@ export function styleGroup(a: StyleToolArgs, fillable: boolean): RibbonGroup | n
   const items: RibbonItem[] = []
   if (fillable) {
     items.push(colourItem(
-      'fill', t('sheet_obj_fill', { defaultValue: 'Remplissage' }), <PaintBucket size={15} />, a.style?.fill, t,
+      'fill', t('sheet_obj_fill', { defaultValue: 'Remplissage' }), <FillColorIcon size={15} />, a.style?.fill, t,
       hex => a.setStyle?.({ fill: hex }), () => a.setStyle?.({ fill: 'none' }),
       t('sheet_obj_no_fill', { defaultValue: 'Aucun remplissage' }),
     ))
   }
   items.push(colourItem(
-    'outline', t('sheet_obj_outline', { defaultValue: 'Contour' }), <Square size={15} />, a.style?.border, t,
+    'outline', t('sheet_obj_outline', { defaultValue: 'Contour' }), <SquareIcon size={15} />, a.style?.border, t,
     hex => a.setStyle?.({ border: hex }), () => a.setStyle?.({ border: 'none' }),
     t('sheet_obj_no_outline', { defaultValue: 'Aucun contour' }),
   ))
@@ -296,7 +295,7 @@ export function shapeRibbonTab(a: ShapeRibbonAdapter, override?: ShapeTabOverrid
       label: t('sheet_grp_shape_text', { defaultValue: 'Texte' }),
       items: [
         {
-          id: 'edittext', kind: 'button', icon: <Type size={15} />, size: 'large',
+          id: 'edittext', kind: 'button', icon: <FontIcon size={15} />, size: 'large',
           label: t('sheet_shape_edit_text', { defaultValue: 'Modifier le texte' }),
           // Captioning is a per-shape gesture: one shape, not a group.
           disabled: a.count !== 1,

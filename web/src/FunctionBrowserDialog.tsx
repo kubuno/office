@@ -12,7 +12,7 @@ import { useState, useMemo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { FloatingWindow, Button, Dropdown, Checkbox } from '@ui'
-import { FunctionSquare, Search, Star } from 'lucide-react'
+import { FindIcon, FunctionIcon, StarToggleIcon } from './icons'
 import { CAT_LABEL, CAT_COLOR, type FnCat } from './formula-catalog'
 import {
   buildWizardCatalog, groupByCategory, matches, rankByRelevance, composeFormula,
@@ -89,7 +89,7 @@ export default function FunctionBrowserDialog({
   return (
     <FloatingWindow
       title={t('fnb_title', { defaultValue: 'Insérer une fonction' })}
-      icon={<FunctionSquare size={16} />}
+      icon={<FunctionIcon size={16} />}
       onClose={onClose} backdrop resizable
       defaultWidth={860} defaultHeight={560} minWidth={640} minHeight={420}
     >
@@ -107,7 +107,7 @@ export default function FunctionBrowserDialog({
           {/* Left: search, category, tree */}
           <div className="w-64 flex-shrink-0 flex flex-col gap-2 min-h-0">
             <div className="relative">
-              <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-text-tertiary" />
+              <FindIcon size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-text-tertiary" />
               <input
                 autoFocus value={q} onChange={e => setQ(e.target.value)}
                 placeholder={t('fnb_search', { defaultValue: 'Rechercher une fonction…' })}
@@ -152,7 +152,7 @@ export default function FunctionBrowserDialog({
                           title={t('fnb_favourite', { defaultValue: 'Favori' })}
                           className="text-text-tertiary hover:text-warning"
                         >
-                          <Star size={15} fill={isFav ? 'currentColor' : 'none'} className={isFav ? 'text-warning' : ''} />
+                          <StarToggleIcon size={15} on={!!(isFav)} />
                         </button>
                       )}
                       <span className="font-mono font-semibold" style={{ color: CAT_COLOR[current.cat] }}>{current.name}</span>

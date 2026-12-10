@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatDate, toDate, startOfDay, useConfirm } from '@kubuno/sdk'
 import {
-  ArrowUpRight, Banknote, CalendarClock, CircleCheckBig, ClipboardList,
-  Coins, Handshake, Hourglass, Infinity as InfinityIcon, ListTree, Lock, Package,
-  Pencil, Plus, Receipt, Scale, ShieldAlert, ShoppingCart, Split, Trash2, Truck, User,
-} from 'lucide-react'
+  ArrowUpRightIcon, BalanceIcon, BanknoteIcon, CalendarClockIcon, CartIcon, CheckCircleIcon,
+  ClipboardListIcon, CoinsIcon, DeleteIcon, ForkIcon, HandshakeIcon, HourglassIcon, InfinityIcon,
+  ListTreeIcon, LockIcon, PackageIcon, PencilIcon, PlusIcon, ReceiptIcon, ShieldAlertIcon, TruckIcon,
+  UserIcon,
+} from '../icons'
 import {
   Badge, Button, Callout, ConfirmDialog, Dropdown, EmptyState, FloatingWindow,
   Input, ProgressBar, Textarea, Tooltip, useIsMobile, type DropdownOption,
@@ -109,10 +110,10 @@ function riskTint(side: RiskSide): string {
 
 function riskIcon(side: RiskSide, size = 13) {
   switch (side) {
-    case 'supplier': return <Truck size={size} />
-    case 'buyer':    return <Banknote size={size} />
-    case 'shared':   return <Split size={size} />
-    default:         return <Scale size={size} />
+    case 'supplier': return <TruckIcon size={size} />
+    case 'buyer':    return <BanknoteIcon size={size} />
+    case 'shared':   return <ForkIcon size={size} />
+    default:         return <BalanceIcon size={size} />
   }
 }
 
@@ -384,7 +385,7 @@ function LinkChip({ icon, label, onClick }: {
     >
       {icon}
       {label}
-      <ArrowUpRight size={12} />
+      <ArrowUpRightIcon size={12} />
     </button>
   )
 }
@@ -412,7 +413,7 @@ function PaymentRow({ payment, contractId, ctx }: {
           </span>
           {payment.invoice_ref && (
             <span className="inline-flex items-center gap-1 font-mono text-xs text-text-tertiary">
-              <Receipt size={11} />
+              <ReceiptIcon size={11} />
               {payment.invoice_ref}
             </span>
           )}
@@ -422,7 +423,7 @@ function PaymentRow({ payment, contractId, ctx }: {
             className="inline-flex items-center gap-1 text-xs"
             style={{ color: late ? 'var(--color-danger)' : 'var(--color-text-secondary)' }}
           >
-            <CalendarClock size={11} />
+            <CalendarClockIcon size={11} />
             {payment.due_on
               ? (late
                 ? t('proj_prc_pay_overdue_on', { defaultValue: 'échue le {{date}}', date: ctx.fmtDate(payment.due_on) })
@@ -431,7 +432,7 @@ function PaymentRow({ payment, contractId, ctx }: {
           </span>
           {payment.paid_on && (
             <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
-              <CircleCheckBig size={11} style={{ color: 'var(--color-success)' }} />
+              <CheckCircleIcon size={11} style={{ color: 'var(--color-success)' }} />
               {t('proj_prc_pay_paid_on', { defaultValue: 'payée le {{date}}', date: ctx.fmtDate(payment.paid_on) })}
             </span>
           )}
@@ -466,7 +467,7 @@ function PaymentRow({ payment, contractId, ctx }: {
               title={t('common_edit', { defaultValue: 'Modifier' })}
               className="shrink-0 p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-text-primary"
             >
-              <Pencil size={14} />
+              <PencilIcon size={14} />
             </button>
             <button
               type="button"
@@ -474,7 +475,7 @@ function PaymentRow({ payment, contractId, ctx }: {
               title={t('common_delete', { defaultValue: 'Supprimer' })}
               className="shrink-0 p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
             >
-              <Trash2 size={14} />
+              <DeleteIcon size={14} />
             </button>
           </>
         )}
@@ -533,7 +534,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
   if (c.supplier_name) {
     chips.push(
       <span key="sup" className="inline-flex items-center gap-1 text-xs text-text-secondary">
-        <Truck size={12} className="text-text-tertiary" />
+        <TruckIcon size={12} className="text-text-tertiary" />
         {c.supplier_name}
         {c.supplier_contact && <span className="text-text-tertiary">· {c.supplier_contact}</span>}
       </span>,
@@ -543,7 +544,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
     chips.push(
       <LinkChip
         key="holder"
-        icon={<User size={12} />}
+        icon={<UserIcon size={12} />}
         label={t('proj_prc_owner_chip', { defaultValue: 'suivi par {{name}}', name: c.stakeholder_name })}
         onClick={ctx.onOpenStakeholders}
       />,
@@ -552,7 +553,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
   if (c.deliverable_name) {
     chips.push(
       <span key="deliv" className="inline-flex items-center gap-1 text-xs text-text-secondary">
-        <Package size={12} className="text-text-tertiary" />
+        <PackageIcon size={12} className="text-text-tertiary" />
         {c.deliverable_name}
       </span>,
     )
@@ -562,7 +563,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
     chips.push(
       <LinkChip
         key="task"
-        icon={<ListTree size={12} />}
+        icon={<ListTreeIcon size={12} />}
         label={c.task_name}
         onClick={ctx.onOpenTask ? () => ctx.onOpenTask?.(taskId) : undefined}
       />,
@@ -572,7 +573,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
     chips.push(
       <LinkChip
         key="risk"
-        icon={<ShieldAlert size={12} />}
+        icon={<ShieldAlertIcon size={12} />}
         label={t('proj_prc_risk_chip', { defaultValue: 'risque {{code}}', code: c.risk_code })}
         onClick={ctx.onOpenRisks}
       />,
@@ -591,14 +592,14 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
       <div className={ctx.isMobile ? 'grid grid-cols-2 gap-2 mb-3' : 'flex gap-2 mb-3'}>
         <Figure
           label={t('proj_prc_value', { defaultValue: 'Montant engagé' })}
-          icon={<Coins size={13} />}
+          icon={<CoinsIcon size={13} />}
           value={c.value === null ? null : ctx.money(c.value)}
           missing={t('proj_prc_value_missing', { defaultValue: 'non renseigné' })}
           warn={c.value === null && needsValue(c.status)}
         />
         <Figure
           label={t('proj_prc_nte', { defaultValue: 'Plafond' })}
-          icon={<Hourglass size={13} />}
+          icon={<HourglassIcon size={13} />}
           value={c.not_to_exceed === null ? null : ctx.money(c.not_to_exceed)}
           missing={isReimbursable(c.contract_type)
             ? t('proj_prc_nte_missing_reimb', { defaultValue: 'aucun plafond' })
@@ -609,7 +610,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
 
       {dates.length > 0 && (
         <p className="text-xs text-text-secondary mb-3 inline-flex items-center gap-1.5">
-          <CalendarClock size={12} className="text-text-tertiary" />
+          <CalendarClockIcon size={12} className="text-text-tertiary" />
           {dates.join(' · ')}
         </p>
       )}
@@ -617,7 +618,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
       <div className={ctx.isMobile ? 'space-y-3' : 'grid grid-cols-2 gap-6 items-start'}>
         <RecordField
           label={t('proj_prc_sow', { defaultValue: 'Énoncé des travaux' })}
-          icon={<ClipboardList size={14} className="text-text-tertiary" />}
+          icon={<ClipboardListIcon size={14} className="text-text-tertiary" />}
           hint={t('proj_prc_sow_hint', {
             defaultValue: 'Ce que le fournisseur doit livrer. C’est ce texte, et lui seul, qui dira plus tard si la prestation est conforme.',
           })}
@@ -630,7 +631,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
         />
         <RecordField
           label={t('proj_prc_make_or_buy', { defaultValue: 'Faire ou faire faire' })}
-          icon={<Handshake size={14} className="text-text-tertiary" />}
+          icon={<HandshakeIcon size={14} className="text-text-tertiary" />}
           hint={t('proj_prc_make_or_buy_hint', {
             defaultValue: 'Pourquoi on achète plutôt que de construire. C’est la décision qui sera re-débattue dans un an, quand plus personne ne se souviendra de ce qui l’avait motivée.',
           })}
@@ -648,7 +649,7 @@ function ContractBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
       <div className="mt-3">
         <RecordField
           label={t('proj_prc_terms', { defaultValue: 'Conditions' })}
-          icon={<Scale size={14} className="text-text-tertiary" />}
+          icon={<BalanceIcon size={14} className="text-text-tertiary" />}
           value={c.terms}
           rows={2}
           placeholder={t('proj_prc_terms_ph', { defaultValue: 'Garanties, pénalités, propriété, réversibilité, résiliation…' })}
@@ -850,7 +851,7 @@ function PaymentsBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
         <div className="flex items-start gap-3 flex-wrap mb-2">
           <div className="min-w-0 flex-1">
             <h3 className="text-sm font-medium text-text-primary inline-flex items-center gap-1.5">
-              <Banknote size={14} className="text-text-tertiary" />
+              <BanknoteIcon size={14} className="text-text-tertiary" />
               {t('proj_prc_payments', { defaultValue: 'Échéances de paiement' })}
             </h3>
             {line.overdue_payments > 0 && (
@@ -863,7 +864,7 @@ function PaymentsBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
             )}
           </div>
           {ctx.canEdit && (
-            <Button size="sm" variant="secondary" icon={<Plus size={14} />}
+            <Button size="sm" variant="secondary" icon={<PlusIcon size={14} />}
               onClick={() => ctx.openPayment(c.id, null)}>
               {t('proj_prc_pay_add', { defaultValue: 'Ajouter une échéance' })}
             </Button>
@@ -956,7 +957,7 @@ function ClosureBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
       <div className={ctx.isMobile ? 'space-y-3' : 'grid grid-cols-2 gap-6 items-start'}>
         <RecordField
           label={t('proj_prc_performance', { defaultValue: 'Appréciation de la prestation' })}
-          icon={<CircleCheckBig size={14} className="text-text-tertiary" />}
+          icon={<CheckCircleIcon size={14} className="text-text-tertiary" />}
           hint={t('proj_prc_performance_hint', {
             defaultValue: 'Ce que ce fournisseur vaut réellement - la seule chose qui servira au prochain projet qui envisagera de l’appeler.',
           })}
@@ -970,7 +971,7 @@ function ClosureBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
         />
         <RecordField
           label={t('proj_prc_closure', { defaultValue: 'Note de clôture' })}
-          icon={<Lock size={14} className="text-text-tertiary" />}
+          icon={<LockIcon size={14} className="text-text-tertiary" />}
           value={c.closure_note}
           rows={3}
           placeholder={t('proj_prc_closure_ph', { defaultValue: 'Réserves levées, soldes, garanties encore courantes…' })}
@@ -996,7 +997,7 @@ function ClosureBand({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
       )}
       {!editable && c.closed_on && (
         <p className="text-xs text-text-secondary mt-2 inline-flex items-center gap-1.5">
-          <Lock size={12} className="text-text-tertiary" />
+          <LockIcon size={12} className="text-text-tertiary" />
           {t('proj_prc_closed_on_read', { defaultValue: 'Clôturé le {{date}}', date: ctx.fmtDate(c.closed_on) })}
         </p>
       )}
@@ -1077,7 +1078,7 @@ function ContractCard({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
               defaultValue: 'Un contrat attribué, actif ou clos ne se supprime pas : le registre doit garder la trace de ce qui a été engagé. Passez-le au statut « annulé ».',
             })}>
               <span className="inline-flex p-1.5 text-text-tertiary opacity-50">
-                <Lock size={15} />
+                <LockIcon size={15} />
               </span>
             </Tooltip>
           ) : (
@@ -1087,7 +1088,7 @@ function ContractCard({ line, ctx }: { line: ProcurementLine; ctx: CardCtx }) {
               title={t('common_delete', { defaultValue: 'Supprimer' })}
               className="shrink-0 p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
             >
-              <Trash2 size={15} />
+              <DeleteIcon size={15} />
             </button>
           )
         )}
@@ -1579,7 +1580,7 @@ export default function ProcurementView({
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <ShoppingCart size={20} className="text-text-secondary shrink-0" />
+          <CartIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_prc_title', { defaultValue: 'Contrats et achats' })}
           </h1>
@@ -1592,7 +1593,7 @@ export default function ProcurementView({
             />
           )}
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreateOpen(true)}>
               {t('proj_prc_new', { defaultValue: 'Nouveau contrat' })}
             </Button>
           )}
@@ -1604,7 +1605,7 @@ export default function ProcurementView({
         {summary && summary.total > 0 && committedSentence && (
           <div className="rounded-xl border border-border bg-surface-0 px-4 py-4">
             <div className="flex items-start gap-3">
-              <Scale size={18} className="shrink-0 mt-[3px] text-text-tertiary" />
+              <BalanceIcon size={18} className="shrink-0 mt-[3px] text-text-tertiary" />
               <div className="min-w-0 flex-1">
                 <p className="text-base font-medium text-text-primary leading-relaxed">{committedSentence}</p>
                 {exposureSentence && (
@@ -1624,19 +1625,19 @@ export default function ProcurementView({
         {summary && summary.total > 0 && (
           <div className={isMobile ? 'grid grid-cols-2 gap-2' : 'flex gap-2'}>
             <Stat label={t('proj_prc_stat_total', { defaultValue: 'Contrats' })}
-              value={summary.total} icon={<Handshake size={14} />} />
+              value={summary.total} icon={<HandshakeIcon size={14} />} />
             <Stat label={t('proj_prc_stat_open', { defaultValue: 'En cours' })}
-              value={summary.open} icon={<Truck size={14} />} />
+              value={summary.open} icon={<TruckIcon size={14} />} />
             <Stat label={t('proj_prc_stat_paid', { defaultValue: 'Déjà payé' })}
-              value={money(summary.paid)} tone="success" icon={<Banknote size={14} />} />
+              value={money(summary.paid)} tone="success" icon={<BanknoteIcon size={14} />} />
             <Stat label={t('proj_prc_stat_overdue', { defaultValue: 'Échéances en retard' })}
               value={summary.overdue_payments}
               tone={summary.overdue_payments > 0 ? 'danger' : 'muted'}
-              icon={<CalendarClock size={14} />} />
+              icon={<CalendarClockIcon size={14} />} />
             <Stat label={t('proj_prc_stat_unpriced', { defaultValue: 'Sans montant' })}
               value={summary.unpriced}
               tone={summary.unpriced > 0 ? 'warning' : 'muted'}
-              icon={<Coins size={14} />} />
+              icon={<CoinsIcon size={14} />} />
           </div>
         )}
 
@@ -1667,7 +1668,7 @@ export default function ProcurementView({
                     {u.code && <span className="font-mono text-xs text-text-tertiary">{u.code}</span>}
                     <span className="truncate max-w-[18rem]">{u.title}</span>
                     {u.supplier && <span className="text-xs text-text-tertiary">· {u.supplier}</span>}
-                    <ArrowUpRight size={13} className="text-text-tertiary shrink-0" />
+                    <ArrowUpRightIcon size={13} className="text-text-tertiary shrink-0" />
                   </button>
                 ))}
               </div>
@@ -1678,7 +1679,7 @@ export default function ProcurementView({
         {summary && summary.unpriced > 0 && (
           <Callout
             variant="warning"
-            icon={<Coins size={16} />}
+            icon={<CoinsIcon size={16} />}
             title={t('proj_prc_unpriced_title', {
               defaultValue: '{{n}} contrat(s) en cours sans montant',
               n: summary.unpriced,
@@ -1695,7 +1696,7 @@ export default function ProcurementView({
         {summary && summary.overdue_payments > 0 && (
           <Callout
             variant="danger"
-            icon={<CalendarClock size={16} />}
+            icon={<CalendarClockIcon size={16} />}
             title={t('proj_prc_overdue_title', {
               defaultValue: '{{n}} échéance(s) de paiement en retard',
               n: summary.overdue_payments,
@@ -1717,7 +1718,7 @@ export default function ProcurementView({
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="error"
-              icon={<ShoppingCart size={26} />}
+              icon={<CartIcon size={26} />}
               title={t('proj_prc_load_error', { defaultValue: 'Le registre des achats n’a pas pu être chargé.' })}
               action={{ label: t('common_retry', { defaultValue: 'Réessayer' }), onClick: () => { void refetch() } }}
               t={t}
@@ -1731,14 +1732,14 @@ export default function ProcurementView({
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="first-use"
-              icon={<ShoppingCart size={26} />}
+              icon={<CartIcon size={26} />}
               title={t('proj_prc_empty_title', { defaultValue: 'Aucun contrat' })}
               description={t('proj_prc_empty', {
                 defaultValue: 'Un projet n’achète presque jamais « pour un montant » : il achète sous un type de contrat, et c’est ce type qui décide qui paiera quand l’estimation se révélera fausse. Consignez ici chaque contrat, son type, son échéancier - et la raison pour laquelle ce travail est acheté plutôt que fait en interne.',
               })}
               action={canEdit ? {
                 label: t('proj_prc_new', { defaultValue: 'Nouveau contrat' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCreateOpen(true),
               } : undefined}
               t={t}
@@ -1748,7 +1749,7 @@ export default function ProcurementView({
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="no-results"
-              icon={<ShoppingCart size={26} />}
+              icon={<CartIcon size={26} />}
               title={t('proj_prc_filter_empty', { defaultValue: 'Aucun contrat à ce statut' })}
               action={{
                 label: t('proj_prc_filter_clear', { defaultValue: 'Afficher tous les statuts' }),
@@ -1770,7 +1771,7 @@ export default function ProcurementView({
       {createOpen && (
         <FloatingWindow
           title={t('proj_prc_new', { defaultValue: 'Nouveau contrat' })}
-          icon={<ShoppingCart size={16} />}
+          icon={<CartIcon size={16} />}
           onClose={() => setCreateOpen(false)}
           defaultWidth={600} defaultHeight={600} padding={16} t={t}
           actions={{
@@ -1877,7 +1878,7 @@ export default function ProcurementView({
       {awardTarget && awardContract && (
         <FloatingWindow
           title={t('proj_prc_award_title', { defaultValue: 'Attribuer le contrat' })}
-          icon={<Handshake size={16} />}
+          icon={<HandshakeIcon size={16} />}
           onClose={() => setAwardTarget(null)}
           defaultWidth={520} defaultHeight={340} padding={16} t={t}
           actions={{
@@ -1894,7 +1895,7 @@ export default function ProcurementView({
             <p className="text-sm text-text-secondary">
               {awardContract.code ? `${awardContract.code} - ${awardContract.title}` : awardContract.title}
             </p>
-            <Callout variant="info" icon={<Coins size={16} />}>
+            <Callout variant="info" icon={<CoinsIcon size={16} />}>
               <span className="text-sm">
                 {t('proj_prc_award_msg', {
                   defaultValue: 'Indiquez le montant engagé avant d’attribuer ce contrat : sans lui, l’engagement n’apparaît dans aucun total et personne ne peut dire ce que le projet a promis de payer.',
@@ -1925,7 +1926,7 @@ export default function ProcurementView({
           title={payTarget.payment
             ? t('proj_prc_pay_edit_title', { defaultValue: 'Modifier l’échéance' })
             : t('proj_prc_pay_add_title', { defaultValue: 'Nouvelle échéance de paiement' })}
-          icon={<Banknote size={16} />}
+          icon={<BanknoteIcon size={16} />}
           onClose={() => setPayTarget(null)}
           defaultWidth={560} defaultHeight={480} padding={16} t={t}
           actions={{

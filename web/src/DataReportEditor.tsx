@@ -8,13 +8,12 @@ import { useState, useRef, useCallback, useEffect, useMemo, type ReactNode } fro
 import { useTranslation } from 'react-i18next'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
-  Plus, Trash2, Type as TypeIcon, Image as ImageIcon, Square, RefreshCw,
-  Filter as FilterIcon, LayoutDashboard, Grid2x2, Magnet,
-  Maximize2, Copy, ClipboardPaste, BringToFront, SendToBack, Lock, Unlock,
-  AlignStartVertical, AlignCenterVertical, AlignEndVertical, Palette, Sigma,
-  Network, Database, ChevronDown, GripVertical, X, Search,
-  AlignHorizontalDistributeCenter, ListFilter,
-} from 'lucide-react'
+  BringToFrontIcon, ChevronDownIcon, CloseIcon, CopyIcon, DashboardIcon, DatabaseIcon, DeleteIcon,
+  DistributeHorizontalIcon, DuplicateIcon, FilterIcon, FilterLinesIcon, FindIcon, FontIcon, Grid2Icon,
+  GripVerticalIcon, ImageIcon, LockIcon, MagnetIcon, MaximizeIcon, ObjectAlignCenterIcon,
+  ObjectAlignLeftIcon, ObjectAlignRightIcon, OrgChartIcon, PaletteIcon, PlusIcon, RefreshIcon,
+  SendToBackIcon, SigmaIcon, SquareIcon, UnlockIcon,
+} from './icons'
 import clsx from 'clsx'
 import { Button, Input, Dropdown, MenuDropdown, Checkbox } from '@ui'
 import type { MenuItem, MenuDropdownPos } from '@ui'
@@ -573,11 +572,11 @@ function CanvasToolbar({ ed, patch, onAdd, onDelete, hasSel }: {
   const { t } = useTranslation('office')
   return (
     <div className="flex items-center gap-2 px-4 py-1.5 border-b border-[#e8eaed] bg-white shrink-0">
-      <Button variant="secondary" size="sm" icon={<Plus size={15} />} onClick={onAdd}>{t('data_add_chart', { defaultValue: 'Ajouter un visuel' })}</Button>
-      {hasSel && <Button variant="danger" size="sm" icon={<Trash2 size={14} />} onClick={onDelete}>{t('common_delete', { defaultValue: 'Supprimer' })}</Button>}
+      <Button variant="secondary" size="sm" icon={<PlusIcon size={15} />} onClick={onAdd}>{t('data_add_chart', { defaultValue: 'Ajouter un visuel' })}</Button>
+      {hasSel && <Button variant="danger" size="sm" icon={<DeleteIcon size={14} />} onClick={onDelete}>{t('common_delete', { defaultValue: 'Supprimer' })}</Button>}
       <div className="flex-1" />
-      <IconToggle on={ed.showGrid} icon={<Grid2x2 size={15} />} title={t('data_view_grid', { defaultValue: 'Quadrillage' })} onClick={() => patch({ showGrid: !ed.showGrid })} />
-      <IconToggle on={ed.snapGrid} icon={<Magnet size={15} />} title={t('data_view_snap', { defaultValue: 'Aligner sur la grille' })} onClick={() => patch({ snapGrid: !ed.snapGrid })} />
+      <IconToggle on={ed.showGrid} icon={<Grid2Icon size={15} />} title={t('data_view_grid', { defaultValue: 'Quadrillage' })} onClick={() => patch({ showGrid: !ed.showGrid })} />
+      <IconToggle on={ed.snapGrid} icon={<MagnetIcon size={15} />} title={t('data_view_snap', { defaultValue: 'Aligner sur la grille' })} onClick={() => patch({ snapGrid: !ed.snapGrid })} />
     </div>
   )
 }
@@ -624,7 +623,7 @@ function CanvasSurface({ page, widgets, ed, patch, datasets, pageFilters, slicer
     >
       {widgets.length === 0 && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#9aa0a6] pointer-events-none">
-          <LayoutDashboard size={48} className="opacity-30" />
+          <DashboardIcon size={48} className="opacity-30" />
           <p className="text-sm">{t('data_canvas_empty', { defaultValue: 'Ajoutez un visuel depuis le volet Visualisations' })}</p>
         </div>
       )}
@@ -747,9 +746,9 @@ function CanvasWidget({ widget, selected, snapOn, datasets, pageFilters, slicerF
       onContextMenu={(e) => { e.preventDefault(); onContext({ top: e.clientY, left: e.clientX }) }}
     >
       {selected && !locked && (
-        <div className="absolute top-1 left-1 text-[#bdc1c6] z-10 pointer-events-none"><GripVertical size={13} /></div>
+        <div className="absolute top-1 left-1 text-[#bdc1c6] z-10 pointer-events-none"><GripVerticalIcon size={13} /></div>
       )}
-      {locked && <div className="absolute top-1 right-1 text-[#9aa0a6] z-10"><Lock size={11} /></div>}
+      {locked && <div className="absolute top-1 right-1 text-[#9aa0a6] z-10"><LockIcon size={11} /></div>}
       <div
         className="w-full h-full"
         data-no-drag={isSlicer ? '' : undefined}
@@ -816,7 +815,7 @@ function FocusOverlay({ widget, datasets, pageFilters, slicerSel, onClose }: {
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl h-full max-h-[80vh] flex flex-col overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-4 py-2 border-b border-[#e8eaed]">
           <span className="text-sm font-medium text-[#202124]">{(widget.config.title as string) || 'Mode Focus'}</span>
-          <button onClick={onClose} className="p-1 rounded hover:bg-[#f1f3f4] text-[#5f6368]"><X size={16} /></button>
+          <button onClick={onClose} className="p-1 rounded hover:bg-[#f1f3f4] text-[#5f6368]"><CloseIcon size={16} /></button>
         </div>
         <div className="flex-1 min-h-0 p-4">
           <WidgetRenderer widgetType={widget.widget_type} config={widget.config as Record<string, unknown>} data={data?.rows ?? []} isLoading={isLoading} error={error ? String(error) : undefined} />
@@ -842,7 +841,7 @@ function PagesBar({ pages, activePageId, onSelect, onAdd, onContext }: {
           {p.title}
         </button>
       ))}
-      <button onClick={onAdd} className="p-1 text-[#9aa0a6] hover:text-[#5f6368] hover:bg-[#f1f3f4] rounded shrink-0" title="Nouvelle page"><Plus size={14} /></button>
+      <button onClick={onAdd} className="p-1 text-[#9aa0a6] hover:text-[#5f6368] hover:bg-[#f1f3f4] rounded shrink-0" title="Nouvelle page"><PlusIcon size={14} /></button>
     </div>
   )
 }
@@ -860,10 +859,10 @@ function FieldsPane({ datasets, selected, onAddField, onSwitchView }: {
     <div className="h-full overflow-y-auto bg-white">
       <div className="p-2 sticky top-0 bg-white z-10 border-b border-[#f1f3f4] flex items-center gap-1.5">
         <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#f1f3f4] flex-1">
-          <Search size={13} className="text-[#9aa0a6]" />
+          <FindIcon size={13} className="text-[#9aa0a6]" />
           <input value={q} onChange={e => setQ(e.target.value)} placeholder="Rechercher un champ" className="bg-transparent text-xs outline-none flex-1 text-[#202124]" />
         </div>
-        <button onClick={() => onSwitchView?.('query')} className="p-1 rounded hover:bg-[#e8eaed] text-[#5f6368] shrink-0" title="Gérer les données"><Plus size={14} /></button>
+        <button onClick={() => onSwitchView?.('query')} className="p-1 rounded hover:bg-[#e8eaed] text-[#5f6368] shrink-0" title="Gérer les données"><PlusIcon size={14} /></button>
       </div>
       {datasets.length === 0 && <p className="text-xs text-[#9aa0a6] p-3">Aucun jeu de données. Ouvrez l'onglet « Données » pour en créer un.</p>}
       {datasets.map(ds => {
@@ -872,7 +871,7 @@ function FieldsPane({ datasets, selected, onAddField, onSwitchView }: {
         return (
           <div key={ds.id} className="border-b border-[#f1f3f4]">
             <button onClick={() => setOpen(o => ({ ...o, [ds.id]: !isOpen }))} className="w-full flex items-center gap-1.5 px-2.5 py-1.5 hover:bg-[#f8f9fa] text-left">
-              <ChevronDown size={13} className={clsx('text-[#9aa0a6] transition-transform', !isOpen && '-rotate-90')} />
+              <ChevronDownIcon size={13} className={clsx('text-[#9aa0a6] transition-transform', !isOpen && '-rotate-90')} />
               <span className="text-xs font-medium text-[#202124] truncate">{ds.name}</span>
               <span className="ml-auto text-[10px] text-[#9aa0a6]">{cols.length}</span>
             </button>
@@ -882,11 +881,11 @@ function FieldsPane({ datasets, selected, onAddField, onSwitchView }: {
                 <div key={c.name} draggable
                   onDragStart={e => e.dataTransfer.setData('text/kbfield', JSON.stringify({ column: c.name, kind: numeric ? 'metric' : 'dimension' }))}
                   className="group flex items-center gap-2 pl-7 pr-2 py-1 hover:bg-[#e8f0fe] cursor-grab text-xs text-[#202124]">
-                  {numeric ? <Sigma size={12} className="text-[#1a73e8] shrink-0" /> : <TypeIcon size={12} className="text-[#9aa0a6] shrink-0" />}
+                  {numeric ? <SigmaIcon size={12} className="text-[#1a73e8] shrink-0" /> : <FontIcon size={12} className="text-[#9aa0a6] shrink-0" />}
                   <span className="truncate flex-1">{c.name}</span>
                   {selected && (
                     <button onClick={() => onAddField(c.name, numeric ? 'metric' : 'dimension')} title="Ajouter au visuel"
-                      className="opacity-0 group-hover:opacity-100 text-[#1a73e8] shrink-0"><Plus size={13} /></button>
+                      className="opacity-0 group-hover:opacity-100 text-[#1a73e8] shrink-0"><PlusIcon size={13} /></button>
                   )}
                 </div>
               )
@@ -975,7 +974,7 @@ function WellsEditor({ selected, datasets, onConfig, onAssign }: {
         <div key={well.id + well.label}
           onDragOver={e => e.preventDefault()} onDrop={e => dropField(well, e)}
           className="rounded border border-dashed border-[#dadce0] p-1.5 min-h-[40px]">
-          <p className="text-[10px] font-medium text-[#5f6368] mb-1 flex items-center gap-1">{well.label}{well.kind === 'metric' ? <Sigma size={10} /> : <TypeIcon size={10} />}</p>
+          <p className="text-[10px] font-medium text-[#5f6368] mb-1 flex items-center gap-1">{well.label}{well.kind === 'metric' ? <SigmaIcon size={10} /> : <FontIcon size={10} />}</p>
           <div className="space-y-1">
             {chips(well).map((c, i) => (
               <div key={i} className="flex items-center gap-1 bg-[#e8f0fe] rounded px-1.5 py-1 text-xs text-[#1a73e8]">
@@ -984,7 +983,7 @@ function WellsEditor({ selected, datasets, onConfig, onAssign }: {
                     options={AGG_FUNCTIONS.map(f => ({ value: f.value, label: f.label }))} />
                 )}
                 <span className="truncate flex-1">{c.label}</span>
-                <button onClick={c.onRemove} className="text-[#5f6368] hover:text-[#d93025]"><X size={12} /></button>
+                <button onClick={c.onRemove} className="text-[#5f6368] hover:text-[#d93025]"><CloseIcon size={12} /></button>
               </div>
             ))}
             {chips(well).length === 0 && <p className="text-[10px] text-[#bdc1c6] px-1">Glissez un champ ici</p>}
@@ -1003,7 +1002,7 @@ function PropGroup({ title, children, defaultOpen = true }: { title: string; chi
     <div className="border-b border-[#e8eaed]">
       <button onClick={() => setOpen(o => !o)} className="w-full flex items-center justify-between px-3 py-2 hover:bg-[#f8f9fa]">
         <span className="text-[11px] font-semibold text-[#5f6368] uppercase tracking-wide">{title}</span>
-        <ChevronDown size={13} className={clsx('text-[#9aa0a6] transition-transform', !open && '-rotate-90')} />
+        <ChevronDownIcon size={13} className={clsx('text-[#9aa0a6] transition-transform', !open && '-rotate-90')} />
       </button>
       {open && <div className="px-3 pb-3 space-y-2.5">{children}</div>}
     </div>
@@ -1171,8 +1170,8 @@ function FiltersPane({ datasets, rules, onChange, selected, onConfig }: {
   return (
     <div className="h-full overflow-y-auto bg-white">
       <div className="flex items-center justify-between px-3 h-8 border-b border-[#e8eaed] bg-[#f8f9fa] sticky top-0 z-10">
-        <span className="text-[11px] font-semibold text-[#5f6368] uppercase tracking-wide flex items-center gap-1.5"><ListFilter size={13} /> Filtres sur cette page</span>
-        <button onClick={add} className="p-0.5 rounded hover:bg-[#e8eaed] text-[#5f6368]" title="Ajouter un filtre"><Plus size={14} /></button>
+        <span className="text-[11px] font-semibold text-[#5f6368] uppercase tracking-wide flex items-center gap-1.5"><FilterLinesIcon size={13} /> Filtres sur cette page</span>
+        <button onClick={add} className="p-0.5 rounded hover:bg-[#e8eaed] text-[#5f6368]" title="Ajouter un filtre"><PlusIcon size={14} /></button>
       </div>
       <div className="p-2.5">
         {rules.length === 0 && <p className="text-xs text-[#9aa0a6]">Aucun filtre. Les filtres s'appliquent à tous les visuels de la page.</p>}
@@ -1181,7 +1180,7 @@ function FiltersPane({ datasets, rules, onChange, selected, onConfig }: {
             <div className="flex items-center gap-1">
               <div className="flex-1 min-w-0"><Dropdown value={r.column} onChange={v => upd(i, { column: v })}
                 options={allCols.map(c => ({ value: c, label: c }))} /></div>
-              <button onClick={() => del(i)} className="text-[#9aa0a6] hover:text-[#d93025] shrink-0"><Trash2 size={13} /></button>
+              <button onClick={() => del(i)} className="text-[#9aa0a6] hover:text-[#d93025] shrink-0"><DeleteIcon size={13} /></button>
             </div>
             <Dropdown className="w-full" value={r.operator} onChange={v => upd(i, { operator: v })}
               options={FILTER_OPERATORS.map(o => ({ value: o.value, label: o.label }))} />
@@ -1213,12 +1212,12 @@ function VisualFilters({ selected, datasets, onConfig }: { selected: Widget; dat
   const del = (i: number) => onConfig(selected.id, { filters: filters.filter((_, j) => j !== i) })
   return (
     <div>
-      <button onClick={add} className="text-xs text-[#1a73e8] mb-2 flex items-center gap-1"><Plus size={12} /> Ajouter un filtre</button>
+      <button onClick={add} className="text-xs text-[#1a73e8] mb-2 flex items-center gap-1"><PlusIcon size={12} /> Ajouter un filtre</button>
       {filters.map((r, i) => (
         <div key={i} className="rounded border border-[#e8eaed] p-2 mb-2 space-y-1.5">
           <div className="flex items-center gap-1">
             <div className="flex-1 min-w-0"><Dropdown value={r.column} onChange={v => upd(i, { column: v })} options={cols.map(c => ({ value: c, label: c }))} /></div>
-            <button onClick={() => del(i)} className="text-[#9aa0a6] hover:text-[#d93025]"><Trash2 size={13} /></button>
+            <button onClick={() => del(i)} className="text-[#9aa0a6] hover:text-[#d93025]"><DeleteIcon size={13} /></button>
           </div>
           <Dropdown className="w-full" value={r.operator} onChange={v => upd(i, { operator: v })} options={FILTER_OPERATORS.map(o => ({ value: o.value, label: o.label }))} />
           {!['is_null', 'is_not_null'].includes(r.operator) && <Input defaultValue={String(r.value ?? '')} onBlur={e => upd(i, { value: e.target.value })} placeholder="Valeur" />}
@@ -1245,17 +1244,17 @@ function widgetMenu(widget: Widget | undefined, h: {
     items: VISUALS.filter(v => v.category === cat.id).map(v => ({ type: 'action' as const, label: v.label, icon: v.icon, checked: widget.widget_type === v.type, onClick: () => h.onChangeType(v.type) })),
   }))
   return [
-    { type: 'action', label: h.t('common_copy', { defaultValue: 'Copier' }), icon: <Copy size={15} />, shortcut: 'Ctrl+C', onClick: h.onCopy },
-    { type: 'action', label: h.t('common_duplicate', { defaultValue: 'Dupliquer' }), icon: <ClipboardPaste size={15} />, onClick: h.onDuplicate },
-    { type: 'action', label: h.t('common_delete', { defaultValue: 'Supprimer' }), icon: <Trash2 size={15} />, danger: true, shortcut: 'Suppr', onClick: h.onDelete },
+    { type: 'action', label: h.t('common_copy', { defaultValue: 'Copier' }), icon: <CopyIcon size={15} />, shortcut: 'Ctrl+C', onClick: h.onCopy },
+    { type: 'action', label: h.t('common_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={15} />, onClick: h.onDuplicate },
+    { type: 'action', label: h.t('common_delete', { defaultValue: 'Supprimer' }), icon: <DeleteIcon size={15} />, danger: true, shortcut: 'Suppr', onClick: h.onDelete },
     { type: 'separator' },
-    { type: 'submenu', label: h.t('data_change_type', { defaultValue: 'Changer le type de visuel' }), icon: <LayoutDashboard size={15} />, items: typeSubmenu },
-    { type: 'action', label: h.t('data_format', { defaultValue: 'Mettre en forme' }), icon: <Palette size={15} />, onClick: h.onFormat },
-    { type: 'action', label: h.t('data_focus_mode', { defaultValue: 'Mode Focus' }), icon: <Maximize2 size={15} />, onClick: h.onFocus },
+    { type: 'submenu', label: h.t('data_change_type', { defaultValue: 'Changer le type de visuel' }), icon: <DashboardIcon size={15} />, items: typeSubmenu },
+    { type: 'action', label: h.t('data_format', { defaultValue: 'Mettre en forme' }), icon: <PaletteIcon size={15} />, onClick: h.onFormat },
+    { type: 'action', label: h.t('data_focus_mode', { defaultValue: 'Mode Focus' }), icon: <MaximizeIcon size={15} />, onClick: h.onFocus },
     { type: 'separator' },
-    { type: 'action', label: h.t('data_bring_front', { defaultValue: 'Premier plan' }), icon: <BringToFront size={15} />, onClick: h.onFront },
-    { type: 'action', label: h.t('data_send_back', { defaultValue: 'Arrière-plan' }), icon: <SendToBack size={15} />, onClick: h.onBack },
-    { type: 'action', label: locked ? h.t('data_unlock', { defaultValue: 'Déverrouiller' }) : h.t('data_lock', { defaultValue: 'Verrouiller' }), icon: locked ? <Unlock size={15} /> : <Lock size={15} />, onClick: h.onLock },
+    { type: 'action', label: h.t('data_bring_front', { defaultValue: 'Premier plan' }), icon: <BringToFrontIcon size={15} />, onClick: h.onFront },
+    { type: 'action', label: h.t('data_send_back', { defaultValue: 'Arrière-plan' }), icon: <SendToBackIcon size={15} />, onClick: h.onBack },
+    { type: 'action', label: locked ? h.t('data_unlock', { defaultValue: 'Déverrouiller' }) : h.t('data_lock', { defaultValue: 'Verrouiller' }), icon: locked ? <UnlockIcon size={15} /> : <LockIcon size={15} />, onClick: h.onLock },
   ]
 }
 
@@ -1271,8 +1270,8 @@ function pageMenu(page: ReportPage | undefined, h: {
       </div>
     ) },
     { type: 'separator' },
-    { type: 'action', label: h.t('common_duplicate', { defaultValue: 'Dupliquer la page' }), icon: <Copy size={15} />, onClick: h.onDuplicate },
-    { type: 'action', label: h.t('common_delete', { defaultValue: 'Supprimer la page' }), icon: <Trash2 size={15} />, danger: true, onClick: h.onDelete },
+    { type: 'action', label: h.t('common_duplicate', { defaultValue: 'Dupliquer la page' }), icon: <CopyIcon size={15} />, onClick: h.onDuplicate },
+    { type: 'action', label: h.t('common_delete', { defaultValue: 'Supprimer la page' }), icon: <DeleteIcon size={15} />, danger: true, onClick: h.onDelete },
   ]
 }
 
@@ -1306,21 +1305,21 @@ function useDataRibbon(a: {
         cutDisabled: !hasSel,
         copyDisabled: !hasSel,
         extraItems: [
-          { id: 'del', kind: 'button', icon: <Trash2 size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), onClick: a.onDelete, disabled: !hasSel },
+          { id: 'del', kind: 'button', icon: <DeleteIcon size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), onClick: a.onDelete, disabled: !hasSel },
         ],
       }),
       { id: 'insert', label: t('data_grp_insert', { defaultValue: 'Insérer' }), items: [
-        { id: 'visual', kind: 'split', size: 'large', icon: <LayoutDashboard size={20} />, label: t('data_new_visual', { defaultValue: 'Nouveau visuel' }), onClick: () => openPane('visual'),
+        { id: 'visual', kind: 'split', size: 'large', icon: <DashboardIcon size={20} />, label: t('data_new_visual', { defaultValue: 'Nouveau visuel' }), onClick: () => openPane('visual'),
           splitItems: ['bar_chart', 'line_chart', 'pie_chart', 'kpi_card', 'data_table', 'matrix', 'treemap', 'gauge'].map(ty => ({ id: ty, kind: 'button' as const, label: VISUALS.find(v => v.type === ty)?.label ?? ty, onClick: () => a.onAddVisual(ty) })) },
-        { id: 'text', kind: 'button', icon: <TypeIcon size={15} />, label: t('data_text_box', { defaultValue: 'Zone de texte' }), onClick: () => a.onAddVisual('text') },
+        { id: 'text', kind: 'button', icon: <FontIcon size={15} />, label: t('data_text_box', { defaultValue: 'Zone de texte' }), onClick: () => a.onAddVisual('text') },
         { id: 'image', kind: 'button', icon: <ImageIcon size={15} />, label: t('data_image', { defaultValue: 'Image' }), onClick: () => a.onAddVisual('image') },
-        { id: 'shape', kind: 'button', icon: <Square size={15} />, label: t('data_shape', { defaultValue: 'Forme' }), onClick: () => a.onAddVisual('shape') },
+        { id: 'shape', kind: 'button', icon: <SquareIcon size={15} />, label: t('data_shape', { defaultValue: 'Forme' }), onClick: () => a.onAddVisual('shape') },
         { id: 'slicer', kind: 'button', icon: <FilterIcon size={15} />, label: t('data_slicer', { defaultValue: 'Segment' }), onClick: () => a.onAddVisual('slicer') },
       ] },
       { id: 'data', label: t('data_tab_data', { defaultValue: 'Données' }), items: [
-        { id: 'refresh', kind: 'button', size: 'large', icon: <RefreshCw size={20} />, label: t('data_refresh', { defaultValue: 'Actualiser' }), onClick: a.onRefresh },
-        { id: 'transform', kind: 'button', icon: <Database size={15} />, label: t('data_transform', { defaultValue: 'Transformer' }), onClick: () => a.onSwitchView?.('query') },
-        { id: 'model', kind: 'button', icon: <Network size={15} />, label: t('data_tab_model', { defaultValue: 'Modèle' }), onClick: () => a.onSwitchView?.('model') },
+        { id: 'refresh', kind: 'button', size: 'large', icon: <RefreshIcon size={20} />, label: t('data_refresh', { defaultValue: 'Actualiser' }), onClick: a.onRefresh },
+        { id: 'transform', kind: 'button', icon: <DatabaseIcon size={15} />, label: t('data_transform', { defaultValue: 'Transformer' }), onClick: () => a.onSwitchView?.('query') },
+        { id: 'model', kind: 'button', icon: <OrgChartIcon size={15} />, label: t('data_tab_model', { defaultValue: 'Modèle' }), onClick: () => a.onSwitchView?.('model') },
       ] },
       { id: 'themes', label: t('data_grp_theme', { defaultValue: 'Thème' }), items: [
         { id: 'theme', kind: 'gallery', options: REPORT_THEMES.slice(0, 6).map(th => ({ value: th.id, label: th.name, icon: <span className="w-5 h-5 rounded-full block" style={{ background: th.primaryColor }} title={th.name} /> })), onChange: a.onTheme },
@@ -1340,14 +1339,14 @@ function useDataRibbon(a: {
     id: 'modeling', label: t('data_tab_modeling', { defaultValue: 'Modélisation' }),
     groups: [
       { id: 'calc', label: t('data_grp_calc', { defaultValue: 'Calculs' }), items: [
-        { id: 'measure', kind: 'button', size: 'large', icon: <Sigma size={20} />, label: t('data_new_measure', { defaultValue: 'Nouvelle mesure' }), onClick: () => a.onSwitchView?.('model') },
-        { id: 'column', kind: 'button', icon: <Plus size={15} />, label: t('data_new_column', { defaultValue: 'Colonne calculée' }), onClick: () => a.onSwitchView?.('query') },
+        { id: 'measure', kind: 'button', size: 'large', icon: <SigmaIcon size={20} />, label: t('data_new_measure', { defaultValue: 'Nouvelle mesure' }), onClick: () => a.onSwitchView?.('model') },
+        { id: 'column', kind: 'button', icon: <PlusIcon size={15} />, label: t('data_new_column', { defaultValue: 'Colonne calculée' }), onClick: () => a.onSwitchView?.('query') },
       ] },
       { id: 'rel', label: t('data_grp_relations', { defaultValue: 'Relations' }), items: [
-        { id: 'manage', kind: 'button', size: 'large', icon: <Network size={20} />, label: t('data_manage_relations', { defaultValue: 'Gérer les relations' }), onClick: () => a.onSwitchView?.('model') },
+        { id: 'manage', kind: 'button', size: 'large', icon: <OrgChartIcon size={20} />, label: t('data_manage_relations', { defaultValue: 'Gérer les relations' }), onClick: () => a.onSwitchView?.('model') },
       ] },
       { id: 'src', label: t('data_grp_sources', { defaultValue: 'Sources' }), items: [
-        { id: 'newtable', kind: 'button', size: 'large', icon: <Database size={20} />, label: t('data_new_dataset', { defaultValue: 'Nouvelle table' }), onClick: () => a.onSwitchView?.('query') },
+        { id: 'newtable', kind: 'button', size: 'large', icon: <DatabaseIcon size={20} />, label: t('data_new_dataset', { defaultValue: 'Nouvelle table' }), onClick: () => a.onSwitchView?.('query') },
       ] },
     ],
   }
@@ -1356,17 +1355,17 @@ function useDataRibbon(a: {
     id: 'view', label: t('data_tab_view', { defaultValue: 'Affichage' }),
     groups: [
       { id: 'show', label: t('data_grp_show', { defaultValue: 'Afficher' }), items: [
-        { id: 'grid', kind: 'toggle', icon: <Grid2x2 size={15} />, label: t('data_view_grid', { defaultValue: 'Quadrillage' }), active: ed.showGrid, onClick: () => patch({ showGrid: !ed.showGrid }) },
-        { id: 'snap', kind: 'toggle', icon: <Magnet size={15} />, label: t('data_view_snap', { defaultValue: 'Aligner' }), active: ed.snapGrid, onClick: () => patch({ snapGrid: !ed.snapGrid }) },
+        { id: 'grid', kind: 'toggle', icon: <Grid2Icon size={15} />, label: t('data_view_grid', { defaultValue: 'Quadrillage' }), active: ed.showGrid, onClick: () => patch({ showGrid: !ed.showGrid }) },
+        { id: 'snap', kind: 'toggle', icon: <MagnetIcon size={15} />, label: t('data_view_snap', { defaultValue: 'Aligner' }), active: ed.snapGrid, onClick: () => patch({ snapGrid: !ed.snapGrid }) },
       ] },
       { id: 'panes', label: t('data_grp_panes', { defaultValue: 'Volets' }), items: [
-        { id: 'fields', kind: 'button', icon: <Database size={15} />, label: t('data_pane_fields', { defaultValue: 'Champs' }), onClick: () => openPane('fields') },
-        { id: 'viz', kind: 'button', icon: <LayoutDashboard size={15} />, label: t('data_pane_viz', { defaultValue: 'Visualisations' }), onClick: () => openPane('visual') },
-        { id: 'filters', kind: 'button', icon: <ListFilter size={15} />, label: t('data_pane_filters', { defaultValue: 'Filtres' }), onClick: () => openPane('filter') },
-        { id: 'fmt', kind: 'button', icon: <Palette size={15} />, label: t('data_format', { defaultValue: 'Format' }), onClick: () => openPane('format') },
+        { id: 'fields', kind: 'button', icon: <DatabaseIcon size={15} />, label: t('data_pane_fields', { defaultValue: 'Champs' }), onClick: () => openPane('fields') },
+        { id: 'viz', kind: 'button', icon: <DashboardIcon size={15} />, label: t('data_pane_viz', { defaultValue: 'Visualisations' }), onClick: () => openPane('visual') },
+        { id: 'filters', kind: 'button', icon: <FilterLinesIcon size={15} />, label: t('data_pane_filters', { defaultValue: 'Filtres' }), onClick: () => openPane('filter') },
+        { id: 'fmt', kind: 'button', icon: <PaletteIcon size={15} />, label: t('data_format', { defaultValue: 'Format' }), onClick: () => openPane('format') },
       ] },
       { id: 'fit', label: t('data_grp_fit', { defaultValue: 'Affichage' }), items: [
-        { id: 'focus', kind: 'button', size: 'large', icon: <Maximize2 size={20} />, label: t('data_focus_mode', { defaultValue: 'Mode Focus' }), onClick: () => selected && patch({ focusId: selected.id }), disabled: !hasSel },
+        { id: 'focus', kind: 'button', size: 'large', icon: <MaximizeIcon size={20} />, label: t('data_focus_mode', { defaultValue: 'Mode Focus' }), onClick: () => selected && patch({ focusId: selected.id }), disabled: !hasSel },
       ] },
     ],
   }
@@ -1376,18 +1375,18 @@ function useDataRibbon(a: {
     contextual: { accent: '#a142f4' }, visible: hasSel,
     groups: [
       { id: 'align', label: t('data_grp_align', { defaultValue: 'Aligner' }), items: [
-        { id: 'l', kind: 'button', icon: <AlignStartVertical size={15} />, tooltip: 'Gauche', onClick: () => a.onAlign('left') },
-        { id: 'c', kind: 'button', icon: <AlignCenterVertical size={15} />, tooltip: 'Centrer', onClick: () => a.onAlign('center') },
-        { id: 'r', kind: 'button', icon: <AlignEndVertical size={15} />, tooltip: 'Droite', onClick: () => a.onAlign('right') },
-        { id: 'd', kind: 'button', icon: <AlignHorizontalDistributeCenter size={15} />, tooltip: 'Répartir', onClick: () => a.onAlign('distribute') },
+        { id: 'l', kind: 'button', icon: <ObjectAlignLeftIcon size={15} />, tooltip: 'Gauche', onClick: () => a.onAlign('left') },
+        { id: 'c', kind: 'button', icon: <ObjectAlignCenterIcon size={15} />, tooltip: 'Centrer', onClick: () => a.onAlign('center') },
+        { id: 'r', kind: 'button', icon: <ObjectAlignRightIcon size={15} />, tooltip: 'Droite', onClick: () => a.onAlign('right') },
+        { id: 'd', kind: 'button', icon: <DistributeHorizontalIcon size={15} />, tooltip: 'Répartir', onClick: () => a.onAlign('distribute') },
       ] },
       { id: 'arrange', label: t('data_grp_arrange', { defaultValue: 'Disposer' }), items: [
-        { id: 'front', kind: 'button', icon: <BringToFront size={15} />, label: 'Premier plan', onClick: () => a.onZ('front') },
-        { id: 'back', kind: 'button', icon: <SendToBack size={15} />, label: 'Arrière-plan', onClick: () => a.onZ('back') },
-        { id: 'lock', kind: 'toggle', icon: <Lock size={15} />, label: 'Verrouiller', active: !!selected?.config.locked, onClick: a.onLock },
+        { id: 'front', kind: 'button', icon: <BringToFrontIcon size={15} />, label: 'Premier plan', onClick: () => a.onZ('front') },
+        { id: 'back', kind: 'button', icon: <SendToBackIcon size={15} />, label: 'Arrière-plan', onClick: () => a.onZ('back') },
+        { id: 'lock', kind: 'toggle', icon: <LockIcon size={15} />, label: 'Verrouiller', active: !!selected?.config.locked, onClick: a.onLock },
       ] },
       { id: 'style', label: t('data_grp_style', { defaultValue: 'Style' }), items: [
-        { id: 'fmt', kind: 'button', size: 'large', icon: <Palette size={20} />, label: t('data_format', { defaultValue: 'Mise en forme' }), onClick: () => openPane('format') },
+        { id: 'fmt', kind: 'button', size: 'large', icon: <PaletteIcon size={20} />, label: t('data_format', { defaultValue: 'Mise en forme' }), onClick: () => openPane('format') },
       ] },
     ],
   }

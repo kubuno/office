@@ -3,7 +3,7 @@
 // « Enregistrer ». Style BLANC TRANSLUCIDE identique à SaveButton → s'adapte à la
 // couleur de topbar de chaque module. `canUndo`/`canRedo` (optionnels) grisent le
 // bouton quand l'historique est vide ; absents → toujours actifs.
-import { Undo2, Redo2 } from 'lucide-react'
+import { RedoIcon, UndoIcon } from '../icons'
 
 export function UndoRedoButtons({ onUndo, onRedo, canUndo, canRedo, undoLabel, redoLabel }: {
   onUndo: () => void
@@ -19,10 +19,10 @@ export function UndoRedoButtons({ onUndo, onRedo, canUndo, canRedo, undoLabel, r
   return (
     <>
       <button onClick={onUndo} disabled={canUndo === false} title={undoLabel} aria-label={undoLabel} className={btn}>
-        <Undo2 size={15} />
+        <UndoIcon size={15} />
       </button>
       <button onClick={onRedo} disabled={canRedo === false} title={redoLabel} aria-label={redoLabel} className={btn}>
-        <Redo2 size={15} />
+        <RedoIcon size={15} />
       </button>
     </>
   )

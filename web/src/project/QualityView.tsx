@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatDate, toDate, prompt, useConfirm } from '@kubuno/sdk'
 import {
-  Gauge, Plus, Trash2, ChevronDown, ChevronRight, FlaskConical, TrendingUp, TrendingDown,
-  Minus, ClipboardCheck, Coins, ShieldCheck, TriangleAlert, ArrowRight, Ruler, CircleAlert,
-} from 'lucide-react'
+  AlertCircleIcon, AlertTriangleIcon, ArrowRightIcon, ChevronDownIcon, ChevronRightIcon,
+  ClipboardCheckIcon, CoinsIcon, DeleteIcon, FlaskIcon, GaugeIcon, MinusIcon, PlusIcon, RulerIcon,
+  ShieldCheckIcon, TrendDownIcon, TrendUpIcon,
+} from '../icons'
 import {
   Badge, Button, Callout, Card, ConfirmDialog, Dropdown, EmptyState, FloatingWindow,
   Input, ProgressBar, Textarea, Toggle, Tooltip, useIsMobile,
@@ -452,7 +453,7 @@ function MeasureForm({ unit, disabled, pending, compact, onSubmit }: {
       )}
       {/* `md` on purpose: h-9, the height of the two fields it sits beside. */}
       <Button
-        size="md" variant="secondary" icon={<Plus size={14} />}
+        size="md" variant="secondary" icon={<PlusIcon size={14} />}
         disabled={disabled || parsed === null} loading={pending}
         onClick={submit}
       >
@@ -516,7 +517,7 @@ function MetricCard({
           title={t('qual_toggle_detail', { defaultValue: 'Détail de l’indicateur' })}
           className="p-1 mt-1 rounded text-text-tertiary hover:bg-surface-2 shrink-0"
         >
-          {expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
+          {expanded ? <ChevronDownIcon size={15} /> : <ChevronRightIcon size={15} />}
         </button>
 
         <div className="min-w-0 flex-1 basis-64">
@@ -546,7 +547,7 @@ function MetricCard({
                       v: withUnit(lang, move.previous, m.unit),
                     })}
                   >
-                    {move.delta > 0 ? <TrendingUp size={13} /> : move.delta < 0 ? <TrendingDown size={13} /> : <Minus size={13} />}
+                    {move.delta > 0 ? <TrendUpIcon size={13} /> : move.delta < 0 ? <TrendDownIcon size={13} /> : <MinusIcon size={13} />}
                     {move.delta > 0 ? '+' : ''}{nf(lang, move.delta)}
                   </span>
                 )}
@@ -562,7 +563,7 @@ function MetricCard({
           </div>
 
           <div className="mt-1 text-xs text-text-secondary flex items-center gap-1.5 flex-wrap">
-            <Ruler size={12} className="shrink-0 text-text-tertiary" />
+            <RulerIcon size={12} className="shrink-0 text-text-tertiary" />
             {requirement ? (
               <span>{t('qual_requirement', { defaultValue: 'Exigence : {{req}}', req: requirement })}</span>
             ) : (
@@ -608,7 +609,7 @@ function MetricCard({
               title={t('common_delete', { defaultValue: 'Supprimer' })}
               className="p-1.5 mt-1 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger shrink-0"
             >
-              <Trash2 size={15} />
+              <DeleteIcon size={15} />
             </button>
           </div>
         )}
@@ -618,7 +619,7 @@ function MetricCard({
       {state === 'unrated' && (
         <div className="px-3 pb-3">
           <Callout
-            variant="info" icon={<CircleAlert size={16} />}
+            variant="info" icon={<AlertCircleIcon size={16} />}
             title={t('qual_unrated_title', { defaultValue: 'Rien à quoi comparer ce chiffre' })}
             action={canEdit && !expanded
               ? { label: t('qual_unrated_action', { defaultValue: 'Définir une tolérance' }), onClick: onToggle }
@@ -648,7 +649,7 @@ function MetricCard({
           {/* The method comes FIRST: a metric nobody can reproduce is a slogan. */}
           <div className="rounded-lg border border-border bg-surface-0 p-3">
             <div className="flex items-center gap-2 mb-2">
-              <FlaskConical size={15} className="text-text-secondary shrink-0" />
+              <FlaskIcon size={15} className="text-text-secondary shrink-0" />
               <span className="text-sm font-medium text-text-primary">
                 {t('qual_method', { defaultValue: 'Méthode de mesure' })}
               </span>
@@ -665,7 +666,7 @@ function MetricCard({
             />
             {!m.method.trim() && (
               <p className="text-xs text-warning mt-2 flex items-start gap-1">
-                <TriangleAlert size={13} className="shrink-0 mt-0.5" />
+                <AlertTriangleIcon size={13} className="shrink-0 mt-0.5" />
                 {t('qual_method_missing', {
                   defaultValue: 'Sans méthode, personne ne peut reproduire ce chiffre - ni le contester.',
                 })}
@@ -786,7 +787,7 @@ function MetricCard({
                         title={t('qual_delete_reading', { defaultValue: 'Supprimer cette mesure' })}
                         className="p-1 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger shrink-0"
                       >
-                        <Trash2 size={14} />
+                        <DeleteIcon size={14} />
                       </button>
                     )}
                   </li>
@@ -844,7 +845,7 @@ function CheckRow({ check, canEdit, isMobile, deliverableOptions, taskOptions, o
             title={t('common_delete', { defaultValue: 'Supprimer' })}
             className="p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger shrink-0"
           >
-            <Trash2 size={15} />
+            <DeleteIcon size={15} />
           </button>
         )}
       </div>
@@ -876,7 +877,7 @@ function CheckRow({ check, canEdit, isMobile, deliverableOptions, taskOptions, o
 
       {!check.deliverable_id && !check.task_id && (
         <p className="text-xs text-danger flex items-start gap-1">
-          <TriangleAlert size={13} className="shrink-0 mt-0.5" />
+          <AlertTriangleIcon size={13} className="shrink-0 mt-0.5" />
           {t('qual_check_orphan', {
             defaultValue: 'Ce contrôle ne porte sur rien : rattachez-le à un livrable ou à un lot de travail, sinon il ne prouve rien.',
           })}
@@ -1155,14 +1156,14 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <Gauge size={20} className="text-text-secondary shrink-0" />
+          <GaugeIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('qual_title', { defaultValue: 'Qualité' })}
           </h1>
           <div className="flex-1" />
           {canEdit && (
             <>
-              <Button size="sm" variant="secondary" icon={<ClipboardCheck size={14} />}
+              <Button size="sm" variant="secondary" icon={<ClipboardCheckIcon size={14} />}
                 disabled={!canAttach}
                 title={canAttach ? undefined : t('qual_check_needs_target', {
                   defaultValue: 'Créez d’abord un livrable ou un lot de travail : un contrôle porte toujours sur quelque chose.',
@@ -1170,7 +1171,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
                 onClick={() => setCheckOpen(true)}>
                 {t('qual_new_check', { defaultValue: 'Nouveau contrôle' })}
               </Button>
-              <Button size="sm" icon={<Plus size={14} />} onClick={() => setMetricOpen(true)}>
+              <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setMetricOpen(true)}>
                 {t('qual_new_metric', { defaultValue: 'Nouvel indicateur' })}
               </Button>
             </>
@@ -1227,7 +1228,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
         {/* ── Metrics ──────────────────────────────────────────────────────── */}
         <Card
           title={t('qual_metrics', { defaultValue: 'Indicateurs' })}
-          icon={<Gauge size={16} />}
+          icon={<GaugeIcon size={16} />}
           subtitle={t('qual_metrics_sub', {
             defaultValue: 'Ce que « assez bon » veut dire en chiffres, et la marge qu’il reste avant de ne plus l’être.',
           })}
@@ -1237,7 +1238,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
           ) : isError ? (
             <EmptyState
               variant="error"
-              icon={<Gauge size={26} />}
+              icon={<GaugeIcon size={26} />}
               title={t('qual_load_error', { defaultValue: 'La qualité n’a pas pu être chargée.' })}
               action={{ label: t('common_retry', { defaultValue: 'Réessayer' }), onClick: () => { void refetch() } }}
               compact
@@ -1246,14 +1247,14 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
           ) : metrics.length === 0 ? (
             <EmptyState
               variant="first-use"
-              icon={<Gauge size={26} />}
+              icon={<GaugeIcon size={26} />}
               title={t('qual_metrics_empty_title', { defaultValue: 'Aucun indicateur' })}
               description={t('qual_metrics_empty', {
                 defaultValue: 'Un indicateur transforme une intention - « le site doit être rapide » - en un nombre, une borne et une méthode pour l’obtenir. Sans borne, il n’y a rien à tenir.',
               })}
               action={canEdit ? {
                 label: t('qual_new_metric', { defaultValue: 'Nouvel indicateur' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setMetricOpen(true),
               } : undefined}
               compact
@@ -1287,7 +1288,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
         {/* ── Checks ───────────────────────────────────────────────────────── */}
         <Card
           title={t('qual_checks', { defaultValue: 'Contrôles' })}
-          icon={<ClipboardCheck size={16} />}
+          icon={<ClipboardCheckIcon size={16} />}
           subtitle={t('qual_checks_sub', {
             defaultValue: 'La preuve qu’un livrable a été vérifié - et, quand il ne passe pas, ce qui a été relevé.',
           })}
@@ -1302,14 +1303,14 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
           {(checks?.length ?? 0) === 0 ? (
             <EmptyState
               variant="first-use"
-              icon={<ClipboardCheck size={26} />}
+              icon={<ClipboardCheckIcon size={26} />}
               title={t('qual_checks_empty_title', { defaultValue: 'Aucun contrôle' })}
               description={t('qual_checks_empty', {
                 defaultValue: 'Un contrôle porte toujours sur un livrable ou un lot de travail : c’est ce qui le rend vérifiable. Les échecs remontent en tête de liste.',
               })}
               action={canEdit && canAttach ? {
                 label: t('qual_new_check', { defaultValue: 'Nouveau contrôle' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCheckOpen(true),
               } : undefined}
               compact
@@ -1352,12 +1353,12 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
         {/* ── Cost of quality ──────────────────────────────────────────────── */}
         <Card
           title={t('qual_coq', { defaultValue: 'Coût de la qualité' })}
-          icon={<Coins size={16} />}
+          icon={<CoinsIcon size={16} />}
           subtitle={t('qual_coq_sub', {
             defaultValue: 'Ce que le projet dépense pour éviter la défaillance, face à ce qu’il paie parce qu’elle est survenue. Lu sur les dépenses déjà saisies, jamais ressaisi.',
           })}
           actions={onOpenExpenses ? (
-            <Button size="sm" variant="text" icon={<ArrowRight size={14} />} onClick={onOpenExpenses}>
+            <Button size="sm" variant="text" icon={<ArrowRightIcon size={14} />} onClick={onOpenExpenses}>
               {t('qual_open_expenses', { defaultValue: 'Voir les dépenses' })}
             </Button>
           ) : undefined}
@@ -1365,7 +1366,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
           {coqTotal === 0 && unclassified === 0 ? (
             <EmptyState
               variant="first-use"
-              icon={<Coins size={26} />}
+              icon={<CoinsIcon size={26} />}
               title={t('qual_coq_empty_title', { defaultValue: 'Aucune dépense classée' })}
               description={t('qual_coq_empty', {
                 defaultValue: 'Le coût de la qualité se lit sur les dépenses du projet : chacune peut être marquée « prévention », « évaluation », « défaillance interne » ou « défaillance externe ». Tant qu’aucune ne l’est, il n’y a rien à opposer.',
@@ -1383,7 +1384,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
               <div className={`grid gap-3 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
                 <div className="rounded-lg border border-border bg-surface-0 p-4">
                   <div className="flex items-center gap-2 text-sm text-text-secondary">
-                    <ShieldCheck size={15} className="text-success shrink-0" />
+                    <ShieldCheckIcon size={15} className="text-success shrink-0" />
                     {t('qual_coq_conformance', { defaultValue: 'Dépensé pour éviter la défaillance' })}
                   </div>
                   <div className="text-2xl font-medium text-text-primary tabular-nums mt-1">
@@ -1396,7 +1397,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
                 </div>
                 <div className="rounded-lg border border-border bg-surface-0 p-4">
                   <div className="flex items-center gap-2 text-sm text-text-secondary">
-                    <TriangleAlert size={15} className="text-danger shrink-0" />
+                    <AlertTriangleIcon size={15} className="text-danger shrink-0" />
                     {t('qual_coq_failure', { defaultValue: 'Payé parce qu’elle est survenue' })}
                   </div>
                   <div className="text-2xl font-medium text-text-primary tabular-nums mt-1">
@@ -1454,7 +1455,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
       {metricOpen && (
         <FloatingWindow
           title={t('qual_new_metric', { defaultValue: 'Nouvel indicateur' })}
-          icon={<Gauge size={16} />}
+          icon={<GaugeIcon size={16} />}
           onClose={() => setMetricOpen(false)}
           defaultWidth={520} defaultHeight={460} padding={16} t={t}
           actions={{
@@ -1525,7 +1526,7 @@ export default function QualityView({ projectId, canEdit = true, onOpenExpenses,
       {checkOpen && (
         <FloatingWindow
           title={t('qual_new_check', { defaultValue: 'Nouveau contrôle' })}
-          icon={<ClipboardCheck size={16} />}
+          icon={<ClipboardCheckIcon size={16} />}
           onClose={() => setCheckOpen(false)}
           defaultWidth={520} defaultHeight={420} padding={16} t={t}
           actions={{

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { FloatingWindow, Button, Input } from '@ui'
-import { Tag, Pencil, Trash2, Plus } from 'lucide-react'
+import { DeleteIcon, PencilIcon, PlusIcon, TagIcon } from './icons'
 import { validateNameFormula, isValidDefinedName } from './formula-engine'
 
 interface NameManagerDialogProps {
@@ -53,7 +53,7 @@ export default function NameManagerDialog({ names, onSet, onDelete, onClose, sel
   return (
     <FloatingWindow
       title={t('names_title', { defaultValue: 'Gestionnaire de noms' })}
-      icon={<Tag size={16} />}
+      icon={<TagIcon size={16} />}
       onClose={onClose}
       backdrop
       resizable
@@ -86,10 +86,10 @@ export default function NameManagerDialog({ names, onSet, onDelete, onClose, sel
                     <td className="px-2 py-1.5">
                       <div className="flex gap-1 justify-end">
                         <button className="p-1 rounded hover:bg-surface-2 text-text-secondary" title={t('names_edit', { defaultValue: 'Modifier' })} onClick={() => startEdit(name)}>
-                          <Pencil size={14} />
+                          <PencilIcon size={14} />
                         </button>
                         <button className="p-1 rounded hover:bg-danger-light text-danger" title={t('names_delete', { defaultValue: 'Supprimer' })} onClick={() => onDelete(name)}>
-                          <Trash2 size={14} />
+                          <DeleteIcon size={14} />
                         </button>
                       </div>
                     </td>
@@ -128,7 +128,7 @@ export default function NameManagerDialog({ names, onSet, onDelete, onClose, sel
           {error && <div className="text-xs text-danger">{error}</div>}
           <div className="flex gap-2 justify-end">
             <Button className={DLG_BTN} variant="primary" onClick={submit}>
-              {editing ? <>{t('names_save', { defaultValue: 'Enregistrer' })}</> : <><Plus size={14} /> {t('names_add', { defaultValue: 'Ajouter' })}</>}
+              {editing ? <>{t('names_save', { defaultValue: 'Enregistrer' })}</> : <><PlusIcon size={14} /> {t('names_add', { defaultValue: 'Ajouter' })}</>}
             </Button>
             {editing && (
               <Button className={DLG_BTN} variant="ghost" onClick={startNew}>{t('names_cancel', { defaultValue: 'Annuler' })}</Button>

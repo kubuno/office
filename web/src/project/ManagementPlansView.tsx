@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatDate, toDate, useConfirm } from '@kubuno/sdk'
 import {
-  AlertTriangle, ArrowUpRight, Boxes, CalendarRange, CheckCircle2, CircleDashed, Coins,
-  Contact, Gauge, Layers, ListChecks, Megaphone, PenLine, Plus, Replace, Scale,
-  ShieldCheck, ShoppingCart, Target, Trash2, Users, Wrench,
-} from 'lucide-react'
+  AlertTriangleIcon, ArrowUpRightIcon, BalanceIcon, CalendarRangeIcon, CartIcon, CheckCircleIcon,
+  CircleDashedIcon, CoinsIcon, ContactCardIcon, DeleteIcon, EditLineIcon, GaugeIcon, LayersIcon,
+  ListChecksIcon, MegaphoneIcon, PackagesIcon, PlusIcon, ReplaceIcon, ShieldCheckIcon, TargetIcon,
+  UsersIcon, WrenchIcon,
+} from '../icons'
 import {
   Badge, Button, Callout, ConfirmDialog, Dropdown, EmptyState, Input, Textarea, Toggle,
   Tooltip, useIsMobile, type DropdownOption,
@@ -74,18 +75,18 @@ const AREA_TAB: Partial<Record<PlanArea, string>> = {
 }
 
 const AREA_ICON: Record<PlanArea, React.ReactNode> = {
-  scope:          <Target size={15} />,
-  requirements:   <ListChecks size={15} />,
-  schedule:       <CalendarRange size={15} />,
-  cost:           <Coins size={15} />,
-  quality:        <ShieldCheck size={15} />,
-  resource:       <Users size={15} />,
-  communications: <Megaphone size={15} />,
-  risk:           <AlertTriangle size={15} />,
-  procurement:    <ShoppingCart size={15} />,
-  stakeholder:    <Contact size={15} />,
-  change:         <Replace size={15} />,
-  configuration:  <Boxes size={15} />,
+  scope:          <TargetIcon size={15} />,
+  requirements:   <ListChecksIcon size={15} />,
+  schedule:       <CalendarRangeIcon size={15} />,
+  cost:           <CoinsIcon size={15} />,
+  quality:        <ShieldCheckIcon size={15} />,
+  resource:       <UsersIcon size={15} />,
+  communications: <MegaphoneIcon size={15} />,
+  risk:           <AlertTriangleIcon size={15} />,
+  procurement:    <CartIcon size={15} />,
+  stakeholder:    <ContactCardIcon size={15} />,
+  change:         <ReplaceIcon size={15} />,
+  configuration:  <PackagesIcon size={15} />,
 }
 
 function areaLabel(t: TFunction, area: PlanArea): string {
@@ -310,7 +311,7 @@ function ThresholdBox({ icon, title, effect, unset, tab, tabLabel, isSet, active
         <span className="text-sm font-semibold text-text-primary">{title}</span>
         <div className="flex-1" />
         <span className="inline-flex items-center gap-1 text-xs text-text-tertiary shrink-0">
-          <ArrowUpRight size={13} />
+          <ArrowUpRightIcon size={13} />
           {tabLabel}
         </span>
         {tab && onOpenArtifact && (
@@ -330,7 +331,7 @@ function ThresholdBox({ icon, title, effect, unset, tab, tabLabel, isSet, active
 
       {isSet && !active && (
         <p className="flex items-start gap-1.5 text-xs leading-relaxed" style={{ color: 'var(--color-warning)' }}>
-          <AlertTriangle size={13} className="shrink-0 mt-px" />
+          <AlertTriangleIcon size={13} className="shrink-0 mt-px" />
           <span>{notReadLabel}</span>
         </p>
       )}
@@ -369,7 +370,7 @@ function PlanThresholds({ plan, ctx }: { plan: ManagementPlan; ctx: PlanCtx }) {
     const isCost = plan.area === 'cost'
     return (
       <ThresholdBox
-        icon={<Gauge size={15} />}
+        icon={<GaugeIcon size={15} />}
         title={isCost
           ? t('proj_plan_th_cost_title', { defaultValue: 'Écart de coût admis' })
           : t('proj_plan_th_sched_title', { defaultValue: 'Écart de délai admis' })}
@@ -404,7 +405,7 @@ function PlanThresholds({ plan, ctx }: { plan: ManagementPlan; ctx: PlanCtx }) {
   if (plan.area === 'risk') {
     return (
       <ThresholdBox
-        icon={<Scale size={15} />}
+        icon={<BalanceIcon size={15} />}
         title={t('proj_plan_th_risk_title', { defaultValue: 'Appétit au risque' })}
         tabLabel={t('proj_plan_read_by_risks', { defaultValue: 'Lu par « Risques »' })}
         tab="risks"
@@ -435,7 +436,7 @@ function PlanThresholds({ plan, ctx }: { plan: ManagementPlan; ctx: PlanCtx }) {
     const isSet = plan.change_authority_amount !== null || plan.change_authority_days !== null
     return (
       <ThresholdBox
-        icon={<Scale size={15} />}
+        icon={<BalanceIcon size={15} />}
         title={t('proj_plan_th_change_title', { defaultValue: 'Ce que le chef de projet tranche seul' })}
         tabLabel={t('proj_plan_read_by_changes', { defaultValue: 'Lu par « Changements »' })}
         tab="changes"
@@ -528,7 +529,7 @@ function PlanCard({ slot, ctx }: { slot: PlanSlot; ctx: PlanCtx }) {
               onClick={() => onOpenArtifact(tab)}
               className="shrink-0 p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-text-primary"
             >
-              <ArrowUpRight size={15} />
+              <ArrowUpRightIcon size={15} />
             </button>
           </Tooltip>
         )}
@@ -541,14 +542,14 @@ function PlanCard({ slot, ctx }: { slot: PlanSlot; ctx: PlanCtx }) {
         // reflex of filling every box to make the page look finished.
         <div className="flex items-center gap-3 flex-wrap">
           <p className="flex items-start gap-1.5 text-xs text-text-tertiary leading-relaxed flex-1 min-w-[14rem]">
-            <CircleDashed size={13} className="shrink-0 mt-px" />
+            <CircleDashedIcon size={13} className="shrink-0 mt-px" />
             <span>{t('proj_plan_unplanned_hint', {
               defaultValue: 'Personne n’a écrit comment ce domaine est piloté. Tous les projets n’ont pas besoin des douze - ne le planifiez que s’il le mérite.',
             })}</span>
           </p>
           {canEdit && (
             <Button
-              size="sm" variant="secondary" icon={<Plus size={14} />}
+              size="sm" variant="secondary" icon={<PlusIcon size={14} />}
               loading={ctx.pendingArea === area}
               onClick={() => ctx.startPlanning(area)}
             >
@@ -560,7 +561,7 @@ function PlanCard({ slot, ctx }: { slot: PlanSlot; ctx: PlanCtx }) {
         <>
           {state === 'empty' && (
             <p className="flex items-start gap-1.5 text-xs leading-relaxed" style={{ color: 'var(--color-warning)' }}>
-              <AlertTriangle size={13} className="shrink-0 mt-px" />
+              <AlertTriangleIcon size={13} className="shrink-0 mt-px" />
               <span>{t('proj_plan_empty_hint', {
                 defaultValue: 'Le plan est activé mais l’approche est vide : il affirme que le domaine est gouverné sans dire comment.',
               })}</span>
@@ -604,7 +605,7 @@ function PlanCard({ slot, ctx }: { slot: PlanSlot; ctx: PlanCtx }) {
 
           <ProseField
             label={t('proj_plan_approach', { defaultValue: 'Approche' })}
-            icon={<PenLine size={13} />}
+            icon={<EditLineIcon size={13} />}
             value={plan.approach}
             rows={4}
             readOnly={readOnly}
@@ -613,7 +614,7 @@ function PlanCard({ slot, ctx }: { slot: PlanSlot; ctx: PlanCtx }) {
           />
           <ProseField
             label={t('proj_plan_roles', { defaultValue: 'Rôles' })}
-            icon={<Users size={13} />}
+            icon={<UsersIcon size={13} />}
             value={plan.roles}
             readOnly={readOnly}
             placeholder={t('proj_plan_roles_ph', { defaultValue: 'Qui fait quoi, et qui décide quand il faut trancher…' })}
@@ -621,7 +622,7 @@ function PlanCard({ slot, ctx }: { slot: PlanSlot; ctx: PlanCtx }) {
           />
           <ProseField
             label={t('proj_plan_procedures', { defaultValue: 'Procédures' })}
-            icon={<ListChecks size={13} />}
+            icon={<ListChecksIcon size={13} />}
             value={plan.procedures}
             readOnly={readOnly}
             placeholder={t('proj_plan_procedures_ph', { defaultValue: 'Les étapes à suivre, dans l’ordre, et ce qui les déclenche…' })}
@@ -629,7 +630,7 @@ function PlanCard({ slot, ctx }: { slot: PlanSlot; ctx: PlanCtx }) {
           />
           <ProseField
             label={t('proj_plan_tools', { defaultValue: 'Outils' })}
-            icon={<Wrench size={13} />}
+            icon={<WrenchIcon size={13} />}
             value={plan.tools}
             readOnly={readOnly}
             placeholder={t('proj_plan_tools_ph', { defaultValue: 'Modèles, registres, logiciels - ce sur quoi le domaine s’appuie…' })}
@@ -645,7 +646,7 @@ function PlanCard({ slot, ctx }: { slot: PlanSlot; ctx: PlanCtx }) {
             <div className="flex-1" />
             {canEdit && (
               <Button
-                size="sm" variant="textDanger" icon={<Trash2 size={14} />}
+                size="sm" variant="textDanger" icon={<DeleteIcon size={14} />}
                 onClick={() => ctx.askUnplan(area)}
               >
                 {t('proj_plan_unplan', { defaultValue: 'Ne plus planifier' })}
@@ -667,7 +668,7 @@ function EffectRow({ row, ctx }: { row: AppliedThreshold; ctx: PlanCtx }) {
         color: row.ignored ? 'var(--color-warning)'
           : row.value ? 'var(--color-success)' : 'var(--color-text-tertiary)',
       }}>
-        {row.ignored ? <AlertTriangle size={15} /> : row.value ? <CheckCircle2 size={15} /> : <CircleDashed size={15} />}
+        {row.ignored ? <AlertTriangleIcon size={15} /> : row.value ? <CheckCircleIcon size={15} /> : <CircleDashedIcon size={15} />}
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 flex-wrap">
@@ -697,7 +698,7 @@ function EffectRow({ row, ctx }: { row: AppliedThreshold; ctx: PlanCtx }) {
         </p>
       </div>
       {onOpenArtifact && (
-        <Button size="sm" variant="text" icon={<ArrowUpRight size={14} />}
+        <Button size="sm" variant="text" icon={<ArrowUpRightIcon size={14} />}
           onClick={() => onOpenArtifact(row.tab)}>
           {t('proj_plan_open_artifact', { defaultValue: 'Ouvrir' })}
         </Button>
@@ -930,7 +931,7 @@ export default function ManagementPlansView({ projectId, canEdit = true, onOpenA
         <div className="p-6">
           <EmptyState
             variant="error"
-            icon={<Layers size={26} />}
+            icon={<LayersIcon size={26} />}
             title={t('proj_plan_error_title', { defaultValue: 'Les plans de management n’ont pas pu être chargés' })}
             description={t('proj_plan_error_desc', { defaultValue: 'Rien n’est connu de ce que le projet a planifié : mieux vaut réessayer que de lire une page vide.' })}
             action={{ label: t('common_retry', { defaultValue: 'Réessayer' }), onClick: () => { void refetch() } }}
@@ -946,7 +947,7 @@ export default function ManagementPlansView({ projectId, canEdit = true, onOpenA
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <Layers size={20} className="text-text-secondary shrink-0" />
+          <LayersIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_plan_title', { defaultValue: 'Plans de management' })}
           </h1>
@@ -975,7 +976,7 @@ export default function ManagementPlansView({ projectId, canEdit = true, onOpenA
         {withoutApproach.length > 0 && (
           <Callout
             variant="warning"
-            icon={<AlertTriangle size={16} />}
+            icon={<AlertTriangleIcon size={16} />}
             title={t('proj_plan_gap_title', {
               defaultValue: '{{n}} plan(s) activé(s) sans approche rédigée',
               n: withoutApproach.length,
@@ -1001,7 +1002,7 @@ export default function ManagementPlansView({ projectId, canEdit = true, onOpenA
         {/* ── What this screen changes elsewhere ── */}
         <div className="bg-surface-0 border border-border rounded-xl p-5">
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            <Gauge size={18} className="text-text-secondary shrink-0" />
+            <GaugeIcon size={18} className="text-text-secondary shrink-0" />
             <h2 className="text-sm font-semibold text-text-primary">
               {t('proj_plan_effects_title', { defaultValue: 'Ce que ces plans changent ailleurs' })}
             </h2>

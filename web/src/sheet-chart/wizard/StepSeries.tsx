@@ -4,7 +4,7 @@
 // first edit converts the draft to explicit series (withExplicitSeries).
 
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react'
+import { ChevronDownIcon, ChevronUpIcon, DeleteIcon, PlusIcon } from '../../icons'
 import { ColorField } from '@ui'
 import type { SheetChart, SheetChartSeries } from '../../api'
 import { CellValueGetter } from '../data'
@@ -67,10 +67,10 @@ export function StepSeries({ draft, onChange, getCell, t }: {
           )}
         </div>
         <div className="flex items-center gap-0.5 border-t border-border p-1">
-          <button type="button" onClick={add} title={t('sheet_chart_add_series', { defaultValue: 'Ajouter une série' })} className="w-7 h-7 flex items-center justify-center rounded hover:bg-[#f1f3f4]"><Plus size={14} /></button>
-          <button type="button" onClick={remove} disabled={!s} title={t('common_delete', { defaultValue: 'Supprimer' })} className="w-7 h-7 flex items-center justify-center rounded hover:bg-[#f1f3f4] disabled:opacity-40"><Trash2 size={14} /></button>
-          <button type="button" onClick={() => move(-1)} disabled={selIdx <= 0} title={t('sheet_chart_move_up', { defaultValue: 'Monter' })} className="w-7 h-7 flex items-center justify-center rounded hover:bg-[#f1f3f4] disabled:opacity-40"><ChevronUp size={14} /></button>
-          <button type="button" onClick={() => move(1)} disabled={selIdx >= series.length - 1} title={t('sheet_chart_move_down', { defaultValue: 'Descendre' })} className="w-7 h-7 flex items-center justify-center rounded hover:bg-[#f1f3f4] disabled:opacity-40"><ChevronDown size={14} /></button>
+          <button type="button" onClick={add} title={t('sheet_chart_add_series', { defaultValue: 'Ajouter une série' })} className="w-7 h-7 flex items-center justify-center rounded hover:bg-[#f1f3f4]"><PlusIcon size={14} /></button>
+          <button type="button" onClick={remove} disabled={!s} title={t('common_delete', { defaultValue: 'Supprimer' })} className="w-7 h-7 flex items-center justify-center rounded hover:bg-[#f1f3f4] disabled:opacity-40"><DeleteIcon size={14} /></button>
+          <button type="button" onClick={() => move(-1)} disabled={selIdx <= 0} title={t('sheet_chart_move_up', { defaultValue: 'Monter' })} className="w-7 h-7 flex items-center justify-center rounded hover:bg-[#f1f3f4] disabled:opacity-40"><ChevronUpIcon size={14} /></button>
+          <button type="button" onClick={() => move(1)} disabled={selIdx >= series.length - 1} title={t('sheet_chart_move_down', { defaultValue: 'Descendre' })} className="w-7 h-7 flex items-center justify-center rounded hover:bg-[#f1f3f4] disabled:opacity-40"><ChevronDownIcon size={14} /></button>
         </div>
       </div>
       <div className="flex-1 min-w-0 p-3 space-y-3 overflow-auto">

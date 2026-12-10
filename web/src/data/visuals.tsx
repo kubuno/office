@@ -5,12 +5,11 @@ import { Dropdown, Checkbox } from '@ui'
 import { type ReactNode } from 'react'
 import { useSignedUrl } from '@kubuno/sdk'
 import {
-  TrendingUp, TrendingDown, BarChart3, BarChartHorizontal, LineChart as LineIcon,
-  AreaChart, PieChart as PieIcon, Donut, Gauge as GaugeIcon, Table as TableIcon,
-  Grid3x3, ScatterChart as ScatterIcon, Activity, Filter, Type, Image as ImageIcon,
-  Square, Hash, Layers, Radar as RadarIcon, Funnel, Waypoints, Rows3, SquareStack,
-  ChartColumnBig, ChartColumnStacked, Sigma, Minus,
-} from 'lucide-react'
+  ChartAreaIcon, ChartBarIcon, ChartColumnIcon, ChartDonutIcon, ChartLineIcon, ChartPieIcon,
+  ChartRadarIcon, ChartScatterIcon, ChartStackedIcon, FilterIcon, FontIcon, GaugeIcon, Grid3Icon,
+  HashIcon, ImageIcon, LayersIcon, MinusIcon, PulseIcon, RowsIcon, SigmaIcon, SquareIcon, StackIcon,
+  TableIcon, TrendDownIcon, TrendUpIcon, WaypointsIcon,
+} from '../icons'
 import clsx from 'clsx'
 import { formatValue, formatAxis, formatLabel, toNum, type NumberFormat } from './format'
 import { paletteById, colorScale } from './palettes'
@@ -42,51 +41,51 @@ export interface VisualDef { type: string; label: string; icon: ReactNode; categ
 
 export const VISUALS: VisualDef[] = [
   // Cards
-  { type: 'card',           label: 'Carte',                 icon: <Hash size={18} />,            category: 'cards' },
-  { type: 'kpi_card',       label: 'Indicateur (KPI)',      icon: <TrendingUp size={18} />,      category: 'cards' },
-  { type: 'multi_row_card', label: 'Carte multi-lignes',    icon: <Rows3 size={18} />,           category: 'cards' },
+  { type: 'card',           label: 'Carte',                 icon: <HashIcon size={18} />,            category: 'cards' },
+  { type: 'kpi_card',       label: 'Indicateur (KPI)',      icon: <TrendUpIcon size={18} />,      category: 'cards' },
+  { type: 'multi_row_card', label: 'Carte multi-lignes',    icon: <RowsIcon size={18} />,           category: 'cards' },
   { type: 'gauge',          label: 'Jauge',                 icon: <GaugeIcon size={18} />,       category: 'cards' },
-  { type: 'bullet',         label: 'Jauge linéaire',        icon: <Minus size={18} />,           category: 'cards' },
-  { type: 'kpi_grid',       label: 'Grille de KPI',         icon: <Grid3x3 size={18} />,         category: 'cards' },
+  { type: 'bullet',         label: 'Jauge linéaire',        icon: <MinusIcon size={18} />,           category: 'cards' },
+  { type: 'kpi_grid',       label: 'Grille de KPI',         icon: <Grid3Icon size={18} />,         category: 'cards' },
   // Bars / columns
-  { type: 'bar_chart',      label: 'Histogramme groupé',    icon: <BarChart3 size={18} />,       category: 'bars' },
-  { type: 'column_h',       label: 'Barres horizontales',   icon: <BarChartHorizontal size={18} />, category: 'bars' },
-  { type: 'stacked_bar',    label: 'Histogramme empilé',    icon: <ChartColumnStacked size={18} />, category: 'bars' },
-  { type: 'stacked_bar_100',label: 'Empilé 100 %',          icon: <ChartColumnBig size={18} />,  category: 'bars' },
-  { type: 'ribbon_chart',   label: 'Graphique ruban',       icon: <Layers size={18} />,          category: 'bars' },
+  { type: 'bar_chart',      label: 'Histogramme groupé',    icon: <ChartColumnIcon size={18} />,       category: 'bars' },
+  { type: 'column_h',       label: 'Barres horizontales',   icon: <ChartBarIcon size={18} />, category: 'bars' },
+  { type: 'stacked_bar',    label: 'Histogramme empilé',    icon: <ChartStackedIcon size={18} />, category: 'bars' },
+  { type: 'stacked_bar_100',label: 'Empilé 100 %',          icon: <ChartColumnIcon size={18} />,  category: 'bars' },
+  { type: 'ribbon_chart',   label: 'Graphique ruban',       icon: <LayersIcon size={18} />,          category: 'bars' },
   // Lines / areas
-  { type: 'line_chart',     label: 'Courbe',                icon: <LineIcon size={18} />,        category: 'lines' },
-  { type: 'smooth_line',    label: 'Courbe lissée',         icon: <Activity size={18} />,        category: 'lines' },
-  { type: 'step_line',      label: 'Courbe en escalier',    icon: <LineIcon size={18} />,        category: 'lines' },
-  { type: 'area_chart',     label: 'Aires',                 icon: <AreaChart size={18} />,       category: 'lines' },
-  { type: 'stacked_area',   label: 'Aires empilées',        icon: <AreaChart size={18} />,       category: 'lines' },
-  { type: 'combo_chart',    label: 'Histogramme + courbe',  icon: <BarChart3 size={18} />,       category: 'lines' },
-  { type: 'sparkline',      label: 'Sparkline',             icon: <Activity size={18} />,        category: 'lines' },
+  { type: 'line_chart',     label: 'Courbe',                icon: <ChartLineIcon size={18} />,        category: 'lines' },
+  { type: 'smooth_line',    label: 'Courbe lissée',         icon: <PulseIcon size={18} />,        category: 'lines' },
+  { type: 'step_line',      label: 'Courbe en escalier',    icon: <ChartLineIcon size={18} />,        category: 'lines' },
+  { type: 'area_chart',     label: 'Aires',                 icon: <ChartAreaIcon size={18} />,       category: 'lines' },
+  { type: 'stacked_area',   label: 'Aires empilées',        icon: <ChartAreaIcon size={18} />,       category: 'lines' },
+  { type: 'combo_chart',    label: 'Histogramme + courbe',  icon: <ChartColumnIcon size={18} />,       category: 'lines' },
+  { type: 'sparkline',      label: 'Sparkline',             icon: <PulseIcon size={18} />,        category: 'lines' },
   // Part-to-whole
-  { type: 'pie_chart',      label: 'Secteurs',              icon: <PieIcon size={18} />,         category: 'parts' },
-  { type: 'donut_chart',    label: 'Anneau',                icon: <Donut size={18} />,           category: 'parts' },
-  { type: 'funnel',         label: 'Entonnoir',             icon: <Funnel size={18} />,          category: 'parts' },
-  { type: 'waterfall',      label: 'Cascade',               icon: <SquareStack size={18} />,     category: 'parts' },
-  { type: 'treemap',        label: 'Compartimentage',       icon: <Grid3x3 size={18} />,         category: 'parts' },
+  { type: 'pie_chart',      label: 'Secteurs',              icon: <ChartPieIcon size={18} />,         category: 'parts' },
+  { type: 'donut_chart',    label: 'Anneau',                icon: <ChartDonutIcon size={18} />,           category: 'parts' },
+  { type: 'funnel',         label: 'Entonnoir',             icon: <FilterIcon size={18} />,          category: 'parts' },
+  { type: 'waterfall',      label: 'Cascade',               icon: <StackIcon size={18} />,     category: 'parts' },
+  { type: 'treemap',        label: 'Compartimentage',       icon: <Grid3Icon size={18} />,         category: 'parts' },
   // Tables
   { type: 'data_table',     label: 'Table',                 icon: <TableIcon size={18} />,       category: 'tables' },
-  { type: 'matrix',         label: 'Matrice (TCD)',         icon: <Grid3x3 size={18} />,         category: 'tables' },
+  { type: 'matrix',         label: 'Matrice (TCD)',         icon: <Grid3Icon size={18} />,         category: 'tables' },
   // Distribution / correlation
-  { type: 'scatter_chart',  label: 'Nuage de points',       icon: <ScatterIcon size={18} />,     category: 'distribution' },
-  { type: 'bubble_chart',   label: 'Bulles',                icon: <ScatterIcon size={18} />,     category: 'distribution' },
-  { type: 'histogram',      label: 'Distribution',          icon: <BarChart3 size={18} />,       category: 'distribution' },
-  { type: 'box_plot',       label: 'Boîte à moustaches',    icon: <Sigma size={18} />,           category: 'distribution' },
-  { type: 'radar_chart',    label: 'Radar',                 icon: <RadarIcon size={18} />,       category: 'distribution' },
-  { type: 'heatmap',        label: 'Carte de chaleur',      icon: <Grid3x3 size={18} />,         category: 'distribution' },
+  { type: 'scatter_chart',  label: 'Nuage de points',       icon: <ChartScatterIcon size={18} />,     category: 'distribution' },
+  { type: 'bubble_chart',   label: 'Bulles',                icon: <ChartScatterIcon size={18} />,     category: 'distribution' },
+  { type: 'histogram',      label: 'Distribution',          icon: <ChartColumnIcon size={18} />,       category: 'distribution' },
+  { type: 'box_plot',       label: 'Boîte à moustaches',    icon: <SigmaIcon size={18} />,           category: 'distribution' },
+  { type: 'radar_chart',    label: 'Radar',                 icon: <ChartRadarIcon size={18} />,       category: 'distribution' },
+  { type: 'heatmap',        label: 'Carte de chaleur',      icon: <Grid3Icon size={18} />,         category: 'distribution' },
   // Filters
-  { type: 'slicer',         label: 'Segment (liste)',       icon: <Filter size={18} />,          category: 'filters' },
-  { type: 'slicer_dropdown',label: 'Segment (menu)',        icon: <Filter size={18} />,          category: 'filters' },
-  { type: 'slicer_range',   label: 'Segment numérique',     icon: <Filter size={18} />,          category: 'filters' },
+  { type: 'slicer',         label: 'Segment (liste)',       icon: <FilterIcon size={18} />,          category: 'filters' },
+  { type: 'slicer_dropdown',label: 'Segment (menu)',        icon: <FilterIcon size={18} />,          category: 'filters' },
+  { type: 'slicer_range',   label: 'Segment numérique',     icon: <FilterIcon size={18} />,          category: 'filters' },
   // Other
-  { type: 'text',           label: 'Zone de texte',         icon: <Type size={18} />,            category: 'other' },
+  { type: 'text',           label: 'Zone de texte',         icon: <FontIcon size={18} />,            category: 'other' },
   { type: 'image',          label: 'Image',                 icon: <ImageIcon size={18} />,       category: 'other' },
-  { type: 'shape',          label: 'Forme',                 icon: <Square size={18} />,          category: 'other' },
-  { type: 'progress_ring',  label: 'Anneau de progression', icon: <Waypoints size={18} />,       category: 'other' },
+  { type: 'shape',          label: 'Forme',                 icon: <SquareIcon size={18} />,          category: 'other' },
+  { type: 'progress_ring',  label: 'Anneau de progression', icon: <WaypointsIcon size={18} />,       category: 'other' },
 ]
 
 export function visualDef(type: string): VisualDef | undefined { return VISUALS.find(v => v.type === type) }
@@ -154,7 +153,7 @@ function KpiCard({ c, data }: { c: VConfig; data: Record<string, unknown>[] }) {
       <p className="text-3xl font-medium text-[#202124] leading-tight">{formatValue(value, fmtOf(c), { prefix: c.prefix as string, suffix: c.suffix as string })}</p>
       {delta !== null && (
         <div className={clsx('flex items-center gap-1 text-sm font-medium', positive ? 'text-[#1e8e3e]' : 'text-[#d93025]')}>
-          {delta >= 0 ? <TrendingUp size={15} /> : <TrendingDown size={15} />}
+          {delta >= 0 ? <TrendUpIcon size={15} /> : <TrendDownIcon size={15} />}
           <span>{delta >= 0 ? '+' : ''}{delta.toFixed(1)} %</span>
           {(c.compare_label as string) && <span className="text-[#9aa0a6] font-normal">{c.compare_label as string}</span>}
         </div>

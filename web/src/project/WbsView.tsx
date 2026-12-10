@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { ListTree, Milestone, FolderTree, FileText, Ban, ExternalLink, RotateCcw, Package, AlertTriangle } from 'lucide-react'
+import {
+  AlertTriangleIcon, BanIcon, FileTextIcon, FolderTreeIcon, ListTreeIcon, MilestoneIcon,
+  OpenExternalIcon, PackageIcon, RotateLeftIcon,
+} from '../icons'
 import { Button, Input, Textarea, Badge, Callout, EmptyState, useIsMobile } from '@ui'
 import { projectsApi, type WbsElement, type WbsDictionaryEdit } from '../api'
 
@@ -99,7 +102,7 @@ function WbsRow({ element, depth, selected, undefinedPackage, onSelect }: {
 }) {
   const { t } = useTranslation('office')
   const isSummary = element.task_type === 'summary'
-  const Icon = element.task_type === 'milestone' ? Milestone : isSummary ? FolderTree : FileText
+  const Icon = element.task_type === 'milestone' ? MilestoneIcon : isSummary ? FolderTreeIcon : FileTextIcon
 
   return (
     <button
@@ -120,7 +123,7 @@ function WbsRow({ element, depth, selected, undefinedPackage, onSelect }: {
           title={t('proj_wbs_undefined_hint', { defaultValue: 'Ce lot de travail n’a pas d’entrée de dictionnaire : personne n’a écrit ce qu’il couvre.' })}
         >
           <Badge variant="warning" size="sm">
-            <span className="inline-flex items-center gap-1"><AlertTriangle size={11} />{t('proj_wbs_undefined', { defaultValue: 'à définir' })}</span>
+            <span className="inline-flex items-center gap-1"><AlertTriangleIcon size={11} />{t('proj_wbs_undefined', { defaultValue: 'à définir' })}</span>
           </Badge>
         </span>
       )}
@@ -132,7 +135,7 @@ function WbsRow({ element, depth, selected, undefinedPackage, onSelect }: {
           className="shrink-0 inline-flex items-center gap-1 text-[11px] text-text-tertiary"
           title={t('proj_wbs_deliverables_hint', { defaultValue: 'Livrables produits par ce lot de travail' })}
         >
-          <Package size={11} />
+          <PackageIcon size={11} />
           {element.deliverable_count}
         </span>
       )}
@@ -227,7 +230,7 @@ export default function WbsView({ projectId, onOpenTask, canEdit = true }: {
         </div>
         {onOpenTask && (
           <Button
-            size="sm" variant="ghost" icon={<ExternalLink size={14} />}
+            size="sm" variant="ghost" icon={<OpenExternalIcon size={14} />}
             title={t('proj_wbs_open_task', { defaultValue: 'Ouvrir dans le planning' })}
             onClick={() => onOpenTask(selected.id)}
           >
@@ -238,7 +241,7 @@ export default function WbsView({ projectId, onOpenTask, canEdit = true }: {
 
       <div className="p-4 space-y-4">
         {!selected.has_dictionary && (
-          <Callout variant="info" icon={<FileText size={16} />}>
+          <Callout variant="info" icon={<FileTextIcon size={16} />}>
             {t('proj_wbs_dict_empty', { defaultValue: 'Aucune entrée de dictionnaire pour ce lot. Elle sera créée dès la première valeur saisie.' })}
           </Callout>
         )}
@@ -266,7 +269,7 @@ export default function WbsView({ projectId, onOpenTask, canEdit = true }: {
             own block rather than a line among eight, because it is the only one
             that is read AFTER the project started, under pressure. */}
         <Callout
-          variant="warning" icon={<Ban size={16} />}
+          variant="warning" icon={<BanIcon size={16} />}
           title={t('proj_wbs_exclusions', { defaultValue: 'Hors périmètre' })}
         >
           <LongField
@@ -310,7 +313,7 @@ export default function WbsView({ projectId, onOpenTask, canEdit = true }: {
       {list.length === 0 ? (
         <EmptyState
           variant="first-use"
-          icon={<ListTree size={26} />}
+          icon={<ListTreeIcon size={26} />}
           title={t('proj_wbs_empty_title', { defaultValue: 'Aucun élément' })}
           description={t('proj_wbs_empty', { defaultValue: 'L’arborescence est numérotée à partir du planning : créez des tâches et des tâches récapitulatives, leur code (1, 1.2, 1.2.3…) en découle.' })}
           t={t}
@@ -343,7 +346,7 @@ export default function WbsView({ projectId, onOpenTask, canEdit = true }: {
   return (
     <div className="flex-1 min-h-0 flex flex-col bg-surface-1">
       <div className="px-4 pt-4 flex items-center gap-3 flex-wrap">
-        <ListTree size={20} className="text-text-secondary shrink-0" />
+        <ListTreeIcon size={20} className="text-text-secondary shrink-0" />
         <h1 className="text-xl font-semibold text-text-primary">{t('proj_wbs_title', { defaultValue: 'Organigramme des tâches (WBS)' })}</h1>
         {packageCount > 0 && (
           <Badge variant={undefinedCount > 0 ? 'warning' : 'success'}>
@@ -355,7 +358,7 @@ export default function WbsView({ projectId, onOpenTask, canEdit = true }: {
         <div className="flex-1" />
         {canEdit && (
           <Button
-            size="sm" variant="secondary" icon={<RotateCcw size={14} />}
+            size="sm" variant="secondary" icon={<RotateLeftIcon size={14} />}
             loading={renumberMut.isPending}
             title={t('proj_wbs_renumber_hint', { defaultValue: 'Recalcule les codes à partir de l’arborescence du planning.' })}
             onClick={() => renumberMut.mutate()}

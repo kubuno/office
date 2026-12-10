@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatDate, toDate, toISODate, useAuthStore, useConfirm } from '@kubuno/sdk'
 import {
-  AlertTriangle, ArrowUpRight, BookOpen, CalendarCheck, CheckCircle2, ClipboardCheck,
-  FileText, Handshake, KeyRound, Lightbulb, Link2, ListChecks, Lock, Plus, Scale,
-  Target, ThumbsDown, ThumbsUp, Trash2, Undo2,
-} from 'lucide-react'
+  AlertTriangleIcon, ArrowUpRightIcon, BalanceIcon, BookOpenIcon, CalendarCheckIcon, CheckCircleIcon,
+  ClipboardCheckIcon, DeleteIcon, FileTextIcon, HandshakeIcon, KeyIcon, LightbulbIcon, LinkIcon,
+  ListChecksIcon, LockIcon, PlusIcon, TargetIcon, ThumbsDownIcon, ThumbsUpIcon, UndoIcon,
+} from '../icons'
 import {
   Badge, Button, Callout, ConfirmDialog, Dropdown, EmptyState, FloatingWindow,
   Input, ProgressBar, Textarea, Tooltip, useIsMobile, type DropdownOption,
@@ -140,8 +140,8 @@ function CheckRow({ check, label, onOpenArtifact, t }: {
   return (
     <li className="flex items-center gap-2 py-1.5 border-b border-border last:border-b-0">
       {check.ok
-        ? <CheckCircle2 size={16} className="shrink-0" style={{ color: tone }} />
-        : <AlertTriangle size={16} className="shrink-0" style={{ color: tone }} />}
+        ? <CheckCircleIcon size={16} className="shrink-0" style={{ color: tone }} />
+        : <AlertTriangleIcon size={16} className="shrink-0" style={{ color: tone }} />}
       <span className={check.ok ? 'text-sm text-text-tertiary' : 'text-sm text-text-primary'}>
         {label}
       </span>
@@ -156,7 +156,7 @@ function CheckRow({ check, label, onOpenArtifact, t }: {
           {t('proj_closure_check_ok', { defaultValue: 'réglé' })}
         </span>
       ) : tab && onOpenArtifact ? (
-        <Button size="sm" variant="text" icon={<ArrowUpRight size={14} />}
+        <Button size="sm" variant="text" icon={<ArrowUpRightIcon size={14} />}
           onClick={() => onOpenArtifact(tab)}>
           {t('proj_closure_check_open', { defaultValue: 'Ouvrir' })}
         </Button>
@@ -379,7 +379,7 @@ function Attachment({ label, options, value, display, tab, ctx, onChange }: {
               onClick={() => onOpenArtifact(tab)}
               className="shrink-0 p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-text-primary"
             >
-              <ArrowUpRight size={15} />
+              <ArrowUpRightIcon size={15} />
             </button>
           </Tooltip>
         )}
@@ -437,7 +437,7 @@ function LessonCard({ lesson, ctx }: { lesson: Lesson; ctx: LessonCtx }) {
               onClick={() => ctx.askDelete(lesson)}
               className="shrink-0 p-1.5 rounded hover:bg-surface-2 text-text-tertiary hover:text-danger"
             >
-              <Trash2 size={15} />
+              <DeleteIcon size={15} />
             </button>
           </Tooltip>
         )}
@@ -471,7 +471,7 @@ function LessonCard({ lesson, ctx }: { lesson: Lesson; ctx: LessonCtx }) {
       >
         <LessonField
           label={t('proj_lesson_recommendation', { defaultValue: 'Recommandation' })}
-          icon={<Lightbulb size={14} style={{ color: hasReco ? 'var(--color-primary)' : 'var(--color-warning)' }} />}
+          icon={<LightbulbIcon size={14} style={{ color: hasReco ? 'var(--color-primary)' : 'var(--color-warning)' }} />}
           rows={3}
           value={lesson.recommendation}
           placeholder={t('proj_lesson_recommendation_ph', { defaultValue: 'Ce que le prochain projet devrait faire - ou éviter…' })}
@@ -877,7 +877,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="error"
-              icon={<ClipboardCheck size={26} />}
+              icon={<ClipboardCheckIcon size={26} />}
               title={t('proj_closure_load_error', { defaultValue: 'La clôture n’a pas pu être chargée.' })}
               action={{ label: t('common_retry', { defaultValue: 'Réessayer' }), onClick: () => { void refetch() } }}
               t={t}
@@ -907,7 +907,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <ClipboardCheck size={20} className="text-text-secondary shrink-0" />
+          <ClipboardCheckIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_closure_title', { defaultValue: 'Clôture du projet' })}
           </h1>
@@ -926,7 +926,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
         {closed ? (
           <Callout
             variant="success"
-            icon={<Lock size={16} />}
+            icon={<LockIcon size={16} />}
             title={closure.closed_on
               ? t('proj_closure_closed_on', { defaultValue: 'Projet clos le {{date}}', date: fmtDate(closure.closed_on) })
               : t('proj_closure_closed', { defaultValue: 'Projet clos' })}
@@ -940,7 +940,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
                 </span>
                 <div className="flex-1" />
                 {isOwner && canEdit && (
-                  <Button size="sm" variant="secondary" icon={<Undo2 size={14} />}
+                  <Button size="sm" variant="secondary" icon={<UndoIcon size={14} />}
                     loading={reopenMut.isPending} onClick={askReopen}>
                     {t('proj_closure_reopen_action', { defaultValue: 'Rouvrir le projet' })}
                   </Button>
@@ -951,7 +951,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
                 // project precisely because nobody would remember it otherwise.
                 <div className="rounded-lg border p-3" style={{ borderColor: 'var(--color-warning)' }}>
                   <p className="flex items-center gap-1.5 text-xs font-medium mb-1" style={{ color: 'var(--color-warning)' }}>
-                    <AlertTriangle size={13} />
+                    <AlertTriangleIcon size={13} />
                     {t('proj_closure_override_title', { defaultValue: 'Clos malgré des points ouverts - motif' })}
                   </p>
                   <p className="text-sm text-text-primary whitespace-pre-wrap">{closure.override_reason}</p>
@@ -962,7 +962,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
         ) : (
           <Callout
             variant={summary?.ready ? 'success' : 'warning'}
-            icon={summary?.ready ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />}
+            icon={summary?.ready ? <CheckCircleIcon size={16} /> : <AlertTriangleIcon size={16} />}
             title={summary?.ready
               ? t('proj_closure_ready_title', { defaultValue: 'Rien ne bloque la clôture' })
               : t('proj_closure_blocked_title', {
@@ -978,7 +978,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
               </span>
               <div className="flex-1" />
               {canEdit && (isOwner ? (
-                <Button size="sm" icon={<Lock size={14} />} onClick={openCloseWindow}>
+                <Button size="sm" icon={<LockIcon size={14} />} onClick={openCloseWindow}>
                   {t('proj_closure_close_action', { defaultValue: 'Clore le projet' })}
                 </Button>
               ) : (
@@ -997,7 +997,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
         {/* ── La liste de contrôle ── */}
         <div className="bg-surface-0 border border-border rounded-xl p-5">
           <div className="flex items-center gap-3 flex-wrap mb-1">
-            <ListChecks size={18} className="text-text-secondary shrink-0" />
+            <ListChecksIcon size={18} className="text-text-secondary shrink-0" />
             <h2 className="text-sm font-semibold text-text-primary">
               {t('proj_closure_checklist', { defaultValue: 'Liste de contrôle' })}
             </h2>
@@ -1023,7 +1023,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
               intro={t('proj_closure_blocking_intro', {
                 defaultValue: 'Du travail engagé qui n’est pas arrivé à son terme. Clore par-dessus est permis, mais jamais en silence : le motif reste attaché à la clôture.',
               })}
-              icon={<AlertTriangle size={15} style={{ color: 'var(--color-danger)' }} />}
+              icon={<AlertTriangleIcon size={15} style={{ color: 'var(--color-danger)' }} />}
               checks={blockingChecks} onOpenArtifact={onOpenArtifact} t={t}
             />
             <CheckPanel
@@ -1031,7 +1031,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
               intro={t('proj_closure_advisory_intro', {
                 defaultValue: 'Le projet peut finir sans - mais il n’aura rien appris, et le suivant repartira de zéro.',
               })}
-              icon={<BookOpen size={15} style={{ color: 'var(--color-warning)' }} />}
+              icon={<BookOpenIcon size={15} style={{ color: 'var(--color-warning)' }} />}
               checks={advisoryChecks} onOpenArtifact={onOpenArtifact} t={t}
             />
           </div>
@@ -1044,7 +1044,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
         <div className={isMobile ? 'space-y-4' : 'columns-2 gap-4 [&>*]:break-inside-avoid [&>*]:mb-4'}>
           <Section
             title={t('proj_closure_objectives_section', { defaultValue: 'Les objectifs ont-ils été atteints ?' })}
-            icon={<Target size={15} className="text-text-secondary" />}
+            icon={<TargetIcon size={15} className="text-text-secondary" />}
           >
             <DossierField
               label={t('proj_closure_objectives', { defaultValue: 'Réponse à la charte' })}
@@ -1063,7 +1063,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
 
           <Section
             title={t('proj_closure_acceptance_section', { defaultValue: 'Recette' })}
-            icon={<CheckCircle2 size={15} className="text-text-secondary" />}
+            icon={<CheckCircleIcon size={15} className="text-text-secondary" />}
           >
             <DossierField
               label={t('proj_closure_acceptance', { defaultValue: 'Qui a prononcé la recette du tout' })}
@@ -1077,7 +1077,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
 
           <Section
             title={t('proj_closure_handover_section', { defaultValue: 'Transfert' })}
-            icon={<Handshake size={15} className="text-text-secondary" />}
+            icon={<HandshakeIcon size={15} className="text-text-secondary" />}
           >
             <DossierField
               label={t('proj_closure_handover', { defaultValue: 'À qui c’est transféré, qui l’exploite' })}
@@ -1091,7 +1091,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
 
           <Section
             title={t('proj_closure_loose_section', { defaultValue: 'Ce qui survit au projet' })}
-            icon={<KeyRound size={15} className="text-text-secondary" />}
+            icon={<KeyIcon size={15} className="text-text-secondary" />}
           >
             <DossierField
               label={t('proj_closure_loose', { defaultValue: 'Contrats, licences, accès' })}
@@ -1105,7 +1105,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
 
           <Section
             title={t('proj_closure_final_section', { defaultValue: 'Note finale' })}
-            icon={<FileText size={15} className="text-text-secondary" />}
+            icon={<FileTextIcon size={15} className="text-text-secondary" />}
           >
             <DossierField
               label={t('proj_closure_final', { defaultValue: 'Ce qu’il reste à dire' })}
@@ -1119,7 +1119,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
 
         {/* ── Les enseignements ── */}
         <div className="flex items-center gap-3 flex-wrap pt-2">
-          <Lightbulb size={20} className="text-text-secondary shrink-0" />
+          <LightbulbIcon size={20} className="text-text-secondary shrink-0" />
           <h2 className="text-xl font-semibold text-text-primary">
             {t('proj_lessons_title', { defaultValue: 'Enseignements tirés' })}
           </h2>
@@ -1132,7 +1132,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
             />
           )}
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreateOpen(true)}>
               {t('proj_lesson_new', { defaultValue: 'Nouvel enseignement' })}
             </Button>
           )}
@@ -1163,7 +1163,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
                   >
                     <span className="font-mono text-xs text-text-tertiary">{l.code}</span>
                     <span className="truncate max-w-[22rem]">{l.title}</span>
-                    <ArrowUpRight size={13} className="text-text-tertiary shrink-0" />
+                    <ArrowUpRightIcon size={13} className="text-text-tertiary shrink-0" />
                   </button>
                 ))}
               </div>
@@ -1175,13 +1175,13 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
           <div className="bg-surface-0 border border-border rounded-xl p-5 space-y-4">
             <div className={isMobile ? 'grid grid-cols-2 gap-2' : 'flex gap-2'}>
               <Stat label={t('proj_lessons_stat_total', { defaultValue: 'Enseignements' })}
-                value={lessonSummary.total} icon={<Lightbulb size={14} />} />
+                value={lessonSummary.total} icon={<LightbulbIcon size={14} />} />
               <Stat label={t('proj_lessons_stat_validated', { defaultValue: 'Validés' })}
-                value={lessonSummary.validated} tone="success" icon={<CheckCircle2 size={14} />} />
+                value={lessonSummary.validated} tone="success" icon={<CheckCircleIcon size={14} />} />
               <Stat label={t('proj_lessons_stat_gaps', { defaultValue: 'Sans recommandation' })}
                 value={lessonSummary.without_recommendation}
                 tone={lessonSummary.without_recommendation > 0 ? 'danger' : 'muted'}
-                icon={<AlertTriangle size={14} />} />
+                icon={<AlertTriangleIcon size={14} />} />
             </div>
 
             {/* The distribution, spelled out: a register that holds only failures
@@ -1194,17 +1194,17 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
               <div className="space-y-2">
                 <ProgressBar
                   value={lessonSummary.positive} max={Math.max(lessonSummary.total, 1)} variant="success" showValue
-                  label={<span className="inline-flex items-center gap-1.5"><ThumbsUp size={13} />{outcomeLabel(t, 'positive')}</span>}
+                  label={<span className="inline-flex items-center gap-1.5"><ThumbsUpIcon size={13} />{outcomeLabel(t, 'positive')}</span>}
                   formatValue={v => String(v)} size="sm" t={t}
                 />
                 <ProgressBar
                   value={lessonSummary.negative} max={Math.max(lessonSummary.total, 1)} variant="danger" showValue
-                  label={<span className="inline-flex items-center gap-1.5"><ThumbsDown size={13} />{outcomeLabel(t, 'negative')}</span>}
+                  label={<span className="inline-flex items-center gap-1.5"><ThumbsDownIcon size={13} />{outcomeLabel(t, 'negative')}</span>}
                   formatValue={v => String(v)} size="sm" t={t}
                 />
                 <ProgressBar
                   value={lessonSummary.mixed} max={Math.max(lessonSummary.total, 1)} variant="warning" showValue
-                  label={<span className="inline-flex items-center gap-1.5"><Scale size={13} />{outcomeLabel(t, 'mixed')}</span>}
+                  label={<span className="inline-flex items-center gap-1.5"><BalanceIcon size={13} />{outcomeLabel(t, 'mixed')}</span>}
                   formatValue={v => String(v)} size="sm" t={t}
                 />
               </div>
@@ -1223,14 +1223,14 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="first-use"
-              icon={<Lightbulb size={26} />}
+              icon={<LightbulbIcon size={26} />}
               title={t('proj_lessons_empty_title', { defaultValue: 'Aucun enseignement consigné' })}
               description={t('proj_lessons_empty', {
                 defaultValue: 'C’est ici que se décide si le prochain projet repart de zéro. Consignez ce qui a marché autant que ce qui a échoué - et surtout la recommandation : c’est la seule partie qu’une autre équipe lira.',
               })}
               action={canEdit ? {
                 label: t('proj_lesson_new', { defaultValue: 'Nouvel enseignement' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCreateOpen(true),
               } : undefined}
               t={t}
@@ -1240,7 +1240,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
           <div className="bg-surface-0 border border-border rounded-xl">
             <EmptyState
               variant="no-results"
-              icon={<Lightbulb size={26} />}
+              icon={<LightbulbIcon size={26} />}
               title={t('proj_lessons_filter_empty', { defaultValue: 'Aucun enseignement de cette nature' })}
               action={{
                 label: t('proj_lessons_filter_clear', { defaultValue: 'Afficher toutes les natures' }),
@@ -1262,7 +1262,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
       {closeOpen && (
         <FloatingWindow
           title={t('proj_closure_close_title', { defaultValue: 'Clore le projet' })}
-          icon={<Lock size={16} />}
+          icon={<LockIcon size={16} />}
           onClose={() => setCloseOpen(false)}
           defaultWidth={620} defaultHeight={560} padding={16} t={t}
           actions={{
@@ -1294,7 +1294,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
                     is asked for: that is what the person is committing to. */}
                 <div className="rounded-lg border p-3" style={{ borderColor: 'var(--color-danger)' }}>
                   <p className="flex items-center gap-1.5 text-sm font-semibold mb-2" style={{ color: 'var(--color-danger)' }}>
-                    <AlertTriangle size={15} />
+                    <AlertTriangleIcon size={15} />
                     {t('proj_closure_will_remain', { defaultValue: 'Ce qui restera ouvert' })}
                   </p>
                   <ul className="space-y-1">
@@ -1338,7 +1338,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
                 </div>
               </>
             ) : (
-              <Callout variant="success" icon={<CheckCircle2 size={16} />}
+              <Callout variant="success" icon={<CheckCircleIcon size={16} />}
                 title={t('proj_closure_nothing_blocking', { defaultValue: 'Aucun point bloquant' })}>
                 <span className="text-sm">
                   {t('proj_closure_nothing_blocking_msg', {
@@ -1364,7 +1364,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
               <Input
                 type="date"
                 value={closedOn}
-                leftIcon={<CalendarCheck size={15} />}
+                leftIcon={<CalendarCheckIcon size={15} />}
                 onChange={e => setClosedOn(e.target.value)}
               />
             </div>
@@ -1376,7 +1376,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
       {createOpen && (
         <FloatingWindow
           title={t('proj_lesson_new', { defaultValue: 'Nouvel enseignement' })}
-          icon={<Lightbulb size={16} />}
+          icon={<LightbulbIcon size={16} />}
           onClose={() => setCreateOpen(false)}
           defaultWidth={620} defaultHeight={600} padding={16} t={t}
           actions={{
@@ -1456,7 +1456,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
 
             <div>
               <label className="flex items-center gap-1.5 text-sm text-text-secondary mb-1">
-                <Lightbulb size={14} />
+                <LightbulbIcon size={14} />
                 {t('proj_lesson_recommendation', { defaultValue: 'Recommandation' })}
               </label>
               <Textarea
@@ -1476,7 +1476,7 @@ export default function ClosureView({ projectId, canEdit = true, isOwner = false
             </div>
 
             <p className="flex items-center gap-1.5 text-xs text-text-tertiary">
-              <Link2 size={13} />
+              <LinkIcon size={13} />
               {t('proj_lesson_links_later', { defaultValue: 'Un enseignement se rattache ensuite à un lot de travail, un risque, un incident ou un changement.' })}
             </p>
           </div>

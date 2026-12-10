@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Home, Info, FileDown, Printer, X } from 'lucide-react'
+import { CloseIcon, FileDownloadIcon, HomeIcon, InfoIcon, PrintIcon } from '../icons'
 import type { WorkspaceTheme } from '@kubuno/sdk'
 import { OfficeShell } from '../shell/OfficeShell'
 import { Backstage } from './Backstage'
@@ -52,17 +52,17 @@ export function moduleBackstageSections(
   doc?: ModuleBackstageDoc,
 ): BackstageSection[] {
   const sections: BackstageSection[] = [
-    { id: 'home', label: labels.home, icon: <Home size={17} />, content: <div className="h-full overflow-auto">{startContent}</div> },
+    { id: 'home', label: labels.home, icon: <HomeIcon size={17} />, content: <div className="h-full overflow-auto">{startContent}</div> },
   ]
   if (!doc) return sections
   if (doc.info != null) {
-    sections.push({ id: 'info', label: labels.info, icon: <Info size={17} />, separated: true, content: doc.info })
+    sections.push({ id: 'info', label: labels.info, icon: <InfoIcon size={17} />, separated: true, content: doc.info })
   }
   if (doc.extra && doc.extra.length) {
     sections.push(...doc.extra)
   }
   if (doc.exports && doc.exports.length) {
-    sections.push({ id: 'export', label: labels.export, icon: <FileDown size={17} />, content: (
+    sections.push({ id: 'export', label: labels.export, icon: <FileDownloadIcon size={17} />, content: (
       <div className="p-8">
         <h2 className="text-xl font-semibold text-text-primary mb-6">{labels.export}</h2>
         <div className="flex flex-col gap-3">
@@ -76,8 +76,8 @@ export function moduleBackstageSections(
       </div>
     ) })
   }
-  if (doc.onPrint) sections.push({ id: 'print', label: labels.print, icon: <Printer size={17} />, onSelect: doc.onPrint })
-  sections.push({ id: 'close', label: labels.close, icon: <X size={17} />, onSelect: doc.onClose, separated: true })
+  if (doc.onPrint) sections.push({ id: 'print', label: labels.print, icon: <PrintIcon size={17} />, onSelect: doc.onPrint })
+  sections.push({ id: 'close', label: labels.close, icon: <CloseIcon size={17} />, onSelect: doc.onClose, separated: true })
   return sections
 }
 

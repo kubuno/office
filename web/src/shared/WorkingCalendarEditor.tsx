@@ -17,7 +17,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDate, toDate, isValidDate } from '@kubuno/sdk'
 import { Badge, Button, Checkbox, Dropdown, Input } from '@ui'
-import { Trash2, Plus } from 'lucide-react'
+import { DeleteIcon, PlusIcon } from '../icons'
 
 export interface WorkingWeek { mon: boolean; tue: boolean; wed: boolean; thu: boolean; fri: boolean; sat: boolean; sun: boolean }
 export interface CalendarException { day: string; is_working: boolean; note: string }   // day = 'YYYY-MM-DD'
@@ -178,7 +178,7 @@ export default function WorkingCalendarEditor({
                   title={t('common_delete', { defaultValue: 'Supprimer' })}
                   className="ml-auto shrink-0 p-1.5 rounded text-text-tertiary hover:bg-surface-2 hover:text-danger disabled:opacity-40 disabled:pointer-events-none"
                 >
-                  <Trash2 size={15} />
+                  <DeleteIcon size={15} />
                 </button>
               </li>
             ))}
@@ -213,7 +213,7 @@ export default function WorkingCalendarEditor({
           />
           <Button
             variant="secondary"
-            icon={<Plus size={15} />}
+            icon={<PlusIcon size={15} />}
             onClick={addException}
             disabled={disabled || !draftDay}
             title={!draftDay ? t('cal_exc_need_date', { defaultValue: 'Choisissez d’abord une date.' }) : undefined}

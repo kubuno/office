@@ -6,7 +6,7 @@
 // applies to that table only, never here.
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronRight, Diamond, Flag, Plus, X } from 'lucide-react'
+import { ChevronDownIcon, ChevronRightIcon, CloseIcon, FlagIcon, MilestoneIcon, PlusIcon } from '../icons'
 import type { ProjectTask, ProjectResource } from '../api'
 
 const PRIO_CLR: Record<string, string> = { low: '#34a853', medium: '#fbbc04', high: '#ea4335', critical: '#b80672' }
@@ -107,7 +107,7 @@ export function MobileTaskList({
             {hasChildren ? (
               <button onClick={e => { e.stopPropagation(); onToggle(task.id) }}
                 className="w-7 h-7 -ml-1 flex items-center justify-center rounded-full text-text-tertiary active:bg-surface-2 flex-shrink-0">
-                {collapsed.has(task.id) ? <ChevronRight size={16} /> : <ChevronDown size={16} />}
+                {collapsed.has(task.id) ? <ChevronRightIcon size={16} /> : <ChevronDownIcon size={16} />}
               </button>
             ) : (
               <span className="w-1.5 h-1.5 mt-2 rounded-full flex-shrink-0" style={{ background: PRIO_CLR[task.priority] ?? '#9aa0a6' }} />
@@ -115,8 +115,8 @@ export function MobileTaskList({
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
-                {task.task_type === 'milestone' && <Diamond size={12} className="text-danger flex-shrink-0" />}
-                {task.is_critical && <Flag size={12} className="text-danger flex-shrink-0" />}
+                {task.task_type === 'milestone' && <MilestoneIcon size={12} className="flex-shrink-0" />}
+                {task.is_critical && <FlagIcon size={12} className="text-danger flex-shrink-0" />}
                 <span className={`text-xs truncate ${done ? 'text-text-tertiary line-through' : 'text-text-primary'} ${task.task_type === 'summary' ? 'font-medium' : ''}`}>
                   {task.name || t('proj_untitled_task', { defaultValue: 'Tâche sans nom' })}
                 </span>
@@ -146,7 +146,7 @@ export function MobileTaskList({
       {canEdit && (
         <button onClick={onAdd}
           className="flex items-center gap-2 w-full px-4 h-12 text-xs text-primary active:bg-surface-1 touch-manipulation">
-          <Plus size={16} /> {t('proj_add_task', { defaultValue: 'Ajouter une tâche' })}
+          <PlusIcon size={16} /> {t('proj_add_task', { defaultValue: 'Ajouter une tâche' })}
         </button>
       )}
       {!rows.length && !canEdit && (
@@ -188,7 +188,7 @@ export function MobileTaskSummary({ task, resources, assignments, dateFmt, dates
         <div className="flex items-start justify-between gap-2 px-4 pt-3 pb-2 flex-shrink-0 border-b border-border">
           <span className="text-sm font-medium text-text-primary">{task.name}</span>
           <button onClick={onClose} className="w-9 h-9 -mr-2 -mt-1 flex items-center justify-center rounded-full text-text-secondary active:bg-surface-2 flex-shrink-0">
-            <X size={18} />
+            <CloseIcon size={18} />
           </button>
         </div>
         <div className="px-4 py-2 overflow-y-auto">

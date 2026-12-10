@@ -18,11 +18,11 @@
 // multi-object selection), "Assign macro…" and "Edit points".
 
 import {
-  Scissors, Copy, Clipboard, CopyPlus, Link2, Trash2, Paintbrush,
-  Type, ExternalLink, Palette, Accessibility, Settings2,
-  BringToFront, SendToBack, FlipHorizontal2, FlipVertical2, Anchor, AlignHorizontalJustifyCenter,
-  Minus, PaintBucket, Tag, LinkIcon, Unlink, Maximize2,
-} from 'lucide-react'
+  AccessibilityIcon, AnchorIcon, BringToFrontIcon, CopyIcon, CutIcon, DeleteIcon,
+  DistributeHorizontalIcon, DuplicateIcon, FillColorIcon, FlipHorizontalIcon, FlipVerticalIcon,
+  FontIcon, FormatPainterIcon, LinkIcon, MaximizeIcon, MinusIcon, OpenExternalIcon, PaletteIcon,
+  PasteIcon, SendToBackIcon, SlidersIcon, TagIcon, UnlinkIcon,
+} from '../icons'
 import type { TFunction } from 'i18next'
 import type { MenuItem, MenuTheme } from '@ui'
 import { iconRowItems, type MenuIconAction } from '../sheet-object/MenuIconRow'
@@ -99,13 +99,13 @@ function styleOf(shape: SheetShape): DefaultShapeStyle {
 function shapeIconRow(args: ShapeMenuArgs): MenuIconAction[] {
   const { actions: a, t } = args
   return [
-    { id: 'cut', label: t('sheet_obj_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', icon: <Scissors size={16} />, onClick: a.cut },
-    { id: 'copy', label: t('sheet_obj_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <Copy size={16} />, onClick: a.copy },
-    { id: 'paste', label: t('sheet_obj_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', icon: <Clipboard size={16} />, disabled: !a.canPaste, onClick: a.paste },
-    { id: 'dup', label: t('sheet_obj_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyPlus size={16} />, disabled: !a.duplicate, onClick: () => a.duplicate?.() },
-    { id: 'link', label: t('sheet_obj_link', { defaultValue: 'Lien' }), shortcut: 'Ctrl+K', icon: <Link2 size={16} />, disabled: !a.openLink, onClick: () => a.openLink?.() },
-    { id: 'del', label: t('sheet_obj_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', icon: <Trash2 size={16} />, danger: true, onClick: a.remove },
-    { id: 'format', label: t('sheet_obj_shape_format', { defaultValue: 'Format de la forme…' }), icon: <Paintbrush size={16} />, onClick: a.openFormat },
+    { id: 'cut', label: t('sheet_obj_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', icon: <CutIcon size={16} />, onClick: a.cut },
+    { id: 'copy', label: t('sheet_obj_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <CopyIcon size={16} />, onClick: a.copy },
+    { id: 'paste', label: t('sheet_obj_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', icon: <PasteIcon size={16} />, disabled: !a.canPaste, onClick: a.paste },
+    { id: 'dup', label: t('sheet_obj_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={16} />, disabled: !a.duplicate, onClick: () => a.duplicate?.() },
+    { id: 'link', label: t('sheet_obj_link', { defaultValue: 'Lien' }), shortcut: 'Ctrl+K', icon: <LinkIcon size={16} />, disabled: !a.openLink, onClick: () => a.openLink?.() },
+    { id: 'del', label: t('sheet_obj_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', icon: <DeleteIcon size={16} />, danger: true, onClick: a.remove },
+    { id: 'format', label: t('sheet_obj_shape_format', { defaultValue: 'Format de la forme…' }), icon: <FormatPainterIcon size={16} />, onClick: a.openFormat },
   ]
 }
 
@@ -121,11 +121,11 @@ function orderSubmenus(args: ShapeMenuArgs): MenuItem[] {
   const entry = (key: string, def: string, op: ObjOrderOp): MenuItem =>
     ({ type: 'action', label: t(key, { defaultValue: def }), disabled: !a.canOrder(op), onClick: () => a.order(op) })
   return [
-    { type: 'submenu', label: t('sheet_obj_front_menu', { defaultValue: 'Premier plan' }), icon: <BringToFront size={15} />, items: [
+    { type: 'submenu', label: t('sheet_obj_front_menu', { defaultValue: 'Premier plan' }), icon: <BringToFrontIcon size={15} />, items: [
       entry('sheet_obj_order_front', 'Mettre au premier plan', 'front'),
       entry('sheet_obj_order_forward', 'Avancer d’un plan', 'forward'),
     ] },
-    { type: 'submenu', label: t('sheet_obj_back_menu', { defaultValue: 'Arrière-plan' }), icon: <SendToBack size={15} />, items: [
+    { type: 'submenu', label: t('sheet_obj_back_menu', { defaultValue: 'Arrière-plan' }), icon: <SendToBackIcon size={15} />, items: [
       entry('sheet_obj_order_back', 'Mettre en arrière-plan', 'back'),
       entry('sheet_obj_order_backward', 'Reculer d’un plan', 'backward'),
     ] },
@@ -152,7 +152,7 @@ function fillSubmenu(args: ShapeMenuArgs): MenuItem | null {
   return {
     type: 'submenu',
     label: t('sheet_obj_fill', { defaultValue: 'Remplissage' }),
-    icon: <PaintBucket size={15} />,
+    icon: <FillColorIcon size={15} />,
     items: [
       ...SHAPE_PRESETS.map(p => ({
         type: 'action' as const,
@@ -179,7 +179,7 @@ function lineSubmenu(args: ShapeMenuArgs): MenuItem | null {
   return {
     type: 'submenu',
     label: t('sheet_shape_line', { defaultValue: 'Ligne' }),
-    icon: <Minus size={15} />,
+    icon: <MinusIcon size={15} />,
     items: [
       ...STROKE_PRESETS.map(p => ({
         type: 'action' as const,
@@ -212,16 +212,16 @@ function flipSubmenu(args: ShapeMenuArgs): MenuItem | null {
   return {
     type: 'submenu',
     label: t('sheet_shape_flip', { defaultValue: 'Refléter' }),
-    icon: <FlipHorizontal2 size={15} />,
+    icon: <FlipHorizontalIcon size={15} />,
     items: [
       {
         type: 'action', label: t('sheet_shape_flip_v', { defaultValue: 'Verticalement' }),
-        icon: <FlipVertical2 size={15} />, checked: !!shape.flipV,
+        icon: <FlipVerticalIcon size={15} />, checked: !!shape.flipV,
         onClick: () => patch({ flipV: !shape.flipV }),
       },
       {
         type: 'action', label: t('sheet_shape_flip_h', { defaultValue: 'Horizontalement' }),
-        icon: <FlipHorizontal2 size={15} />, checked: !!shape.flipH,
+        icon: <FlipHorizontalIcon size={15} />, checked: !!shape.flipH,
         onClick: () => patch({ flipH: !shape.flipH }),
       },
     ],
@@ -236,7 +236,7 @@ function anchorSubmenu(args: ShapeMenuArgs): MenuItem | null {
   return {
     type: 'submenu',
     label: t('sheet_shape_anchor', { defaultValue: 'Ancrage' }),
-    icon: <Anchor size={15} />,
+    icon: <AnchorIcon size={15} />,
     items: ANCHOR_MODES.map(m => ({
       type: 'action' as const,
       label: t(m.key, { defaultValue: m.fallback }),
@@ -253,7 +253,7 @@ function alignSubmenu(args: ShapeMenuArgs): MenuItem | null {
   return {
     type: 'submenu',
     label: t('sheet_shape_align', { defaultValue: 'Aligner' }),
-    icon: <AlignHorizontalJustifyCenter size={15} />,
+    icon: <DistributeHorizontalIcon size={15} />,
     items: [
       { type: 'action', label: t('sheet_shape_align_left', { defaultValue: 'À gauche' }), onClick: () => onAlign('left') },
       { type: 'action', label: t('sheet_shape_align_centerh', { defaultValue: 'Centré' }), onClick: () => onAlign('centerH') },
@@ -270,11 +270,11 @@ function alignSubmenu(args: ShapeMenuArgs): MenuItem | null {
 function hyperlinkItems(args: ShapeMenuArgs): MenuItem[] {
   const { actions: a, t, onCopyLink, onRemoveLink } = args
   const items: MenuItem[] = [
-    { type: 'action', label: t('sheet_obj_link', { defaultValue: 'Lien' }), icon: <Link2 size={15} />, disabled: !a.openLink, onClick: () => a.openLink?.() },
-    { type: 'action', label: t('sheet_obj_open_link', { defaultValue: 'Ouvrir le lien' }), icon: <ExternalLink size={15} />, disabled: !a.hasLink || !a.followLink, onClick: () => a.followLink?.() },
+    { type: 'action', label: t('sheet_obj_link', { defaultValue: 'Lien' }), icon: <LinkIcon size={15} />, disabled: !a.openLink, onClick: () => a.openLink?.() },
+    { type: 'action', label: t('sheet_obj_open_link', { defaultValue: 'Ouvrir le lien' }), icon: <OpenExternalIcon size={15} />, disabled: !a.hasLink || !a.followLink, onClick: () => a.followLink?.() },
   ]
   if (onCopyLink) items.push({ type: 'action', label: t('sheet_shape_copy_link', { defaultValue: 'Copier l’adresse du lien' }), icon: <LinkIcon size={15} />, disabled: !a.hasLink, onClick: onCopyLink })
-  if (onRemoveLink) items.push({ type: 'action', label: t('sheet_shape_remove_link', { defaultValue: 'Supprimer le lien' }), icon: <Unlink size={15} />, disabled: !a.hasLink, onClick: onRemoveLink })
+  if (onRemoveLink) items.push({ type: 'action', label: t('sheet_shape_remove_link', { defaultValue: 'Supprimer le lien' }), icon: <UnlinkIcon size={15} />, disabled: !a.hasLink, onClick: onRemoveLink })
   return items
 }
 
@@ -296,7 +296,7 @@ export function buildShapeMenu(args: ShapeMenuArgs): MenuItem[] {
 
     // ── Edit ──
     ...(args.onEditText
-      ? [{ type: 'action' as const, label: t('sheet_obj_shape_edit_text', { defaultValue: 'Modifier le texte' }), icon: <Type size={15} />, onClick: args.onEditText }]
+      ? [{ type: 'action' as const, label: t('sheet_obj_shape_edit_text', { defaultValue: 'Modifier le texte' }), icon: <FontIcon size={15} />, onClick: args.onEditText }]
       : []),
     ...(args.rotateItem ? [args.rotateItem] : []),
 
@@ -304,13 +304,13 @@ export function buildShapeMenu(args: ShapeMenuArgs): MenuItem[] {
     // ── Format (Calc's FitCellSize · TransformDialog · FormatLine · FormatArea) ──
     ...keep([
       args.onFitCell
-        ? { type: 'action', label: t('sheet_shape_fit_cell', { defaultValue: 'Adapter à la taille de la cellule' }), icon: <Maximize2 size={15} />, onClick: args.onFitCell }
+        ? { type: 'action', label: t('sheet_shape_fit_cell', { defaultValue: 'Adapter à la taille de la cellule' }), icon: <MaximizeIcon size={15} />, onClick: args.onFitCell }
         : null,
       fillSubmenu(args),
       lineSubmenu(args),
     ]),
-    { type: 'action', label: t('sheet_shape_position_size', { defaultValue: 'Position et taille…' }), shortcut: 'F4', icon: <Settings2 size={15} />, onClick: a.openSizeProps },
-    { type: 'action', label: t('sheet_obj_shape_format', { defaultValue: 'Format de la forme…' }), icon: <Paintbrush size={15} />, onClick: a.openFormat },
+    { type: 'action', label: t('sheet_shape_position_size', { defaultValue: 'Position et taille…' }), shortcut: 'F4', icon: <SlidersIcon size={15} />, onClick: a.openSizeProps },
+    { type: 'action', label: t('sheet_obj_shape_format', { defaultValue: 'Format de la forme…' }), icon: <FormatPainterIcon size={15} />, onClick: a.openFormat },
 
     { type: 'separator' },
     // ── Place (Calc's AnchorMenu · ObjectAlign · ArrangeMenu · FlipMenu) ──
@@ -322,15 +322,15 @@ export function buildShapeMenu(args: ShapeMenuArgs): MenuItem[] {
     // ── Identify (Calc's RenameObject · ObjectTitleDescription) ──
     ...keep([
       args.onRename
-        ? { type: 'action', label: t('sheet_shape_rename', { defaultValue: 'Renommer l’objet…' }), icon: <Tag size={15} />, onClick: args.onRename }
+        ? { type: 'action', label: t('sheet_shape_rename', { defaultValue: 'Renommer l’objet…' }), icon: <TagIcon size={15} />, onClick: args.onRename }
         : null,
     ]),
-    { type: 'action', label: t('sheet_obj_alt_text', { defaultValue: 'Afficher le texte de remplacement…' }), icon: <Accessibility size={15} />, onClick: a.openAltText },
+    { type: 'action', label: t('sheet_obj_alt_text', { defaultValue: 'Afficher le texte de remplacement…' }), icon: <AccessibilityIcon size={15} />, onClick: a.openAltText },
     ...(canSaveDefault
       ? [{
           type: 'action' as const,
           label: t('sheet_obj_shape_default_style', { defaultValue: 'Définir comme style de forme par défaut' }),
-          icon: <Palette size={15} />,
+          icon: <PaletteIcon size={15} />,
           onClick: args.onSaveDefaultStyle ?? (() => saveDefaultStyleFlow(args)),
         }]
       : []),
@@ -338,7 +338,7 @@ export function buildShapeMenu(args: ShapeMenuArgs): MenuItem[] {
       ? [{
           type: 'action' as const,
           label: t('sheet_shape_reset_default_style', { defaultValue: 'Rétablir le style de forme par défaut' }),
-          icon: <Palette size={15} />,
+          icon: <PaletteIcon size={15} />,
           onClick: args.onResetDefaultStyle,
         }]
       : []),
@@ -347,7 +347,7 @@ export function buildShapeMenu(args: ShapeMenuArgs): MenuItem[] {
     ...hyperlinkItems(args),
 
     { type: 'separator' },
-    { type: 'action', label: t('sheet_shape_delete', { defaultValue: 'Supprimer la forme' }), icon: <Trash2 size={15} />, danger: true, shortcut: 'Suppr', onClick: a.remove },
+    { type: 'action', label: t('sheet_shape_delete', { defaultValue: 'Supprimer la forme' }), icon: <DeleteIcon size={15} />, danger: true, shortcut: 'Suppr', onClick: a.remove },
   ]
 }
 

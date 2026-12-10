@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { useAuthStore } from '@kubuno/sdk'
-import { FileText, ArrowLeft, ExternalLink, Check } from 'lucide-react'
+import { ArrowLeftIcon, CheckIcon, FileTextIcon, OpenExternalIcon } from './icons'
 import { Link, useSearchParams } from 'react-router-dom'
 import OfficeFontsSettings from './OfficeFontsSettings'
 import { Toggle, Button, Radio, Tabs, useSaveShortcut} from '@ui'
@@ -159,7 +159,7 @@ function PreferencesTab() {
       <div className="pt-5 flex items-center gap-3">
         <Button className={DLG_BTN} onClick={save} loading={busy}>
           {savedFlag
-            ? <><Check size={14} className="mr-1.5 inline" />{t('office_settings_saved', { defaultValue: 'Enregistré' })}</>
+            ? <><CheckIcon size={14} className="mr-1.5 inline" />{t('office_settings_saved', { defaultValue: 'Enregistré' })}</>
             : t('office_settings_save_changes', { defaultValue: 'Enregistrer les modifications' })}
         </Button>
         <Button className={DLG_BTN} variant="ghost" onClick={() => setPrefs(saved)}>
@@ -177,7 +177,7 @@ function AboutTab() {
       <div className="bg-white rounded-xl border border-border overflow-hidden">
         <div className="flex items-center gap-3 px-5 py-4 border-b border-border bg-surface-1">
           <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
-            <FileText size={20} className="text-blue-600" />
+            <FileTextIcon size={20} className="text-blue-600" />
           </div>
           <div>
             <p className="text-sm font-semibold text-text-primary">Kubuno Office</p>
@@ -224,7 +224,7 @@ function AboutTab() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
             >
-              <ExternalLink size={13} />
+              <OpenExternalIcon size={13} />
               github.com/kubuno/kubuno
             </a>
           </div>
@@ -238,7 +238,7 @@ function AboutTab() {
             <p className="text-sm text-text-secondary">
               Vectors and icons by{' '}
               <a href="https://www.svgrepo.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
-                <ExternalLink size={12} /> SVG Repo
+                <OpenExternalIcon size={12} /> SVG Repo
               </a>
             </p>
           </div>
@@ -291,12 +291,12 @@ export default function OfficeSettingsPage() {
       {/* Breadcrumb header */}
       <div className="flex items-center gap-2 px-6 py-2.5 border-b border-[#e8eaed] flex-shrink-0" style={{ background: '#f8f9fa' }}>
         <Link to={scopedApp ? `/office/${scopedApp}` : '/office'} className="flex items-center gap-1.5 text-sm text-[#1a73e8] hover:underline">
-          <ArrowLeft size={14} />
+          <ArrowLeftIcon size={14} />
           {scopedApp ? scopedApp.charAt(0).toUpperCase() + scopedApp.slice(1) : 'Office'}
         </Link>
         <span className="text-text-tertiary text-sm">/</span>
         <div className="flex items-center gap-1.5">
-          <FileText size={15} className="text-text-secondary" />
+          <FileTextIcon size={15} className="text-text-secondary" />
           <span className="text-sm text-text-primary">{t('office_settings_title', { defaultValue: 'Réglages' })}</span>
         </div>
       </div>

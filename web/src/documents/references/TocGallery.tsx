@@ -2,7 +2,7 @@
 // button and the content control that appears when the caret enters a table -
 // so it lives here rather than in either of them.
 import { useState, type ReactNode } from 'react'
-import { FileText, Quote } from 'lucide-react'
+import { FileTextIcon, QuoteIcon } from '../../icons'
 
 export type TocPreset = 'auto1' | 'auto2' | 'manual'
 
@@ -102,10 +102,10 @@ export function TocGallery({ onPreset, onRemove, onCustom, hasToc, close, t }: T
       </div>
       <div className="mt-1 pt-1 border-t border-[#dadce0] flex flex-col">
         {onCustom && (
-          <CommandRow icon={<FileText size={14} />} label={label('doc_toc_custom', 'Table des matières personnalisée…')}
+          <CommandRow icon={<FileTextIcon size={14} />} label={label('doc_toc_custom', 'Table des matières personnalisée…')}
             onClick={() => { close(); onCustom() }} />
         )}
-        <CommandRow icon={<Quote size={14} />} label={label('doc_toc_remove', 'Supprimer la table des matières')}
+        <CommandRow icon={<QuoteIcon size={14} />} label={label('doc_toc_remove', 'Supprimer la table des matières')}
           disabled={!hasToc} onClick={() => { close(); onRemove() }} />
       </div>
     </div>

@@ -3,7 +3,7 @@
 // boutons ◀ ▶, pendant que le diaporama se déroule sur l'écran piloté.
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronLeft, ChevronRight, Monitor, MousePointer2, Square, X } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, MonitorIcon, PointerIcon, SquareIcon } from '../icons'
 import type { Slide, SlideSummary, Presentation } from '../api'
 import type { SlidePainter } from './MobileSlideReader'
 import type { ShowState } from './remote'
@@ -115,11 +115,11 @@ export function MobileRemote({
   )
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col bg-neutral-900 text-white overflow-y-auto"
+    <div data-oi-theme="dark" className="flex-1 min-h-0 flex flex-col bg-neutral-900 text-white overflow-y-auto"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
       {/* Écran piloté + minuteur */}
       <div className="flex items-center gap-2 px-4 pt-3 pb-2 text-xs text-white/70">
-        <Monitor size={14} className="flex-shrink-0" />
+        <MonitorIcon tone="mono" size={14} className="flex-shrink-0" />
         <span className="truncate flex-1">{screenName}</span>
         <span className="tabular-nums">{mmss}</span>
         <span className="tabular-nums text-white/50">{visible.length ? idx + 1 : 0} / {visible.length}</span>
@@ -144,25 +144,25 @@ export function MobileRemote({
           Marge à droite : le FAB du lanceur d'apps flotte dans ce coin. */}
       <div className="flex items-stretch gap-2 pl-4 pr-[72px] pb-3">
         <Btn onClick={onPrev} disabled={idx <= 0 && !(show?.step ?? 0)} label={t('pres_prev', { defaultValue: 'Précédent' })}>
-          <ChevronLeft size={30} />
+          <ChevronLeftIcon size={30} />
         </Btn>
         <Btn onClick={onNext} label={t('pres_next', { defaultValue: 'Suivant' })}>
-          <ChevronRight size={30} />
+          <ChevronRightIcon size={30} />
         </Btn>
       </div>
       <div className="flex items-stretch gap-2 px-4 pb-4">
         <button onClick={() => { const on = !laserOn; setLaserOn(on); if (!on) onLaser(null) }}
           className={`flex-1 h-11 rounded-xl text-xs flex items-center justify-center gap-2 touch-manipulation
             ${laserOn ? 'bg-red-600 text-white' : 'bg-white/10 text-white active:bg-white/20'}`}>
-          <MousePointer2 size={15} /> {t('pres_remote_laser', { defaultValue: 'Laser' })}
+          <PointerIcon size={15} tone="mono" /> {t('pres_remote_laser', { defaultValue: 'Laser' })}
         </button>
         <button onClick={onBlack}
           className="flex-1 h-11 rounded-xl bg-white/10 text-white text-xs flex items-center justify-center gap-2 active:bg-white/20 touch-manipulation">
-          <Square size={15} /> {t('pres_remote_black', { defaultValue: 'Écran noir' })}
+          <SquareIcon tone="mono" size={15} /> {t('pres_remote_black', { defaultValue: 'Écran noir' })}
         </button>
         <button onClick={onStop}
           className="flex-1 h-11 rounded-xl bg-danger/80 text-white text-xs flex items-center justify-center gap-2 active:bg-danger touch-manipulation">
-          <X size={15} /> {t('pres_remote_stop', { defaultValue: 'Terminer' })}
+          <CloseIcon size={15} /> {t('pres_remote_stop', { defaultValue: 'Terminer' })}
         </button>
       </div>
     </div>

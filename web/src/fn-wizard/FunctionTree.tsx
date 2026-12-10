@@ -6,7 +6,7 @@
 // exists. While a search is running every matching group is expanded, so the hits
 // stay visible under their category instead of the user having to open each one.
 
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { ChevronDownIcon, ChevronRightIcon } from '../icons'
 import { CAT_COLOR } from '../formula-catalog'
 import type { FnGroup, WizardFn } from './catalog'
 
@@ -41,7 +41,7 @@ export function FunctionTree({
               onClick={() => onToggle(g.cat)}
               className="w-full flex items-center gap-1 px-2 py-1 text-left hover:bg-surface-1"
             >
-              {open ? <ChevronDown size={13} className="text-text-tertiary" /> : <ChevronRight size={13} className="text-text-tertiary" />}
+              {open ? <ChevronDownIcon size={13} className="text-text-tertiary" /> : <ChevronRightIcon size={13} className="text-text-tertiary" />}
               <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: CAT_COLOR[g.cat] }} />
               <span className="text-text-secondary">{g.label}</span>
               <span className="ml-auto text-text-tertiary">{g.fns.length}</span>

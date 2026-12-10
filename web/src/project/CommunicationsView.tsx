@@ -3,9 +3,9 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate, toISODate, useConfirm } from '@kubuno/sdk'
 import {
-  Megaphone, Plus, Trash2, Send, Users, History, ChevronRight, ChevronDown,
-  AlertTriangle, CalendarClock, ClipboardList,
-} from 'lucide-react'
+  AlertTriangleIcon, CalendarClockIcon, ChevronDownIcon, ChevronRightIcon, ClipboardListIcon,
+  DeleteIcon, HistoryIcon, MegaphoneIcon, PlusIcon, SendIcon, UsersIcon,
+} from '../icons'
 import {
   Button, Input, Textarea, Dropdown, DataTable, Badge, Callout, EmptyState, Checkbox,
   ProgressBar, Tooltip, FloatingWindow, ConfirmDialog, useIsMobile,
@@ -113,15 +113,15 @@ function UncoveredPanel({ uncovered, covered, total, onOpenStakeholders }: {
     <div className="bg-surface-0 border border-border rounded-xl p-5">
       <div className="flex items-center gap-2 mb-1 flex-wrap">
         {uncovered.length > 0
-          ? <AlertTriangle size={17} className="text-warning shrink-0" />
-          : <Users size={17} className="text-success shrink-0" />}
+          ? <AlertTriangleIcon size={17} className="text-warning shrink-0" />
+          : <UsersIcon size={17} className="text-success shrink-0" />}
         <h2 className="text-sm font-semibold text-text-primary">
           {t('proj_comm_uncovered_title', { defaultValue: 'Qui ne reçoit rien' })}
         </h2>
         <Badge variant={uncovered.length > 0 ? 'warning' : 'success'}>{uncovered.length}</Badge>
         <div className="flex-1" />
         {onOpenStakeholders && (
-          <Button size="sm" variant="text" icon={<Users size={14} />} onClick={onOpenStakeholders}>
+          <Button size="sm" variant="text" icon={<UsersIcon size={14} />} onClick={onOpenStakeholders}>
             {t('proj_comm_open_register', { defaultValue: 'Ouvrir le registre' })}
           </Button>
         )}
@@ -202,7 +202,7 @@ function AudienceWindow({ line, stakeholders, saving, onCancel, onSave }: {
   return (
     <FloatingWindow
       title={t('proj_comm_audience_title', { defaultValue: 'Destinataires de « {{name}} »', name: line.communication.name })}
-      icon={<Users size={16} />}
+      icon={<UsersIcon size={16} />}
       onClose={onCancel}
       defaultWidth={480} defaultHeight={520} padding={16} t={t}
       actions={{
@@ -218,7 +218,7 @@ function AudienceWindow({ line, stakeholders, saving, onCancel, onSave }: {
         <EmptyState
           variant="first-use"
           compact
-          icon={<Users size={26} />}
+          icon={<UsersIcon size={26} />}
           title={t('proj_comm_audience_empty', { defaultValue: 'Aucune partie prenante' })}
           description={t('proj_comm_audience_empty_desc', {
             defaultValue: 'Les destinataires se choisissent parmi les parties prenantes du projet : le registre doit être rempli d’abord.',
@@ -547,7 +547,7 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
         }
         return (
           <Tooltip label={tip}>
-            <Button size="sm" variant="ghost" className="w-full justify-start" icon={<Users size={14} />}
+            <Button size="sm" variant="ghost" className="w-full justify-start" icon={<UsersIcon size={14} />}
               onClick={() => setAudienceFor(l.communication.id)}>
               <span className={`truncate ${names.length === 0 ? 'text-warning' : ''}`}>{label}</span>
             </Button>
@@ -565,7 +565,7 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
         <Tooltip label={t('proj_comm_sent_tip', {
           defaultValue: 'Consigne un envoi aujourd’hui ; la prochaine échéance est avancée selon la fréquence.',
         })}>
-          <Button size="sm" variant="secondary" icon={<Send size={14} />}
+          <Button size="sm" variant="secondary" icon={<SendIcon size={14} />}
             disabled={logMut.isPending}
             onClick={() => markSent(l)}>
             {t('proj_comm_mark_sent', { defaultValue: 'Envoyé' })}
@@ -596,7 +596,7 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
       <div className={`${isMobile ? 'p-4' : 'p-6'} space-y-4`}>
 
         <div className="flex items-center gap-3 flex-wrap">
-          <Megaphone size={20} className="text-text-secondary shrink-0" />
+          <MegaphoneIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_comm_title', { defaultValue: 'Plan de communication' })}
           </h1>
@@ -615,13 +615,13 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
           )}
           <div className="flex-1" />
           {canEdit && (
-            <Button size="sm" variant="secondary" icon={<ClipboardList size={14} />}
+            <Button size="sm" variant="secondary" icon={<ClipboardListIcon size={14} />}
               onClick={() => { setLogDraft({ communication_id: '', sent_on: todayIso(), summary: '' }); setLogFormOpen(true) }}>
               {t('proj_comm_log_add', { defaultValue: 'Consigner un envoi' })}
             </Button>
           )}
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreateOpen(true)}>
               {t('proj_comm_new', { defaultValue: 'Nouvelle communication' })}
             </Button>
           )}
@@ -665,27 +665,27 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
             {
               id: 'audience',
               label: t('proj_comm_audience_edit', { defaultValue: 'Destinataires…' }),
-              icon: <Users size={14} />,
+              icon: <UsersIcon size={14} />,
               onClick: l => setAudienceFor(l.communication.id),
             },
             {
               id: 'toggle',
               label: t('proj_comm_suspend', { defaultValue: 'Suspendre' }),
-              icon: <CalendarClock size={14} />,
+              icon: <CalendarClockIcon size={14} />,
               hidden: l => !l.communication.is_active,
               onClick: l => patch(l.communication.id, { is_active: false }),
             },
             {
               id: 'resume',
               label: t('proj_comm_resume', { defaultValue: 'Réactiver' }),
-              icon: <CalendarClock size={14} />,
+              icon: <CalendarClockIcon size={14} />,
               hidden: l => l.communication.is_active,
               onClick: l => patch(l.communication.id, { is_active: true }),
             },
             {
               id: 'delete',
               label: t('common_delete', { defaultValue: 'Supprimer' }),
-              icon: <Trash2 size={14} />,
+              icon: <DeleteIcon size={14} />,
               danger: true,
               onClick: l => { void askDelete(l) },
             },
@@ -693,14 +693,14 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
           emptyState={
             <EmptyState
               variant="first-use"
-              icon={<Megaphone size={26} />}
+              icon={<MegaphoneIcon size={26} />}
               title={t('proj_comm_empty_title', { defaultValue: 'Aucune communication planifiée' })}
               description={t('proj_comm_empty', {
                 defaultValue: 'Une communication dit qui est informé de quoi, par quel moyen et à quelle fréquence. Sans plan, l’information ne va qu’à ceux qui pensent à la demander.',
               })}
               action={canEdit ? {
                 label: t('proj_comm_new', { defaultValue: 'Nouvelle communication' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCreateOpen(true),
               } : undefined}
               t={t}
@@ -715,11 +715,11 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
           <Button
             variant="ghost"
             className="w-full justify-start px-5 py-3"
-            icon={logOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+            icon={logOpen ? <ChevronDownIcon size={16} /> : <ChevronRightIcon size={16} />}
             onClick={() => setLogOpen(o => !o)}
           >
             <span className="flex items-center gap-2 flex-wrap">
-              <History size={16} className="text-text-secondary" />
+              <HistoryIcon size={16} className="text-text-secondary" />
               <span className="text-sm font-semibold text-text-primary">
                 {t('proj_comm_log_title', { defaultValue: 'Journal des envois' })}
               </span>
@@ -738,7 +738,7 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
                 <EmptyState
                   variant="first-use"
                   compact
-                  icon={<History size={26} />}
+                  icon={<HistoryIcon size={26} />}
                   title={t('proj_comm_log_empty', { defaultValue: 'Aucun envoi consigné' })}
                   description={t('proj_comm_log_empty_desc', {
                     defaultValue: 'Le bouton « Envoyé » d’une ligne consigne l’envoi du jour et avance la prochaine échéance.',
@@ -770,7 +770,7 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
       {createOpen && (
         <FloatingWindow
           title={t('proj_comm_new', { defaultValue: 'Nouvelle communication' })}
-          icon={<Megaphone size={16} />}
+          icon={<MegaphoneIcon size={16} />}
           onClose={() => setCreateOpen(false)}
           defaultWidth={520} defaultHeight={520} padding={16} t={t}
           actions={{
@@ -866,7 +866,7 @@ export default function CommunicationsView({ projectId, canEdit = true, onOpenSt
       {logFormOpen && (
         <FloatingWindow
           title={t('proj_comm_log_add', { defaultValue: 'Consigner un envoi' })}
-          icon={<Send size={16} />}
+          icon={<SendIcon size={16} />}
           onClose={() => setLogFormOpen(false)}
           defaultWidth={480} defaultHeight={420} padding={16} t={t}
           actions={{

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { FolderKanban } from 'lucide-react'
 import {
-  FolderKanban, Plus, Search, Star, Trash2, MoreVertical,
-  Clock, CheckCircle, PauseCircle, XCircle, Loader2, Copy,
-} from 'lucide-react'
+  CheckCircleIcon, ClockIcon, CloseCircleIcon, CopyIcon, DeleteIcon, FindIcon, FolderBoardIcon,
+  MoreVerticalIcon, PauseCircleIcon, PlusIcon, SpinnerIcon, StarIcon, StarToggleIcon,
+} from './icons'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -33,10 +34,10 @@ const STATUS_LABEL_KEYS: Record<string, string> = {
 }
 
 const STATUS_ICONS: Record<string, React.ReactNode> = {
-  active:    <Clock size={12} className="text-primary" />,
-  on_hold:   <PauseCircle size={12} className="text-warning" />,
-  completed: <CheckCircle size={12} className="text-success" />,
-  cancelled: <XCircle size={12} className="text-danger" />,
+  active:    <ClockIcon size={12} className="text-primary" />,
+  on_hold:   <PauseCircleIcon size={12} className="text-warning" />,
+  completed: <CheckCircleIcon size={12} className="text-success" />,
+  cancelled: <CloseCircleIcon size={12} className="text-danger" />,
 }
 
 function ProjectCard({ project, onTrash, onRestore, onDelete, onStar, onDuplicate }: {
@@ -68,7 +69,7 @@ function ProjectCard({ project, onTrash, onRestore, onDelete, onStar, onDuplicat
           className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
           style={{ background: project.color + '22' }}
         >
-          <FolderKanban size={16} style={{ color: project.color }} />
+          <FolderBoardIcon size={16} style={{ color: project.color }} />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-text-primary truncate">{project.title}</p>
@@ -82,7 +83,7 @@ function ProjectCard({ project, onTrash, onRestore, onDelete, onStar, onDuplicat
               className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-surface-2 text-text-tertiary"
               onClick={e => e.stopPropagation()}
             >
-              <MoreVertical size={14} />
+              <MoreVerticalIcon size={14} />
             </button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
@@ -97,13 +98,13 @@ function ProjectCard({ project, onTrash, onRestore, onDelete, onStar, onDuplicat
                     className="flex items-center gap-2 px-3 py-2 text-sm text-text-primary hover:bg-surface-1 cursor-pointer outline-none"
                     onSelect={() => onRestore(project.id)}
                   >
-                    <Clock size={14} /> {t('proj_restore')}
+                    <ClockIcon size={14} /> {t('proj_restore')}
                   </DropdownMenu.Item>
                   <DropdownMenu.Item
                     className="flex items-center gap-2 px-3 py-2 text-sm text-danger hover:bg-danger/5 cursor-pointer outline-none"
                     onSelect={() => onDelete(project.id)}
                   >
-                    <Trash2 size={14} /> {t('proj_delete_permanently')}
+                    <DeleteIcon size={14} /> {t('proj_delete_permanently')}
                   </DropdownMenu.Item>
                 </>
               ) : (
@@ -112,27 +113,27 @@ function ProjectCard({ project, onTrash, onRestore, onDelete, onStar, onDuplicat
                     className="flex items-center gap-2 px-3 py-2 text-sm text-text-primary hover:bg-surface-1 cursor-pointer outline-none"
                     onSelect={() => navigate(`/office/projects/${project.id}`)}
                   >
-                    <FolderKanban size={14} /> {t('proj_open')}
+                    <FolderBoardIcon size={14} /> {t('proj_open')}
                   </DropdownMenu.Item>
                   <DropdownMenu.Item
                     className="flex items-center gap-2 px-3 py-2 text-sm text-text-primary hover:bg-surface-1 cursor-pointer outline-none"
                     onSelect={() => onStar(project.id, !project.is_starred)}
                   >
-                    <Star size={14} className={project.is_starred ? 'text-warning fill-warning' : ''} />
+                    <StarToggleIcon size={14} on={!!(project.is_starred)} />
                     {project.is_starred ? t('proj_unstar') : t('proj_star')}
                   </DropdownMenu.Item>
                   <DropdownMenu.Item
                     className="flex items-center gap-2 px-3 py-2 text-sm text-text-primary hover:bg-surface-1 cursor-pointer outline-none"
                     onSelect={() => onDuplicate(project.id)}
                   >
-                    <Copy size={14} /> {t('common_duplicate')}
+                    <CopyIcon size={14} /> {t('common_duplicate')}
                   </DropdownMenu.Item>
                   <DropdownMenu.Separator className="my-1 h-px bg-border" />
                   <DropdownMenu.Item
                     className="flex items-center gap-2 px-3 py-2 text-sm text-danger hover:bg-danger/5 cursor-pointer outline-none"
                     onSelect={() => onTrash(project.id)}
                   >
-                    <Trash2 size={14} /> {t('proj_move_to_trash')}
+                    <DeleteIcon size={14} /> {t('proj_move_to_trash')}
                   </DropdownMenu.Item>
                 </>
               )}
@@ -145,7 +146,7 @@ function ProjectCard({ project, onTrash, onRestore, onDelete, onStar, onDuplicat
       <div className="flex items-center gap-1.5">
         {STATUS_ICONS[project.status]}
         <span className="text-xs text-text-secondary">{STATUS_LABEL_KEYS[project.status] ? t(STATUS_LABEL_KEYS[project.status]) : project.status}</span>
-        {project.is_starred && <Star size={12} className="ml-auto text-warning fill-warning" />}
+        {project.is_starred && <StarIcon size={12} className="ml-auto" />}
       </div>
 
       {/* Dates */}
@@ -238,7 +239,7 @@ export default function ProjectsApp({ recent, starred, trashed, shared }: Props)
       )}
       {/* Header */}
       <div className="flex items-center gap-3 px-6 py-4 border-b border-border bg-white">
-        <FolderKanban size={20} className="text-primary" />
+        <FolderBoardIcon size={20} className="text-primary" />
         <h1 className="text-lg font-semibold text-text-primary">{pageTitle}</h1>
         <div className="flex-1" />
         <Input
@@ -246,11 +247,11 @@ export default function ProjectsApp({ recent, starred, trashed, shared }: Props)
           placeholder={t('common_search')}
           value={search}
           onChange={e => setSearch(e.target.value)}
-          leftIcon={<Search size={14} />}
+          leftIcon={<FindIcon size={14} />}
           className="!rounded-full bg-surface-1 w-48"
         />
         {!trashed && !shared && (
-          <Button size="sm" icon={<Plus size={14} />} onClick={() => setShowNew(true)}>
+          <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setShowNew(true)}>
             {t('proj_new_project')}
           </Button>
         )}
@@ -260,11 +261,11 @@ export default function ProjectsApp({ recent, starred, trashed, shared }: Props)
       <div className="flex-1 overflow-y-auto p-6">
         {isLoading ? (
           <div className="flex items-center justify-center h-40">
-            <Loader2 size={20} className="animate-spin text-text-tertiary" />
+            <SpinnerIcon size={20} className="animate-spin text-text-tertiary" />
           </div>
         ) : projects.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-40 text-center gap-3">
-            <FolderKanban size={40} className="text-text-tertiary" />
+            <FolderBoardIcon size={40} className="text-text-tertiary" />
             <p className="text-sm text-text-secondary">
               {trashed
                 ? t('proj_trash_empty')

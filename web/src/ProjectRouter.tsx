@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { FolderX } from 'lucide-react'
+import { FolderRemoveIcon } from './icons'
 import { EmptyState } from '@ui'
 import { projectsApi } from './api'
 import CloudProjectPage from './CloudProjectPage'
@@ -34,7 +34,7 @@ export default function ProjectRouter() {
       <div className="p-8">
         <EmptyState
           variant="unavailable"
-          icon={<FolderX size={26} />}
+          icon={<FolderRemoveIcon size={26} />}
           title={t('proj_not_found_title', { defaultValue: 'Projet introuvable' })}
           description={t('proj_not_found_desc', { defaultValue: "Ce projet n'existe pas, ou vous n'y avez pas accès. Demandez à son propriétaire de vous le partager." })}
           action={{ label: t('proj_back_to_list', { defaultValue: 'Voir mes projets' }), onClick: () => navigate('/office/projects') }}

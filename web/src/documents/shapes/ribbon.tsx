@@ -10,7 +10,7 @@
 //    it (a fraction of the shape's smaller side, so it survives a resize).
 
 import type { TFunction } from 'i18next'
-import { WrapText, AlignLeft, AlignCenter, AlignRight } from 'lucide-react'
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, WrapTextIcon } from '../../icons'
 import type { RibbonGroup, RibbonItem, RibbonTab } from '../../ribbon/types'
 import { shapesIllustrationGroup } from '../../shapes/ShapesInsertButton'
 import { shapeRibbonTab, SHAPE_TAB_GROUP, type ShapeOrderOp } from '../../shapes/shapeRibbonTab'
@@ -123,10 +123,10 @@ export function docShapeRibbonTab(c: DocShapeTabCtx): RibbonTab {
       onChange: v => c.setWrap(v),
     },
     ...(([
-      ['left', AlignLeft, 'doc_align_left', 'Aligner à gauche'],
-      ['center', AlignCenter, 'doc_align_center', 'Centrer'],
-      ['right', AlignRight, 'doc_align_right', 'Aligner à droite'],
-    ] as Array<[string, typeof AlignLeft, string, string]>).map(([v, Icon, key, def]) => ({
+      ['left', AlignLeftIcon, 'doc_align_left', 'Aligner à gauche'],
+      ['center', AlignCenterIcon, 'doc_align_center', 'Centrer'],
+      ['right', AlignRightIcon, 'doc_align_right', 'Aligner à droite'],
+    ] as Array<[string, typeof AlignLeftIcon, string, string]>).map(([v, Icon, key, def]) => ({
       id: `shape_align_${v}`, kind: 'button' as const, icon: <Icon size={15} />,
       label: t(key, { defaultValue: def }),
       // `align` drives the non-floating case, `alignH` the floating one (Word's
@@ -162,7 +162,7 @@ export function docShapeRibbonTab(c: DocShapeTabCtx): RibbonTab {
       // « Habillage » deserves its own icon in the group heading area; nothing to
       // transform otherwise.
       transform: groups => groups.map(g => g.id === SHAPE_TAB_GROUP.arrange
-        ? { ...g, items: g.items.map(it => it.id === 'shape_wrap' ? { ...it, icon: <WrapText size={15} /> } : it) }
+        ? { ...g, items: g.items.map(it => it.id === 'shape_wrap' ? { ...it, icon: <WrapTextIcon size={15} /> } : it) }
         : g),
     },
   )

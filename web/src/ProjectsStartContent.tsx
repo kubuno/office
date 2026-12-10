@@ -4,7 +4,7 @@
 // avoid a circular import (ProjectsApp already imports the editor).
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { FolderKanban, Plus, Trash2, Copy, ExternalLink } from 'lucide-react'
+import { CopyIcon, DeleteIcon, FolderBoardIcon, OpenExternalIcon, PlusIcon } from './icons'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate } from '@kubuno/sdk'
@@ -68,12 +68,12 @@ export function ProjectsStartContent() {
     id:       p.id,
     name:     p.title || t('common_untitled'),
     subtitle: formatDate(new Date(p.updated_at), { day: 'numeric', month: 'short' }),
-    icon:     <FolderKanban size={18} style={{ color: p.color }} />,
+    icon:     <FolderBoardIcon size={18} style={{ color: p.color }} />,
     onClick:  () => navigate(`/office/projects/${p.id}`),
     actions: [
-      { id: 'open',  label: t('proj_open_in_manager'), icon: <ExternalLink size={15} />, onClick: () => navigate(`/office/projects/${p.id}`) },
-      { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }),         icon: <Copy size={15} />,         onClick: () => duplicateMut.mutate(p.id) },
-      { id: 'trash', label: t('common_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <Trash2 size={15} />, danger: true, onClick: () => trashMut.mutate(p.id) },
+      { id: 'open',  label: t('proj_open_in_manager'), icon: <OpenExternalIcon size={15} />, onClick: () => navigate(`/office/projects/${p.id}`) },
+      { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }),         icon: <CopyIcon size={15} />,         onClick: () => duplicateMut.mutate(p.id) },
+      { id: 'trash', label: t('common_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => trashMut.mutate(p.id) },
     ],
   }))
 
@@ -86,7 +86,7 @@ export function ProjectsStartContent() {
         onOpenFile={handleOpenFile}
         fileTypeModuleId="office-projects"
         toolbarContent={
-          <Button size="sm" icon={<Plus size={14} />} onClick={() => setShowNew(true)}>
+          <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setShowNew(true)}>
             {t('proj_new_project')}
           </Button>
         }
@@ -94,7 +94,7 @@ export function ProjectsStartContent() {
           {
             id:      'open-editor',
             label:   t('proj_open_in_manager'),
-            icon:    ExternalLink,
+            icon:    OpenExternalIcon,
             visible: (f) =>
               !!(f.metadata as Record<string, unknown>)?.office_project_id ||
               f.mime_type === PROJECT_MIME,
@@ -103,7 +103,7 @@ export function ProjectsStartContent() {
         ]}
         emptyState={
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <FolderKanban size={48} className="text-text-tertiary mb-4 opacity-30" />
+            <FolderBoardIcon size={48} className="text-text-tertiary mb-4 opacity-30" />
             <p className="text-text-secondary font-medium mb-1">{t('proj_empty')}</p>
             <button onClick={() => setShowNew(true)} className="text-sm text-primary hover:underline mt-2">
               {t('proj_create_first')}
@@ -134,7 +134,7 @@ export function ProjectsStartContent() {
       recentItems={recentItems}
       recentEmpty={
         <div className="flex flex-col items-center gap-2">
-          <FolderKanban size={32} className="text-text-tertiary opacity-30" />
+          <FolderBoardIcon size={32} className="text-text-tertiary opacity-30" />
           <p className="text-text-tertiary text-xs">{t('proj_no_recent')}</p>
         </div>
       }

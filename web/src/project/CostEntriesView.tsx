@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDate, toDate, useConfirm } from '@kubuno/sdk'
-import { Receipt, Plus, Trash2, AlertTriangle } from 'lucide-react'
+import { AlertTriangleIcon, DeleteIcon, PlusIcon, ReceiptIcon } from '../icons'
 import {
   Button, Input, Dropdown, DataTable, Callout, EmptyState, Tooltip,
   FloatingWindow, ConfirmDialog, useIsMobile,
@@ -216,7 +216,7 @@ export default function CostEntriesView({ projectId, canEdit = true, currency }:
           {/* Discreet, not blocking: the double count is a risk, not an error. */}
           {e.category === 'labour' && (
             <Tooltip label={labourWarning}>
-              <span className="text-warning shrink-0 flex items-center"><AlertTriangle size={14} /></span>
+              <span className="text-warning shrink-0 flex items-center"><AlertTriangleIcon size={14} /></span>
             </Tooltip>
           )}
         </div>
@@ -273,11 +273,11 @@ export default function CostEntriesView({ projectId, canEdit = true, currency }:
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <Receipt size={20} className="text-text-secondary shrink-0" />
+          <ReceiptIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">{t('proj_cost_title', { defaultValue: 'Dépenses directes' })}</h1>
           <div className="flex-1" />
           {canEdit && (
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+            <Button size="sm" icon={<PlusIcon size={14} />} onClick={() => setCreateOpen(true)}>
               {t('proj_cost_new', { defaultValue: 'Nouvelle dépense' })}
             </Button>
           )}
@@ -341,21 +341,21 @@ export default function CostEntriesView({ projectId, canEdit = true, currency }:
           rowActions={canEdit ? [{
             id: 'delete',
             label: t('common_delete', { defaultValue: 'Supprimer' }),
-            icon: <Trash2 size={14} />,
+            icon: <DeleteIcon size={14} />,
             danger: true,
             onClick: e => { void askDelete(e) },
           }] : undefined}
           emptyState={
             <EmptyState
               variant="first-use"
-              icon={<Receipt size={26} />}
+              icon={<ReceiptIcon size={26} />}
               title={t('proj_cost_empty_title', { defaultValue: 'Aucune dépense' })}
               description={t('proj_cost_empty', {
                 defaultValue: 'On ne saisit ici que les dépenses DIRECTES : licences, matériel, sous-traitance, déplacements. Le coût de la main-d’œuvre n’a rien à y faire - il est calculé à partir des heures saisies sur les tâches × le taux horaire des ressources. Le ressaisir ici le compterait deux fois.',
               })}
               action={canEdit ? {
                 label: t('proj_cost_new', { defaultValue: 'Nouvelle dépense' }),
-                icon: <Plus size={14} />,
+                icon: <PlusIcon size={14} />,
                 onClick: () => setCreateOpen(true),
               } : undefined}
               t={t}
@@ -368,7 +368,7 @@ export default function CostEntriesView({ projectId, canEdit = true, currency }:
       {createOpen && (
         <FloatingWindow
           title={t('proj_cost_new', { defaultValue: 'Nouvelle dépense' })}
-          icon={<Receipt size={16} />}
+          icon={<ReceiptIcon size={16} />}
           onClose={() => setCreateOpen(false)}
           defaultWidth={480} defaultHeight={460} padding={16} t={t}
           actions={{
@@ -410,7 +410,7 @@ export default function CostEntriesView({ projectId, canEdit = true, currency }:
                 onChange={v => setDraft(d => ({ ...d, category: v as CostCategory }))} />
               {draft.category === 'labour' && (
                 <p className="text-xs text-warning mt-1 flex items-start gap-1">
-                  <AlertTriangle size={13} className="shrink-0 mt-0.5" />
+                  <AlertTriangleIcon size={13} className="shrink-0 mt-0.5" />
                   <span>{labourWarning}</span>
                 </p>
               )}

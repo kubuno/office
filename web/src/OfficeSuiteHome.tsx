@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRightIcon } from './icons'
+import type { OfficeIcon } from './icons'
 import OfficeLogo from './OfficeLogo'
 import DocumentsLogo from './DocumentsLogo'
 import SpreadsheetsLogo from './SpreadsheetsLogo'
@@ -16,13 +17,12 @@ import WhiteboardLogo from './WhiteboardLogo'
 // the others keep a lucide icon on a tinted square.
 
 import type { ComponentType } from 'react'
-import type { LucideIcon } from 'lucide-react'
 
 interface SubModule {
   id:    string
   label: string
   desc:  string
-  icon?: LucideIcon
+  icon?: OfficeIcon
   logo?: ComponentType<{ size?: number; className?: string; title?: string }>
   color: string
   path:  string
@@ -141,7 +141,7 @@ export default function OfficeSuiteHome() {
                     {Icon && <Icon size={20} style={{ color }} />}
                   </div>
                 )}
-                <ArrowRight size={16} className="text-text-tertiary opacity-0 group-hover:opacity-100 transition-opacity mt-2" />
+                <ArrowRightIcon size={16} className="text-text-tertiary opacity-0 group-hover:opacity-100 transition-opacity mt-2" />
               </div>
               <h3 className="text-sm font-medium text-text-primary mb-1">{label}</h3>
               <p className="text-xs text-text-secondary leading-relaxed">{t('desc_' + id, { defaultValue: desc })}</p>

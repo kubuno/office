@@ -19,7 +19,7 @@ import type { Editor } from '@tiptap/core'
 import { useConfirm } from '@kubuno/sdk'
 import { ConfirmDialog, MenuDropdown } from '@ui'
 import type { MenuItem } from '@ui'
-import { Check, CheckCheck, X, Undo2, ListChecks } from 'lucide-react'
+import { CheckDoubleIcon, CheckIcon, CloseIcon, ListChecksIcon, UndoIcon } from '../icons'
 import {
   documentChanges, changeColor,
   acceptChange, rejectChange, acceptAll, rejectAll,
@@ -112,8 +112,8 @@ export function ReviewPane({ editor, onClose, onScrollToChange, activeId = null,
   }, [onActivate, onScrollToChange])
 
   const menuItems: MenuItem[] = menu ? [
-    { type: 'action', label: t('doc_review_accept', { defaultValue: 'Accepter' }), icon: <Check size={13} />, onClick: () => accept(menu.id) },
-    { type: 'action', label: t('doc_review_reject', { defaultValue: 'Refuser' }), icon: <Undo2 size={13} />, onClick: () => reject(menu.id) },
+    { type: 'action', label: t('doc_review_accept', { defaultValue: 'Accepter' }), icon: <CheckIcon size={13} />, onClick: () => accept(menu.id) },
+    { type: 'action', label: t('doc_review_reject', { defaultValue: 'Refuser' }), icon: <UndoIcon size={13} />, onClick: () => reject(menu.id) },
     { type: 'separator' },
     { type: 'action', label: t('doc_review_accept_all', { defaultValue: 'Tout accepter' }), onClick: doAcceptAll },
     { type: 'action', label: t('doc_review_reject_all', { defaultValue: 'Tout refuser' }), danger: true, onClick: () => { void doRejectAll() } },
@@ -125,11 +125,11 @@ export function ReviewPane({ editor, onClose, onScrollToChange, activeId = null,
       <div className="px-3 py-2 border-b border-border">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-text-primary flex items-center gap-1.5">
-            <ListChecks size={13} />
+            <ListChecksIcon size={13} />
             {t('doc_review_pane', { defaultValue: 'Volet Vérifications' })}
           </span>
           <button onClick={onClose} className="p-1 rounded hover:bg-surface-2 text-text-secondary"
-            title={t('common_close', { defaultValue: 'Fermer' })}><X size={13} /></button>
+            title={t('common_close', { defaultValue: 'Fermer' })}><CloseIcon size={13} /></button>
         </div>
         <div className="mt-0.5 text-[11px] text-text-tertiary">
           {t('doc_review_count', { defaultValue: '{{n}} modification(s)', n: items.length })}
@@ -137,11 +137,11 @@ export function ReviewPane({ editor, onClose, onScrollToChange, activeId = null,
         <div className="mt-2 flex items-center gap-1.5">
           <button onClick={doAcceptAll} disabled={!items.length}
             className="flex-1 flex items-center justify-center gap-1 h-7 px-2 rounded border border-border text-[11px] text-text-primary hover:bg-surface-2 disabled:opacity-40 disabled:hover:bg-transparent">
-            <CheckCheck size={12} /> {t('doc_review_accept_all', { defaultValue: 'Tout accepter' })}
+            <CheckDoubleIcon size={12} /> {t('doc_review_accept_all', { defaultValue: 'Tout accepter' })}
           </button>
           <button onClick={() => { void doRejectAll() }} disabled={!items.length}
             className="flex-1 flex items-center justify-center gap-1 h-7 px-2 rounded border border-border text-[11px] text-danger hover:bg-surface-2 disabled:opacity-40 disabled:hover:bg-transparent">
-            <Undo2 size={12} /> {t('doc_review_reject_all', { defaultValue: 'Tout refuser' })}
+            <UndoIcon size={12} /> {t('doc_review_reject_all', { defaultValue: 'Tout refuser' })}
           </button>
         </div>
       </div>
@@ -186,11 +186,11 @@ export function ReviewPane({ editor, onClose, onScrollToChange, activeId = null,
               <div className="mt-1.5 flex items-center gap-1" onClick={e => e.stopPropagation()}>
                 <button onClick={() => accept(c.id)}
                   className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded text-text-secondary hover:bg-surface-2">
-                  <Check size={12} /> {t('doc_review_accept', { defaultValue: 'Accepter' })}
+                  <CheckIcon size={12} /> {t('doc_review_accept', { defaultValue: 'Accepter' })}
                 </button>
                 <button onClick={() => reject(c.id)}
                   className="flex items-center gap-1 text-[11px] px-1.5 py-1 rounded text-text-secondary hover:bg-surface-2">
-                  <Undo2 size={12} /> {t('doc_review_reject', { defaultValue: 'Refuser' })}
+                  <UndoIcon size={12} /> {t('doc_review_reject', { defaultValue: 'Refuser' })}
                 </button>
               </div>
             </div>

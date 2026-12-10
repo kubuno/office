@@ -10,34 +10,12 @@
 // The default handlers act on the FOCUSED text field. That works because ribbon
 // buttons preventDefault on mousedown, so the editing field keeps focus and
 // selection when a button is clicked.
-import type { ReactNode, CSSProperties } from 'react'
-import { Scissors, Copy, ClipboardList } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { ClipboardListIcon, CopyIcon, CutIcon, PasteIcon } from '../icons'
 import { ModuleServiceRegistry } from '@kubuno/sdk'
 import type { RibbonGroup, RibbonItem } from './types'
 
 type TLike = (k: string, o?: Record<string, unknown>) => string
-
-// ── Icône « Coller » ─────────────────────────────────────────────────────────
-// Reprise de la famille d'icônes colorées des documents (`documents/ribbon-icons`)
-// pour que le bouton Coller soit le MÊME dans tous les modules. SVG autonome (aucune
-// dépendance) : le fichier est copié tel quel dans chaque module à ruban.
-const BLUE = '#2b579a'      // Word blue
-const BLUE_LT = '#41a5ee'   // Office light blue
-const GOLD = '#ffb900'      // amber (clipboard body)
-const PAPER = '#ffffff'
-const GREY = '#605e5c'      // neutral glyph grey
-
-export function PasteIcon({ size, style, className }: { size?: number; style?: CSSProperties; className?: string }) {
-  const s = size ?? 22
-  return (
-    <svg width={s} height={s} viewBox="0 0 24 24" style={style} className={className} aria-hidden>
-      <rect x="5" y="4" width="12" height="15" rx="1.4" fill={GOLD} />
-      <rect x="8.5" y="2.6" width="5" height="2.8" rx="0.8" fill={GREY} />
-      <rect x="9" y="9" width="11" height="12" rx="1.2" fill={PAPER} stroke={BLUE} strokeWidth="1.2" />
-      <path d="M11.5 12.5 H17.5 M11.5 15 H17.5 M11.5 17.5 H15" stroke={BLUE_LT} strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  )
-}
 
 // ── Comportements par défaut (champ de saisie focalisé) ──────────────────────
 
@@ -125,7 +103,7 @@ export interface ClipboardGroupOptions {
 export function clipboardGroup(o: ClipboardGroupOptions): RibbonGroup {
   const { t } = o
   const history: RibbonItem[] = o.onHistory === false ? [] : [{
-    id: 'cliphist', kind: 'button', icon: <ClipboardList size={15} />,
+    id: 'cliphist', kind: 'button', icon: <ClipboardListIcon size={15} />,
     label: t('common_clip_history', { defaultValue: 'Historique' }),
     tooltip: t('common_clip_history_tip', { defaultValue: 'Historique du presse-papiers (tous modules)' }),
     onClick: o.onHistory ?? (() => { void openClipboardHistoryPane().then(env => { if (env?.text) insertTextIntoFocused(env.text) }) }),
@@ -134,10 +112,10 @@ export function clipboardGroup(o: ClipboardGroupOptions): RibbonGroup {
     { id: 'paste', kind: 'button', size: 'large', icon: o.pasteIcon ?? <PasteIcon size={24} />,
       label: t('common_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', disabled: o.pasteDisabled,
       onClick: o.onPaste ?? (() => { void pasteIntoFocused() }) },
-    { id: 'cut', kind: 'button', icon: <Scissors size={15} />,
+    { id: 'cut', kind: 'button', icon: <CutIcon size={15} />,
       label: t('common_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', disabled: o.cutDisabled,
       onClick: o.onCut ?? (() => { document.execCommand('cut') }) },
-    { id: 'copy', kind: 'button', icon: <Copy size={15} />,
+    { id: 'copy', kind: 'button', icon: <CopyIcon size={15} />,
       label: t('common_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', disabled: o.copyDisabled,
       onClick: o.onCopy ?? (() => { document.execCommand('copy') }) },
     ...history,

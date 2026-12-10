@@ -10,7 +10,7 @@
 
 import type { TFunction } from 'i18next'
 import { Button, FloatingWindow } from '@ui'
-import { Link2 } from 'lucide-react'
+import { LinkIcon } from '../icons'
 import { DialogFooter, Section, useDraft } from './dialogFields'
 
 export interface ObjectLinkValue {
@@ -38,7 +38,7 @@ export function ObjectLinkDialog({ value, onChange, onSubmit, onCancel, title, t
   return (
     <FloatingWindow
       title={title ? `${head} - ${title}` : head}
-      icon={<Link2 size={16} />}
+      icon={<LinkIcon size={16} />}
       onClose={onCancel}
       defaultWidth={460}
       backdrop

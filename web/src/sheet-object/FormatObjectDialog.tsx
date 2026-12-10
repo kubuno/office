@@ -20,7 +20,7 @@
 import { useState } from 'react'
 import type { TFunction } from 'i18next'
 import { ColorSwatchPicker, FloatingWindow, FontPicker, Radio, Tabs, type TabDef } from '@ui'
-import { Palette } from 'lucide-react'
+import { PaletteIcon } from '../icons'
 import { DialogFooter, NumField, Section, SwatchDot, useDraft } from './dialogFields'
 
 /** Fill / outline / text style of a floating object, as the object menus read it. */
@@ -108,7 +108,7 @@ export function FormatObjectDialog({
       // than duplicating three labels in the 13 language blocks. Both the single
       // character and the three-dot spelling are handled.
       title={(title ?? t('sheet_obj_format_title', { defaultValue: 'Format de l’objet' })).replace(/(…|\.\.\.)\s*$/, '')}
-      icon={<Palette size={16} />}
+      icon={<PaletteIcon size={16} />}
       onClose={onCancel}
       defaultWidth={460}
       backdrop

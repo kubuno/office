@@ -5,7 +5,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { Plus, Copy, Trash2, ExternalLink, LayoutTemplate } from 'lucide-react'
+import { CopyIcon, DeleteIcon, LayoutIcon, OpenExternalIcon, PlusIcon } from './icons'
 import { formatRelative } from '@kubuno/sdk'
 import { Button, StartPage } from '@ui'
 import type { StartPageRecentItem, StartPageTab } from '@ui'
@@ -50,12 +50,12 @@ export function PresentationStartContent({
     id:       p.id,
     name:     p.title || t('common_untitled'),
     subtitle: formatRelative(new Date(p.updated_at)),
-    icon:     <LayoutTemplate size={18} className="text-text-tertiary" />,
+    icon:     <LayoutIcon size={18} className="text-text-tertiary" />,
     onClick:  () => onOpen(p.id),
     actions: [
-      { id: 'open',  label: t('presentations_open_in_editor'), icon: <ExternalLink size={15} />, onClick: () => onOpen(p.id) },
-      { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }),                icon: <Copy size={15} />,         onClick: () => duplicateMut.mutate(p.id) },
-      { id: 'trash', label: t('common_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <Trash2 size={15} />, danger: true, onClick: () => trashMut.mutate(p.id) },
+      { id: 'open',  label: t('presentations_open_in_editor'), icon: <OpenExternalIcon size={15} />, onClick: () => onOpen(p.id) },
+      { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }),                icon: <CopyIcon size={15} />,         onClick: () => duplicateMut.mutate(p.id) },
+      { id: 'trash', label: t('common_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => trashMut.mutate(p.id) },
     ],
   }))
 
@@ -68,7 +68,7 @@ export function PresentationStartContent({
         onOpenFile={onOpenFile}
         fileTypeModuleId="office-presentations"
         toolbarContent={
-          <Button size="sm" icon={<Plus size={15} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
+          <Button size="sm" icon={<PlusIcon size={15} />} onClick={() => createMut.mutate()} loading={createMut.isPending}>
             {t('presentations_new')}
           </Button>
         }
@@ -76,7 +76,7 @@ export function PresentationStartContent({
           {
             id:      'open-editor',
             label:   t('presentations_open_in_editor'),
-            icon:    ExternalLink,
+            icon:    OpenExternalIcon,
             visible: (f) =>
               !!(f.metadata as Record<string, unknown>)?.office_presentation_id ||
               f.mime_type === PRES_MIME,
@@ -85,7 +85,7 @@ export function PresentationStartContent({
         ]}
         emptyState={
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <LayoutTemplate size={48} className="text-text-tertiary mb-4 opacity-30" />
+            <LayoutIcon size={48} className="text-text-tertiary mb-4 opacity-30" />
             <p className="text-text-secondary font-medium mb-1">{t('presentations_empty_title')}</p>
             <button onClick={() => createMut.mutate()} className="text-sm text-primary hover:underline mt-2">
               {t('presentations_empty_create')}
@@ -102,7 +102,7 @@ export function PresentationStartContent({
       recentItems={recentItems}
       recentEmpty={
         <div className="flex flex-col items-center gap-2">
-          <LayoutTemplate size={32} className="text-text-tertiary opacity-30" />
+          <LayoutIcon size={32} className="text-text-tertiary opacity-30" />
           <p className="text-text-tertiary text-xs">{t('presentations_recent_empty_hint')}</p>
         </div>
       }

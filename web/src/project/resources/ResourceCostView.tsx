@@ -1,9 +1,7 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import {
-  Coins, Info, PieChart, User, Users, Wallet,
-} from 'lucide-react'
+import { ChartPieIcon, CoinsIcon, InfoIcon, UserIcon, UsersIcon, WalletIcon } from '../../icons'
 import {
   Badge, Callout, Card, DataTable, EmptyState,
   type DataTableColumn,
@@ -265,7 +263,7 @@ export default function ResourceCostView(props: ResourceViewProps) {
       sortValue: r => r.resource.kind,
       cell: r => {
         const meta = KIND_META[r.resource.kind]
-        const Icon = KIND_ICON[r.resource.kind] ?? User
+        const Icon = KIND_ICON[r.resource.kind] ?? UserIcon
         return (
           <span
             className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium"
@@ -345,7 +343,7 @@ export default function ResourceCostView(props: ResourceViewProps) {
       <div className="p-6 space-y-4">
 
         <div className="flex items-center gap-3 flex-wrap">
-          <Coins size={20} className="text-text-secondary shrink-0" />
+          <CoinsIcon size={20} className="text-text-secondary shrink-0" />
           <h1 className="text-xl font-semibold text-text-primary">
             {t('proj_rescost_title', { defaultValue: 'Coût par ressource' })}
           </h1>
@@ -355,7 +353,7 @@ export default function ResourceCostView(props: ResourceViewProps) {
         <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
           <Card dense>
             <div className="flex items-start gap-3">
-              <Wallet size={18} className="text-primary shrink-0 mt-0.5" />
+              <WalletIcon size={18} className="text-primary shrink-0 mt-0.5" />
               <Figure
                 label={t('proj_rescost_kpi_total', { defaultValue: 'Coût total planifié' })}
                 value={money(totalPlanned)}
@@ -367,7 +365,7 @@ export default function ResourceCostView(props: ResourceViewProps) {
           </Card>
           <Card dense>
             <div className="flex items-start gap-3">
-              <Users size={18} className="text-text-secondary shrink-0 mt-0.5" />
+              <UsersIcon size={18} className="text-text-secondary shrink-0 mt-0.5" />
               <Figure
                 label={t('proj_rescost_kpi_count', { defaultValue: 'Ressources' })}
                 value={numberFmt(rows.length, language)}
@@ -376,7 +374,7 @@ export default function ResourceCostView(props: ResourceViewProps) {
           </Card>
           <Card dense>
             <div className="flex items-start gap-3">
-              <Coins size={18} className="text-text-secondary shrink-0 mt-0.5" />
+              <CoinsIcon size={18} className="text-text-secondary shrink-0 mt-0.5" />
               <Figure
                 label={t('proj_rescost_kpi_avg', { defaultValue: 'Coût moyen / ressource' })}
                 value={money(avgPerResource)}
@@ -386,7 +384,7 @@ export default function ResourceCostView(props: ResourceViewProps) {
           <Card dense>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 text-xs text-text-secondary mb-1.5">
-                <PieChart size={13} className="shrink-0" />
+                <ChartPieIcon size={13} className="shrink-0" />
                 {t('proj_rescost_kpi_mix', { defaultValue: 'Répartition par type' })}
               </div>
               <div className="space-y-1">
@@ -415,7 +413,7 @@ export default function ResourceCostView(props: ResourceViewProps) {
         </div>
 
         {/* ── Assumption note ── */}
-        <Callout variant="info" icon={<Info size={16} />} t={t}>
+        <Callout variant="info" icon={<InfoIcon size={16} />} t={t}>
           {t('proj_rescost_assumption', {
             defaultValue: 'Coût planifié estimé = heures planifiées × taux standard (jours ouvrés × {{h}} h par jour, hors calendrier détaillé). Les matériels sont valorisés à la quantité saisie ; les ressources « coût » à leur forfait. C’est une estimation lisible, pas une mesure de valeur acquise.',
             h: HOURS_PER_DAY,
@@ -453,7 +451,7 @@ export default function ResourceCostView(props: ResourceViewProps) {
             emptyState={
               <EmptyState
                 variant="first-use"
-                icon={<Coins size={26} />}
+                icon={<CoinsIcon size={26} />}
                 title={t('proj_rescost_empty_title', { defaultValue: 'Aucune ressource à chiffrer' })}
                 description={t('proj_rescost_empty', { defaultValue: 'Ajoutez des ressources et affectez-les aux tâches pour estimer leur coût.' })}
                 t={t}

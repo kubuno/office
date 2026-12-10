@@ -5,7 +5,9 @@
  * evaluated when the menu opens, so labels are always fresh, without hooks.
  */
 import type { MenuItem } from '@ui'
-import { FileText, Layout, TableProperties, LayoutTemplate, FolderKanban, Network, Sigma } from 'lucide-react'
+import {
+  FileTextIcon, FolderBoardIcon, LayoutIcon, OrgChartIcon, SigmaIcon, TablePropertiesIcon,
+} from './icons'
 // `navigate` is the core's SPA navigation helper for code running outside
 // React: the shell hands it the router's real `navigate`.
 import { i18n, navigate } from '@kubuno/sdk'
@@ -59,43 +61,43 @@ export function officeNewActionItems(): MenuItem[] {
     {
       type: 'action',
       label: i18n.t('office:shell_new_document'),
-      icon: <FileText size={16} className="text-text-secondary" />,
+      icon: <FileTextIcon size={16} className="text-text-secondary" />,
       onClick: run(newDocument),
     },
     {
       type: 'action',
       label: i18n.t('office:shell_new_spreadsheet'),
-      icon: <TableProperties size={16} className="text-green-600" />,
+      icon: <TablePropertiesIcon size={16} className="text-green-600" />,
       onClick: run(newSpreadsheet),
     },
     {
       type: 'action',
       label: i18n.t('office:shell_new_presentation'),
-      icon: <LayoutTemplate size={16} className="text-orange-500" />,
+      icon: <LayoutIcon size={16} className="text-orange-500" />,
       onClick: run(newPresentation),
     },
     {
       type: 'action',
       label: i18n.t('office:shell_new_project'),
-      icon: <FolderKanban size={16} className="text-blue-600" />,
+      icon: <FolderBoardIcon size={16} className="text-blue-600" />,
       onClick: run(newProject),
     },
     {
       type: 'action',
       label: i18n.t('office:shell_new_diagram'),
-      icon: <Network size={16} className="text-indigo-600" />,
+      icon: <OrgChartIcon size={16} className="text-indigo-600" />,
       onClick: run(newDiagram),
     },
     {
       type: 'action',
       label: i18n.t('office:shell_new_formula', { defaultValue: 'Nouvelle formule' }),
-      icon: <Sigma size={16} className="text-[#0b66c3]" />,
+      icon: <SigmaIcon size={16} className="text-[#0b66c3]" />,
       onClick: run(newFormula),
     },
     {
       type: 'action',
       label: i18n.t('office:shell_from_template'),
-      icon: <Layout size={16} className="text-text-secondary" />,
+      icon: <LayoutIcon size={16} className="text-text-secondary" />,
       onClick: () => navigate('/office/templates'),
     },
   ]
@@ -113,19 +115,19 @@ export function officeDriveNewActionItems(): MenuItem[] {
     {
       type: 'action',
       label: i18n.t('office:shell_new_document'),
-      icon: <FileText size={16} className="text-blue-500" />,
+      icon: <FileTextIcon size={16} className="text-blue-500" />,
       onClick: run(newDocument),
     },
     {
       type: 'action',
       label: i18n.t('office:shell_new_spreadsheet'),
-      icon: <TableProperties size={16} className="text-green-600" />,
+      icon: <TablePropertiesIcon size={16} className="text-green-600" />,
       onClick: run(newSpreadsheet),
     },
     {
       type: 'action',
       label: i18n.t('office:shell_new_presentation'),
-      icon: <LayoutTemplate size={16} className="text-orange-500" />,
+      icon: <LayoutIcon size={16} className="text-orange-500" />,
       onClick: run(newPresentation),
     },
   ]

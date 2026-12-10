@@ -14,27 +14,24 @@ import { adjustHandles, adjustFromDrag } from './shapes/adjust'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { LayoutTemplate } from 'lucide-react'
 import {
-  Star, Plus, Trash2, Copy, ChevronDown,
-  MousePointer, Type, Square, Minus, Image as ImageIcon,
-  Play, X, Eye, EyeOff, ChevronRight, ChevronLeft, LayoutTemplate,
-  AlignLeft, Bold, Italic, Underline as UnderlineIcon, UserPlus,
-  MoveUpRight, CornerDownRight, Spline, Cable, Waypoints, PenTool,
-  Scissors, ClipboardPaste, ClipboardX, CopyPlus, FilePlus2, Droplet,
-  Paintbrush, Replace, MessageSquarePlus,
-  RotateCw, AlignVerticalSpaceAround, Ban, Shrink, Hash,
-  Accessibility, Focus, Link as LinkIcon, Sparkles, Maximize2,
-  AlignCenter, AlignRight, List, ListOrdered, IndentIncrease, IndentDecrease,
-  RemoveFormatting, Crop, Highlighter,
-  ArrowUpToLine, AlignHorizontalSpaceAround, FileDown,
-  BringToFront, SendToBack, AlignStartVertical, AlignCenterVertical, AlignEndVertical,
-  AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal,
-  AlignHorizontalDistributeCenter, AlignVerticalDistributeCenter, Wand2, Film, Shapes,
-  Group as GroupIcon, Ungroup as UngroupIcon, Strikethrough,
-  Lock, Unlock, Layers, Grid3x3, ZoomIn, ZoomOut, Maximize,
-  Superscript, Subscript, ListChecks, PaintBucket, Settings2, AlignJustify, Magnet,
-  BarChart3, Table as TableIcon, Workflow, FlipHorizontal, FlipVertical, PenLine, Monitor,
-} from 'lucide-react'
+  AccessibilityIcon, AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, ArrowCornerIcon,
+  ArrowToTopIcon, ArrowUpRightIcon, BanIcon, BoldIcon, BringToFrontIcon, ChartColumnIcon,
+  CheckboxEmptyIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ClearFormatIcon,
+  ClipboardRejectIcon, CloseIcon, CommentAddIcon, ConnectionIcon, CopyIcon, CropIcon, CurveIcon,
+  CutIcon, DeleteIcon, DistributeHorizontalIcon, DistributeVerticalIcon, DropletIcon, DuplicateIcon,
+  EditLineIcon, EyeIcon, EyeOffIcon, FileAddIcon, FileDownloadIcon, FillColorIcon, FilmIcon,
+  FlipHorizontalIcon, FlipVerticalIcon, FocusIcon, FontIcon, FormatPainterIcon, FullscreenIcon,
+  Grid3Icon, GroupIcon, HashIcon, ImageIcon, IndentDecreaseIcon, IndentIncreaseIcon, ItalicIcon,
+  LayersIcon, LayoutIcon, LinkIcon, ListBulletsIcon, ListChecksIcon, ListNumbersIcon, LockIcon,
+  MagicWandIcon, MagnetIcon, MaximizeIcon, MinimizeIcon, MinusIcon, MonitorIcon, ObjectAlignBottomIcon,
+  ObjectAlignCenterIcon, ObjectAlignLeftIcon, ObjectAlignMiddleIcon, ObjectAlignRightIcon,
+  ObjectAlignTopIcon, PasteIcon, PenNibIcon, PlayIcon, PlusIcon, PointerIcon, ReplaceIcon,
+  RotateRightIcon, SendToBackIcon, ShapesIcon, SlidersIcon, SparklesIcon, SquareIcon, StarToggleIcon,
+  StrikethroughIcon, SubscriptIcon, SuperscriptIcon, TableIcon, UnderlineIcon, UngroupIcon, UnlockIcon,
+  UserAddIcon, WaypointsIcon, WorkflowIcon, ZoomInIcon, ZoomOutIcon,
+} from './icons'
 import {
   docToParas, parasToDoc, parasToHtml, htmlToParas, parasToPlain, layoutRich,
   type RichDefaults, type ResolvedStyle, type MiniNode, type ParaAttrs, type RichPara,
@@ -459,14 +456,14 @@ function measureTextHeightSlide(text: string, fontSizeSlide: number, widthSlideP
 
 // ── Outils « trait/connecteur » (façon Google Slides) ───────────────────────────
 
-const LINE_KINDS: { kind: LineKind; Icon: typeof Minus; labelKey: string }[] = [
-  { kind: 'straight', Icon: Minus,           labelKey: 'pres_line_straight' },
-  { kind: 'arrow',    Icon: MoveUpRight,     labelKey: 'pres_line_arrow' },
-  { kind: 'elbow',    Icon: CornerDownRight, labelKey: 'pres_line_elbow' },
-  { kind: 'curved',   Icon: Spline,          labelKey: 'pres_line_curved' },
-  { kind: 'arc',      Icon: Cable,           labelKey: 'pres_line_arc' },
-  { kind: 'polyline', Icon: Waypoints,       labelKey: 'pres_line_polyline' },
-  { kind: 'freehand', Icon: PenTool,         labelKey: 'pres_line_freehand' },
+const LINE_KINDS: { kind: LineKind; Icon: typeof MinusIcon; labelKey: string }[] = [
+  { kind: 'straight', Icon: MinusIcon,           labelKey: 'pres_line_straight' },
+  { kind: 'arrow',    Icon: ArrowUpRightIcon,     labelKey: 'pres_line_arrow' },
+  { kind: 'elbow',    Icon: ArrowCornerIcon, labelKey: 'pres_line_elbow' },
+  { kind: 'curved',   Icon: CurveIcon,          labelKey: 'pres_line_curved' },
+  { kind: 'arc',      Icon: ConnectionIcon,           labelKey: 'pres_line_arc' },
+  { kind: 'polyline', Icon: WaypointsIcon,       labelKey: 'pres_line_polyline' },
+  { kind: 'freehand', Icon: PenNibIcon,         labelKey: 'pres_line_freehand' },
 ]
 
 // Points absolus (en pixels canvas) du tracé d'une ligne, selon sa variante.
@@ -1511,39 +1508,39 @@ function SlidePanel({
     const hasTarget = !!target
     return [
       [
-        { icon: <Scissors size={15} />, label: t('pres_ctx_cut'), shortcut: 'Ctrl+X', disabled: !hasTarget, onClick: onCutSelected },
-        { icon: <Copy size={15} />, label: t('pres_ctx_copy'), shortcut: 'Ctrl+C', disabled: !hasTarget, onClick: onCopySelected },
-        { icon: <ClipboardPaste size={15} />, label: t('pres_ctx_paste'), shortcut: 'Ctrl+V', disabled: !canPaste, onClick: () => onPasteAfter(sid) },
-        { icon: <ClipboardX size={15} />, label: t('pres_ctx_paste_plain'), shortcut: 'Ctrl+Maj+V', disabled: true },
-        { icon: <Trash2 size={15} />, label: t('common_delete'), danger: true, disabled: !hasTarget, onClick: onDeleteSelected },
+        { icon: <CutIcon size={15} />, label: t('pres_ctx_cut'), shortcut: 'Ctrl+X', disabled: !hasTarget, onClick: onCutSelected },
+        { icon: <CopyIcon size={15} />, label: t('pres_ctx_copy'), shortcut: 'Ctrl+C', disabled: !hasTarget, onClick: onCopySelected },
+        { icon: <PasteIcon size={15} />, label: t('pres_ctx_paste'), shortcut: 'Ctrl+V', disabled: !canPaste, onClick: () => onPasteAfter(sid) },
+        { icon: <ClipboardRejectIcon size={15} />, label: t('pres_ctx_paste_plain'), shortcut: 'Ctrl+Maj+V', disabled: true },
+        { icon: <DeleteIcon size={15} />, label: t('common_delete'), danger: true, disabled: !hasTarget, onClick: onDeleteSelected },
       ],
       [
-        { icon: <Plus size={15} />, label: t('pres_new_slide'), shortcut: 'Ctrl+M', onClick: () => onNewSlideAfter(sid) },
+        { icon: <PlusIcon size={15} />, label: t('pres_new_slide'), shortcut: 'Ctrl+M', onClick: () => onNewSlideAfter(sid) },
         {
-          icon: <FilePlus2 size={15} />, label: t('pres_ctx_create'), submenu: [
-            { icon: <FilePlus2 size={15} />, label: t('pres_ctx_create_editable'), onClick: () => onNewSlideAfter(sid) },
+          icon: <FileAddIcon size={15} />, label: t('pres_ctx_create'), submenu: [
+            { icon: <FileAddIcon size={15} />, label: t('pres_ctx_create_editable'), onClick: () => onNewSlideAfter(sid) },
             { icon: <ImageIcon size={15} />, label: `${t('pres_ctx_create_image')} 🍌`, disabled: !hasTarget, onClick: onCreateImageSelected },
           ],
         },
-        { icon: <CopyPlus size={15} />, label: t('pres_ctx_dup_slide'), disabled: !hasTarget, onClick: onDuplicateSelected },
+        { icon: <DuplicateIcon size={15} />, label: t('pres_ctx_dup_slide'), disabled: !hasTarget, onClick: onDuplicateSelected },
         {
-          icon: target?.is_hidden ? <Eye size={15} /> : <EyeOff size={15} />,
+          icon: target?.is_hidden ? <EyeIcon size={15} /> : <EyeOffIcon size={15} />,
           label: target?.is_hidden ? t('pres_show') : t('pres_hide'),
           disabled: !hasTarget, onClick: onToggleHiddenSelected,
         },
-        { icon: <ChevronLeft size={15} />, label: t('pres_slide_move_up', { defaultValue: 'Monter' }), disabled: !hasTarget || slides.findIndex(s => s.id === sid) <= 0, onClick: () => { const i = slides.findIndex(s => s.id === sid); if (i > 0) onReorderSlide(i, i - 1) } },
-        { icon: <ChevronRight size={15} />, label: t('pres_slide_move_down', { defaultValue: 'Descendre' }), disabled: !hasTarget || slides.findIndex(s => s.id === sid) >= slides.length - 1, onClick: () => { const i = slides.findIndex(s => s.id === sid); if (i < slides.length - 1) onReorderSlide(i, i + 1) } },
+        { icon: <ChevronLeftIcon size={15} />, label: t('pres_slide_move_up', { defaultValue: 'Monter' }), disabled: !hasTarget || slides.findIndex(s => s.id === sid) <= 0, onClick: () => { const i = slides.findIndex(s => s.id === sid); if (i > 0) onReorderSlide(i, i - 1) } },
+        { icon: <ChevronRightIcon size={15} />, label: t('pres_slide_move_down', { defaultValue: 'Descendre' }), disabled: !hasTarget || slides.findIndex(s => s.id === sid) >= slides.length - 1, onClick: () => { const i = slides.findIndex(s => s.id === sid); if (i < slides.length - 1) onReorderSlide(i, i + 1) } },
       ],
       [
-        { icon: <Droplet size={15} />, label: t('pres_ctx_background'), disabled: !hasTarget, onClick: () => sid && onEditBackground(sid) },
-        { icon: <LayoutTemplate size={15} />, label: t('pres_ctx_layout'), disabled: true, submenu: [] },
-        { icon: <Paintbrush size={15} />, label: t('pres_ctx_theme'), disabled: true },
+        { icon: <DropletIcon size={15} />, label: t('pres_ctx_background'), disabled: !hasTarget, onClick: () => sid && onEditBackground(sid) },
+        { icon: <LayoutIcon size={15} />, label: t('pres_ctx_layout'), disabled: true, submenu: [] },
+        { icon: <FormatPainterIcon size={15} />, label: t('pres_ctx_theme'), disabled: true },
       ],
       [
-        { icon: <Replace size={15} />, label: t('pres_ctx_transition'), disabled: true },
+        { icon: <ReplaceIcon size={15} />, label: t('pres_ctx_transition'), disabled: true },
       ],
       [
-        { icon: <MessageSquarePlus size={15} />, label: t('pres_ctx_comment'), shortcut: 'Ctrl+Alt+M', disabled: true },
+        { icon: <CommentAddIcon size={15} />, label: t('pres_ctx_comment'), shortcut: 'Ctrl+Alt+M', disabled: true },
       ],
     ]
   }
@@ -1610,7 +1607,7 @@ function SlidePanel({
         <div className="order-first flex-shrink-0 border-r border-border flex items-center px-1">
           <button onClick={onAddSlide} title={t('pres_new_slide')}
             className="w-11 h-11 flex items-center justify-center rounded-full text-primary active:bg-primary/10 touch-manipulation">
-            <Plus size={22} />
+            <PlusIcon size={22} />
           </button>
         </div>
       ) : (
@@ -1618,7 +1615,7 @@ function SlidePanel({
         <Button
           variant="ghost"
           size="sm"
-          icon={<Plus size={14} />}
+          icon={<PlusIcon size={14} />}
           onClick={onAddSlide}
           className="w-full justify-start"
         >
@@ -3107,38 +3104,38 @@ function SlideCanvas({
 
   const elementMenuSections = (id: string): CtxItem[][] => ((elc: SlideElement | undefined) => [
     [
-      { icon: <Scissors size={15} />, label: t('pres_ctx_cut'), shortcut: 'Ctrl+X', onClick: () => cutEl(id) },
-      { icon: <Copy size={15} />, label: t('pres_ctx_copy'), shortcut: 'Ctrl+C', onClick: () => copyEl(id) },
-      { icon: <ClipboardPaste size={15} />, label: t('pres_ctx_paste'), shortcut: 'Ctrl+V', disabled: !elementClipRef.current?.length, onClick: () => pasteEl() },
-      { icon: <ClipboardX size={15} />, label: t('pres_ctx_paste_plain'), shortcut: 'Ctrl+Maj+V', disabled: true },
-      { icon: <Trash2 size={15} />, label: t('common_delete'), danger: true, shortcut: 'Suppr', onClick: () => deleteEl(id) },
+      { icon: <CutIcon size={15} />, label: t('pres_ctx_cut'), shortcut: 'Ctrl+X', onClick: () => cutEl(id) },
+      { icon: <CopyIcon size={15} />, label: t('pres_ctx_copy'), shortcut: 'Ctrl+C', onClick: () => copyEl(id) },
+      { icon: <PasteIcon size={15} />, label: t('pres_ctx_paste'), shortcut: 'Ctrl+V', disabled: !elementClipRef.current?.length, onClick: () => pasteEl() },
+      { icon: <ClipboardRejectIcon size={15} />, label: t('pres_ctx_paste_plain'), shortcut: 'Ctrl+Maj+V', disabled: true },
+      { icon: <DeleteIcon size={15} />, label: t('common_delete'), danger: true, shortcut: 'Suppr', onClick: () => deleteEl(id) },
     ],
     [
-      { icon: <Accessibility size={15} />, label: t('pres_ctx_alt'), shortcut: 'Ctrl+Alt+Y', onClick: () => altEl(id) },
-      { icon: <RotateCw size={15} />, label: t('pres_ctx_rotate'), submenu: [
+      { icon: <AccessibilityIcon size={15} />, label: t('pres_ctx_alt'), shortcut: 'Ctrl+Alt+Y', onClick: () => altEl(id) },
+      { icon: <RotateRightIcon size={15} />, label: t('pres_ctx_rotate'), submenu: [
         { label: t('pres_rot_right'), onClick: () => rotateEl(id, 90) },
         { label: t('pres_rot_left'), onClick: () => rotateEl(id, -90) },
         { label: t('pres_flip_h'), onClick: () => flipEl(id, 'h') },
         { label: t('pres_flip_v'), onClick: () => flipEl(id, 'v') },
         { label: t('pres_rot_reset', { defaultValue: 'Réinitialiser la rotation' }), onClick: () => updateEl(id, e => ({ ...e, rotation: 0 })) },
       ] },
-      { icon: <ListChecks size={15} />, label: t('pres_ctx_select_same', { defaultValue: 'Sélectionner le même type' }), onClick: () => { const ty = elementsRef.current.find(e => e.id === id)?.type; if (ty) setSelection(elementsRef.current.filter(e => e.type === ty).map(e => e.id)) } },
-      { icon: <Focus size={15} />, label: t('pres_ctx_center'), submenu: [
+      { icon: <ListChecksIcon size={15} />, label: t('pres_ctx_select_same', { defaultValue: 'Sélectionner le même type' }), onClick: () => { const ty = elementsRef.current.find(e => e.id === id)?.type; if (ty) setSelection(elementsRef.current.filter(e => e.type === ty).map(e => e.id)) } },
+      { icon: <FocusIcon size={15} />, label: t('pres_ctx_center'), submenu: [
         { label: t('pres_center_h'), onClick: () => centerEl(id, 'h') },
         { label: t('pres_center_v'), onClick: () => centerEl(id, 'v') },
       ] },
-      { icon: <CopyPlus size={15} />, label: t('pres_ctx_duplicate', { defaultValue: 'Dupliquer' }), shortcut: 'Ctrl+D', onClick: () => duplicateSel() },
+      { icon: <DuplicateIcon size={15} />, label: t('pres_ctx_duplicate', { defaultValue: 'Dupliquer' }), shortcut: 'Ctrl+D', onClick: () => duplicateSel() },
       { icon: <GroupIcon size={15} />, label: t('pres_ctx_group', { defaultValue: 'Grouper' }), shortcut: 'Ctrl+G', disabled: !canGroup(), onClick: () => groupSel() },
       { icon: <UngroupIcon size={15} />, label: t('pres_ctx_ungroup', { defaultValue: 'Dégrouper' }), shortcut: 'Ctrl+Maj+G', disabled: !canUngroup(), onClick: () => ungroupSel() },
     ],
     [
-      { icon: <ArrowUpToLine size={15} />, label: t('pres_arrange', { defaultValue: 'Ordre' }), submenu: [
+      { icon: <ArrowToTopIcon size={15} />, label: t('pres_arrange', { defaultValue: 'Ordre' }), submenu: [
         { label: t('pres_z_front', { defaultValue: 'Mettre au premier plan' }), onClick: () => arrangeZ('front') },
         { label: t('pres_z_forward', { defaultValue: 'Avancer' }), onClick: () => arrangeZ('forward') },
         { label: t('pres_z_backward', { defaultValue: 'Reculer' }), onClick: () => arrangeZ('backward') },
         { label: t('pres_z_back', { defaultValue: "Mettre à l'arrière-plan" }), onClick: () => arrangeZ('back') },
       ] },
-      { icon: <AlignHorizontalSpaceAround size={15} />, label: t('pres_align', { defaultValue: 'Aligner' }), submenu: [
+      { icon: <DistributeHorizontalIcon size={15} />, label: t('pres_align', { defaultValue: 'Aligner' }), submenu: [
         { label: t('pres_align_left', { defaultValue: 'Gauche' }), onClick: () => alignSel('left') },
         { label: t('pres_align_centerh', { defaultValue: 'Centrer (h)' }), onClick: () => alignSel('center') },
         { label: t('pres_align_right', { defaultValue: 'Droite' }), onClick: () => alignSel('right') },
@@ -3150,27 +3147,27 @@ function SlideCanvas({
       ] },
     ],
     [
-      { icon: <Sparkles size={15} />, label: t('pres_ctx_animate', { defaultValue: 'Animation' }), submenu: PRES_ANIMATIONS.map(a => (
+      { icon: <SparklesIcon size={15} />, label: t('pres_ctx_animate', { defaultValue: 'Animation' }), submenu: PRES_ANIMATIONS.map(a => (
         { label: t(a.nameKey, { defaultValue: a.label }), onClick: () => setAnimSel(a.type === 'none' ? null : { type: a.type }) }
       )) },
       { icon: <LinkIcon size={15} />, label: t('pres_ctx_link', { defaultValue: 'Lien' }), shortcut: 'Ctrl+K', onClick: () => linkEl(id) },
     ],
     [
-      { icon: <Paintbrush size={15} />, label: t('pres_ctx_copy_style', { defaultValue: 'Reproduire la mise en forme' }), onClick: () => copyStyle(id) },
-      { icon: <PaintBucket size={15} />, label: t('pres_ctx_paste_style', { defaultValue: 'Appliquer la mise en forme' }), disabled: !styleClipRef.current, onClick: () => pasteStyle() },
-      { icon: <Droplet size={15} />, label: t('pres_ctx_opacity', { defaultValue: 'Opacité' }), submenu: [100, 75, 50, 25].map(p => (
+      { icon: <FormatPainterIcon size={15} />, label: t('pres_ctx_copy_style', { defaultValue: 'Reproduire la mise en forme' }), onClick: () => copyStyle(id) },
+      { icon: <FillColorIcon size={15} />, label: t('pres_ctx_paste_style', { defaultValue: 'Appliquer la mise en forme' }), disabled: !styleClipRef.current, onClick: () => pasteStyle() },
+      { icon: <DropletIcon size={15} />, label: t('pres_ctx_opacity', { defaultValue: 'Opacité' }), submenu: [100, 75, 50, 25].map(p => (
         { label: `${p}%`, onClick: () => setOpacity(p / 100, id) }
       )) },
-      { icon: <Square size={15} />, label: t('pres_ctx_shadow', { defaultValue: 'Ombre portée' }), onClick: () => toggleShadow(id) },
-      { icon: elc?.locked ? <Unlock size={15} /> : <Lock size={15} />, label: elc?.locked ? t('pres_ctx_unlock', { defaultValue: 'Déverrouiller' }) : t('pres_ctx_lock', { defaultValue: 'Verrouiller' }), onClick: () => toggleLock(id) },
-      { icon: <EyeOff size={15} />, label: t('pres_ctx_hide', { defaultValue: 'Masquer' }), onClick: () => toggleHidden(id) },
+      { icon: <SquareIcon size={15} />, label: t('pres_ctx_shadow', { defaultValue: 'Ombre portée' }), onClick: () => toggleShadow(id) },
+      { icon: elc?.locked ? <UnlockIcon size={15} /> : <LockIcon size={15} />, label: elc?.locked ? t('pres_ctx_unlock', { defaultValue: 'Déverrouiller' }) : t('pres_ctx_lock', { defaultValue: 'Verrouiller' }), onClick: () => toggleLock(id) },
+      { icon: <EyeOffIcon size={15} />, label: t('pres_ctx_hide', { defaultValue: 'Masquer' }), onClick: () => toggleHidden(id) },
     ],
     ...(elc?.type === 'shape' ? [[
-      { icon: <Shapes size={15} />, label: t('pres_ctx_change_shape', { defaultValue: 'Modifier la forme' }), customSubmenu: (close: () => void) => (
+      { icon: <ShapesIcon size={15} />, label: t('pres_ctx_change_shape', { defaultValue: 'Modifier la forme' }), customSubmenu: (close: () => void) => (
         // Même galerie que le tableur / les documents : 144 géométries, groupées.
         <ShapeGallery current={(elc as ShapeElement | undefined)?.shape} t={t} onPick={k => { changeShape(k, id); close() }} />
       ) },
-      { icon: <PaintBucket size={15} />, label: t('pres_ctx_shape_style', { defaultValue: 'Style rapide' }), customSubmenu: (close: () => void) => (
+      { icon: <FillColorIcon size={15} />, label: t('pres_ctx_shape_style', { defaultValue: 'Style rapide' }), customSubmenu: (close: () => void) => (
         <div className="grid grid-cols-4 gap-2 p-2 w-[200px] bg-white border border-border rounded-lg shadow-xl">
           {SHAPE_PRESETS.map((p, i) => (
             <button key={i} title={p.label} onClick={() => { applyShapeStyle(p, id); close() }}
@@ -3179,7 +3176,7 @@ function SlideCanvas({
         </div>
       ) },
       ...(elc?.type === 'shape' && (elc as ShapeElement).shape === 'roundRect' ? [
-        { icon: <Settings2 size={15} />, label: t('pres_ctx_corner', { defaultValue: "Rayon d'angle" }), submenu: [8, 16, 24, 40].map(r => (
+        { icon: <SlidersIcon size={15} />, label: t('pres_ctx_corner', { defaultValue: "Rayon d'angle" }), submenu: [8, 16, 24, 40].map(r => (
           { label: `${r} px`, onClick: () => setCornerRadius(r, id) }
         )) },
       ] : []),
@@ -3196,16 +3193,16 @@ function SlideCanvas({
         { label: t('pres_filter_blur', { defaultValue: 'Flou' }), onClick: () => setImgFilters({ blur: 2 }, id) },
         { label: t('pres_filter_cool', { defaultValue: 'Froid (N&B doux)' }), onClick: () => setImgFilters({ grayscale: 0.6, brightness: 1.05 }, id) },
       ] },
-      { icon: <Square size={15} />, label: t('pres_ctx_img_border', { defaultValue: 'Bordure' }), submenu: [
+      { icon: <SquareIcon size={15} />, label: t('pres_ctx_img_border', { defaultValue: 'Bordure' }), submenu: [
         { label: t('pres_border_none', { defaultValue: 'Aucune' }), onClick: () => setImgBorder(undefined, id) },
         { label: t('pres_border_thin', { defaultValue: 'Fine noire' }), onClick: () => setImgBorder({ color: '#202124', width: 2 }, id) },
         { label: t('pres_border_white', { defaultValue: 'Épaisse blanche' }), onClick: () => setImgBorder({ color: '#ffffff', width: 8 }, id) },
         { label: t('pres_border_accent', { defaultValue: 'Accent bleu' }), onClick: () => setImgBorder({ color: '#1a73e8', width: 4 }, id) },
       ] },
-      { icon: <Settings2 size={15} />, label: t('pres_ctx_corner', { defaultValue: "Rayon d'angle" }), submenu: [0, 8, 16, 32].map(r => (
+      { icon: <SlidersIcon size={15} />, label: t('pres_ctx_corner', { defaultValue: "Rayon d'angle" }), submenu: [0, 8, 16, 32].map(r => (
         { label: `${r} px`, onClick: () => setImgRadius(r, id) }
       )) },
-      { icon: <Droplet size={15} />, label: t('pres_ctx_tint', { defaultValue: 'Teinte' }), submenu: [
+      { icon: <DropletIcon size={15} />, label: t('pres_ctx_tint', { defaultValue: 'Teinte' }), submenu: [
         { label: t('pres_tint_none', { defaultValue: 'Aucune' }), onClick: () => setImgTint(undefined, id) },
         { label: t('pres_tint_blue', { defaultValue: 'Bleu' }), onClick: () => setImgTint('#9bc0ff', id) },
         { label: t('pres_tint_warm', { defaultValue: 'Chaud' }), onClick: () => setImgTint('#ffd9a0', id) },
@@ -3213,33 +3210,33 @@ function SlideCanvas({
       ] },
     ]] as CtxItem[][] : []),
     ...(elc?.type === 'text' ? [[
-      { icon: <Sparkles size={15} />, label: t('pres_ctx_text_effects', { defaultValue: 'Effets de texte' }), submenu: [
+      { icon: <SparklesIcon size={15} />, label: t('pres_ctx_text_effects', { defaultValue: 'Effets de texte' }), submenu: [
         { label: t('pres_txt_shadow', { defaultValue: 'Ombre' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textShadow: (e as TextElement).textShadow ? undefined : true } as SlideElement : e, id) },
         { label: t('pres_txt_outline', { defaultValue: 'Contour' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textOutline: (e as TextElement).textOutline ? undefined : { color: '#202124', width: 1 } } as SlideElement : e, id) },
         { label: t('pres_txt_wordart_b', { defaultValue: 'WordArt bleu' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, wordArt: { from: '#4f9cff', to: '#1a56c4' } } as SlideElement : e, id) },
         { label: t('pres_txt_wordart_g', { defaultValue: 'WordArt or' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, wordArt: { from: '#ffd86b', to: '#c98a00' } } as SlideElement : e, id) },
         { label: t('pres_txt_wordart_off', { defaultValue: 'Sans WordArt' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, wordArt: undefined } as SlideElement : e, id) },
       ] },
-      { icon: <Type size={15} />, label: t('pres_ctx_case', { defaultValue: 'Casse' }), submenu: [
+      { icon: <FontIcon size={15} />, label: t('pres_ctx_case', { defaultValue: 'Casse' }), submenu: [
         { label: t('pres_case_normal', { defaultValue: 'Normale' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textTransform: undefined } as SlideElement : e, id) },
         { label: t('pres_case_upper', { defaultValue: 'MAJUSCULES' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textTransform: 'upper' } as SlideElement : e, id) },
         { label: t('pres_case_lower', { defaultValue: 'minuscules' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textTransform: 'lower' } as SlideElement : e, id) },
         { label: t('pres_case_cap', { defaultValue: 'Capitales' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textTransform: 'capitalize' } as SlideElement : e, id) },
       ] },
-      { icon: <Settings2 size={15} />, label: t('pres_ctx_letter_spacing', { defaultValue: 'Espacement' }), submenu: [0, 1, 2, 4].map(s => (
+      { icon: <SlidersIcon size={15} />, label: t('pres_ctx_letter_spacing', { defaultValue: 'Espacement' }), submenu: [0, 1, 2, 4].map(s => (
         { label: `${s} px`, onClick: () => updateSel(e => e.type === 'text' ? { ...e, letterSpacing: s } as SlideElement : e, id) }
       )) },
-      { icon: <Layers size={15} />, label: t('pres_ctx_columns', { defaultValue: 'Colonnes' }), submenu: [
+      { icon: <LayersIcon size={15} />, label: t('pres_ctx_columns', { defaultValue: 'Colonnes' }), submenu: [
         { label: '1', onClick: () => updateSel(e => e.type === 'text' ? { ...e, columns: 1 } as SlideElement : e, id) },
         { label: '2', onClick: () => updateSel(e => e.type === 'text' ? { ...e, columns: 2 } as SlideElement : e, id) },
       ] },
     ]] as CtxItem[][] : []),
     ...(elc?.type === 'line' ? [[
-      { icon: <MoveUpRight size={15} />, label: (elc as LineElement).arrowEnd ? t('pres_arrow_end_off', { defaultValue: 'Flèche fin : retirer' }) : t('pres_arrow_end_on', { defaultValue: 'Flèche à la fin' }), onClick: () => toggleArrowEnd(id) },
-      { icon: <MoveUpRight size={15} />, label: (elc as LineElement).arrowStart ? t('pres_arrow_start_off', { defaultValue: 'Flèche début : retirer' }) : t('pres_arrow_start_on', { defaultValue: 'Flèche au début' }), onClick: () => toggleArrowStart(id) },
-      { icon: <Settings2 size={15} />, label: t('pres_arrow_size', { defaultValue: 'Taille de flèche' }), submenu: [8, 12, 18, 26].map(n => ({ label: `${n} px`, onClick: () => setArrowSize(n, id) })) },
-      { icon: <Minus size={15} />, label: t('pres_line_width', { defaultValue: 'Épaisseur' }), submenu: [1, 2, 4, 6, 10].map(n => ({ label: `${n} px`, onClick: () => setLineWidth(n, id) })) },
-      { icon: <Minus size={15} />, label: t('pres_line_style', { defaultValue: 'Style de trait' }), submenu: [
+      { icon: <ArrowUpRightIcon size={15} />, label: (elc as LineElement).arrowEnd ? t('pres_arrow_end_off', { defaultValue: 'Flèche fin : retirer' }) : t('pres_arrow_end_on', { defaultValue: 'Flèche à la fin' }), onClick: () => toggleArrowEnd(id) },
+      { icon: <ArrowUpRightIcon size={15} />, label: (elc as LineElement).arrowStart ? t('pres_arrow_start_off', { defaultValue: 'Flèche début : retirer' }) : t('pres_arrow_start_on', { defaultValue: 'Flèche au début' }), onClick: () => toggleArrowStart(id) },
+      { icon: <SlidersIcon size={15} />, label: t('pres_arrow_size', { defaultValue: 'Taille de flèche' }), submenu: [8, 12, 18, 26].map(n => ({ label: `${n} px`, onClick: () => setArrowSize(n, id) })) },
+      { icon: <MinusIcon size={15} />, label: t('pres_line_width', { defaultValue: 'Épaisseur' }), submenu: [1, 2, 4, 6, 10].map(n => ({ label: `${n} px`, onClick: () => setLineWidth(n, id) })) },
+      { icon: <MinusIcon size={15} />, label: t('pres_line_style', { defaultValue: 'Style de trait' }), submenu: [
         { label: t('pres_dash_solid', { defaultValue: 'Plein' }), onClick: () => setLineDash('solid', id) },
         { label: t('pres_dash_dashed', { defaultValue: 'Tirets' }), onClick: () => setLineDash('dashed', id) },
         { label: t('pres_dash_dotted', { defaultValue: 'Pointillés' }), onClick: () => setLineDash('dotted', id) },
@@ -3249,26 +3246,26 @@ function SlideCanvas({
 
   const canvasMenuSections: CtxItem[][] = [
     [
-      { icon: <Scissors size={15} />, label: t('pres_ctx_cut'), shortcut: 'Ctrl+X', disabled: true },
-      { icon: <Copy size={15} />, label: t('pres_ctx_copy'), shortcut: 'Ctrl+C', disabled: true },
-      { icon: <ClipboardPaste size={15} />, label: t('pres_ctx_paste'), shortcut: 'Ctrl+V', disabled: true },
-      { icon: <ClipboardX size={15} />, label: t('pres_ctx_paste_plain'), shortcut: 'Ctrl+Maj+V', disabled: true },
-      { icon: <Trash2 size={15} />, label: t('common_delete'), disabled: true },
+      { icon: <CutIcon size={15} />, label: t('pres_ctx_cut'), shortcut: 'Ctrl+X', disabled: true },
+      { icon: <CopyIcon size={15} />, label: t('pres_ctx_copy'), shortcut: 'Ctrl+C', disabled: true },
+      { icon: <PasteIcon size={15} />, label: t('pres_ctx_paste'), shortcut: 'Ctrl+V', disabled: true },
+      { icon: <ClipboardRejectIcon size={15} />, label: t('pres_ctx_paste_plain'), shortcut: 'Ctrl+Maj+V', disabled: true },
+      { icon: <DeleteIcon size={15} />, label: t('common_delete'), disabled: true },
     ],
     [
-      { icon: <Droplet size={15} />, label: t('pres_ctx_background'), onClick: () => onEditBackground() },
-      { icon: <LayoutTemplate size={15} />, label: t('pres_ctx_layout'), customSubmenu: layoutGrid },
-      { icon: <Paintbrush size={15} />, label: t('pres_ctx_theme'), disabled: true },
+      { icon: <DropletIcon size={15} />, label: t('pres_ctx_background'), onClick: () => onEditBackground() },
+      { icon: <LayoutIcon size={15} />, label: t('pres_ctx_layout'), customSubmenu: layoutGrid },
+      { icon: <FormatPainterIcon size={15} />, label: t('pres_ctx_theme'), disabled: true },
     ],
-    [{ icon: <Replace size={15} />, label: t('pres_ctx_transition'), disabled: true }],
-    [{ icon: <MessageSquarePlus size={15} />, label: t('pres_ctx_comment'), shortcut: 'Ctrl+Alt+M', disabled: true }],
+    [{ icon: <ReplaceIcon size={15} />, label: t('pres_ctx_transition'), disabled: true }],
+    [{ icon: <CommentAddIcon size={15} />, label: t('pres_ctx_comment'), shortcut: 'Ctrl+Alt+M', disabled: true }],
     [{
-      icon: <Hash size={15} />, label: t('pres_guides'), submenu: [
-        { icon: <Eye size={15} />, label: t('pres_guides_show'), onClick: () => setShowGuides(s => !s) },
-        { icon: <Plus size={15} />, label: t('pres_guides_add_v'), onClick: () => addGuide('v') },
-        { icon: <Plus size={15} />, label: t('pres_guides_add_h'), onClick: () => addGuide('h') },
-        { icon: <AlignVerticalSpaceAround size={15} />, label: t('pres_guides_edit'), onClick: () => setShowGuides(true) },
-        { icon: <Trash2 size={15} />, label: t('pres_guides_clear'), onClick: () => setGuides([]) },
+      icon: <HashIcon size={15} />, label: t('pres_guides'), submenu: [
+        { icon: <EyeIcon size={15} />, label: t('pres_guides_show'), onClick: () => setShowGuides(s => !s) },
+        { icon: <PlusIcon size={15} />, label: t('pres_guides_add_v'), onClick: () => addGuide('v') },
+        { icon: <PlusIcon size={15} />, label: t('pres_guides_add_h'), onClick: () => addGuide('h') },
+        { icon: <DistributeVerticalIcon size={15} />, label: t('pres_guides_edit'), onClick: () => setShowGuides(true) },
+        { icon: <DeleteIcon size={15} />, label: t('pres_guides_clear'), onClick: () => setGuides([]) },
       ],
     }],
   ]
@@ -3506,7 +3503,7 @@ function SlideCanvas({
               left: g.x * SLIDE_W * scale, top: g.y * SLIDE_H * scale, width: g.w * SLIDE_W * scale, height: g.h * SLIDE_H * scale,
               transform: el.rotation ? `rotate(${el.rotation}deg)` : undefined,
             }}>
-              <Lock size={13} className="text-text-tertiary m-0.5" />
+              <LockIcon size={13} className="text-text-tertiary m-0.5" />
             </div>
           )
         })()}
@@ -3544,7 +3541,7 @@ function SlideCanvas({
                     className={`absolute left-1/2 -translate-x-1/2 rounded-full bg-white border-2 border-primary flex items-center justify-center cursor-grab active:cursor-grabbing ${coarse ? 'w-8 h-8 -top-11' : 'w-5 h-5 -top-9'}`}
                     style={{ pointerEvents: 'auto', touchAction: 'none' }}
                   >
-                    <RotateCw size={coarse ? 15 : 11} className="text-primary" />
+                    <RotateRightIcon size={coarse ? 15 : 11} className="text-primary" />
                   </div>
                   {/* Coins (cercles) - cibles ÉLARGIES au doigt (pointeur grossier) :
                       la pastille visuelle grossit et porte une zone tactile de 40px. */}
@@ -3592,14 +3589,14 @@ function SlideCanvas({
                         title={t('pres_fit_shape')}
                         className="w-8 h-8 rounded-full bg-white border border-border shadow flex items-center justify-center text-text-secondary hover:bg-surface-1"
                       >
-                        <AlignVerticalSpaceAround size={15} />
+                        <DistributeVerticalIcon size={15} />
                       </button>
                       {fitMenuOpen && (
                         <div className="absolute left-0 top-9 z-50 w-[340px] bg-white border border-border rounded-lg shadow-xl py-1.5 text-sm">
                           {[
-                            { m: 'none' as const, icon: <Ban size={15} />, label: t('pres_fit_none') },
-                            { m: 'shape' as const, icon: <AlignVerticalSpaceAround size={15} />, label: t('pres_fit_shape') },
-                            { m: 'shrink' as const, icon: <Shrink size={15} />, label: t('pres_fit_text') },
+                            { m: 'none' as const, icon: <BanIcon size={15} />, label: t('pres_fit_none') },
+                            { m: 'shape' as const, icon: <DistributeVerticalIcon size={15} />, label: t('pres_fit_shape') },
+                            { m: 'shrink' as const, icon: <MinimizeIcon size={15} />, label: t('pres_fit_text') },
                           ].map(opt => (
                             <button
                               key={opt.m}
@@ -3627,15 +3624,15 @@ function SlideCanvas({
                       </button>
                       <button onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); enterCrop(el.id) }}
                         title={t('pres_crop')} className="w-7 h-7 rounded-full flex items-center justify-center text-text-secondary hover:bg-surface-1">
-                        <Crop size={15} />
+                        <CropIcon size={15} />
                       </button>
                       <button onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); resetImageAspect(el.id) }}
                         title={t('pres_img_reset')} className="w-7 h-7 rounded-full flex items-center justify-center text-text-secondary hover:bg-surface-1">
-                        <Maximize2 size={15} />
+                        <MaximizeIcon size={15} />
                       </button>
                       <button onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); altEl(el.id) }}
                         title={t('pres_ctx_alt')} className="w-7 h-7 rounded-full flex items-center justify-center text-text-secondary hover:bg-surface-1">
-                        <Accessibility size={15} />
+                        <AccessibilityIcon size={15} />
                       </button>
                     </div>
                   )}
@@ -3710,17 +3707,17 @@ function SlideCanvas({
       {/* Contrôles de zoom (bas-droite). Masqués sur mobile : le zoom se fait au
           PINCEMENT et la barre saturait la largeur d'un téléphone. */}
       {!isMobile && <div className="absolute bottom-3 right-3 flex items-center gap-0.5 bg-white border border-border rounded-full shadow-md px-1.5 py-1 text-text-secondary">
-        <button title={t('pres_zoom_out', { defaultValue: 'Zoom arrière' })} onClick={() => zoomBy(1 / 1.2)} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1"><ZoomOut size={16} /></button>
+        <button title={t('pres_zoom_out', { defaultValue: 'Zoom arrière' })} onClick={() => zoomBy(1 / 1.2)} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1"><ZoomOutIcon size={16} /></button>
         <button title={t('pres_zoom_reset', { defaultValue: 'Ajuster' })} onClick={zoomToFit} className="px-2 h-7 text-xs rounded-md hover:bg-surface-1 min-w-[3rem]">{zoomFit ? t('pres_zoom_fit', { defaultValue: 'Ajusté' }) : `${Math.round((scale / (fitScaleRef.current || 1)) * 100)}%`}</button>
-        <button title={t('pres_zoom_in', { defaultValue: 'Zoom avant' })} onClick={() => zoomBy(1.2)} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1"><ZoomIn size={16} /></button>
+        <button title={t('pres_zoom_in', { defaultValue: 'Zoom avant' })} onClick={() => zoomBy(1.2)} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1"><ZoomInIcon size={16} /></button>
         <Dropdown width={72} value="" onChange={v => { const n = parseInt(v, 10); if (n) zoomTo((fitScaleRef.current || 1) * (n / 100)) }}
           options={[{ value: '', label: '%' }, ...[50, 75, 100, 150, 200].map(v => ({ value: String(v), label: `${v}%` }))]} />
         <div className="w-px h-4 bg-border mx-0.5" />
-        <button title={t('pres_grid', { defaultValue: 'Grille' })} onClick={() => setShowGrid(g => !g)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${showGrid ? 'text-primary' : ''}`}><Grid3x3 size={16} /></button>
-        <button title={t('pres_snap_grid', { defaultValue: 'Aligner sur la grille' })} onClick={() => setSnapGrid(s => !s)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${snapGrid ? 'text-primary' : ''}`}><Magnet size={16} /></button>
-        <button title={t('pres_checker', { defaultValue: 'Damier de transparence' })} onClick={() => setChecker(c => !c)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${checker ? 'text-primary' : ''}`}><LayoutTemplate size={16} /></button>
-        <button title={t('pres_dark_bg', { defaultValue: 'Fond sombre' })} onClick={() => setDarkBg(d => !d)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${darkBg ? 'text-primary' : ''}`}><EyeOff size={16} /></button>
-        <button title={t('pres_ruler', { defaultValue: 'Règle' })} onClick={() => setShowRuler(r => !r)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${showRuler ? 'text-primary' : ''}`}><AlignStartVertical size={16} /></button>
+        <button title={t('pres_grid', { defaultValue: 'Grille' })} onClick={() => setShowGrid(g => !g)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${showGrid ? 'text-primary' : ''}`}><Grid3Icon size={16} /></button>
+        <button title={t('pres_snap_grid', { defaultValue: 'Aligner sur la grille' })} onClick={() => setSnapGrid(s => !s)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${snapGrid ? 'text-primary' : ''}`}><MagnetIcon size={16} /></button>
+        <button title={t('pres_checker', { defaultValue: 'Damier de transparence' })} onClick={() => setChecker(c => !c)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${checker ? 'text-primary' : ''}`}><LayoutIcon size={16} /></button>
+        <button title={t('pres_dark_bg', { defaultValue: 'Fond sombre' })} onClick={() => setDarkBg(d => !d)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${darkBg ? 'text-primary' : ''}`}><EyeOffIcon size={16} /></button>
+        <button title={t('pres_ruler', { defaultValue: 'Règle' })} onClick={() => setShowRuler(r => !r)} className={`w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-1 ${showRuler ? 'text-primary' : ''}`}><ObjectAlignLeftIcon size={16} /></button>
       </div>}
 
       {canvasMenu && (
@@ -3775,7 +3772,7 @@ function LineToolDropdown({
         onClick={() => setOpen(o => !o)}
         className={`w-4 h-8 flex items-center justify-center rounded-r transition-colors ${cls}`}
       >
-        <ChevronDown size={12} />
+        <ChevronDownIcon size={12} />
       </button>
       {open && (
         <div className="absolute top-full left-0 mt-1 z-50 w-56 bg-white border border-border rounded-lg shadow-lg py-1">
@@ -3821,12 +3818,12 @@ function TextFormatControls({ te, fmt }: { te: TextElement; fmt: (kind: string, 
         height={28} fontWidth={120} sizeWidth={58} fontSize={13}
       />
       <div className="w-px h-5 bg-border mx-1" />
-      <button title={t('pres_bold')} onMouseDown={keep} onClick={() => fmt('bold')} className={toggleBtn(!!te.bold)}><Bold size={15} /></button>
-      <button title={t('pres_italic')} onMouseDown={keep} onClick={() => fmt('italic')} className={toggleBtn(!!te.italic)}><Italic size={15} /></button>
+      <button title={t('pres_bold')} onMouseDown={keep} onClick={() => fmt('bold')} className={toggleBtn(!!te.bold)}><BoldIcon size={15} /></button>
+      <button title={t('pres_italic')} onMouseDown={keep} onClick={() => fmt('italic')} className={toggleBtn(!!te.italic)}><ItalicIcon size={15} /></button>
       <button title={t('pres_underline')} onMouseDown={keep} onClick={() => fmt('underline')} className={toggleBtn(!!te.underline)}><UnderlineIcon size={15} /></button>
-      <button title={t('pres_strike', { defaultValue: 'Barré' })} onMouseDown={keep} onClick={() => fmt('strike')} className={toggleBtn(false)}><Strikethrough size={15} /></button>
-      <button title={t('pres_superscript', { defaultValue: 'Exposant' })} onMouseDown={keep} onClick={() => fmt('superscript')} className={toggleBtn(false)}><Superscript size={15} /></button>
-      <button title={t('pres_subscript', { defaultValue: 'Indice' })} onMouseDown={keep} onClick={() => fmt('subscript')} className={toggleBtn(false)}><Subscript size={15} /></button>
+      <button title={t('pres_strike', { defaultValue: 'Barré' })} onMouseDown={keep} onClick={() => fmt('strike')} className={toggleBtn(false)}><StrikethroughIcon size={15} /></button>
+      <button title={t('pres_superscript', { defaultValue: 'Exposant' })} onMouseDown={keep} onClick={() => fmt('superscript')} className={toggleBtn(false)}><SuperscriptIcon size={15} /></button>
+      <button title={t('pres_subscript', { defaultValue: 'Indice' })} onMouseDown={keep} onClick={() => fmt('subscript')} className={toggleBtn(false)}><SubscriptIcon size={15} /></button>
       <div className="flex items-center justify-center w-7 h-7" title={t('pres_text_color')}>
         <ColorField width={20} height={20} color={te.color ?? '#202124'} onChange={hex => fmt('color', hex)} />
       </div>
@@ -3836,18 +3833,18 @@ function TextFormatControls({ te, fmt }: { te: TextElement; fmt: (kind: string, 
       <div className="w-px h-5 bg-border mx-1" />
       {(['left', 'center', 'right'] as const).map(a => (
         <button key={a} title={t('pres_align')} onMouseDown={keep} onClick={() => fmt('align', a)} className={toggleBtn((te.align ?? 'left') === a)}>
-          {a === 'left' ? <AlignLeft size={15} /> : a === 'center' ? <AlignCenter size={15} /> : <AlignRight size={15} />}
+          {a === 'left' ? <AlignLeftIcon size={15} /> : a === 'center' ? <AlignCenterIcon size={15} /> : <AlignRightIcon size={15} />}
         </button>
       ))}
-      <button title={t('pres_justify', { defaultValue: 'Justifier' })} onMouseDown={keep} onClick={() => fmt('justify')} className={toggleBtn(false)}><AlignJustify size={15} /></button>
+      <button title={t('pres_justify', { defaultValue: 'Justifier' })} onMouseDown={keep} onClick={() => fmt('justify')} className={toggleBtn(false)}><AlignJustifyIcon size={15} /></button>
       <Dropdown width={76} value="" onChange={v => fmt('lineHeight', v)}
         options={[{ value: '', label: '↕' }, ...['1.0', '1.15', '1.5', '2.0'].map(v => ({ value: v, label: v }))]} />
-      <button title={t('pres_bullets', { defaultValue: 'Puces' })} onMouseDown={keep} onClick={() => fmt('bullet')} className={toggleBtn(false)}><List size={15} /></button>
-      <button title={t('pres_numbering', { defaultValue: 'Numérotation' })} onMouseDown={keep} onClick={() => fmt('number')} className={toggleBtn(false)}><ListOrdered size={15} /></button>
-      <button title={t('pres_indent_out', { defaultValue: 'Diminuer le retrait' })} onMouseDown={keep} onClick={() => fmt('indentOut')} className="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-2 text-text-secondary"><IndentDecrease size={15} /></button>
-      <button title={t('pres_indent_in', { defaultValue: 'Augmenter le retrait' })} onMouseDown={keep} onClick={() => fmt('indentIn')} className="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-2 text-text-secondary"><IndentIncrease size={15} /></button>
+      <button title={t('pres_bullets', { defaultValue: 'Puces' })} onMouseDown={keep} onClick={() => fmt('bullet')} className={toggleBtn(false)}><ListBulletsIcon size={15} /></button>
+      <button title={t('pres_numbering', { defaultValue: 'Numérotation' })} onMouseDown={keep} onClick={() => fmt('number')} className={toggleBtn(false)}><ListNumbersIcon size={15} /></button>
+      <button title={t('pres_indent_out', { defaultValue: 'Diminuer le retrait' })} onMouseDown={keep} onClick={() => fmt('indentOut')} className="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-2 text-text-secondary"><IndentDecreaseIcon size={15} /></button>
+      <button title={t('pres_indent_in', { defaultValue: 'Augmenter le retrait' })} onMouseDown={keep} onClick={() => fmt('indentIn')} className="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-2 text-text-secondary"><IndentIncreaseIcon size={15} /></button>
       <button title={t('pres_clear_fmt')} onMouseDown={keep} onClick={() => fmt('clear')}
-        className="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-2 text-text-secondary"><RemoveFormatting size={15} /></button>
+        className="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-2 text-text-secondary"><ClearFormatIcon size={15} /></button>
     </>
   )
 }
@@ -3874,7 +3871,7 @@ function GeometryPopover({ el, onUpdate }: { el: SlideElement; onUpdate: (patch:
   return (
     <div ref={ref} className="relative flex items-center">
       <button title={t('pres_geometry', { defaultValue: 'Position et taille' })} onClick={() => setOpen(o => !o)}
-        className={`w-8 h-8 flex items-center justify-center rounded ${open ? 'bg-primary-light text-primary' : 'text-text-secondary hover:bg-surface-2'}`}><Settings2 size={16} /></button>
+        className={`w-8 h-8 flex items-center justify-center rounded ${open ? 'bg-primary-light text-primary' : 'text-text-secondary hover:bg-surface-2'}`}><SlidersIcon size={16} /></button>
       {open && (
         <div className="absolute top-9 left-0 z-50 bg-white border border-border rounded-lg shadow-xl p-3 grid grid-cols-2 gap-2 w-[230px]">
           {field('X', el.x * SLIDE_W, n => onUpdate({ x: n / SLIDE_W }))}
@@ -3910,13 +3907,13 @@ function ChartToolDropdown({ onInsert }: { onInsert: (k: ChartElement['chartType
   return (
     <div ref={ref} className="relative flex items-center">
       <button title={t('pres_insert_chart', { defaultValue: 'Insérer un graphique' })} onClick={() => setOpen(o => !o)}
-        className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><BarChart3 size={16} /></button>
+        className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><ChartColumnIcon size={16} /></button>
       {open && (
         <div className="absolute top-full left-0 mt-1 z-50 w-44 bg-white border border-border rounded-lg shadow-lg py-1">
           {CHART_TYPES.map(c => (
             <button key={c.kind} onClick={() => { onInsert(c.kind); setOpen(false) }}
               className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-left hover:bg-surface-2 text-text-primary">
-              <BarChart3 size={14} className="text-text-secondary" /> {t(`pres_chart_${c.kind}`, { defaultValue: c.label })}
+              <ChartColumnIcon size={14} className="text-text-secondary" /> {t(`pres_chart_${c.kind}`, { defaultValue: c.label })}
             </button>
           ))}
         </div>
@@ -3945,7 +3942,7 @@ function ChartEditor({ el, onUpdate }: { el: ChartElement; onUpdate: (patch: Rec
       <button title={t('pres_chart_data', { defaultValue: 'Données' })} onClick={() => setOpen(o => !o)}
         className={`h-7 px-2 text-xs rounded ${open ? 'bg-primary-light text-primary' : 'text-text-secondary hover:bg-surface-2'}`}>{t('pres_chart_data', { defaultValue: 'Données' })}</button>
       <button title={t('pres_chart_legend', { defaultValue: 'Légende' })} onClick={() => onUpdate({ showLegend: !el.showLegend })}
-        className={`w-7 h-7 flex items-center justify-center rounded ${el.showLegend ? 'bg-primary-light text-primary' : 'text-text-secondary hover:bg-surface-2'}`}><ListChecks size={15} /></button>
+        className={`w-7 h-7 flex items-center justify-center rounded ${el.showLegend ? 'bg-primary-light text-primary' : 'text-text-secondary hover:bg-surface-2'}`}><ListChecksIcon size={15} /></button>
       {open && (
         <div className="absolute top-9 left-0 z-50 bg-white border border-border rounded-lg shadow-xl p-3 w-[300px]">
           <p className="text-xs text-text-secondary mb-1">{t('pres_chart_title', { defaultValue: 'Titre' })}</p>
@@ -4019,7 +4016,7 @@ function TableEditor({ el, onUpdate }: { el: TableElement; onUpdate: (patch: Rec
       </div>
       <Dropdown width={72} value={String(el.fontSize ?? 14)} onChange={v => onUpdate({ fontSize: parseInt(v, 10) })}
         options={[10, 12, 14, 16, 20, 24].map(v => ({ value: String(v), label: String(v) }))} />
-      <button className={btn} onClick={() => onUpdate({ headerRow: true, banded: true, firstCol: false, headerBg: TABLE_STYLES[0].headerBg, bandBg: TABLE_STYLES[0].bandBg, borderColor: TABLE_STYLES[0].borderColor, fontSize: 14 })} title={t('pres_table_reset', { defaultValue: 'Réinitialiser le style' })}><RemoveFormatting size={14} /></button>
+      <button className={btn} onClick={() => onUpdate({ headerRow: true, banded: true, firstCol: false, headerBg: TABLE_STYLES[0].headerBg, bandBg: TABLE_STYLES[0].bandBg, borderColor: TABLE_STYLES[0].borderColor, fontSize: 14 })} title={t('pres_table_reset', { defaultValue: 'Réinitialiser le style' })}><ClearFormatIcon size={14} /></button>
     </div>
   )
 }
@@ -4043,13 +4040,13 @@ function SmartArtToolDropdown({ onInsert }: { onInsert: (k: SmartArtKind) => voi
   return (
     <div ref={ref} className="relative flex items-center">
       <button title={t('pres_insert_smartart', { defaultValue: 'Insérer un diagramme' })} onClick={() => setOpen(o => !o)}
-        className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><Workflow size={16} /></button>
+        className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><WorkflowIcon size={16} /></button>
       {open && (
         <div className="absolute top-full left-0 mt-1 z-50 w-40 bg-white border border-border rounded-lg shadow-lg py-1">
           {SMARTART_KINDS.map(s => (
             <button key={s.kind} onClick={() => { onInsert(s.kind); setOpen(false) }}
               className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-left hover:bg-surface-2 text-text-primary">
-              <Workflow size={14} className="text-text-secondary" /> {t(`pres_smartart_${s.kind}`, { defaultValue: s.label })}
+              <WorkflowIcon size={14} className="text-text-secondary" /> {t(`pres_smartart_${s.kind}`, { defaultValue: s.label })}
             </button>
           ))}
         </div>
@@ -4079,7 +4076,7 @@ function InsertExtrasDropdown({ onText, onField, onSeparator }: { onText: (text:
   return (
     <div ref={ref} className="relative flex items-center">
       <button title={t('pres_insert_extras', { defaultValue: 'Insérer (emoji, symbole, champ…)' })} onClick={() => setOpen(o => !o)}
-        className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><Plus size={16} /></button>
+        className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><PlusIcon size={16} /></button>
       {open && (
         <div className="absolute top-full left-0 mt-1 z-50 w-[300px] bg-white border border-border rounded-lg shadow-lg p-2">
           <div className="flex gap-1 mb-2">
@@ -4162,8 +4159,8 @@ function SlideToolbar({
 }) {
   const { t } = useTranslation('office')
   const tools = [
-    { id: 'select', icon: <MousePointer size={16} />, title: t('pres_tool_select') },
-    { id: 'text', icon: <Type size={16} />, title: t('pres_tool_text') },
+    { id: 'select', icon: <PointerIcon size={16} />, title: t('pres_tool_select') },
+    { id: 'text', icon: <FontIcon size={16} />, title: t('pres_tool_text') },
   ]
   const isText = selectedEl?.type === 'text'
   const isImage = selectedEl?.type === 'image'
@@ -4215,7 +4212,7 @@ function SlideToolbar({
         </div>
       ) : isImage ? (
         <div className="flex items-center gap-0.5 flex-shrink-0">
-          <button title={t('pres_crop')} onClick={onCrop} className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><Crop size={16} /></button>
+          <button title={t('pres_crop')} onClick={onCrop} className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><CropIcon size={16} /></button>
           <button title={t('pres_recolor')} className={phBtn}><ImageIcon size={16} /></button>
           <div className="w-px h-5 bg-border mx-1" />
           <button onClick={onReplaceImage} className={lbl}><ImageIcon size={14} /> {t('pres_img_replace')}</button>
@@ -4231,14 +4228,14 @@ function SlideToolbar({
       ) : (
         <>
           <button className={lbl} title={t('pres_slide_background')}>
-            <Square size={14} className="fill-white stroke-border" />
+            <CheckboxEmptyIcon size={14} />
             {t('pres_background')}
           </button>
           <button className={lbl} title={t('pres_theme')}>
-            {t('pres_theme')} <ChevronDown size={12} />
+            {t('pres_theme')} <ChevronDownIcon size={12} />
           </button>
           <button className={lbl} title={t('pres_transition')}>
-            {t('pres_transition')} <ChevronDown size={12} />
+            {t('pres_transition')} <ChevronDownIcon size={12} />
           </button>
         </>
       )}
@@ -4440,7 +4437,7 @@ function PresenterMode({
   const mmss = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`
 
   return (
-    <div className="fixed inset-0 z-50 bg-black flex flex-col" onClick={next} onContextMenu={e => { e.preventDefault(); prev() }}>
+    <div data-oi-theme="dark" className="fixed inset-0 z-50 bg-black flex flex-col" onClick={next} onContextMenu={e => { e.preventDefault(); prev() }}>
       <style>{`
         @keyframes kbp_fade { from { opacity: 0 } to { opacity: 1 } }
         @keyframes kbp_slideL { from { transform: translateX(100%) } to { transform: translateX(0) } }
@@ -4504,11 +4501,11 @@ function PresenterMode({
       <div className="flex items-center justify-center gap-2 py-2 bg-black/60"
         style={{ paddingBottom: 'calc(0.5rem + env(safe-area-inset-bottom))' }}
         onClick={e => e.stopPropagation()}>
-        <button onClick={prev} disabled={current === 0 && step === 0} className="w-11 h-11 flex items-center justify-center text-white disabled:opacity-30 hover:opacity-80 touch-manipulation"><ChevronLeft size={24} /></button>
+        <button onClick={prev} disabled={current === 0 && step === 0} className="w-11 h-11 flex items-center justify-center text-white disabled:opacity-30 hover:opacity-80 touch-manipulation"><ChevronLeftIcon size={24} /></button>
         <span className="text-white text-sm tabular-nums px-1">{current + 1} / {visible.length}</span>
-        <button onClick={next} disabled={current === visible.length - 1 && step >= animIds.length} className="w-11 h-11 flex items-center justify-center text-white disabled:opacity-30 hover:opacity-80 touch-manipulation"><ChevronRight size={24} /></button>
+        <button onClick={next} disabled={current === visible.length - 1 && step >= animIds.length} className="w-11 h-11 flex items-center justify-center text-white disabled:opacity-30 hover:opacity-80 touch-manipulation"><ChevronRightIcon size={24} /></button>
         <span className="text-white/70 text-xs tabular-nums ml-3">{mmss}</span>
-        <button onClick={onClose} className="ml-3 w-11 h-11 flex items-center justify-center text-white hover:opacity-80 touch-manipulation"><X size={20} /></button>
+        <button onClick={onClose} className="ml-3 w-11 h-11 flex items-center justify-center text-white hover:opacity-80 touch-manipulation"><CloseIcon size={20} /></button>
       </div>
     </div>
   )
@@ -5556,13 +5553,13 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
       label: t('pres_grp_effects', { defaultValue: 'Effets' }),
       items: [
         {
-          id: 'opacity', kind: 'dropdown', icon: <Droplet size={15} />, width: 96,
+          id: 'opacity', kind: 'dropdown', icon: <DropletIcon size={15} />, width: 96,
           value: String(Math.round((shapeSel?.opacity ?? 1) * 100)),
           options: [100, 75, 50, 25].map(p => ({ value: String(p), label: `${p}%` })),
           onChange: (v: string) => api()?.setOpacity(parseInt(v, 10) / 100),
         },
         {
-          id: 'shadow', kind: 'button', icon: <Square size={15} />,
+          id: 'shadow', kind: 'button', icon: <SquareIcon size={15} />,
           label: t('pres_ctx_shadow', { defaultValue: 'Ombre portée' }),
           onClick: () => api()?.toggleShadow(),
         },
@@ -5601,84 +5598,84 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
       // « New »/« Duplicate » (once in a redundant « File » group) moved here; file
       // operations now live in the backstage (« Fichier » tab).
       { id: 'pfile', label: t('doc_grp_slide', { defaultValue: 'Diapositive' }), items: [
-        { id: 'new', kind: 'button', icon: <FilePlus2 size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => handleNewSlideAfter(null) },
-        { id: 'dup', kind: 'button', icon: <CopyPlus size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: handleDuplicateSelected },
-        { id: 'pdf', kind: 'button', icon: <FileDown size={15} />, label: t('pres_export_pdf', { defaultValue: 'Exporter en PDF' }), onClick: handleExportPdf },
+        { id: 'new', kind: 'button', icon: <FileAddIcon size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => handleNewSlideAfter(null) },
+        { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: handleDuplicateSelected },
+        { id: 'pdf', kind: 'button', icon: <FileDownloadIcon size={15} />, label: t('pres_export_pdf', { defaultValue: 'Exporter en PDF' }), onClick: handleExportPdf },
         { id: 'png', kind: 'button', icon: <ImageIcon size={15} />, label: t('pres_export_png', { defaultValue: 'Exporter la diapo (PNG)' }), onClick: exportSlidePng },
         { id: 'jpg', kind: 'button', icon: <ImageIcon size={15} />, label: t('pres_export_jpg', { defaultValue: 'Exporter la diapo (JPG)' }), onClick: () => exportSlideImg('jpeg') },
         { id: 'pngall', kind: 'button', icon: <ImageIcon size={15} />, label: t('pres_export_png_all', { defaultValue: 'Exporter tout (PNG)' }), onClick: exportAllPng },
       ] },
       { id: 'show', label: t('pres_grp_view', { defaultValue: 'Affichage' }), items: [
-        { id: 'slideshow', kind: 'button', size: 'large', icon: <Play size={22} />, label: t('pres_slideshow'), onClick: () => setPresenterMode(true) },
+        { id: 'slideshow', kind: 'button', size: 'large', icon: <PlayIcon size={22} />, label: t('pres_slideshow'), onClick: () => setPresenterMode(true) },
         // Mobile : les notes n'ont pas de volet fixe → feuille du bas.
-        ...(isMobileView ? [{ id: 'notes', kind: 'button' as const, icon: <MessageSquarePlus size={15} />,
+        ...(isMobileView ? [{ id: 'notes', kind: 'button' as const, icon: <CommentAddIcon size={15} />,
           label: t('pres_presenter_notes', { defaultValue: 'Notes du présentateur' }), onClick: () => setNotesSheetOpen(true) }] : []),
       ] },
     ] },
     { id: 'arrange', label: t('pres_tab_arrange', { defaultValue: 'Disposition' }), groups: [
       { id: 'align', label: t('pres_align', { defaultValue: 'Aligner' }), items: [
-        alignItem('al', <AlignStartVertical size={15} />, t('pres_align_left', { defaultValue: 'Gauche' }), 'left'),
-        alignItem('ac', <AlignCenterVertical size={15} />, t('pres_align_centerh', { defaultValue: 'Centrer (h)' }), 'center'),
-        alignItem('ar', <AlignEndVertical size={15} />, t('pres_align_right', { defaultValue: 'Droite' }), 'right'),
-        alignItem('at', <AlignStartHorizontal size={15} />, t('pres_align_top', { defaultValue: 'Haut' }), 'top'),
-        alignItem('am', <AlignCenterHorizontal size={15} />, t('pres_align_middle', { defaultValue: 'Centrer (v)' }), 'middle'),
-        alignItem('ab', <AlignEndHorizontal size={15} />, t('pres_align_bottom', { defaultValue: 'Bas' }), 'bottom'),
+        alignItem('al', <ObjectAlignLeftIcon size={15} />, t('pres_align_left', { defaultValue: 'Gauche' }), 'left'),
+        alignItem('ac', <ObjectAlignCenterIcon size={15} />, t('pres_align_centerh', { defaultValue: 'Centrer (h)' }), 'center'),
+        alignItem('ar', <ObjectAlignRightIcon size={15} />, t('pres_align_right', { defaultValue: 'Droite' }), 'right'),
+        alignItem('at', <ObjectAlignTopIcon size={15} />, t('pres_align_top', { defaultValue: 'Haut' }), 'top'),
+        alignItem('am', <ObjectAlignMiddleIcon size={15} />, t('pres_align_middle', { defaultValue: 'Centrer (v)' }), 'middle'),
+        alignItem('ab', <ObjectAlignBottomIcon size={15} />, t('pres_align_bottom', { defaultValue: 'Bas' }), 'bottom'),
       ] },
       { id: 'dist', label: t('pres_distribute', { defaultValue: 'Répartir' }), items: [
-        { id: 'dh', kind: 'button', icon: <AlignHorizontalDistributeCenter size={15} />, tooltip: t('pres_distribute_h', { defaultValue: 'Répartir horizontalement' }), onClick: () => api()?.distribute('h') },
-        { id: 'dv', kind: 'button', icon: <AlignVerticalDistributeCenter size={15} />, tooltip: t('pres_distribute_v', { defaultValue: 'Répartir verticalement' }), onClick: () => api()?.distribute('v') },
+        { id: 'dh', kind: 'button', icon: <DistributeHorizontalIcon size={15} />, tooltip: t('pres_distribute_h', { defaultValue: 'Répartir horizontalement' }), onClick: () => api()?.distribute('h') },
+        { id: 'dv', kind: 'button', icon: <DistributeVerticalIcon size={15} />, tooltip: t('pres_distribute_v', { defaultValue: 'Répartir verticalement' }), onClick: () => api()?.distribute('v') },
       ] },
       { id: 'order', label: t('pres_arrange', { defaultValue: 'Ordre' }), items: [
-        { id: 'zf', kind: 'button', size: 'large', icon: <BringToFront size={22} />, label: t('pres_z_front', { defaultValue: 'Premier plan' }), onClick: () => api()?.zorder('front') },
-        { id: 'zb', kind: 'button', size: 'large', icon: <SendToBack size={22} />, label: t('pres_z_back', { defaultValue: 'Arrière-plan' }), onClick: () => api()?.zorder('back') },
-        { id: 'zfw', kind: 'button', icon: <ChevronRight size={15} />, label: t('pres_z_forward', { defaultValue: 'Avancer' }), onClick: () => api()?.zorder('forward') },
-        { id: 'zbw', kind: 'button', icon: <ChevronLeft size={15} />, label: t('pres_z_backward', { defaultValue: 'Reculer' }), onClick: () => api()?.zorder('backward') },
+        { id: 'zf', kind: 'button', size: 'large', icon: <BringToFrontIcon size={22} />, label: t('pres_z_front', { defaultValue: 'Premier plan' }), onClick: () => api()?.zorder('front') },
+        { id: 'zb', kind: 'button', size: 'large', icon: <SendToBackIcon size={22} />, label: t('pres_z_back', { defaultValue: 'Arrière-plan' }), onClick: () => api()?.zorder('back') },
+        { id: 'zfw', kind: 'button', icon: <ChevronRightIcon size={15} />, label: t('pres_z_forward', { defaultValue: 'Avancer' }), onClick: () => api()?.zorder('forward') },
+        { id: 'zbw', kind: 'button', icon: <ChevronLeftIcon size={15} />, label: t('pres_z_backward', { defaultValue: 'Reculer' }), onClick: () => api()?.zorder('backward') },
       ] },
       { id: 'group', label: t('pres_grp_group', { defaultValue: 'Grouper' }), items: [
         { id: 'grp', kind: 'button', icon: <GroupIcon size={15} />, label: t('pres_ctx_group', { defaultValue: 'Grouper' }), disabled: !(api()?.canGroup() ?? false), onClick: () => api()?.group() },
         { id: 'ungrp', kind: 'button', icon: <UngroupIcon size={15} />, label: t('pres_ctx_ungroup', { defaultValue: 'Dégrouper' }), disabled: !(api()?.canUngroup() ?? false), onClick: () => api()?.ungroup() },
       ] },
       { id: 'sizerot', label: t('pres_grp_sizerot', { defaultValue: 'Taille & rotation' }), items: [
-        { id: 'mw', kind: 'button', icon: <AlignHorizontalSpaceAround size={15} />, label: t('pres_match_w', { defaultValue: 'Même largeur' }), onClick: () => api()?.matchSize('w') },
-        { id: 'mh', kind: 'button', icon: <AlignVerticalSpaceAround size={15} />, label: t('pres_match_h', { defaultValue: 'Même hauteur' }), onClick: () => api()?.matchSize('h') },
-        { id: 'ms', kind: 'button', icon: <Maximize size={15} />, label: t('pres_match_size', { defaultValue: 'Même taille' }), onClick: () => api()?.matchSize('both') },
-        { id: 'swap', kind: 'button', icon: <Replace size={15} />, label: t('pres_swap', { defaultValue: 'Échanger' }), onClick: () => api()?.swapPositions() },
-        { id: 'rot90', kind: 'button', icon: <RotateCw size={15} />, label: t('pres_rotate90', { defaultValue: 'Pivoter 90°' }), onClick: () => api()?.rotateSelBy(90) },
-        { id: 'fliph', kind: 'button', icon: <FlipHorizontal size={15} />, label: t('pres_flip_h', { defaultValue: 'Miroir H' }), onClick: () => api()?.flipSel('h') },
-        { id: 'flipv', kind: 'button', icon: <FlipVertical size={15} />, label: t('pres_flip_v', { defaultValue: 'Miroir V' }), onClick: () => api()?.flipSel('v') },
-        { id: 'csld', kind: 'button', icon: <Focus size={15} />, label: t('pres_center_slide', { defaultValue: 'Centrer sur la diapo' }), onClick: () => api()?.centerSelOnSlide() },
-        { id: 'strw', kind: 'button', icon: <AlignHorizontalSpaceAround size={15} />, label: t('pres_stretch_w', { defaultValue: 'Étirer en largeur' }), onClick: () => api()?.stretchToSlide('h') },
-        { id: 'strh', kind: 'button', icon: <AlignVerticalSpaceAround size={15} />, label: t('pres_stretch_h', { defaultValue: 'Étirer en hauteur' }), onClick: () => api()?.stretchToSlide('v') },
+        { id: 'mw', kind: 'button', icon: <DistributeHorizontalIcon size={15} />, label: t('pres_match_w', { defaultValue: 'Même largeur' }), onClick: () => api()?.matchSize('w') },
+        { id: 'mh', kind: 'button', icon: <DistributeVerticalIcon size={15} />, label: t('pres_match_h', { defaultValue: 'Même hauteur' }), onClick: () => api()?.matchSize('h') },
+        { id: 'ms', kind: 'button', icon: <FullscreenIcon size={15} />, label: t('pres_match_size', { defaultValue: 'Même taille' }), onClick: () => api()?.matchSize('both') },
+        { id: 'swap', kind: 'button', icon: <ReplaceIcon size={15} />, label: t('pres_swap', { defaultValue: 'Échanger' }), onClick: () => api()?.swapPositions() },
+        { id: 'rot90', kind: 'button', icon: <RotateRightIcon size={15} />, label: t('pres_rotate90', { defaultValue: 'Pivoter 90°' }), onClick: () => api()?.rotateSelBy(90) },
+        { id: 'fliph', kind: 'button', icon: <FlipHorizontalIcon size={15} />, label: t('pres_flip_h', { defaultValue: 'Miroir H' }), onClick: () => api()?.flipSel('h') },
+        { id: 'flipv', kind: 'button', icon: <FlipVerticalIcon size={15} />, label: t('pres_flip_v', { defaultValue: 'Miroir V' }), onClick: () => api()?.flipSel('v') },
+        { id: 'csld', kind: 'button', icon: <FocusIcon size={15} />, label: t('pres_center_slide', { defaultValue: 'Centrer sur la diapo' }), onClick: () => api()?.centerSelOnSlide() },
+        { id: 'strw', kind: 'button', icon: <DistributeHorizontalIcon size={15} />, label: t('pres_stretch_w', { defaultValue: 'Étirer en largeur' }), onClick: () => api()?.stretchToSlide('h') },
+        { id: 'strh', kind: 'button', icon: <DistributeVerticalIcon size={15} />, label: t('pres_stretch_h', { defaultValue: 'Étirer en hauteur' }), onClick: () => api()?.stretchToSlide('v') },
       ] },
       { id: 'objops', label: t('pres_grp_object', { defaultValue: 'Objet' }), items: [
-        { id: 'dup', kind: 'button', icon: <CopyPlus size={15} />, label: t('pres_ctx_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => api()?.duplicate() },
-        { id: 'del', kind: 'button', icon: <Trash2 size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), onClick: () => api()?.remove() },
+        { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('pres_ctx_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => api()?.duplicate() },
+        { id: 'del', kind: 'button', icon: <DeleteIcon size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), onClick: () => api()?.remove() },
       ] },
     ] },
     { id: 'animtab', label: t('pres_tab_animations', { defaultValue: 'Animations' }), groups: [
       { id: 'anim', label: t('pres_animation', { defaultValue: 'Animation' }), items: [
-        { id: 'an', kind: 'dropdown', icon: <Wand2 size={15} />, value: api()?.curAnim() ?? 'none', width: 160,
+        { id: 'an', kind: 'dropdown', icon: <MagicWandIcon size={15} />, value: api()?.curAnim() ?? 'none', width: 160,
           options: PRES_ANIMATIONS.map(x => ({ value: x.type, label: t(x.nameKey, { defaultValue: x.label }) })),
           onChange: (v: string) => api()?.setAnim(v === 'none' ? null : { type: v }) },
-        { id: 'anexit', kind: 'dropdown', icon: <Wand2 size={15} />, value: api()?.animMeta().exit ?? 'none', width: 150,
+        { id: 'anexit', kind: 'dropdown', icon: <MagicWandIcon size={15} />, value: api()?.animMeta().exit ?? 'none', width: 150,
           options: PRES_ANIMATIONS.map(x => ({ value: x.type, label: (x.type === 'none' ? t('pres_anim_no_exit', { defaultValue: 'Aucune sortie' }) : t(x.nameKey, { defaultValue: x.label })) })),
           onChange: (v: string) => api()?.setAnimExit(v) },
       ] },
       { id: 'animtiming', label: t('pres_anim_timing', { defaultValue: 'Minutage' }), items: [
-        { id: 'andur', kind: 'dropdown', icon: <Film size={15} />, value: String(api()?.animMeta().duration ?? 450), width: 110,
+        { id: 'andur', kind: 'dropdown', icon: <FilmIcon size={15} />, value: String(api()?.animMeta().duration ?? 450), width: 110,
           options: [['250', '0,25 s'], ['450', '0,5 s'], ['1000', '1 s'], ['2000', '2 s']].map(([v, l]) => ({ value: v, label: l })),
           onChange: (v: string) => api()?.setAnimDuration(parseInt(v, 10)) },
-        { id: 'andelay', kind: 'dropdown', icon: <Film size={15} />, value: String(api()?.animMeta().delay ?? 0), width: 120,
+        { id: 'andelay', kind: 'dropdown', icon: <FilmIcon size={15} />, value: String(api()?.animMeta().delay ?? 0), width: 120,
           options: [['0', 'Sans délai'], ['250', '0,25 s'], ['500', '0,5 s'], ['1000', '1 s']].map(([v, l]) => ({ value: v, label: l })),
           onChange: (v: string) => api()?.setAnimDelay(parseInt(v, 10)) },
       ] },
     ] },
     { id: 'transtab', label: t('pres_tab_transitions', { defaultValue: 'Transitions' }), groups: [
       { id: 'trans', label: t('pres_transition', { defaultValue: 'Transition' }), items: [
-        { id: 'tr', kind: 'dropdown', icon: <Film size={15} />, value: activeSlide?.transition?.type ?? 'none', width: 160,
+        { id: 'tr', kind: 'dropdown', icon: <FilmIcon size={15} />, value: activeSlide?.transition?.type ?? 'none', width: 160,
           options: PRES_TRANSITIONS.map(x => ({ value: x.type, label: t(x.nameKey, { defaultValue: x.label }) })),
           onChange: (v: string) => setSlideTransition(v) },
-        { id: 'trdur', kind: 'dropdown', icon: <Film size={15} />, value: String(activeSlide?.transition?.duration ?? 500), width: 110,
+        { id: 'trdur', kind: 'dropdown', icon: <FilmIcon size={15} />, value: String(activeSlide?.transition?.duration ?? 500), width: 110,
           options: [['250', '0,25 s'], ['500', '0,5 s'], ['1000', '1 s'], ['1500', '1,5 s']].map(([v, l]) => ({ value: v, label: l })),
           onChange: (v: string) => setSlideTransition(activeSlide?.transition?.type ?? 'fade', parseInt(v, 10)) },
       ] },
@@ -5697,67 +5694,67 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
   const mobileTabs: RibbonTab[] = !isMobileView ? [] : [
     { id: 'insert', label: t('doc_tab_insert', { defaultValue: 'Insertion' }), groups: [
       { id: 'ins-text', label: t('pres_grp_text', { defaultValue: 'Texte' }), items: [
-        { id: 'i-title', kind: 'button', icon: <Type size={15} />, label: t('pres_preset_title', { defaultValue: 'Zone de titre' }),
+        { id: 'i-title', kind: 'button', icon: <FontIcon size={15} />, label: t('pres_preset_title', { defaultValue: 'Zone de titre' }),
           onClick: () => insertTextBox(t('pres_title_sample', { defaultValue: 'Titre' }), { fontSize: 44, w: 0.7, h: 0.18, y: 0.18, bold: true }) },
-        { id: 'i-body', kind: 'button', icon: <AlignLeft size={15} />, label: t('pres_preset_body', { defaultValue: 'Zone de texte' }),
+        { id: 'i-body', kind: 'button', icon: <AlignLeftIcon size={15} />, label: t('pres_preset_body', { defaultValue: 'Zone de texte' }),
           onClick: () => insertTextBox(t('pres_body_sample', { defaultValue: 'Corps du texte' }), { fontSize: 20, w: 0.7, h: 0.3, y: 0.4, align: 'left' }) },
-        { id: 'i-bullets', kind: 'button', icon: <List size={15} />, label: t('pres_preset_bullets', { defaultValue: 'Liste à puces' }),
+        { id: 'i-bullets', kind: 'button', icon: <ListBulletsIcon size={15} />, label: t('pres_preset_bullets', { defaultValue: 'Liste à puces' }),
           onClick: () => insertTextBox('• …\n• …\n• …', { fontSize: 22, w: 0.7, h: 0.3, y: 0.38, align: 'left' }) },
       ] },
       { id: 'ins-obj', label: t('pres_grp_objects', { defaultValue: 'Objets' }), items: [
         { id: 'i-img', kind: 'button', icon: <ImageIcon size={15} />, label: t('pres_tool_image', { defaultValue: 'Image' }), onClick: pickAndInsertImage },
-        { id: 'i-rect', kind: 'button', icon: <Square size={15} />, label: t('pres_shape_rect', { defaultValue: 'Rectangle' }), onClick: () => insertShapeAt('rect') },
+        { id: 'i-rect', kind: 'button', icon: <SquareIcon size={15} />, label: t('pres_shape_rect', { defaultValue: 'Rectangle' }), onClick: () => insertShapeAt('rect') },
         { id: 'i-ellipse', kind: 'button', icon: <ShapeGlyph kind="ellipse" width={15} height={15} />, label: t('pres_shape_ellipse', { defaultValue: 'Ellipse' }), onClick: () => insertShapeAt('ellipse') },
         { id: 'i-arrowsh', kind: 'button', icon: <ShapeGlyph kind="arrow" width={15} height={15} />, label: t('pres_shape_block_arrow', { defaultValue: 'Bloc flèche' }), onClick: () => insertShapeAt('arrow') },
-        { id: 'i-line', kind: 'button', icon: <Minus size={15} />, label: t('pres_line', { defaultValue: 'Trait' }), onClick: () => insertLineEl('straight') },
-        { id: 'i-arrow', kind: 'button', icon: <MoveUpRight size={15} />, label: t('pres_line_arrow', { defaultValue: 'Flèche' }), onClick: () => insertLineEl('arrow') },
+        { id: 'i-line', kind: 'button', icon: <MinusIcon size={15} />, label: t('pres_line', { defaultValue: 'Trait' }), onClick: () => insertLineEl('straight') },
+        { id: 'i-arrow', kind: 'button', icon: <ArrowUpRightIcon size={15} />, label: t('pres_line_arrow', { defaultValue: 'Flèche' }), onClick: () => insertLineEl('arrow') },
         { id: 'i-table', kind: 'button', icon: <TableIcon size={15} />, label: t('pres_table', { defaultValue: 'Tableau' }), onClick: () => insertTable(3, 3) },
-        { id: 'i-chart', kind: 'button', icon: <BarChart3 size={15} />, label: t('pres_chart', { defaultValue: 'Graphique' }), onClick: () => insertChart('column') },
-        { id: 'i-smart', kind: 'button', icon: <Workflow size={15} />, label: t('pres_smartart', { defaultValue: 'SmartArt' }), onClick: () => insertSmartArt('process') },
+        { id: 'i-chart', kind: 'button', icon: <ChartColumnIcon size={15} />, label: t('pres_chart', { defaultValue: 'Graphique' }), onClick: () => insertChart('column') },
+        { id: 'i-smart', kind: 'button', icon: <WorkflowIcon size={15} />, label: t('pres_smartart', { defaultValue: 'SmartArt' }), onClick: () => insertSmartArt('process') },
       ] },
       { id: 'ins-field', label: t('pres_grp_fields', { defaultValue: 'Champs' }), items: [
-        { id: 'f-num', kind: 'button', icon: <Hash size={15} />, label: t('pres_field_number', { defaultValue: 'Numéro' }), onClick: () => insertField('number') },
-        { id: 'f-date', kind: 'button', icon: <Hash size={15} />, label: t('pres_field_date', { defaultValue: 'Date' }), onClick: () => insertField('date') },
-        { id: 'f-time', kind: 'button', icon: <Hash size={15} />, label: t('pres_field_time', { defaultValue: 'Heure' }), onClick: () => insertField('time') },
-        { id: 'f-sep', kind: 'button', icon: <Minus size={15} />, label: t('pres_preset_separator', { defaultValue: 'Trait séparateur' }), onClick: insertSeparator },
+        { id: 'f-num', kind: 'button', icon: <HashIcon size={15} />, label: t('pres_field_number', { defaultValue: 'Numéro' }), onClick: () => insertField('number') },
+        { id: 'f-date', kind: 'button', icon: <HashIcon size={15} />, label: t('pres_field_date', { defaultValue: 'Date' }), onClick: () => insertField('date') },
+        { id: 'f-time', kind: 'button', icon: <HashIcon size={15} />, label: t('pres_field_time', { defaultValue: 'Heure' }), onClick: () => insertField('time') },
+        { id: 'f-sep', kind: 'button', icon: <MinusIcon size={15} />, label: t('pres_preset_separator', { defaultValue: 'Trait séparateur' }), onClick: insertSeparator },
       ] },
     ] },
     // Onglet CONTEXTUEL : n'apparaît que lorsqu'un objet est sélectionné.
     { id: 'ctx-fmt', label: t('pres_tab_format', { defaultValue: 'Format' }),
       contextual: { accent: THEME_PRESENTATION.accent }, visible: !!selectedEl, groups: [
       ...(isTextSel ? [{ id: 'fmt-font', label: t('pres_font', { defaultValue: 'Police' }), items: [
-        { id: 'b', kind: 'toggle' as const, icon: <Bold size={15} />, tooltip: t('pres_bold'), active: !!selTxt?.bold, onClick: () => txtFmt('bold') },
-        { id: 'i', kind: 'toggle' as const, icon: <Italic size={15} />, tooltip: t('pres_italic'), active: !!selTxt?.italic, onClick: () => txtFmt('italic') },
+        { id: 'b', kind: 'toggle' as const, icon: <BoldIcon size={15} />, tooltip: t('pres_bold'), active: !!selTxt?.bold, onClick: () => txtFmt('bold') },
+        { id: 'i', kind: 'toggle' as const, icon: <ItalicIcon size={15} />, tooltip: t('pres_italic'), active: !!selTxt?.italic, onClick: () => txtFmt('italic') },
         { id: 'u', kind: 'toggle' as const, icon: <UnderlineIcon size={15} />, tooltip: t('pres_underline'), active: !!selTxt?.underline, onClick: () => txtFmt('underline') },
-        { id: 's', kind: 'toggle' as const, icon: <Strikethrough size={15} />, tooltip: t('pres_strike', { defaultValue: 'Barré' }), onClick: () => txtFmt('strike') },
-        { id: 'fsz', kind: 'dropdown' as const, icon: <Type size={15} />, width: 90, value: String(selTxt?.fontSize ?? 24),
+        { id: 's', kind: 'toggle' as const, icon: <StrikethroughIcon size={15} />, tooltip: t('pres_strike', { defaultValue: 'Barré' }), onClick: () => txtFmt('strike') },
+        { id: 'fsz', kind: 'dropdown' as const, icon: <FontIcon size={15} />, width: 90, value: String(selTxt?.fontSize ?? 24),
           options: [10, 12, 14, 18, 20, 24, 28, 32, 40, 44, 54, 66].map(v => ({ value: String(v), label: `${v}` })),
           onChange: (v: string) => updateSelectedEl({ fontSize: parseInt(v, 10) }) },
-        { id: 'fam', kind: 'dropdown' as const, icon: <Type size={15} />, width: 150, value: selTxt?.fontFamily ?? '',
+        { id: 'fam', kind: 'dropdown' as const, icon: <FontIcon size={15} />, width: 150, value: selTxt?.fontFamily ?? '',
           options: [{ value: '', label: t('pres_font_default', { defaultValue: 'Police du thème' }) }, ...FONT_FAMILIES.map(f => ({ value: f, label: f }))],
           onChange: (v: string) => updateSelectedEl({ fontFamily: v || undefined }) },
       ] }, { id: 'fmt-para', label: t('pres_paragraph', { defaultValue: 'Paragraphe' }), items: [
-        { id: 'al', kind: 'toggle' as const, icon: <AlignLeft size={15} />, tooltip: t('pres_align'), active: (selTxt?.align ?? 'left') === 'left', onClick: () => txtFmt('align', 'left') },
-        { id: 'ac', kind: 'toggle' as const, icon: <AlignCenter size={15} />, tooltip: t('pres_align'), active: selTxt?.align === 'center', onClick: () => txtFmt('align', 'center') },
-        { id: 'ar', kind: 'toggle' as const, icon: <AlignRight size={15} />, tooltip: t('pres_align'), active: selTxt?.align === 'right', onClick: () => txtFmt('align', 'right') },
-        { id: 'ul', kind: 'button' as const, icon: <List size={15} />, tooltip: t('pres_bullets', { defaultValue: 'Puces' }), onClick: () => txtFmt('bullet') },
-        { id: 'ol', kind: 'button' as const, icon: <ListOrdered size={15} />, tooltip: t('pres_numbering', { defaultValue: 'Numérotation' }), onClick: () => txtFmt('number') },
-        { id: 'ind-', kind: 'button' as const, icon: <IndentDecrease size={15} />, tooltip: t('pres_indent_out', { defaultValue: 'Diminuer le retrait' }), onClick: () => txtFmt('indentOut') },
-        { id: 'ind+', kind: 'button' as const, icon: <IndentIncrease size={15} />, tooltip: t('pres_indent_in', { defaultValue: 'Augmenter le retrait' }), onClick: () => txtFmt('indentIn') },
-        { id: 'clr', kind: 'button' as const, icon: <RemoveFormatting size={15} />, tooltip: t('pres_clear_fmt'), onClick: () => txtFmt('clear') },
+        { id: 'al', kind: 'toggle' as const, icon: <AlignLeftIcon size={15} />, tooltip: t('pres_align'), active: (selTxt?.align ?? 'left') === 'left', onClick: () => txtFmt('align', 'left') },
+        { id: 'ac', kind: 'toggle' as const, icon: <AlignCenterIcon size={15} />, tooltip: t('pres_align'), active: selTxt?.align === 'center', onClick: () => txtFmt('align', 'center') },
+        { id: 'ar', kind: 'toggle' as const, icon: <AlignRightIcon size={15} />, tooltip: t('pres_align'), active: selTxt?.align === 'right', onClick: () => txtFmt('align', 'right') },
+        { id: 'ul', kind: 'button' as const, icon: <ListBulletsIcon size={15} />, tooltip: t('pres_bullets', { defaultValue: 'Puces' }), onClick: () => txtFmt('bullet') },
+        { id: 'ol', kind: 'button' as const, icon: <ListNumbersIcon size={15} />, tooltip: t('pres_numbering', { defaultValue: 'Numérotation' }), onClick: () => txtFmt('number') },
+        { id: 'ind-', kind: 'button' as const, icon: <IndentDecreaseIcon size={15} />, tooltip: t('pres_indent_out', { defaultValue: 'Diminuer le retrait' }), onClick: () => txtFmt('indentOut') },
+        { id: 'ind+', kind: 'button' as const, icon: <IndentIncreaseIcon size={15} />, tooltip: t('pres_indent_in', { defaultValue: 'Augmenter le retrait' }), onClick: () => txtFmt('indentIn') },
+        { id: 'clr', kind: 'button' as const, icon: <ClearFormatIcon size={15} />, tooltip: t('pres_clear_fmt'), onClick: () => txtFmt('clear') },
       ] }] : []),
       ...(selectedEl?.type === 'image' ? [{ id: 'fmt-img', label: t('pres_tool_image', { defaultValue: 'Image' }), items: [
         { id: 'repl', kind: 'button' as const, icon: <ImageIcon size={15} />, label: t('pres_img_replace', { defaultValue: 'Remplacer' }), onClick: pickAndReplaceSelectedImage },
-        { id: 'crop', kind: 'button' as const, icon: <Crop size={15} />, label: t('pres_crop', { defaultValue: 'Rogner' }), onClick: () => setCropSignal(s => s + 1) },
+        { id: 'crop', kind: 'button' as const, icon: <CropIcon size={15} />, label: t('pres_crop', { defaultValue: 'Rogner' }), onClick: () => setCropSignal(s => s + 1) },
       ] }] : []),
       { id: 'fmt-arr', label: t('pres_tab_arrange', { defaultValue: 'Disposition' }), items: [
-        { id: 'dup', kind: 'button', icon: <CopyPlus size={15} />, label: t('common_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => api()?.duplicate() },
-        { id: 'del', kind: 'button', icon: <Trash2 size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), onClick: () => api()?.remove() },
-        { id: 'front', kind: 'button', icon: <BringToFront size={15} />, label: t('pres_bring_front', { defaultValue: 'Premier plan' }), onClick: () => api()?.zorder('front') },
-        { id: 'back', kind: 'button', icon: <SendToBack size={15} />, label: t('pres_send_back', { defaultValue: 'Arrière-plan' }), onClick: () => api()?.zorder('back') },
-        { id: 'rot', kind: 'button', icon: <RotateCw size={15} />, label: t('pres_rotate_90', { defaultValue: 'Pivoter 90°' }), onClick: () => api()?.rotateSelBy(90) },
-        { id: 'ctr', kind: 'button', icon: <Focus size={15} />, label: t('pres_center_slide', { defaultValue: 'Centrer' }), onClick: () => api()?.centerSelOnSlide() },
-        { id: 'lock', kind: 'button', icon: <Lock size={15} />, label: t('pres_lock', { defaultValue: 'Verrouiller' }), onClick: () => api()?.toggleLock() },
+        { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('common_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => api()?.duplicate() },
+        { id: 'del', kind: 'button', icon: <DeleteIcon size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), onClick: () => api()?.remove() },
+        { id: 'front', kind: 'button', icon: <BringToFrontIcon size={15} />, label: t('pres_bring_front', { defaultValue: 'Premier plan' }), onClick: () => api()?.zorder('front') },
+        { id: 'back', kind: 'button', icon: <SendToBackIcon size={15} />, label: t('pres_send_back', { defaultValue: 'Arrière-plan' }), onClick: () => api()?.zorder('back') },
+        { id: 'rot', kind: 'button', icon: <RotateRightIcon size={15} />, label: t('pres_rotate_90', { defaultValue: 'Pivoter 90°' }), onClick: () => api()?.rotateSelBy(90) },
+        { id: 'ctr', kind: 'button', icon: <FocusIcon size={15} />, label: t('pres_center_slide', { defaultValue: 'Centrer' }), onClick: () => api()?.centerSelOnSlide() },
+        { id: 'lock', kind: 'button', icon: <LockIcon size={15} />, label: t('pres_lock', { defaultValue: 'Verrouiller' }), onClick: () => api()?.toggleLock() },
       ] },
     ] },
   ]
@@ -5785,7 +5782,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
         remoteScreen != null ? (
           // Télécommande : la barre de titre ne porte que le contexte, pas d'édition.
           <span className="flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 text-white text-xs font-medium border border-white/25 flex-shrink-0">
-            <Monitor size={14} /> {t('pres_remote_badge', { defaultValue: 'Télécommande' })}
+            <MonitorIcon tone="mono" size={14} /> {t('pres_remote_badge', { defaultValue: 'Télécommande' })}
           </span>
         ) : (
         <>
@@ -5795,13 +5792,13 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
             <button onClick={() => setMode('edit')}
               className="flex items-center gap-1.5 h-8 px-3 rounded-md bg-white/15 text-white text-sm font-medium border border-white/25 hover:bg-white/25 transition-colors flex-shrink-0"
               title={t('common_edit', { defaultValue: 'Modifier' })}>
-              <PenLine size={15} /> {t('common_edit', { defaultValue: 'Modifier' })}
+              <EditLineIcon tone="mono" size={15} /> {t('common_edit', { defaultValue: 'Modifier' })}
             </button>
           ) : isMobileView && (
             <button onClick={() => setMode('read')}
               className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 text-white/90"
               title={t('doc_mode_read', { defaultValue: 'Lecture' })}>
-              <Eye size={16} />
+              <EyeIcon tone="mono" size={16} />
             </button>
           )}
           {!readMobile && <>
@@ -5817,7 +5814,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
             className={`p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 ${pres.is_starred ? 'text-warning' : 'text-white/90'}`}
             title={pres.is_starred ? t('pres_unstar', { defaultValue: 'Retirer des favoris' }) : t('pres_star', { defaultValue: 'Ajouter aux favoris' })}
           >
-            <Star size={15} className={pres.is_starred ? 'fill-warning' : ''} />
+            <StarToggleIcon size={15} on={!!(pres.is_starred)} tone="mono" />
           </button>
           </>}
         </>
@@ -5838,27 +5835,27 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
               }}
               title={t('pres_slideshow')}
               className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 text-white/90">
-              <Play size={16} />
+              <PlayIcon tone="mono" size={16} />
             </button>
             <button onClick={() => setShareOpen(true)} title={t('share_button', 'Partager')}
               className="p-1.5 rounded hover:bg-white/10 transition-colors flex-shrink-0 text-white/90">
-              <UserPlus size={16} />
+              <UserAddIcon tone="mono" size={16} />
             </button>
           </div>
         ) : (
         <div className="flex items-center gap-2">
           {activeIdx >= 0 && !isMobileView && (
             <div className="flex items-center gap-1 text-xs text-white/90">
-              <button disabled={activeIdx <= 0} onClick={() => { const s = slides[activeIdx - 1]; if (s) { setActiveSlideId(s.id); setSelection([s.id]) } }} className="disabled:opacity-30"><ChevronLeft size={16} /></button>
+              <button disabled={activeIdx <= 0} onClick={() => { const s = slides[activeIdx - 1]; if (s) { setActiveSlideId(s.id); setSelection([s.id]) } }} className="disabled:opacity-30"><ChevronLeftIcon size={16} /></button>
               <span>{activeIdx + 1} / {slides.length}</span>
-              <button disabled={activeIdx >= slides.length - 1} onClick={() => { const s = slides[activeIdx + 1]; if (s) { setActiveSlideId(s.id); setSelection([s.id]) } }} className="disabled:opacity-30"><ChevronRight size={16} /></button>
+              <button disabled={activeIdx >= slides.length - 1} onClick={() => { const s = slides[activeIdx + 1]; if (s) { setActiveSlideId(s.id); setSelection([s.id]) } }} className="disabled:opacity-30"><ChevronRightIcon size={16} /></button>
             </div>
           )}
           {/* Boutons accordés à l'en-tête coloré : action principale en blanc plein,
               partage en blanc translucide (comme « Enregistrer »). */}
           <button onClick={() => setPresenterMode(true)}
             className="flex items-center gap-1.5 h-8 px-3 rounded-md bg-white text-neutral-800 text-sm font-medium shadow-sm hover:bg-white/90 transition-colors">
-            <Play size={14} /> {t('pres_slideshow')}
+            <PlayIcon size={14} /> {t('pres_slideshow')}
           </button>
           <PresenceAvatarList users={presenceUsers} />
           <ShareButton onShare={() => setShareOpen(true)} label={t('share_button', 'Partager')} />
@@ -5895,12 +5892,12 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
           pos={{ top: showMenuPos.y, left: showMenuPos.x, minWidth: 240 }}
           onClose={() => setShowMenuPos(null)}
           items={[
-            { type: 'action', label: t('pres_show_here', { defaultValue: 'Présenter sur ce téléphone' }), icon: <Play size={15} />, onClick: () => setPresenterMode(true) },
+            { type: 'action', label: t('pres_show_here', { defaultValue: 'Présenter sur ce téléphone' }), icon: <PlayIcon size={15} />, onClick: () => setPresenterMode(true) },
             { type: 'separator' },
             ...screens.map<MenuItem>(s => ({
               type: 'action',
               label: t('pres_show_on_screen', { name: s.name, defaultValue: `Présenter sur « ${s.name} »` }),
-              icon: <Monitor size={15} />,
+              icon: <MonitorIcon size={15} />,
               onClick: () => {
                 sendCmd('start', s.clientId, Math.max(0, activeIdx))
                 setRemoteScreen(s.clientId)
@@ -6052,7 +6049,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
                     className="w-7 h-[22px] flex items-center justify-center rounded border border-border text-text-secondary hover:bg-surface-2"><ImageIcon size={14} /></button>
                 </div>
                 <button onClick={applyBgToAll} className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary hover:text-primary transition-colors">
-                  <Layers size={12} /> {t('pres_bg_apply_all', { defaultValue: 'Appliquer à toutes les diapos' })}
+                  <LayersIcon size={12} /> {t('pres_bg_apply_all', { defaultValue: 'Appliquer à toutes les diapos' })}
                 </button>
               </div>
               <div className="mb-3">
@@ -6060,7 +6057,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
                   className="flex items-center gap-2 w-full text-xs text-text-secondary hover:text-danger transition-colors"
                   onClick={() => deleteSlideMut.mutate(activeSlide.id)}
                 >
-                  <Trash2 size={12} />
+                  <DeleteIcon size={12} />
                   {t('pres_delete_slide')}
                 </button>
               </div>
@@ -6069,7 +6066,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
                   className="flex items-center gap-2 w-full text-xs text-text-secondary hover:text-primary transition-colors"
                   onClick={() => duplicateSlideMut.mutate(activeSlide.id)}
                 >
-                  <Copy size={12} />
+                  <CopyIcon size={12} />
                   {t('common_duplicate')}
                 </button>
               </div>
@@ -6082,7 +6079,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
                       .then(slide => setFullSlides(prev => ({ ...prev, [slide.id]: slide })))
                   }}
                 >
-                  {activeSlide.is_hidden ? <Eye size={12} /> : <EyeOff size={12} />}
+                  {activeSlide.is_hidden ? <EyeIcon size={12} /> : <EyeOffIcon size={12} />}
                   {activeSlide.is_hidden ? t('pres_show') : t('pres_hide')}
                 </button>
               </div>

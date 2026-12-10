@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { FloatingWindow, Button, Input, Dropdown, Checkbox } from '@ui'
-import { ListChecks, Trash2, Plus } from 'lucide-react'
+import { DeleteIcon, ListChecksIcon, PlusIcon } from './icons'
 import type { DVBlock, DVCriterion, NumOp } from './data-validation'
 import { criterionLabel } from './data-validation'
 
@@ -58,7 +58,7 @@ export default function DataValidationDialog({ blocks, selectionRef, onApply, on
   return (
     <FloatingWindow
       title={t('dv_title', { defaultValue: 'Validation des données' })}
-      icon={<ListChecks size={16} />}
+      icon={<ListChecksIcon size={16} />}
       onClose={onClose} backdrop resizable
       defaultWidth={520} defaultHeight={540} minWidth={440} minHeight={400}
     >
@@ -70,7 +70,7 @@ export default function DataValidationDialog({ blocks, selectionRef, onApply, on
             <div key={i} className="flex items-center gap-2 px-2 py-1.5 border-b border-border last:border-0">
               <span className="text-xs text-text-secondary w-20 truncate" title={b.ranges.join(', ')}>{b.ranges.join(', ')}</span>
               <span className="text-xs flex-1 truncate" title={criterionLabel(b.rule.crit)}>{criterionLabel(b.rule.crit)}</span>
-              <button className="p-1 rounded hover:bg-danger-light text-danger" onClick={() => removeBlock(i)}><Trash2 size={13} /></button>
+              <button className="p-1 rounded hover:bg-danger-light text-danger" onClick={() => removeBlock(i)}><DeleteIcon size={13} /></button>
             </div>
           ))}
         </div>
@@ -129,7 +129,7 @@ export default function DataValidationDialog({ blocks, selectionRef, onApply, on
         </div>
 
         <div className="pt-2 mt-2 border-t border-border flex justify-end gap-2">
-          <Button className={DLG_BTN} variant="primary" onClick={add}><Plus size={14} /> {t('dv_add', { defaultValue: 'Ajouter' })}</Button>
+          <Button className={DLG_BTN} variant="primary" onClick={add}><PlusIcon size={14} /> {t('dv_add', { defaultValue: 'Ajouter' })}</Button>
           <Button className={DLG_BTN} variant="ghost" onClick={onClose}>{t('dv_close', { defaultValue: 'Fermer' })}</Button>
         </div>
       </div>

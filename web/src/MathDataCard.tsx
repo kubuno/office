@@ -12,7 +12,7 @@
  */
 import { useMemo } from 'react'
 import katex from 'katex'
-import { Sigma } from 'lucide-react'
+import { SigmaIcon } from './icons'
 import { renderLatex } from './latexRender'
 import type { MathBlock } from './mathPages'
 import type { DataCardProps, DataCardStaticRender, KubunoDataEnvelope } from './kubunoData'
@@ -55,7 +55,7 @@ export function MathDataCard({ envelope }: DataCardProps) {
     <div className="w-72 max-w-full rounded-xl border border-border bg-surface-0 overflow-hidden">
       <div className="px-3 py-3 bg-white overflow-x-auto text-text-primary" dangerouslySetInnerHTML={{ __html: html }} />
       <div className="px-3 py-1.5 flex items-center gap-1.5 border-t border-border">
-        <Sigma size={13} className="text-primary flex-shrink-0" />
+        <SigmaIcon size={13} className="text-primary flex-shrink-0" />
         <p className="text-[11px] text-text-tertiary truncate font-mono">{d.latex}</p>
       </div>
     </div>

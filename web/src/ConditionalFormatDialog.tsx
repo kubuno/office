@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DLG_BTN } from './lib'
 import { FloatingWindow, Button, Input, ColorField, Dropdown } from '@ui'
-import { Palette, Trash2, Plus } from 'lucide-react'
+import { DeleteIcon, PaletteIcon, PlusIcon } from './icons'
 import type { CondBlock, CondRule, CondStyle, ColorScale } from './formula-engine'
 
 interface Props {
@@ -140,7 +140,7 @@ export default function ConditionalFormatDialog({ blocks, selectionRef, onApply,
   return (
     <FloatingWindow
       title={t('cf_title', { defaultValue: 'Mise en forme conditionnelle' })}
-      icon={<Palette size={16} />}
+      icon={<PaletteIcon size={16} />}
       onClose={onClose}
       backdrop resizable
       defaultWidth={520} defaultHeight={560} minWidth={440} minHeight={420}
@@ -158,7 +158,7 @@ export default function ConditionalFormatDialog({ blocks, selectionRef, onApply,
               <span className="text-xs text-text-secondary flex-shrink-0 w-20 truncate" title={b.ranges.join(', ')}>{b.ranges.join(', ')}</span>
               <span className="text-xs font-mono flex-1 truncate" title={ruleSummary(b)}>{ruleSummary(b)}</span>
               <button className="p-1 rounded hover:bg-danger-light text-danger" onClick={() => removeBlock(i)} title={t('cf_delete', { defaultValue: 'Supprimer' })}>
-                <Trash2 size={13} />
+                <DeleteIcon size={13} />
               </button>
             </div>
           ))}
@@ -316,7 +316,7 @@ export default function ConditionalFormatDialog({ blocks, selectionRef, onApply,
         </div>
 
         <div className="pt-2 mt-2 border-t border-border flex justify-end gap-2">
-          <Button className={DLG_BTN} variant="primary" onClick={addRule}><Plus size={14} /> {t('cf_add', { defaultValue: 'Ajouter la règle' })}</Button>
+          <Button className={DLG_BTN} variant="primary" onClick={addRule}><PlusIcon size={14} /> {t('cf_add', { defaultValue: 'Ajouter la règle' })}</Button>
           <Button className={DLG_BTN} variant="ghost" onClick={onClose}>{t('cf_close', { defaultValue: 'Fermer' })}</Button>
         </div>
       </div>

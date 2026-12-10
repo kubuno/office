@@ -19,10 +19,10 @@
 // "PivotChart options…".
 
 import {
-  Scissors, Copy, Clipboard, CopyPlus, Trash2, Paintbrush, Type,
-  BarChart3, Table2, Save, LayoutTemplate, Move, RotateCw,
-  BringToFront, SendToBack, RefreshCw, Accessibility, Settings2,
-} from 'lucide-react'
+  AccessibilityIcon, BringToFrontIcon, ChartColumnIcon, CopyIcon, CutIcon, DeleteIcon, DuplicateIcon,
+  FontIcon, FormatPainterIcon, LayoutIcon, MoveIcon, PasteIcon, RefreshIcon, RotateRightIcon, SaveIcon,
+  SendToBackIcon, SlidersIcon, TableIcon,
+} from '../icons'
 import type { TFunction } from 'i18next'
 import type { MenuItem, MenuTheme } from '@ui'
 import { iconRowItems, type MenuIconAction } from './MenuIconRow'
@@ -84,12 +84,12 @@ export interface ChartMenuArgs {
 function chartIconRow(args: ChartMenuArgs): MenuIconAction[] {
   const { actions: a, t } = args
   return [
-    { id: 'cut', label: t('sheet_obj_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', icon: <Scissors size={16} />, onClick: a.cut },
-    { id: 'copy', label: t('sheet_obj_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <Copy size={16} />, onClick: a.copy },
-    { id: 'paste', label: t('sheet_obj_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', icon: <Clipboard size={16} />, disabled: !a.canPaste, onClick: a.paste },
-    { id: 'dup', label: t('sheet_obj_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyPlus size={16} />, disabled: !a.duplicate, onClick: () => a.duplicate?.() },
-    { id: 'del', label: t('sheet_obj_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', icon: <Trash2 size={16} />, danger: true, onClick: a.remove },
-    { id: 'format', label: t('sheet_obj_chart_format', { defaultValue: 'Format de la zone de graphique…' }), icon: <Paintbrush size={16} />, onClick: a.openFormat },
+    { id: 'cut', label: t('sheet_obj_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', icon: <CutIcon size={16} />, onClick: a.cut },
+    { id: 'copy', label: t('sheet_obj_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', icon: <CopyIcon size={16} />, onClick: a.copy },
+    { id: 'paste', label: t('sheet_obj_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', icon: <PasteIcon size={16} />, disabled: !a.canPaste, onClick: a.paste },
+    { id: 'dup', label: t('sheet_obj_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={16} />, disabled: !a.duplicate, onClick: () => a.duplicate?.() },
+    { id: 'del', label: t('sheet_obj_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', icon: <DeleteIcon size={16} />, danger: true, onClick: a.remove },
+    { id: 'format', label: t('sheet_obj_chart_format', { defaultValue: 'Format de la zone de graphique…' }), icon: <FormatPainterIcon size={16} />, onClick: a.openFormat },
   ]
 }
 
@@ -131,7 +131,7 @@ function applyTemplateItem(args: ChartMenuArgs): MenuItem {
   const { t, templates = [] } = args
   const label = t('sheet_obj_chart_apply_template', { defaultValue: 'Appliquer un modèle' })
   if (!templates.length) {
-    return { type: 'submenu', label, icon: <LayoutTemplate size={15} />, disabled: true, items: [] }
+    return { type: 'submenu', label, icon: <LayoutIcon size={15} />, disabled: true, items: [] }
   }
   // Most recent first - the list is stored oldest-first.
   const items: MenuItem[] = [...templates].reverse().map(tpl => ({
@@ -142,7 +142,7 @@ function applyTemplateItem(args: ChartMenuArgs): MenuItem {
       args.patchChart(chartTemplatePatch(tpl))
     },
   }))
-  return { type: 'submenu', label, icon: <LayoutTemplate size={15} />, items }
+  return { type: 'submenu', label, icon: <LayoutIcon size={15} />, items }
 }
 
 /** « Rotation » - our 2-D stand-in for Excel's greyed-out "Rotation 3D…". */
@@ -152,7 +152,7 @@ function rotationItem(args: ChartMenuArgs): MenuItem | null {
   if (!rotate) return null
   const { t } = args
   return {
-    type: 'submenu', label: t('sheet_obj_rotate_menu', { defaultValue: 'Rotation' }), icon: <RotateCw size={15} />,
+    type: 'submenu', label: t('sheet_obj_rotate_menu', { defaultValue: 'Rotation' }), icon: <RotateRightIcon size={15} />,
     items: [
       { type: 'action', label: t('sheet_obj_rotate_right', { defaultValue: 'Pivoter à droite 90°' }), onClick: () => rotate(90) },
       { type: 'action', label: t('sheet_obj_rotate_left', { defaultValue: 'Pivoter à gauche 90°' }), onClick: () => rotate(-90) },
@@ -173,11 +173,11 @@ function orderSubmenus(args: ChartMenuArgs): MenuItem[] {
   const entry = (key: string, def: string, op: ObjOrderOp): MenuItem =>
     ({ type: 'action', label: t(key, { defaultValue: def }), disabled: !a.canOrder(op), onClick: () => a.order(op) })
   return [
-    { type: 'submenu', label: t('sheet_obj_front_menu', { defaultValue: 'Premier plan' }), icon: <BringToFront size={15} />, items: [
+    { type: 'submenu', label: t('sheet_obj_front_menu', { defaultValue: 'Premier plan' }), icon: <BringToFrontIcon size={15} />, items: [
       entry('sheet_obj_order_front', 'Mettre au premier plan', 'front'),
       entry('sheet_obj_order_forward', 'Avancer d’un plan', 'forward'),
     ] },
-    { type: 'submenu', label: t('sheet_obj_back_menu', { defaultValue: 'Arrière-plan' }), icon: <SendToBack size={15} />, items: [
+    { type: 'submenu', label: t('sheet_obj_back_menu', { defaultValue: 'Arrière-plan' }), icon: <SendToBackIcon size={15} />, items: [
       entry('sheet_obj_order_back', 'Mettre en arrière-plan', 'back'),
       entry('sheet_obj_order_backward', 'Reculer d’un plan', 'backward'),
     ] },
@@ -201,23 +201,23 @@ export function buildChartMenu(args: ChartMenuArgs): MenuItem[] {
   return [
     ...iconRowItems(chartIconRow(args), args.theme ?? 'light'),
 
-    { type: 'action', label: t('sheet_obj_chart_reset_style', { defaultValue: 'Rétablir le style d’origine' }), icon: <RefreshCw size={15} />, onClick: () => resetChartStyle(args) },
+    { type: 'action', label: t('sheet_obj_chart_reset_style', { defaultValue: 'Rétablir le style d’origine' }), icon: <RefreshIcon size={15} />, onClick: () => resetChartStyle(args) },
     ...(args.onFont
-      ? [{ type: 'action' as const, label: t('sheet_obj_chart_font', { defaultValue: 'Police…' }), icon: <Type size={15} />, onClick: args.onFont }]
+      ? [{ type: 'action' as const, label: t('sheet_obj_chart_font', { defaultValue: 'Police…' }), icon: <FontIcon size={15} />, onClick: args.onFont }]
       : []),
 
     { type: 'separator' },
     ...(args.onChangeType
-      ? [{ type: 'action' as const, label: t('sheet_obj_chart_change_type', { defaultValue: 'Modifier le type de graphique…' }), icon: <BarChart3 size={15} />, onClick: args.onChangeType }]
+      ? [{ type: 'action' as const, label: t('sheet_obj_chart_change_type', { defaultValue: 'Modifier le type de graphique…' }), icon: <ChartColumnIcon size={15} />, onClick: args.onChangeType }]
       : []),
     ...(args.onSelectData
-      ? [{ type: 'action' as const, label: t('sheet_obj_chart_select_data', { defaultValue: 'Sélectionner des données…' }), icon: <Table2 size={15} />, onClick: args.onSelectData }]
+      ? [{ type: 'action' as const, label: t('sheet_obj_chart_select_data', { defaultValue: 'Sélectionner des données…' }), icon: <TableIcon size={15} />, onClick: args.onSelectData }]
       : []),
     ...(args.onSaveTemplate || args.saveTemplate
       ? [{
           type: 'action' as const,
           label: t('sheet_obj_chart_save_template', { defaultValue: 'Enregistrer comme modèle…' }),
-          icon: <Save size={15} />,
+          icon: <SaveIcon size={15} />,
           onClick: args.onSaveTemplate ?? (() => saveTemplateFlow(args)),
         }]
       : []),
@@ -225,18 +225,18 @@ export function buildChartMenu(args: ChartMenuArgs): MenuItem[] {
 
     { type: 'separator' },
     ...(args.onMoveChart
-      ? [{ type: 'action' as const, label: t('sheet_obj_chart_move', { defaultValue: 'Déplacer le graphique…' }), icon: <Move size={15} />, onClick: args.onMoveChart }]
+      ? [{ type: 'action' as const, label: t('sheet_obj_chart_move', { defaultValue: 'Déplacer le graphique…' }), icon: <MoveIcon size={15} />, onClick: args.onMoveChart }]
       : []),
     ...(rotate ? [rotate] : []),
     ...orderSubmenus(args),
 
     { type: 'separator' },
-    { type: 'action', label: t('sheet_obj_alt_text', { defaultValue: 'Afficher le texte de remplacement…' }), icon: <Accessibility size={15} />, onClick: a.openAltText },
-    { type: 'action', label: t('sheet_obj_size_props', { defaultValue: 'Taille et propriétés…' }), icon: <Settings2 size={15} />, onClick: a.openSizeProps },
-    { type: 'action', label: t('sheet_obj_chart_format', { defaultValue: 'Format de la zone de graphique…' }), icon: <Paintbrush size={15} />, onClick: a.openFormat },
+    { type: 'action', label: t('sheet_obj_alt_text', { defaultValue: 'Afficher le texte de remplacement…' }), icon: <AccessibilityIcon size={15} />, onClick: a.openAltText },
+    { type: 'action', label: t('sheet_obj_size_props', { defaultValue: 'Taille et propriétés…' }), icon: <SlidersIcon size={15} />, onClick: a.openSizeProps },
+    { type: 'action', label: t('sheet_obj_chart_format', { defaultValue: 'Format de la zone de graphique…' }), icon: <FormatPainterIcon size={15} />, onClick: a.openFormat },
 
     { type: 'separator' },
-    { type: 'action', label: t('sheet_chart_delete', { defaultValue: 'Supprimer le graphique' }), icon: <Trash2 size={15} />, danger: true, shortcut: 'Suppr', onClick: a.remove },
+    { type: 'action', label: t('sheet_chart_delete', { defaultValue: 'Supprimer le graphique' }), icon: <DeleteIcon size={15} />, danger: true, shortcut: 'Suppr', onClick: a.remove },
   ]
 }
 
