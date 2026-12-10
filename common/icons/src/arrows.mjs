@@ -46,6 +46,18 @@ export function lineArrow(x0, y0, x1, y1, { color = 'blue', headColor = color, w
   return `|${color}/${width} M${fmt(x0)} ${fmt(y0)}L${fmt(base[0])} ${fmt(base[1])}; ${head(base, dir, length, half, headColor)}`
 }
 
+/**
+ * A straight arrow with an open head, from (x0, y0) to its tip (x1, y1): the
+ * shaft runs to the tip, and the two legs of the head are symmetric about it.
+ */
+export function chevronArrow(x0, y0, x1, y1, { color = 'blue', width = 1.5, length = 3, half = 3 } = {}) {
+  const d = Math.hypot(x1 - x0, y1 - y0)
+  const dir = [(x1 - x0) / d, (y1 - y0) / d]
+  const n = [-dir[1], dir[0]]
+  const leg = side => `${fmt(x1 - dir[0] * length + side * n[0] * half)} ${fmt(y1 - dir[1] * length + side * n[1] * half)}`
+  return `-${color}/${width} M${fmt(x0)} ${fmt(y0)}L${fmt(x1)} ${fmt(y1)}M${leg(1)}L${fmt(x1)} ${fmt(y1)}L${leg(-1)}`
+}
+
 // ── Verification ─────────────────────────────────────────────────────────
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]]
@@ -129,7 +141,7 @@ const ARROW_COLORS = new Set(['blue', 'cur', 'green', 'red', 'paper'])
  * chevron), the head's axis is the tangent of the stroke at that end, and the
  * head is symmetric about it. Tolerance: 0.25 px.
  */
-export function lintArrows(shapes, where) {
+export function lintArrows(shapes, where, scale = 1) {
   const problems = []
   const ends = [] // open stroke ends: { at, out (outward unit tangent), owner }
   const triangles = []
@@ -149,7 +161,7 @@ export function lintArrows(shapes, where) {
         const [a, k, b] = vertices
         const la = len(sub(a, k)); const lb = len(sub(b, k))
         const cos = dot(unit(sub(a, k)), unit(sub(b, k)))
-        if (Math.abs(la - lb) <= 0.3 && cos > -0.65 && cos < 0.65 && la <= 6.5) { chevrons.push({ corner: k, axis: unit(sub(k, mid(a, b))), owner: p, color: shape.paint.stroke }); continue }
+        if (Math.abs(la - lb) <= 0.3 && cos > -0.65 && cos < 0.65 && la <= 6.5 * scale) { chevrons.push({ corner: k, axis: unit(sub(k, mid(a, b))), owner: p, color: shape.paint.stroke }); continue }
       }
       ends.push({ at: first.from, out: [-first.tanStart[0], -first.tanStart[1]], owner: p, color: shape.paint.stroke })
       ends.push({ at: last.to, out: last.tanEnd, owner: p, color: shape.paint.stroke })
@@ -162,14 +174,14 @@ export function lintArrows(shapes, where) {
     let best = null
     for (const e of ends) {
       const gap = distanceToTriangle(e.at, t)
-      if (gap > 0.75) continue
+      if (gap > 0.75 * scale) continue
       for (let k = 0; k < 3; k++) {
         const base = mid(t[(k + 1) % 3], t[(k + 2) % 3])
         const along = dot(unit(sub(t[k], base)), e.out)
         if (!best || gap < best.gap - 1e-6 || (Math.abs(gap - best.gap) <= 1e-6 && along > best.along)) best = { gap, along, d: len(sub(e.at, base)), e, apex: t[k], b1: t[(k + 1) % 3], b2: t[(k + 2) % 3], base }
       }
     }
-    if (!best || Math.max(len(sub(t[0], t[1])), len(sub(t[1], t[2])), len(sub(t[2], t[0]))) > 7.5) continue // a shape, not a head
+    if (!best || Math.max(len(sub(t[0], t[1])), len(sub(t[1], t[2])), len(sub(t[2], t[0]))) > 7.5 * scale) continue // a shape, not a head
     const { e, apex, b1, b2 } = best
     if (best.along <= 0) continue // the stroke leaves the triangle: not its head
     if (len(sub(e.at, apex)) < best.d) continue // the stroke ends at a corner of a shape, not at the base of a head
@@ -180,7 +192,7 @@ export function lintArrows(shapes, where) {
     if (Math.abs(len(sub(apex, b1)) - len(sub(apex, b2))) > TOLERANCE || Math.abs(dot(sub(b1, b2), e.out)) > TOLERANCE) say('arrowhead', apex, 'the head is not symmetric about the stroke')
   }
   for (const c of chevrons) {
-    const near = ends.filter(e => e.owner !== c.owner && len(sub(e.at, c.corner)) <= 1.25).sort((a, b) => len(sub(a.at, c.corner)) - len(sub(b.at, c.corner)))[0]
+    const near = ends.filter(e => e.owner !== c.owner && len(sub(e.at, c.corner)) <= 1.25 * scale).sort((a, b) => len(sub(a.at, c.corner)) - len(sub(b.at, c.corner)))[0]
     if (!near || dot(near.out, c.axis) <= 0) continue
     if (!ARROW_COLORS.has(near.color)) say('arrow', c.corner, `an arrow is ${[...ARROW_COLORS].join(', ')}, not ${near.color}`)
     if (near.color !== c.color) say('chevron head', c.corner, `the head is ${c.color} and its shaft is ${near.color}: an arrow has one colour`)

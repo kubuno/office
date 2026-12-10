@@ -57,15 +57,8 @@ export const badge = {
   clock: 'paper-blue c 12 12 3.5; -blue M12 10.5V12l1 1',
 }
 
-/**
- * Large drawing of an icon that has no detail to gain at 32 px (a letterform, a
- * symbol, a plain arrow): the large button shows its 16 px master at 200 %,
- * which lands on the pixel grid. Written as `l: SAME`, so that the choice is stated.
- */
-export const SAME = 'same'
-
 // Computed arrows: the arc or the shaft and its head, placed by geometry (see arrows.mjs).
-export { arcArrow, lineArrow } from './arrows.mjs'
+export { arcArrow, chevronArrow, lineArrow } from './arrows.mjs'
 
 /** Solid arrows (a 2 px shaft and a triangular head), for commands that move something. */
 export const arrow = {

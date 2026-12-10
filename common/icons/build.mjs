@@ -20,7 +20,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PALETTE } from './src/palette.mjs'
 import { lint, parse, toJsx, toSvg, toThemedMarkup } from './src/dsl.mjs'
 import { lintArrows } from './src/arrows.mjs'
-import { SAME } from './src/parts.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 
@@ -44,9 +43,9 @@ for (const file of readdirSync(join(HERE, 'src', 'sets')).filter(f => f.endsWith
     try {
       const small = typeof def === 'string' ? def : def.s
       const large = typeof def === 'string' ? undefined : def.l
-      const icon = { name, family: set.family, small: parse(small, name), declaresLarge: large !== undefined, large: large && large !== SAME ? parse(large, `${name} (32)`) : undefined }
+      const icon = { name, family: set.family, small: parse(small, name), large: large === undefined ? undefined : parse(large, `${name} (32)`) }
       problems.push(...lint(icon.small, name), ...lintArrows(icon.small, name))
-      if (icon.large) problems.push(...lint(icon.large, `${name} (32)`), ...lintArrows(icon.large, `${name} (32)`))
+      if (icon.large) problems.push(...lint(icon.large, `${name} (32)`), ...lintArrows(icon.large, `${name} (32)`, 2))
       icons.set(name, icon)
     } catch (error) {
       problems.push(error.message)
@@ -54,7 +53,7 @@ for (const file of readdirSync(join(HERE, 'src', 'sets')).filter(f => f.endsWith
   }
 }
 // Every icon a large ribbon button shows must state its large drawing (its own
-// 32 px drawing, or SAME), and a large button asks for the large size.
+// 32 px drawing), and a large button asks for the large size.
 {
   const component = name => name.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('') + 'Icon'
   const byComponent = new Map([...icons.values()].map(icon => [component(icon.name), icon]))
@@ -66,7 +65,7 @@ for (const file of readdirSync(join(HERE, 'src', 'sets')).filter(f => f.endsWith
       const m = /icon: (?:[A-Za-z.]+ \?\? )?<([A-Za-z0-9]+Icon)[^>]*size=\{(\d+)\}/.exec(line + ' ' + (lines[n + 1] ?? ''))
       if (!m || !byComponent.has(m[1])) return
       const where = `${file.split(/[\\/]/).pop()}:${n + 1}`
-      if (!byComponent.get(m[1]).declaresLarge) problems.push(`${where}: ${m[1]} is shown by a large button but "${byComponent.get(m[1]).name}" has no large drawing (l: '...' or l: SAME)`)
+      if (!byComponent.get(m[1]).large) problems.push(`${where}: ${m[1]} is shown by a large button but "${byComponent.get(m[1]).name}" has no 32 px drawing (l: '...')`)
       if (Number(m[2]) !== LARGE_BUTTON) problems.push(`${where}: a large button shows its icon at ${LARGE_BUTTON} px, not ${m[2]}`)
     })
   }

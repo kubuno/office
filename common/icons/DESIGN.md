@@ -75,25 +75,37 @@ One stroke system for the whole set, three weights, each with one role:
 
 ### Large ribbon buttons
 
-A large ribbon button shows its icon at **32 px**, in every editor, and the icon
-states its large drawing next to its 16 px master: `{ s: '...', l: '...' }`.
+A large ribbon button shows its icon at **32 px**, in every editor, and **every
+icon shown by a large button has its own 32 px drawing**, written next to its
+16 px master: `{ s: '...', l: '...' }`. There is no exception: a letter, a
+symbol or a plain arrow is redrawn too, because its 16 px strokes doubled are
+too heavy at that size.
 
 - Same palette, same metaphor, **same silhouette** as the 16 px master: the
   user must recognise the icon when a group collapses from large to small. The
   large drawing adds what 16 px cannot carry (text lines on a sheet, the rules
-  of a table, the hole of a clip, a second series), never another object.
-- Weights at 32 px are the 16 px system doubled: **2 px** structure (outlines,
-  text lines and rules, drawn on whole pixels), **3 px** glyphs, **4 px** solid
-  bars (the plus and minus modifiers). Radius 2 on containers. Clear space 2 px.
-- Arrows follow the arrow rules (one colour, heads from `lineArrow` and
-  `arcArrow`).
-- An icon with nothing to gain at 32 px (a letterform, a symbol, a plain arrow,
-  a padlock) writes `l: SAME`: the button shows its 16 px master at 200 %,
-  pixel for pixel. The choice is written, not implied.
+  of a table, the hole of a clip, the gridlines of a chart), never another
+  object.
+- Weights at 32 px are lighter, relative to the size, than the 16 px ones:
+
+  | Role | 16 px | 32 px |
+  |---|---|---|
+  | Structure (outlines, frames, axes) | 1 px | 2 px, on whole pixels |
+  | Detail (text lines, table rules, gridlines) | 1 px | 1 px, as whole-pixel rectangles |
+  | Glyphs (letters, symbols, arrows, chain links) | 1.5 px | 2 px |
+  | Marks (check, cross, plus and minus bars) | 1.5 to 2 px | 3 px |
+
+  So a glyph is 1/16 of the icon instead of 1/11, and the detail lines are
+  half the weight of the frame that holds them: that is where the air comes
+  from. Solid shapes (a play triangle, a tag, a quote mark) have no stroke to
+  lighten; they are redrawn on the 32 px grid with the detail they can carry.
+- Radius 2 on containers, clear space 2 px.
+- Arrows follow the arrow rules: one colour, and the head comes from
+  `lineArrow`, `arcArrow` or `chevronArrow` (open head), never placed by eye.
+  The arrow check runs on the 32 px drawings with its distances doubled.
 
 `npm run icons:check` fails when an icon shown by a `size: 'large'` ribbon
-item has no large drawing (its own or `SAME`), or when that item asks for
-another size than 32.
+item has no 32 px drawing, or when that item asks for another size than 32.
 
 ## 4. Colour
 

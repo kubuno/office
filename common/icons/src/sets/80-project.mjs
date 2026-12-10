@@ -1,13 +1,13 @@
 // People, time, planning and the business objects of the project editor.
 
-import { SAME, badge, calendar, calendarCut, person, personSmall } from '../parts.mjs'
+import { badge, calendar, calendarCut, person, personSmall } from '../parts.mjs'
 
 export default {
   family: 'project',
   title: 'People, time, planning, business',
   icons: {
     'user': person(8, 14),
-    'user-add': { s: `purple c 6 4.5 3; purple M1 14v-1a4 4 0 0 1 4-4h2c.3 0 .7 0 1 .1V14z; ${badge.plus}`, l: SAME },
+    'user-add': { s: `purple c 6 4.5 3; purple M1 14v-1a4 4 0 0 1 4-4h2c.3 0 .7 0 1 .1V14z; ${badge.plus}`, l: 'purple c 12 9 6; purple M2 28v-1a9 9 0 0 1 9-9h2a9 9 0 0 1 9 9v1z; paper r 18 18 14 14; green r 23 19 3 11; green r 19 23 11 3' },
     'users': `edge c 11 5 2.5; edge M10.5 14v-1.5c0-1.3-.5-2.5-1.4-3.3.5-.1.9-.2 1.4-.2h1a3.5 3.5 0 0 1 3.5 3.5V14z; ${person(5.5, 14).replace('c 5.5 5 3', 'c 5.5 5 2.75')}`,
     'contact-card': `paper-edge r 1.5 2.5 13 11 1; ${personSmall(5.5, 11.5)}; |sky M10 6.5h3M10 8.5h3`,
     'calendar': `${calendar()}; sky r 4 8 2 2; sky r 7 8 2 2; sky r 10 8 2 2; sky r 4 11 2 2; sky r 7 11 2 2`,
@@ -27,7 +27,7 @@ export default {
     'branch': '-ink/1.5 M4 5.5v5M12 5.5c0 3-3 4-6 4.5; blue c 4 3.5 2; blue c 4 12.5 2; green c 12 3.5 2',
     'compare': 'blue c 3.5 12.5 2; green c 12.5 3.5 2; -blue/1.5 M3.5 10.5V5.5a2 2 0 0 1 2-2H9M7 1.5l2 2-2 2; -blue/1.5 M12.5 5.5v5a2 2 0 0 1-2 2H7M9 10.5l-2 2 2 2',
     'change-request': 'blue c 3.5 3.5 2; blue c 3.5 12.5 2; green c 12.5 12.5 2; -blue/1.5 M3.5 5.5v5M12.5 10.5V5.5a2 2 0 0 0-2-2H8M10 1.5l-2 2 2 2',
-    'connection': { s: '-ink/1.5 M4.5 9v2a3.5 3.5 0 0 0 7 0V7; blue r 2 4 5 5 1; |blue M3.5 2v2M5.5 2v2; blue r 9 2 5 5 1', l: SAME },
+    'connection': { s: '-ink/1.5 M4.5 9v2a3.5 3.5 0 0 0 7 0V7; blue r 2 4 5 5 1; |blue M3.5 2v2M5.5 2v2; blue r 9 2 5 5 1', l: '-ink/2 M9 18v4a7 7 0 0 0 14 0v-8; blue r 4 8 10 10 2; blue r 6 3 2 5; blue r 10 3 2 5; blue r 18 4 10 10 2; paper r 21 7 1 4; paper r 24 7 1 4' },
     'briefcase': '-blue/1.5 M5.5 5V3.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V5; blue r 1 5 14 9 1; |paper M1 9.5h14',
     'building': 'blue M3 15V2a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v13z; paper r 5 3 2 2; paper r 9 3 2 2; paper r 5 7 2 2; paper r 9 7 2 2; paper r 7 11 2 4',
     'institution': 'ink M8 1l7 4v1H1V5z; ink r 2 7 2 5; ink r 7 7 2 5; ink r 12 7 2 5; ink r 1 13 14 2',

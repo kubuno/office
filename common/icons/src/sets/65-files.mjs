@@ -9,7 +9,7 @@ export default {
   title: 'Files, storage, places',
   icons: {
     'file-text': `${sheet('blue')}; ${sheetLines()}`,
-    'file-add': { s: `${sheetCut('blue')}; ${badge.plus}`, l: 'paper-blue/2 M7 3h12l6 6v20H7z; #blue M19 3v6h6; sky r 11 14 10 2; sky r 11 18 6 2; paper r 17 17 15 15; green r 22 18 4 12; green r 18 22 12 4' },
+    'file-add': { s: `${sheetCut('blue')}; ${badge.plus}`, l: 'paper-blue/2 M7 3h12l6 6v20H7z; #blue M19 3v6h6; sky r 11 13 10 1; sky r 11 16 10 1; sky r 11 19 5 1; paper r 18 18 14 14; green r 23 19 3 11; green r 19 23 11 3' },
     'file-check': `${sheetCut('blue')}; ${badge.check}`,
     'file-export': `${sheetCut('blue')}; ${badge.out}`,
     'file-download': `${sheetCut('blue')}; ${badge.down}`,
@@ -30,7 +30,7 @@ export default {
     'home': 'blue M8 1.5L1 8h2v6.5h3.5v-4h3v4H13V8h2z',
     'mail': 'paper-blue r 1.5 3.5 13 9 1; -blue M2 4.5l6 4.5 6-4.5',
     'map': 'green M1.5 3.5l4-1.5v10.5l-4 1.5z; sky M5.5 2l5 2v10.5l-5-2z; green M10.5 4l4-1.5V13l-4 1.5z',
-    'book': { s: 'blue M3 3a2 2 0 0 1 2-2h8v14H5a2 2 0 0 1-2-2z; paper M5 12h8v2H5a1 1 0 0 1 0-2z; red M8 1h3v6L9.5 5.8 8 7z', l: 'blue r 6 3 20 26 2; paper r 9 23 17 4; sky r 11 8 10 2; red M19 3h4v9l-2-2-2 2z' },
+    'book': { s: 'blue M3 3a2 2 0 0 1 2-2h8v14H5a2 2 0 0 1-2-2z; paper M5 12h8v2H5a1 1 0 0 1 0-2z; red M8 1h3v6L9.5 5.8 8 7z', l: 'blue M6 6a3 3 0 0 1 3-3h17v26H9a3 3 0 0 1-3-3z; sky r 9 3 1 20; paper M9 23h17v4H9a2 2 0 0 1 0-4z; rule r 11 25 15 1; red M18 3h5v10l-2.5-2-2.5 2z' },
     'book-open': 'paper-blue M8 3.5C6.5 2.5 4 2.5 1.5 3v9.5c2.5-.5 5-.5 6.5.5 1.5-1 4-1 6.5-.5V3C12 2.5 9.5 2.5 8 3.5z; #blue M8 4v9',
   },
 }
