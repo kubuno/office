@@ -100,11 +100,11 @@ import { FileText } from 'lucide-react'
 import {
   AccessibilityIcon, AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, ArrowCornerIcon,
   ArtboardIcon, AutofitIcon, BackspaceIcon, BlockQuoteIcon, BoldIcon, BookIcon, BookOpenIcon,
-  BookmarkIcon, CalendarClockIcon, CalendarIcon, CaptionIcon, CheckIcon, CheckboxIcon, ChevronDownIcon,
+  BookmarkIcon, BordersIcon, CalendarClockIcon, CalendarIcon, CaptionIcon, CheckIcon, ChevronDownIcon,
   ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, CloseIcon, CloudOffIcon, CodeBlockIcon,
   ColumnDeleteIcon, ColumnInsertLeftIcon, ColumnInsertRightIcon, CommentAddIcon, CommentIcon, CopyIcon,
   CoverPageIcon, CutIcon, DeleteIcon, DistributeColumnsIcon, DistributeRowsIcon, DropCapIcon,
-  EditLineIcon, EndnoteIcon, EraserIcon, EyeIcon, FileCheckIcon, FileEditIcon, FileTextIcon, FilesIcon,
+  EditLineIcon, EndnoteIcon, EraserIcon, EyeIcon, FileCheckIcon, FileEditIcon, FileTextIcon, FilesIcon, FillColorIcon,
   FontCaseIcon, FontIcon, FooterIcon, FootnoteIcon, FormatPainterIcon, GoToIcon, GripHorizontalIcon,
   HashIcon, HeaderFooterCloseIcon, HeaderIcon, HeadingNumberingIcon, HighlightIcon, HorizontalRuleIcon,
   ImageIcon, IndentDecreaseIcon, IndentFirstLineIcon, IndentHangingIcon, IndentIncreaseIcon, InfoIcon,
@@ -113,7 +113,7 @@ import {
   ObjectAlignBottomIcon, ObjectAlignMiddleIcon, ObjectAlignTopIcon, OmegaIcon, PageBreakIcon,
   PageCountIcon, PageFirstIcon, PageNumberIcon, PageOneIcon, PageWidthIcon, PanelLeftIcon, PasteIcon,
   PencilIcon, PilcrowIcon, PinIcon, PlusIcon, RefreshIcon, RotateLeftIcon, RotateRightIcon,
-  RowDeleteIcon, RowInsertAboveIcon, RowInsertBelowIcon, RulerIcon, SectionBreakIcon, SelectionIcon,
+  RowDeleteIcon, RowInsertAboveIcon, RowInsertBelowIcon, RulerIcon, SectionBreakIcon,
   SendIcon, SettingsIcon, SigmaIcon, SignatureIcon, SlidersIcon, SlideshowIcon, SortAscendingIcon,
   SortBySizeIcon, SortDescendingIcon, SpellCheckIcon, SplitCellsIcon, SplitTableIcon, SplitViewIcon,
   StampIcon, StarToggleIcon, StrikethroughIcon, SubscriptIcon, SuperscriptIcon, SymbolIcon,
@@ -10736,7 +10736,7 @@ function RibbonPageBorderBtn({ value, onChange }: { value: PageBorderDef | null;
   ]
   return (
     <>
-      <RibbonLargeBtn btnRef={ref} icon={<SelectionIcon size={20} />} active={!!value}
+      <RibbonLargeBtn btnRef={ref} icon={<BordersIcon size={20} />} active={!!value}
         label={t('doc_page_border', { defaultValue: 'Bordure' })} onClick={() => setOpen(o => !o)} />
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>
         <div className="p-3 w-64 flex flex-col gap-2.5 text-sm bg-white border border-border rounded-lg shadow-lg">
@@ -10823,7 +10823,7 @@ function RibbonParaShadeBtn({ shading, border, onShading, onBorder }: {
     <>
       <button ref={ref} onClick={() => setOpen(o => !o)} title={t('doc_para_shading', { defaultValue: 'Trame et bordure' })}
         className="flex items-center gap-0.5 h-7 px-1.5 rounded text-text-secondary hover:bg-hover">
-        <FormatPainterIcon size={15} />
+        <FillColorIcon size={15} />
         <span className="w-3 h-1 rounded-sm" style={{ background: shading || '#dadce0' }} />
         <ChevronDownIcon size={12} />
       </button>
@@ -12062,7 +12062,7 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
         // + retraits · interligne · tri/num · retraits 1ʳᵉ ligne · trame · flux.
         { id: 'ul', kind: 'toggle', icon: <ListBulletsIcon size={15} />, tooltip: t('doc_bullet_list'), active: isA('bulletList'), onClick: () => fmt?.chain().focus().toggleBulletList().run() },
         { id: 'ol', kind: 'toggle', icon: <ListNumbersIcon size={15} />, tooltip: t('doc_numbered_list'), active: isA('orderedList'), onClick: () => fmt?.chain().focus().toggleOrderedList().run() },
-        { id: 'task', kind: 'toggle', icon: <CheckboxIcon size={15} />, tooltip: t('doc_task_list'), active: isA('taskList'), onClick: () => fmt?.chain().focus().toggleTaskList().run() },
+        { id: 'task', kind: 'toggle', icon: <ListChecksIcon size={15} />, tooltip: t('doc_task_list'), active: isA('taskList'), onClick: () => fmt?.chain().focus().toggleTaskList().run() },
         align('left', <AlignLeftIcon size={15} />, t('doc_align_left')),
         align('center', <AlignCenterIcon size={15} />, t('doc_align_center')),
         align('right', <AlignRightIcon size={15} />, t('doc_align_right')),
@@ -12788,7 +12788,7 @@ function RibbonCellColorBtn({ editor, onPick, title }: { editor: Editor | null; 
       <button ref={ref} onMouseDown={e => e.preventDefault()} onClick={() => setOpen(o => !o)}
         className="w-7 h-[22px] flex flex-col items-center justify-center rounded hover:bg-surface-2 text-text-secondary"
         title={title ?? t('doc_cell_shading', { defaultValue: 'Trame de fond' })}>
-        <FormatPainterIcon size={14} />
+        <FillColorIcon size={14} />
         <div className="w-4 h-1 rounded-sm border border-border/40" style={{ background: cur ?? 'transparent' }} />
       </button>
       <AnchoredPopover anchorRef={ref} open={open} onClose={() => setOpen(false)}>

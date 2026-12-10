@@ -21,7 +21,7 @@
   <Command x:Name="cmd_paste" Label="{Res cmd_paste}" SmallIcon="{Res paste, Source=icons}" Shortcut="Ctrl+V" OnExecute="paste_execute"/>
   <Command x:Name="cmd_cut" Label="{Res cmd_cut}" SmallIcon="{Res cut, Source=icons}" Shortcut="Ctrl+X" OnExecute="cut_execute"/>
   <Command x:Name="cmd_copy" Label="{Res cmd_copy}" SmallIcon="{Res copy, Source=icons}" Shortcut="Ctrl+C" OnExecute="copy_execute"/>
-  <Command x:Name="cmd_paste_plain" Label="{Res cmd_paste_plain}" SmallIcon="{Res paste, Source=icons}" OnExecute="paste_plain_execute"/>
+  <Command x:Name="cmd_paste_plain" Label="{Res cmd_paste_plain}" SmallIcon="{Res paste-special, Source=icons}" OnExecute="paste_plain_execute"/>
   <Command x:Name="cmd_select_all" Label="{Res cmd_select_all}" SmallIcon="{Res select-all, Source=icons}" OnExecute="select_all_execute"/>
   <Command x:Name="cmd_find" Label="{Res cmd_find}" SmallIcon="{Res find, Source=icons}" Shortcut="Ctrl+F" OnExecute="find_execute"/>
   <Command x:Name="cmd_replace" Label="{Res cmd_replace}" SmallIcon="{Res replace, Source=icons}" Shortcut="Ctrl+H" OnExecute="replace_execute"/>
@@ -55,7 +55,7 @@
   <Command x:Name="cmd_hl_none" Label="{Res cmd_hl_none}" OnExecute="hl_none_execute"/>
   <Command x:Name="cmd_ul" Label="{Res cmd_ul}" SmallIcon="{Res list-bullets, Source=icons}" IsCheckable="true" Checked="{Binding ListBullet}" OnExecute="ul_execute" Shortcut="Ctrl+Shift+8"/>
   <Command x:Name="cmd_ol" Label="{Res cmd_ol}" SmallIcon="{Res list-numbers, Source=icons}" IsCheckable="true" Checked="{Binding ListOrdered}" OnExecute="ol_execute" Shortcut="Ctrl+Shift+7"/>
-  <Command x:Name="cmd_task" Label="{Res cmd_task}" SmallIcon="{Res checkbox, Source=icons}" IsCheckable="true" Checked="{Binding ListTask}" OnExecute="task_execute"/>
+  <Command x:Name="cmd_task" Label="{Res cmd_task}" SmallIcon="{Res list-checks, Source=icons}" IsCheckable="true" Checked="{Binding ListTask}" OnExecute="task_execute"/>
   <Command x:Name="cmd_al_left" Label="{Res cmd_al_left}" SmallIcon="{Res align-left, Source=icons}" IsCheckable="true" Checked="{Binding AlignLeft}" OnExecute="al_left_execute" Shortcut="Ctrl+L"/>
   <Command x:Name="cmd_al_center" Label="{Res cmd_al_center}" SmallIcon="{Res align-center, Source=icons}" IsCheckable="true" Checked="{Binding AlignCenter}" OnExecute="al_center_execute" Shortcut="Ctrl+E"/>
   <Command x:Name="cmd_al_right" Label="{Res cmd_al_right}" SmallIcon="{Res align-right, Source=icons}" IsCheckable="true" Checked="{Binding AlignRight}" OnExecute="al_right_execute" Shortcut="Ctrl+R"/>
@@ -76,7 +76,7 @@
   <Command x:Name="cmd_hnum" Label="{Res cmd_hnum}" SmallIcon="{Res heading-numbering, Source=icons}" IsCheckable="true" Checked="{Binding HeadingNumbers}" OnExecute="hnum_execute"/>
   <Command x:Name="cmd_firstline" Label="{Res cmd_firstline}" SmallIcon="{Res indent-first-line, Source=icons}" IsCheckable="true" Checked="{Binding FirstLine}" OnExecute="firstline_execute"/>
   <Command x:Name="cmd_hanging" Label="{Res cmd_hanging}" SmallIcon="{Res indent-hanging, Source=icons}" IsCheckable="true" Checked="{Binding Hanging}" OnExecute="hanging_execute"/>
-  <Command x:Name="cmd_parashade" Label="{Res cmd_parashade}" SmallIcon="{Res format-painter, Source=icons}" OnExecute="parashade_execute"/>
+  <Command x:Name="cmd_parashade" Label="{Res cmd_parashade}" SmallIcon="{Res fill-color, Source=icons}" OnExecute="parashade_execute"/>
   <Command x:Name="cmd_shade_none" Label="{Res cmd_shade_none}" OnExecute="shade_none_execute"/>
   <Command x:Name="cmd_shade_grey" Label="{Res cmd_shade_grey}" OnExecute="shade_grey_execute"/>
   <Command x:Name="cmd_border_box" Label="{Res cmd_border_box}" OnExecute="border_box_execute"/>
@@ -92,7 +92,7 @@
   <Command x:Name="cmd_bookmark" Label="{Res cmd_bookmark}" SmallIcon="{Res bookmark, Source=icons}" OnExecute="bookmark_execute"/>
   <Command x:Name="cmd_goto" Label="{Res cmd_goto}" SmallIcon="{Res go-to, Source=icons}"/>
   <Command x:Name="cmd_wordcount" Label="{Res cmd_wordcount}" SmallIcon="{Res word-count, Source=icons}" OnExecute="wordcount_execute"/>
-  <Command x:Name="cmd_texttools" Label="{Res cmd_texttools}" SmallIcon="{Res font-case, Source=icons}"/>
+  <Command x:Name="cmd_texttools" Label="{Res cmd_texttools}" SmallIcon="{Res wrench, Source=icons}"/>
   <Command x:Name="cmd_tt_empties" Label="{Res cmd_tt_empties}" OnExecute="tt_empties_execute"/>
   <Command x:Name="cmd_tt_spaces" Label="{Res cmd_tt_spaces}" OnExecute="tt_spaces_execute"/>
   <Command x:Name="cmd_tt_tabs" Label="{Res cmd_tt_tabs}" OnExecute="tt_tabs_execute"/>
@@ -102,7 +102,7 @@
   <Command x:Name="cmd_tt_dedupe" Label="{Res cmd_tt_dedupe}" OnExecute="tt_dedupe_execute"/>
   <Command x:Name="cmd_tt_title" Label="{Res cmd_tt_title}" OnExecute="tt_title_execute"/>
   <Command x:Name="cmd_tt_clear" Label="{Res cmd_tt_clear}" OnExecute="tt_clear_execute"/>
-  <Command x:Name="cmd_details" Label="{Res cmd_details}" SmallIcon="{Res file-text, Source=icons}"/>
+  <Command x:Name="cmd_details" Label="{Res cmd_details}" SmallIcon="{Res properties, Source=icons}"/>
   <Command x:Name="cmd_cover" Label="{Res cmd_cover}" SmallIcon="{Res cover-page, Source=icons}" OnExecute="cover1_execute"/>
   <Command x:Name="cmd_cover1" Label="{Res cmd_cover1}" OnExecute="cover1_execute"/>
   <Command x:Name="cmd_cover2" Label="{Res cmd_cover2}" OnExecute="cover2_execute"/>
@@ -181,7 +181,7 @@
   <Command x:Name="cmd_wm_sample" Label="ÉCHANTILLON" OnExecute="wm_sample_execute"/>
   <Command x:Name="cmd_wm_original" Label="ORIGINAL" OnExecute="wm_original_execute"/>
   <Command x:Name="cmd_wm_remove" Label="{Res cmd_wm_remove}" OnExecute="wm_remove_execute"/>
-  <Command x:Name="cmd_pageborder" Label="{Res cmd_pageborder}" SmallIcon="{Res selection, Source=icons}" OnExecute="pageborder_execute"/>
+  <Command x:Name="cmd_pageborder" Label="{Res cmd_pageborder}" SmallIcon="{Res borders, Source=icons}" OnExecute="pageborder_execute"/>
   <Command x:Name="cmd_pb_solid" Label="{Res cmd_pb_solid}" OnExecute="pb_solid_execute"/>
   <Command x:Name="cmd_pb_dashed" Label="{Res cmd_pb_dashed}" OnExecute="pb_dashed_execute"/>
   <Command x:Name="cmd_pb_dotted" Label="{Res cmd_pb_dotted}" OnExecute="pb_dotted_execute"/>
@@ -207,29 +207,29 @@
   <Command x:Name="cmd_ol_2" Label="{Res cmd_ol_2}" OnExecute="ol_2_execute"/>
   <Command x:Name="cmd_ol_3" Label="{Res cmd_ol_3}" OnExecute="ol_3_execute"/>
   <Command x:Name="cmd_ref_toc_upd" Label="{Res cmd_ref_toc_upd}" SmallIcon="{Res refresh, Source=icons}" OnExecute="toc_update_execute"/>
-  <Command x:Name="cmd_fn" Label="{Res cmd_fn}" SmallIcon="{Res superscript, Source=icons}" OnExecute="footnote_execute"/>
-  <Command x:Name="cmd_en" Label="{Res cmd_en}" SmallIcon="{Res book-open, Source=icons}" OnExecute="endnote_execute"/>
-  <Command x:Name="cmd_nextnote" Label="{Res cmd_nextnote}" SmallIcon="{Res superscript, Source=icons}" OnExecute="note_footnote_next_execute"/>
+  <Command x:Name="cmd_fn" Label="{Res cmd_fn}" SmallIcon="{Res footnote, Source=icons}" OnExecute="footnote_execute"/>
+  <Command x:Name="cmd_en" Label="{Res cmd_en}" SmallIcon="{Res endnote, Source=icons}" OnExecute="endnote_execute"/>
+  <Command x:Name="cmd_nextnote" Label="{Res cmd_nextnote}" SmallIcon="{Res go-to, Source=icons}" OnExecute="note_footnote_next_execute"/>
   <Command x:Name="cmd_note_footnote_next" Label="{Res cmd_note_footnote_next}" OnExecute="note_footnote_next_execute"/>
   <Command x:Name="cmd_note_footnote_prev" Label="{Res cmd_note_footnote_prev}" OnExecute="note_footnote_prev_execute"/>
   <Command x:Name="cmd_note_endnote_next" Label="{Res cmd_note_endnote_next}" OnExecute="note_endnote_next_execute"/>
   <Command x:Name="cmd_note_endnote_prev" Label="{Res cmd_note_endnote_prev}" OnExecute="note_endnote_prev_execute"/>
-  <Command x:Name="cmd_shownotes" Label="{Res cmd_shownotes}" SmallIcon="{Res file-text, Source=icons}" OnExecute="shownotes_execute"/>
+  <Command x:Name="cmd_shownotes" Label="{Res cmd_shownotes}" SmallIcon="{Res eye, Source=icons}" OnExecute="shownotes_execute"/>
   <Command x:Name="cmd_cite_new" Label="{Res cmd_cite_new}"/>
   <Command x:Name="cmd_cite_pick" Label="{Res cmd_cite_pick}"/>
   <Command x:Name="cmd_sources" Label="{Res cmd_sources}" SmallIcon="{Res book, Source=icons}"/>
   <Command x:Name="cmd_biblio_bibliography" Label="{Res cmd_biblio_bibliography}"/>
   <Command x:Name="cmd_biblio_references" Label="{Res cmd_biblio_references}"/>
   <Command x:Name="cmd_biblio_works" Label="{Res cmd_biblio_works}"/>
-  <Command x:Name="cmd_ref_caption" Label="{Res cmd_ref_caption}" SmallIcon="{Res quote, Source=icons}" OnExecute="ins_caption_execute"/>
+  <Command x:Name="cmd_ref_caption" Label="{Res cmd_ref_caption}" SmallIcon="{Res caption, Source=icons}" OnExecute="ins_caption_execute"/>
   <Command x:Name="cmd_tof" Label="{Res cmd_tof}" SmallIcon="{Res table-of-figures, Source=icons}"/>
   <Command x:Name="cmd_tof_upd" Label="{Res cmd_tof_upd}" SmallIcon="{Res refresh, Source=icons}"/>
   <Command x:Name="cmd_xref" Label="{Res cmd_xref}" SmallIcon="{Res cross-reference, Source=icons}"/>
   <Command x:Name="cmd_xe" Label="{Res cmd_xe}" SmallIcon="{Res tag, Source=icons}"/>
   <Command x:Name="cmd_idx_ins" Label="{Res cmd_idx_ins}" SmallIcon="{Res index, Source=icons}"/>
   <Command x:Name="cmd_idx_upd" Label="{Res cmd_idx_upd}" SmallIcon="{Res refresh, Source=icons}" Enabled="false"/>
-  <Command x:Name="cmd_ta" Label="{Res cmd_ta}" SmallIcon="{Res book, Source=icons}"/>
-  <Command x:Name="cmd_toa_ins" Label="{Res cmd_toa_ins}" SmallIcon="{Res balance, Source=icons}"/>
+  <Command x:Name="cmd_ta" Label="{Res cmd_ta}" SmallIcon="{Res balance, Source=icons}"/>
+  <Command x:Name="cmd_toa_ins" Label="{Res cmd_toa_ins}" SmallIcon="{Res scroll, Source=icons}"/>
   <Command x:Name="cmd_toa_upd" Label="{Res cmd_toa_upd}" SmallIcon="{Res refresh, Source=icons}" Enabled="false"/>
   <Command x:Name="cmd_edit" Label="{Res cmd_edit}" SmallIcon="{Res file-edit, Source=icons}"/>
   <Command x:Name="cmd_read" Label="{Res cmd_read}" SmallIcon="{Res eye, Source=icons}" Checked="true"/>
@@ -641,7 +641,7 @@
         <RibbonButton Command="cmd_shownotes"/>
       </RibbonGroup>
       <RibbonGroup x:Name="grp_citations" Header="{Res grp_citations}" Icon="{Res book, Source=icons}">
-        <RibbonMenuButton x:Name="menu_cite" Label="{Res menu_cite}" SmallIcon="{Res block-quote, Source=icons}" Size="Large">
+        <RibbonMenuButton x:Name="menu_cite" Label="{Res menu_cite}" SmallIcon="{Res quote, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_cite_new"/>
           <RibbonMenuItem Command="cmd_cite_pick"/>
         </RibbonMenuButton>
@@ -704,7 +704,7 @@
         <RibbonButton Command="cmd_zpw"/>
       </RibbonGroup>
       <RibbonGroup x:Name="grp_macros" Header="{Res grp_macros}" Icon="{Res play, Source=icons}">
-        <RibbonMenuButton x:Name="menu_macros_menu" Label="{Res menu_macros_menu}" SmallIcon="{Res slideshow, Source=icons}" Size="Large">
+        <RibbonMenuButton x:Name="menu_macros_menu" Label="{Res menu_macros_menu}" SmallIcon="{Res play, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_mac_show"/>
           <RibbonMenuItem Command="cmd_mac_rec"/>
           <RibbonMenuItem Command="cmd_mac_pause"/>

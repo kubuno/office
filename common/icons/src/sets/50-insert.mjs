@@ -24,7 +24,7 @@ export default {
     'image-off': 'paper-edge r 1.5 2.5 13 11 1; rule c 5 6 1.5; rule M2 13l3.5-4.5L9 13z; rule M6.5 13L10.5 8l3.5 5z; -red/1.5 M2.5 2.5l11 11',
     'image-add': { s: `paper-edge r 1.5 1.5 9 8 1; amber c 4 4 1; green M2 9l3-3.5 3.5 3.5z; ${badge.plus}`, l: 'paper-edge/2 r 3 4 22 18 2; amber c 9 10 2; green M4 21l6-7 6 7z; sky M12 21l6-6 6 5v1z; cut r 21 17 7 15; cut r 17 21 15 7; green r 23 19 3 11; green r 19 23 11 3' },
     'shapes': { s: 'sky r 1 8 7 7 1; red c 11 5 4; amber M9 9h6.5l-3.25 6z', l: 'sky r 2 16 14 14 2; red c 22 10 8; amber M18 18h13l-6.5 12z' },
-    'text-box': { s: 'paper r 2 4 12 8; |blue:2,1 r 1.5 3.5 13 9; text r 5 6 6 1; text r 7 6 2 5', l: 'paper r 4 8 24 16; |blue/2:4,2 r 4 8 24 16; text r 10 12 12 2; text r 15 12 2 9' },
+    'text-box': { s: 'paper r 2 4 12 8; |blue:2,1 r 1.5 3.5 13 9; text r 5 6 6 1; text r 7 6 2 5', l: 'paper-blue/2 r 4 7 24 18 1; text r 9 11 10 2; text r 13 13 2 8; sky r 21 15 4 1; sky r 21 18 4 1; sky r 21 21 4 1' },
     'header': { s: 'paper-edge r 2.5 1.5 11 13 1; blue r 3 2 10 3; |rule M5 8.5h6M5 10.5h6M5 12.5h4', l: 'paper-edge/2 r 5 3 22 26 2; blue r 6 4 20 6; rule r 10 14 12 1; rule r 10 18 12 1; rule r 10 22 12 1; rule r 10 26 8 1' },
     'footer': 'paper-edge r 2.5 1.5 11 13 1; blue r 3 11 10 3; |rule M5 3.5h6M5 5.5h6M5 7.5h4',
     'page-number': `${sheet()}; |rule M5.5 6.5h5M5.5 8.5h3; blue r 8 9 7 7 1; paper r 11 10 2 5; paper r 10 11 1 1`,
