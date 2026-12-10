@@ -15,6 +15,9 @@ number at release time, and CI publishes that section as the GitHub Release note
 ### Added
 - **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). A font can no longer be imported from a third-party address: the request is refused with HTTP 403 ("Disabled in the demo") and the fonts screen only offers fonts from the drive. New `GET /office/demo` endpoint reports the flag to the web UI.
 
+### Fixed
+- `build_kbpkg.sh` no longer fails on Windows (Git Bash) with "Système non pris en charge : Windows_NT": the `OS` environment variable that Windows sets is now recognised (as are MINGW/MSYS/Cygwin `uname` values) and maps to the `windows` target.
+
 ## [0.1.9] - 2026-12-10
 
 ### Added
