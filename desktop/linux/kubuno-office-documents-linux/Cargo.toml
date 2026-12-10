@@ -1,6 +1,6 @@
 [package]
 name        = "kubuno-office-documents-linux"
-description = "Kubuno Documents for Linux: the entry point running the app of desktop/common with the portable platform (no Linux-specific override yet)"
+description = "Kubuno Documents for Linux: the entry point running the app of desktop/common with its real window (kubuno-office-documents-ui, on the framework platform host), or the text UI with --text"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,4 +10,7 @@ name = "kubuno-documents"
 path = "src/main.rs"
 
 [dependencies]
+# The portable app: the launch options, the open document's view state, the server session.
 kubuno-office-documents-common.workspace = true
+# The Documents window (views, controls, painter, resources), the same code as on Windows.
+kubuno-office-documents-ui.workspace = true

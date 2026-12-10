@@ -10,9 +10,9 @@ fn main() {
         // from the module's own web logo (core/frontend/public/office-documents-logo.png),
         // never the generic Kubuno mark.
         let mut res = winresource::WindowsResource::new();
-        res.set_icon_with_id("assets/documents.ico", "app_icon");
+        res.set_icon_with_id("../../common/kubuno-office-documents-ui/assets/documents.ico", "app_icon");
         res.compile().expect("unable to embed icon resource");
-        println!("cargo:rerun-if-changed=assets/documents.ico");
+        println!("cargo:rerun-if-changed=../../common/kubuno-office-documents-ui/assets/documents.ico");
     }
     println!("cargo:rerun-if-changed=build.rs");
 }

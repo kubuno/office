@@ -1,0 +1,70 @@
+[package]
+name        = "kubuno-office-documents-ui"
+description = "Kubuno Documents' window, portable: the .kbview views and their code-behind, the declarative ribbon, the custom controls (page canvas, rulers), the document painter (Canvas v2) and the resources, over the Kubuno desktop framework. Linked by the Windows, Linux and macOS entry points; Windows adds only its splash screen, manifest and icon."
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+repository.workspace = true
+
+# The library holds everything the Visual Studio designer must link to render the views: the main form
+# (`DocumentWindow`), the Backstage's user control (`BackstageInfo`) and the custom controls (`PageCanvas`,
+# `HorizontalRuler`, `VerticalRuler`, `RulerCorner`), with the half of the document engine they draw: the text
+# measuring (DirectWrite on Windows, the framework's portable text engine elsewhere) and the painting through the
+# framework canvas. The Windows, Linux and macOS entry points all run `WindowUi`.
+[lib]
+name = "kubuno_office_documents_ui"
+path = "src/lib.rs"
+
+[dependencies]
+# The portable app: the launch options, the open document's view state, the server session.
+kubuno-office-documents-common.workspace = true
+# The shared ribbon rule: only the « Fichier » tab until a document is open (like the web's ModuleHome).
+kubuno-office-desktop-shared.workspace = true
+# The Kubuno desktop programming model (Application::run, #[kubuno_desktop::view], custom and user controls,
+# resources): it re-exports kubuno-desktop-views, kubuno-desktop-controls and kubuno-desktop-ui.
+# Written `= { workspace = true }`, not `.workspace = true`: the views macros read this manifest to find the
+# facade, and the framework at desktop-v0.1.1-alpha does not recognise the dotted key.
+kubuno-desktop = { workspace = true }
+# The title bar's waffle and avatar (`ShowWaffle` / `ShowAccount` place the shared `HeaderActions`), and their
+# data: the account's apps and favourites through the shell's token broker.
+kubuno-desktop-shell-controls.workspace = true
+kubuno-desktop-header-data.workspace    = true
+# The canvas contract (Canvas v2) and the portable paint types the page painter draws with.
+kubuno-drive-desktop-app-controls.workspace = true
+# The platform-neutral engine: the stored document, the layout and pagination engine ported from
+# the web editor, the caret geometry and the editing operations (vskubuno docs/DOCUMENTS-EDITING.md).
+kubuno-office-docs-core.workspace = true
+# The HTTP client to the Kubuno core: the header's proxy setting.
+kubuno-desktop-sync.workspace = true
+serde_json.workspace = true
+
+# Windows measures with DirectWrite, decodes images with WIC, reads the clipboard and drives the IME
+# through Win32, and formats dates with the Globalization API. None of this exists off Windows.
+[target.'cfg(windows)'.dependencies.windows]
+version  = "0.62"
+features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Imaging",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_UI_Input_Ime",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_Globalization",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+]
+
+# Off Windows (the portable Linux and macOS builds) the same page is measured with the framework's portable text
+# engine - the very shaper the raster renderer paints the glyphs with, so the layout and the pixels agree - and
+# images are decoded with the `image` crate instead of WIC.
+[target.'cfg(not(windows))'.dependencies]
+kubuno-desktop-raster.workspace = true
+image = { version = "0.25.5", default-features = false, features = ["png", "jpeg"] }

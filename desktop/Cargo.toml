@@ -2,12 +2,12 @@
 # system, independent of the server's (../server/Cargo.toml):
 #
 #   common/   the complete app, portable: the launch options, the open document's view state, the server
-#             session (routes, save rules, crash journal, live thread) and the platform extension points
-#             (traits with portable defaults, `platform.rs`)
-#   windows/  only what Windows does differently: the Win32 window painted with Direct2D (the .kbview views,
-#             the ribbon, the rulers and the page canvas, DirectWrite measuring, the clipboard, the IME, WIC
-#             images) and the `kubuno-documents.exe` entry point that registers it
-#   linux/, macos/  thin entry points running the common app with the portable defaults
+#             session (routes, save rules, crash journal, live thread), the platform extension points
+#             (traits with portable defaults, `platform.rs`) and the window (`kubuno-office-documents-ui`: the
+#             .kbview views, the ribbon, the rulers, the page canvas and its painter, the clipboard, the IME and
+#             the images, over the framework)
+#   windows/  only what Windows does differently: the `kubuno-documents.exe` entry point (splash, manifest, icon)
+#   linux/, macos/  the entry points running the common app and its window on the framework's portable host
 #
 # The document engine is the module's shared core (../common/core, kubuno-office-docs-core). The Kubuno
 # desktop framework (kubuno-desktop and the layers it re-exports, the shell's header controls and data, the
@@ -18,6 +18,7 @@
 resolver = "2"
 members  = [
     "common/kubuno-office-documents-common",
+    "common/kubuno-office-documents-ui",
     "common/kubuno-office-desktop-shared",
     "common/kubuno-office-spreadsheets-common",
     "common/kubuno-office-maths-common",
@@ -44,6 +45,7 @@ members  = [
 # with `-p` (see the note above). Excluding them here keeps the Windows build producing the real Windows binary.
 default-members = [
     "common/kubuno-office-documents-common",
+    "common/kubuno-office-documents-ui",
     "common/kubuno-office-desktop-shared",
     "common/kubuno-office-spreadsheets-common",
     "common/kubuno-office-maths-common",
@@ -71,6 +73,8 @@ repository = "https://github.com/kubuno/office"
 
 [workspace.dependencies]
 kubuno-office-documents-common = { path = "common/kubuno-office-documents-common" }
+# Kubuno Documents' window: the .kbview views, the controls, the painter and the resources, run by every OS entry point.
+kubuno-office-documents-ui     = { path = "common/kubuno-office-documents-ui" }
 # The save session and its live thread, shared by every Office desktop app.
 kubuno-office-desktop-shared = { path = "common/kubuno-office-desktop-shared" }
 # The Canvas v2 painting helpers of the Windows apps (what they draw with when no Direct2D device is lent).
@@ -103,17 +107,17 @@ kubuno-office-data-core   = { path = "../common/data-core" }
 
 # One tag of the core repository pins every framework and common crate (core desktop/README.md,
 # "Versions and tags"). Bump them together.
-kubuno-desktop                    = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.10-alpha" }
-kubuno-desktop-shell-controls     = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.10-alpha" }
-kubuno-desktop-header-data        = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.10-alpha" }
-kubuno-drive-desktop-app-controls = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.10-alpha" }
-kubuno-desktop-sync               = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.10-alpha" }
-kubuno-desktop-account            = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.10-alpha" }
+kubuno-desktop                    = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
+kubuno-desktop-shell-controls     = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
+kubuno-desktop-header-data        = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
+kubuno-drive-desktop-app-controls = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
+kubuno-desktop-sync               = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
+kubuno-desktop-account            = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
 # One window per document (kubuno-office-desktop-shared `single`): Kubuno Desktop's single-instance primitive
 # (since desktop-v0.1.4-alpha).
-kubuno-desktop-single-instance    = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.10-alpha" }
+kubuno-desktop-single-instance    = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
 # The portable canvas text engine (measures what the raster renderer draws).
-kubuno-desktop-raster             = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.10-alpha" }
+kubuno-desktop-raster             = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
 
 windows-numerics = "0.3"
 serde            = { version = "1", features = ["derive"] }

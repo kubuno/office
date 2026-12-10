@@ -1,19 +1,15 @@
-//! The platform integration: the overrides of desktop/common's extension points ([`platform`]), and what
-//! the views do not touch: `clipboard` (the multi-format clipboard), `ime` (where the IME and the system
-//! caret think the caret is) and `images` (decoding into portable images, and re-encoding). The document
-//! body paints through the framework's `Canvas` (`doc::paint`), not through a device of its own. The
-//! system's file dialogs are the core's.
+//! What the views ask of the operating system: `clipboard` (the multi-format clipboard), `ime` (where the IME
+//! and the system caret think the caret is), `images` (decoding into portable images, and re-encoding) and the
+//! dates. The document body paints through the framework's `Canvas` (`doc::paint`), not through a device of
+//! its own. The system's file dialogs are the framework's.
 //!
-//! Each of these is drawn from the operating system: Win32 on Windows, portable fallbacks off Windows
-//! (where the same crate also builds and runs - the Linux and macOS Documents). The clipboard and the IME
-//! are no-ops off Windows for now (the raster/offscreen render does not exercise them); the dates are read
-//! from the system clock and formatted without a locale library.
+//! Each of these is drawn from the operating system: Win32 on Windows, the framework's platform services
+//! (`kubuno_desktop::services`, the system clipboard) and the `image` crate elsewhere (the Linux and macOS
+//! Documents).
 
 pub mod clipboard;
 pub mod ime;
 pub mod images;
-
-use kubuno_office_documents_common::platform::{LaunchRules, Platform};
 
 /// The handle the clipboard and the IME hang off: the owner window. On Windows it is a real `HWND`;
 /// off Windows there is no such handle (the clipboard and IME are no-ops there), so it is the unit type
@@ -22,21 +18,6 @@ use kubuno_office_documents_common::platform::{LaunchRules, Platform};
 pub type OwnerWindow = windows::Win32::Foundation::HWND;
 #[cfg(not(windows))]
 pub type OwnerWindow = ();
-
-/// The command line: a Debug build under a debugger shows the offline sample header unless `--live` is
-/// given (`kubuno_desktop_header_data::sample_requested`).
-struct WindowsLaunch;
-
-impl LaunchRules for WindowsLaunch {
-    fn sample_requested(&self, args: &[String]) -> bool {
-        kubuno_desktop_header_data::sample_requested(args)
-    }
-}
-
-/// The portable defaults with what the OS overrides.
-pub fn platform() -> Platform {
-    Platform { name: "windows", launch: Box::new(WindowsLaunch) }
-}
 
 // ── Dates: Win32 Globalization on Windows ────────────────────────────────────────────────────────
 #[cfg(windows)]

@@ -4,7 +4,7 @@
 //! lines: it builds its [`Platform`] (the portable defaults, with what that OS overrides) and its [`UiHost`],
 //! and calls [`run`].
 //!
-//! `kubuno-documents [--dark] [--culture fr|en] [--no-splash] [--zoom 50] [--sample | --live] [--doc <id> | content.json]`
+//! `kubuno-documents [--dark] [--culture fr|en] [--no-splash] [--zoom 50] [--text] [--sample | --live] [--doc <id> | content.json]`
 
 use std::path::{Path, PathBuf};
 
@@ -32,6 +32,8 @@ pub struct Options {
     /// The title bar's waffle and avatar show the offline sample (the shell controls' design data) instead of
     /// the account's: `--sample`, or what the platform adds ([`crate::platform::LaunchRules`]).
     pub sample: bool,
+    /// `--text`: the text user interface instead of the window (Linux and macOS entry points).
+    pub text: bool,
 }
 
 impl Options {
@@ -52,6 +54,7 @@ impl Options {
                 "--zoom" => options.zoom = args.next().and_then(|z| z.trim_end_matches('%').parse::<f32>().ok()),
                 "--doc" => options.doc = args.next(),
                 "--sample" => options.sample = true,
+                "--text" => options.text = true,
                 "--no-splash" | "--light" => {}
                 _ if a.starts_with("--") => {}
                 _ => options.file = Some(PathBuf::from(a)),
@@ -142,6 +145,33 @@ impl UiHost for TextUi {
         }
         0
     }
+}
+
+/// The user interface of the Linux and macOS entry points: the Documents window `W`, or the text UI with `--text` and
+/// when no display server is reachable (a headless shell), so the app always shows something.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct WindowOrText<W>(pub W);
+
+impl<W: UiHost> UiHost for WindowOrText<W> {
+    fn run(&self, options: &Options) -> i32 {
+        if options.text {
+            return TextUi.run(options);
+        }
+        if !display_available() {
+            eprintln!("{PROGRAM}: no display server found (DISPLAY / WAYLAND_DISPLAY): showing the text UI (--text)");
+            return TextUi.run(options);
+        }
+        self.0.run(options)
+    }
+}
+
+/// Whether a window can be opened: always on macOS and Windows (the window server is the system); on the other
+/// Unix systems an X11 or Wayland display must be named in the environment.
+fn display_available() -> bool {
+    if cfg!(any(target_os = "macos", windows)) {
+        return true;
+    }
+    ["DISPLAY", "WAYLAND_DISPLAY"].iter().any(|v| std::env::var_os(v).is_some_and(|s| !s.is_empty()))
 }
 
 #[cfg(test)]

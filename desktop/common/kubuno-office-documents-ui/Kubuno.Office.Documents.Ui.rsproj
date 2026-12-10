@@ -1,0 +1,12 @@
+<Project Sdk="Kubuno.Rust.Sdk/1.1.2">
+
+  <!-- The portable window of the native desktop Documents app: the .kbview views and their code-behind, the
+       custom controls (page canvas, rulers), the document painter and the resources, opened in the Visual Studio
+       designer. This file is yours: edit it freely. -->
+  <PropertyGroup>
+    <CargoPackage>kubuno-office-documents-ui</CargoPackage>
+    <!-- One `cargo build` of the desktop workspace for every project of it (docs/RSPROJ.md, "Cargo workspaces"). -->
+    <CargoBuildScope>Workspace</CargoBuildScope>
+  </PropertyGroup>
+
+</Project>
