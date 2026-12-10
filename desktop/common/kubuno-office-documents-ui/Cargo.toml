@@ -37,6 +37,9 @@ kubuno-office-docs-core.workspace = true
 # The HTTP client to the Kubuno core: the header's proxy setting.
 kubuno-desktop-sync.workspace = true
 serde_json.workspace = true
+# The portable text engine: it measures the page off Windows - the very shaper the raster renderer paints the glyphs
+# with, so the layout and the pixels agree - and on Windows when `KUBUNO_DOC_MEASURE=portable` asks for it.
+kubuno-desktop-raster.workspace = true
 
 # Windows measures with DirectWrite, decodes images with WIC, reads the clipboard and drives the IME
 # through Win32, and formats dates with the Globalization API. None of this exists off Windows.
@@ -62,9 +65,11 @@ features = [
     "Win32_System_Time",
 ]
 
-# Off Windows (the portable Linux and macOS builds) the same page is measured with the framework's portable text
-# engine - the very shaper the raster renderer paints the glyphs with, so the layout and the pixels agree - and
-# images are decoded with the `image` crate instead of WIC.
+# Off Windows (the portable Linux and macOS builds) images are decoded with the `image` crate instead of WIC.
 [target.'cfg(not(windows))'.dependencies]
-kubuno-desktop-raster.workspace = true
+kubuno-desktop-platform.workspace = true
 image = { version = "0.25.5", default-features = false, features = ["png", "jpeg"] }
+
+# The local zone's offset for the dates (`localtime_r`).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

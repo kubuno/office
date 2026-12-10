@@ -7,13 +7,14 @@
 //! registered `PNG` format, else `CF_DIB` (made into a `.bmp` WIC can decode), else one image file
 //! copied in the Explorer (`CF_HDROP`).
 //!
-//! Off Windows ([`stub`]) there is no system clipboard yet: a copy does nothing and a paste finds
-//! nothing. The offscreen/raster render never touches it; a Linux/macOS clipboard joins here later.
+//! Off Windows ([`portable`]) it is the framework's system clipboard (X11, Wayland, AppKit) with the same three
+//! formats (the private one under a MIME type), a PNG image or one image file copied in the file manager; with no
+//! window system the copy stays in the process.
 
 #[cfg(windows)]
 pub use windows_impl::{read, write, Contents};
 #[cfg(not(windows))]
-pub use stub::{read, write, Contents};
+pub use portable::{read, write, Contents};
 
 #[cfg(windows)]
 mod windows_impl {
@@ -242,26 +243,143 @@ mod windows_impl {
     }
 }
 
+/// Off Windows: the framework's system clipboard (`kubuno_desktop::controls::host`: the X11 `CLIPBOARD` selection,
+/// Wayland's data device, AppKit's `NSPasteboard`). A copy offers the private format first, then HTML and
+/// the plain text, like the Windows clipboard; a paste reads the same three, plus a PNG image or one image
+/// file copied in the file manager (`text/uri-list`).
+///
+/// When no window system is reachable (a headless run, the scripted capture sessions) the copy is kept in the
+/// process, so a copy then a paste inside the app still round-trips.
 #[cfg(not(windows))]
-mod stub {
+mod portable {
+    use std::cell::RefCell;
+
+    use kubuno_desktop::controls::host;
+    use kubuno_desktop_platform::clipboard as fmt;
+    use kubuno_desktop_platform::ClipboardItem;
+    use kubuno_office_docs_core::edit::clipboard::cf_html_fragment;
+
     use crate::platform::OwnerWindow;
 
-    /// Everything readable on the clipboard. Off Windows it is always empty for now.
-    #[derive(Debug, Default)]
+    /// The private format's MIME type (the Windows clipboard registers
+    /// `kubuno_office_docs_core::edit::clipboard::PRIVATE_FORMAT`).
+    pub const PRIVATE_MIME: &str = "application/x-kubuno-documents-blocks";
+
+    /// Everything readable on the clipboard.
+    #[derive(Debug, Default, Clone)]
     pub struct Contents {
         pub private: Option<Vec<u8>>,
         pub html: Option<String>,
         pub text: Option<String>,
+        /// Image bytes the `image` crate can decode (a PNG, or an image file copied in the file manager).
         pub image: Option<Vec<u8>>,
     }
 
-    /// No system clipboard off Windows yet: a copy silently succeeds without putting anything out.
-    pub fn write(_owner: OwnerWindow, _private: &[u8], _cf_html: &str, _text: &str) -> Result<(), String> {
+    thread_local! {
+        /// The last copy, answered when the system clipboard cannot take or give anything.
+        static LOCAL: RefCell<Option<(Contents, bool)>> = const { RefCell::new(None) };
+    }
+
+    /// The formats of a copy, in the order consumers take the first one they understand. `html` arrives
+    /// wrapped in the `CF_HTML` envelope: the fragment goes out as a small HTML document. The text loses the
+    /// carriage returns of its Windows form.
+    pub fn items(private: &[u8], cf_html: &str, text: &str) -> Vec<ClipboardItem> {
+        let fragment = cf_html_fragment(cf_html);
+        let html = format!("<html><body>{fragment}</body></html>");
+        vec![
+            ClipboardItem::new(PRIVATE_MIME, private.to_vec()),
+            ClipboardItem::html(&html),
+            ClipboardItem::text(&text.replace("\r\n", "\n")),
+        ]
+    }
+
+    /// Puts a copy on the clipboard. Always `Ok`: without a window system the copy stays in the process.
+    pub fn write(_owner: OwnerWindow, private: &[u8], cf_html: &str, text: &str) -> Result<(), String> {
+        let system = host::clipboard_write(&items(private, cf_html, text));
+        if !system {
+            kubuno_desktop::tracing::warn!("[documents] no system clipboard: the copy stays inside the app");
+        }
+        let held = Contents { private: Some(private.to_vec()), html: Some(cf_html.to_string()), text: Some(text.to_string()), image: None };
+        LOCAL.with(|l| *l.borrow_mut() = Some((held, system)));
         Ok(())
     }
 
-    /// No system clipboard off Windows yet: a paste finds nothing.
+    /// The text of a `text/uri-list` that names exactly one local image file, read.
+    fn copied_image_file(list: &[u8]) -> Option<Vec<u8>> {
+        let text = String::from_utf8_lossy(list);
+        let mut uris = text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#'));
+        let uri = uris.next()?;
+        if uris.next().is_some() {
+            return None;
+        }
+        let path = percent_decode(uri.strip_prefix("file://")?);
+        let lower = path.to_ascii_lowercase();
+        if [".png", ".jpg", ".jpeg"].iter().any(|e| lower.ends_with(e)) {
+            std::fs::read(path).ok()
+        } else {
+            None
+        }
+    }
+
+    fn percent_decode(s: &str) -> String {
+        let b = s.as_bytes();
+        let mut out = Vec::with_capacity(b.len());
+        let mut i = 0;
+        while i < b.len() {
+            if b[i] == b'%' && i + 2 < b.len() && s.is_char_boundary(i + 1) && s.is_char_boundary(i + 3) {
+                if let Ok(v) = u8::from_str_radix(&s[i + 1..i + 3], 16) {
+                    out.push(v);
+                    i += 3;
+                    continue;
+                }
+            }
+            out.push(b[i]);
+            i += 1;
+        }
+        String::from_utf8_lossy(&out).into_owned()
+    }
+
+    /// Reads the clipboard.
     pub fn read(_owner: OwnerWindow) -> Contents {
-        Contents::default()
+        // The last copy did not reach the system clipboard: it is the one to paste.
+        if let Some((held, false)) = LOCAL.with(|l| l.borrow().clone()) {
+            return held;
+        }
+        let get = |mime: &str| host::clipboard_read(mime);
+        let private = get(PRIVATE_MIME);
+        let html = get(fmt::HTML).map(|b| String::from_utf8_lossy(&b).into_owned());
+        let text = get(fmt::TEXT).map(|b| String::from_utf8_lossy(&b).into_owned());
+        let image = get(fmt::PNG).or_else(|| get(fmt::URI_LIST).and_then(|l| copied_image_file(&l)));
+        Contents { private, html, text, image }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn a_copy_offers_private_then_html_then_lf_text() {
+            let cf = kubuno_office_docs_core::edit::clipboard::cf_html_wrap("<p>hi</p>");
+            let items = items(b"{}", &cf, "a\r\nb");
+            let mimes: Vec<&str> = items.iter().map(|i| i.mime.as_str()).collect();
+            assert_eq!(mimes, [PRIVATE_MIME, fmt::HTML, fmt::TEXT]);
+            assert_eq!(String::from_utf8_lossy(&items[1].data), "<html><body><p>hi</p></body></html>");
+            assert_eq!(items[2].data, b"a\nb");
+        }
+
+        #[test]
+        fn a_file_uri_is_decoded_and_only_one_is_taken() {
+            assert_eq!(percent_decode("/tmp/a%20b.png"), "/tmp/a b.png");
+            assert!(copied_image_file(b"file:///nope/x.txt\n").is_none());
+            assert!(copied_image_file(b"file:///a.png\nfile:///b.png\n").is_none());
+        }
+
+        #[test]
+        fn without_a_window_system_a_copy_pastes_back_inside_the_app() {
+            write((), b"P", "<p>x</p>", "x").expect("copy");
+            let c = read(());
+            assert_eq!(c.private.as_deref(), Some(&b"P"[..]));
+            assert_eq!(c.text.as_deref(), Some("x"));
+        }
     }
 }

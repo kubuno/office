@@ -195,7 +195,12 @@ fn line(c: &dyn Canvas, x0: f32, y0: f32, x1: f32, y1: f32, color: &Color, width
 /// very same format the painter resolves it from.
 pub(crate) fn text_format(m: &TextMark) -> TextFormat {
     let weight = if m.bold { gfx::weight::BOLD } else { gfx::weight::NORMAL };
-    let format = TextFormat::new(m.family(), m.font_px(), weight);
+    // Off Windows a family the system lacks is replaced by its metric-compatible stand-in (`doc::families`).
+    #[cfg(not(windows))]
+    let family = crate::doc::families::substitute(m.family());
+    #[cfg(windows)]
+    let family = m.family();
+    let format = TextFormat::new(&family, m.font_px(), weight);
     if m.italic {
         format.with_style(FontStyle::Italic)
     } else {

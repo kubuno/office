@@ -85,15 +85,18 @@ mod dates {
     }
 }
 
-// ── Dates: the system clock, formatted without a locale library (off Windows) ────────────────────
+// ── Dates: the system clock in the local zone, formatted without a locale library (off Windows) ──
 #[cfg(not(windows))]
 mod dates {
     use std::time::{SystemTime, UNIX_EPOCH};
 
-    /// The civil date and time (UTC) of a Unix-millisecond instant: (year, month 1-12, day, hour, minute).
+    /// A civil date and time: (year, month 1-12, day, hour, minute).
+    type Civil = (i64, u32, u32, u32, u32);
+
+    /// The civil date and time of `epoch_secs` (Unix seconds) shifted by `offset_secs` east of UTC.
     /// Howard Hinnant's `civil_from_days`, so it is correct for any date without a calendar library.
-    fn civil(epoch_ms: u64) -> (i64, u32, u32, u32, u32) {
-        let secs = (epoch_ms / 1000) as i64;
+    pub(super) fn civil(epoch_secs: i64, offset_secs: i64) -> Civil {
+        let secs = epoch_secs + offset_secs;
         let days = secs.div_euclid(86_400);
         let rem = secs.rem_euclid(86_400);
         let (hour, minute) = ((rem / 3600) as u32, ((rem % 3600) / 60) as u32);
@@ -111,29 +114,100 @@ mod dates {
         (year, m, d, hour, minute)
     }
 
-    fn now_ms() -> u64 {
-        SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
+    /// Seconds east of UTC of the local zone at `epoch_secs` (`localtime_r`); 0 (UTC) when the C library cannot
+    /// convert, and on a system without it.
+    #[cfg(unix)]
+    fn local_offset_secs(epoch_secs: i64) -> i64 {
+        let t: libc::time_t = epoch_secs as libc::time_t;
+        // SAFETY: `localtime_r` reads `t` by reference and writes only into the zeroed `tm` we own; it is the
+        // re-entrant variant, safe to call from any thread.
+        unsafe {
+            let mut tm: libc::tm = std::mem::zeroed();
+            if libc::localtime_r(&t, &mut tm).is_null() {
+                return 0;
+            }
+            tm.tm_gmtoff as i64
+        }
+    }
+
+    #[cfg(not(unix))]
+    fn local_offset_secs(_epoch_secs: i64) -> i64 {
+        0
+    }
+
+    fn local(epoch_secs: i64) -> Civil {
+        civil(epoch_secs, local_offset_secs(epoch_secs))
+    }
+
+    fn now_secs() -> i64 {
+        SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0)
     }
 
     const MONTHS_FR: [&str; 12] = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    const MONTHS_EN: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
+    /// Whether the UI culture is French (`fr`, `fr-FR`…): its dates read day first with French month names.
+    fn french() -> bool {
+        kubuno_desktop::resources::culture().to_ascii_lowercase().starts_with("fr")
+    }
+
+    /// The short date of a local civil date: `dd/mm/yyyy` in French, `mm/dd/yyyy` otherwise.
+    pub(super) fn short(c: Civil, french: bool) -> String {
+        let (y, m, d, _, _) = c;
+        if french { format!("{d:02}/{m:02}/{y}") } else { format!("{m:02}/{d:02}/{y}") }
+    }
+
+    /// The long date: « 7 décembre 2026 » in French, « December 7, 2026 » otherwise.
+    pub(super) fn long(c: Civil, french: bool) -> String {
+        let (y, m, d, _, _) = c;
+        let i = (m as usize).saturating_sub(1).min(11);
+        if french { format!("{d} {} {y}", MONTHS_FR[i]) } else { format!("{} {d}, {y}", MONTHS_EN[i]) }
+    }
+
+    /// Today's date in the user's short format: the `{date}` field of headers and footers.
     pub fn today() -> String {
-        short_date(now_ms())
+        short(local(now_secs()), french())
     }
 
+    /// A date (Unix milliseconds) in the user's short format.
     pub fn short_date(epoch_ms: u64) -> String {
-        let (y, m, d, _, _) = civil(epoch_ms);
-        format!("{d:02}/{m:02}/{y}")
+        short(local((epoch_ms / 1000) as i64), french())
     }
 
+    /// Today with the month spelt out.
     pub fn today_long() -> String {
-        let (y, m, d, _, _) = civil(now_ms());
-        format!("{d} {} {y}", MONTHS_FR[(m as usize - 1).min(11)])
+        long(local(now_secs()), french())
     }
 
+    /// The time now, hours and minutes.
     pub fn time_now() -> String {
-        let (_, _, _, h, min) = civil(now_ms());
+        let (_, _, _, h, min) = local(now_secs());
         format!("{h:02}:{min:02}")
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn the_civil_date_follows_the_zone_offset() {
+            // 2026-12-10T23:30:00Z.
+            let t = 1_796_945_400;
+            assert_eq!(civil(t, 0), (2026, 12, 10, 23, 30));
+            // Paris in winter (UTC+1): already the 11th.
+            assert_eq!(civil(t, 3600), (2026, 12, 11, 0, 30));
+            // The leap day.
+            assert_eq!(civil(1_709_164_800, 0), (2024, 2, 29, 0, 0));
+        }
+
+        #[test]
+        fn dates_are_spelt_in_the_culture_s_order() {
+            let c = (2026, 12, 7, 9, 5);
+            assert_eq!(short(c, true), "07/12/2026");
+            assert_eq!(short(c, false), "12/07/2026");
+            assert_eq!(long(c, true), "7 décembre 2026");
+            assert_eq!(long(c, false), "December 7, 2026");
+        }
     }
 }
 

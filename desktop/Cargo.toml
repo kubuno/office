@@ -118,6 +118,8 @@ kubuno-desktop-account            = { git = "https://github.com/kubuno/core", ta
 kubuno-desktop-single-instance    = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
 # The portable canvas text engine (measures what the raster renderer draws).
 kubuno-desktop-raster             = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
+# The portable platform layer: the clipboard vocabulary (`ClipboardItem`) of the system clipboard off Windows.
+kubuno-desktop-platform           = { git = "https://github.com/kubuno/core", tag = "desktop-v0.1.13-alpha" }
 
 windows-numerics = "0.3"
 serde            = { version = "1", features = ["derive"] }

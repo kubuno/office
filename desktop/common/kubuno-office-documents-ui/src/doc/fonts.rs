@@ -1,7 +1,7 @@
 //! The layout engine's measurer - the core's `Measure`, the one door to the platform's text system.
 //!
-//! On Windows it is DirectWrite ([`windows_impl`]); off Windows it is the framework's portable text
-//! engine ([`portable_impl`]) - the very shaper the raster renderer paints the glyphs with, so a line
+//! On Windows it is DirectWrite ([`windows_impl`]), or the portable engine with `KUBUNO_DOC_MEASURE=portable`;
+//! off Windows it is the framework's portable text engine ([`portable_impl`]) - the very shaper the raster renderer paints the glyphs with, so a line
 //! laid out here is a line drawn there. Document families resolve against the system fonts of each OS
 //! (decision D2 of core/desktop/docs/PORTABLE-DESKTOP.md), so a font Windows has and Linux does not
 //! falls back and the pagination may differ by a few words; the layout, the chrome and every other
@@ -16,7 +16,11 @@
 pub use windows_impl::Fonts;
 
 #[cfg(not(windows))]
-pub use portable_impl::Fonts;
+pub use portable_impl::PortableFonts as Fonts;
+
+/// The portable measurer, on every OS: what Linux and macOS measure with, and what Windows measures with when
+/// `KUBUNO_DOC_MEASURE=portable` asks for it (to compare the layout with the other systems' byte for byte).
+pub use portable_impl::PortableFonts;
 
 // ── Windows: DirectWrite ─────────────────────────────────────────────────────────────────────────
 #[cfg(windows)]
@@ -35,6 +39,8 @@ mod windows_impl {
 
     pub struct Fonts {
         dwrite: IDWriteFactory,
+        /// `KUBUNO_DOC_MEASURE=portable`: measure with the framework's portable text engine, like Linux and macOS.
+        portable: Option<super::PortableFonts>,
         formats: RefCell<HashMap<String, IDWriteTextFormat>>,
         widths: RefCell<HashMap<(String, String), f32>>,
         metrics: RefCell<HashMap<String, (f32, f32)>>,
@@ -54,11 +60,15 @@ mod windows_impl {
         /// be a Direct2D one at all. `None` when DirectWrite is unavailable.
         pub fn new() -> Option<Self> {
             let dwrite: IDWriteFactory = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED).ok()? };
-            Some(Self::with_factory(dwrite))
+            let mut fonts = Self::with_factory(dwrite);
+            if std::env::var("KUBUNO_DOC_MEASURE").is_ok_and(|v| v.trim().eq_ignore_ascii_case("portable")) {
+                fonts.portable = super::PortableFonts::new();
+            }
+            Some(fonts)
         }
 
         fn with_factory(dwrite: IDWriteFactory) -> Self {
-            Self { dwrite, formats: RefCell::new(HashMap::new()), widths: RefCell::new(HashMap::new()), metrics: RefCell::new(HashMap::new()) }
+            Self { dwrite, portable: None, formats: RefCell::new(HashMap::new()), widths: RefCell::new(HashMap::new()), metrics: RefCell::new(HashMap::new()) }
         }
 
         /// The measuring format for a run's font (created once and reused). Painting does not use it:
@@ -85,8 +95,16 @@ mod windows_impl {
             Some(format)
         }
 
+        /// Which engine measures: `directwrite`, or `portable` (`KUBUNO_DOC_MEASURE=portable`).
+        pub fn kind(&self) -> &'static str {
+            if self.portable.is_some() { "portable" } else { "directwrite" }
+        }
+
         /// Drops every cached format, width and metric (the fonts changed).
         pub fn clear(&self) {
+            if let Some(p) = &self.portable {
+                p.clear();
+            }
             self.formats.borrow_mut().clear();
             self.widths.borrow_mut().clear();
             self.metrics.borrow_mut().clear();
@@ -127,6 +145,9 @@ mod windows_impl {
 
     impl Measure for Fonts {
         fn width(&self, text: &str, m: &TextMark) -> f32 {
+            if let Some(p) = &self.portable {
+                return p.width(text, m);
+            }
             if text.is_empty() {
                 return 0.0;
             }
@@ -163,6 +184,9 @@ mod windows_impl {
         }
 
         fn ascent_descent(&self, m: &TextMark) -> (f32, f32) {
+            if let Some(p) = &self.portable {
+                return p.ascent_descent(m);
+            }
             let key = m.font_key();
             if let Some(&v) = self.metrics.borrow().get(&key) {
                 return v;
@@ -174,8 +198,7 @@ mod windows_impl {
     }
 }
 
-// ── Off Windows: the framework's portable text engine ────────────────────────────────────────────
-#[cfg(not(windows))]
+// ── The framework's portable text engine (off Windows; on Windows on request) ──────────────────
 mod portable_impl {
     use std::cell::RefCell;
 
@@ -188,14 +211,19 @@ mod portable_impl {
     /// The document measurer off Windows: parley/fontique/skrifa behind the framework's [`TextEngine`],
     /// the same shaper the raster renderer draws the glyphs with. `TextEngine` already caches its
     /// measurements and metrics per `(text, format)`, so no cache is kept here.
-    pub struct Fonts {
+    pub struct PortableFonts {
         engine: RefCell<TextEngine>,
     }
 
-    impl Fonts {
+    impl PortableFonts {
         /// Always available: the engine ships its UI font and indexes the system fonts on demand.
         pub fn new() -> Option<Self> {
             Some(Self { engine: RefCell::new(TextEngine::new()) })
+        }
+
+        /// Which engine measures.
+        pub fn kind(&self) -> &'static str {
+            "portable"
         }
 
         /// Drops every cached measurement (the fonts changed) by rebuilding the engine.
@@ -204,7 +232,7 @@ mod portable_impl {
         }
     }
 
-    impl Measure for Fonts {
+    impl Measure for PortableFonts {
         fn width(&self, text: &str, m: &TextMark) -> f32 {
             if text.is_empty() {
                 return 0.0;

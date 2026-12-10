@@ -9,11 +9,14 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+### Added
+- Desktop: Kubuno Documents runs on Linux and macOS (the same window as on Windows: ribbon, rulers, paginated pages, editing). Text is measured and painted by the portable text engine; documents set in Arial, Times New Roman, Courier New, Calibri or Cambria use the metric-compatible open families (Liberation, Carlito, Caladea) when the system lacks them, so the pages break like on Windows. Copy and paste use the system clipboard (private format, HTML, text, PNG images and image files); dates follow the local time zone and the UI language.
+- Desktop: `KUBUNO_DOC_MEASURE=portable` makes the Windows app measure with the portable text engine instead of DirectWrite (to compare layouts across systems).
+
+- **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). A font can no longer be imported from a third-party address: the request is refused with HTTP 403 ("Disabled in the demo") and the fonts screen only offers fonts from the drive. New `GET /office/demo` endpoint reports the flag to the web UI.
+
 ### Changed
 - Desktop: Kubuno Documents is built on the desktop framework 0.1.13-alpha, and its window (views, ribbon, page canvas, rulers, document painter, resources) moved from the Windows crate to the portable `kubuno-office-documents-ui` crate, so the Linux and macOS apps run the same code as Windows. The Windows app is unchanged (it keeps its splash screen, manifest and icon).
-
-### Added
-- **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). A font can no longer be imported from a third-party address: the request is refused with HTTP 403 ("Disabled in the demo") and the fonts screen only offers fonts from the drive. New `GET /office/demo` endpoint reports the flag to the web UI.
 
 ### Fixed
 - `build_kbpkg.sh` no longer fails on Windows (Git Bash) with "Système non pris en charge : Windows_NT": the `OS` environment variable that Windows sets is now recognised (as are MINGW/MSYS/Cygwin `uname` values) and maps to the `windows` target.
