@@ -412,7 +412,7 @@
         <RibbonButton Command="cmd_bookmark"/>
         <RibbonButton Command="cmd_goto"/>
         <RibbonButton Command="cmd_wordcount"/>
-        <RibbonSplitButton Command="cmd_texttools" ShowLabel="false">
+        <RibbonSplitButton Command="cmd_texttools">
           <RibbonMenuItem Command="cmd_tt_empties"/>
           <RibbonMenuItem Command="cmd_tt_spaces"/>
           <RibbonMenuItem Command="cmd_tt_tabs"/>
@@ -430,7 +430,7 @@
     </RibbonTab>
     <RibbonTab x:Name="tab_insert" Header="{Res tab_insert}" KeyTip="N" Visible="{Binding ShowContentTabs}">
       <RibbonGroup x:Name="grp_pages" Header="{Res grp_pages}">
-        <RibbonSplitButton Command="cmd_cover" ShowLabel="false">
+        <RibbonSplitButton Command="cmd_cover">
           <RibbonMenuItem Command="cmd_cover1"/>
           <RibbonMenuItem Command="cmd_cover2"/>
         </RibbonSplitButton>
@@ -474,13 +474,13 @@
         </RibbonMenuButton>
       </RibbonGroup>
       <RibbonGroup x:Name="grp_text" Header="{Res grp_text}">
-        <RibbonSplitButton Command="cmd_ins_toc" ShowLabel="false">
+        <RibbonSplitButton Command="cmd_ins_toc">
           <RibbonMenuItem Command="cmd_toc_ins"/>
           <RibbonMenuItem Command="cmd_ins_toc_upd"/>
         </RibbonSplitButton>
         <RibbonButton Command="cmd_fld_upd"/>
         <RibbonButton Command="cmd_special"/>
-        <RibbonSplitButton Command="cmd_datetime" ShowLabel="false">
+        <RibbonSplitButton Command="cmd_datetime">
           <RibbonMenuItem Command="cmd_fld_date"/>
           <RibbonMenuItem Command="cmd_fld_time"/>
           <RibbonMenuItem Command="cmd_fld_datetime"/>
@@ -494,7 +494,7 @@
         <RibbonToggleButton Command="cmd_dropcap"/>
         <RibbonButton Command="cmd_sign"/>
         <RibbonButton Command="cmd_pagexy"/>
-        <RibbonSplitButton Command="cmd_symbols" ShowLabel="false">
+        <RibbonSplitButton Command="cmd_symbols">
           <RibbonMenuItem Command="cmd_sym_emdash"/>
           <RibbonMenuItem Command="cmd_sym_endash"/>
           <RibbonMenuItem Command="cmd_sym_ellipsis"/>
@@ -524,7 +524,7 @@
     </RibbonTab>
     <RibbonTab x:Name="tab_layout" Header="{Res tab_layout}" KeyTip="P" Visible="{Binding ShowContentTabs}">
       <RibbonGroup x:Name="grp_setup" Header="{Res grp_setup}">
-        <RibbonSplitButton Command="cmd_margins" ShowLabel="false">
+        <RibbonSplitButton Command="cmd_margins">
           <RibbonMenuItem Command="cmd_mg_normal"/>
           <RibbonMenuItem Command="cmd_mg_narrow"/>
           <RibbonMenuItem Command="cmd_mg_moderate"/>
@@ -597,7 +597,7 @@
       <RibbonGroup x:Name="grp_notes" Header="{Res grp_notes}">
         <RibbonButton Command="cmd_fn" Size="Large"/>
         <RibbonButton Command="cmd_en"/>
-        <RibbonSplitButton Command="cmd_nextnote" ShowLabel="false">
+        <RibbonSplitButton Command="cmd_nextnote">
           <RibbonMenuItem Command="cmd_note_footnote_next"/>
           <RibbonMenuItem Command="cmd_note_footnote_prev"/>
           <RibbonMenuItem Command="cmd_note_endnote_next"/>
@@ -704,6 +704,8 @@
   <!-- The status bar: the page and what is not drawn on the left, the zoom on the right. -->
   <Panel x:Name="status_band" Dock="Bottom" Height="22" BackColor="Surface1">
     <Panel x:Name="status_rule" Dock="Top" Height="1" BackColor="Border"/>
+    <!-- The room of the window's resize grip, which the frame draws over the bottom-right corner. -->
+    <Panel x:Name="status_grip" Dock="Right" Width="14"/>
     <ZoomControl x:Name="zoom_slider" Dock="Right" Width="228" Value="{Binding ZoomPercent}" Scale="Centered100" SliderMinimum="10" SliderMaximum="500" SliderStep="1" Minimum="10" Maximum="500" ButtonSnap="true" PreferredHeight="22" ZoomOutText="{Res zoom_out}" ZoomInText="{Res zoom_in}" ZoomResetText="{Res zoom_reset}" ZoomLabelText="{Res zoom_label}" OnValueChanged="zoom_slider_value_changed"/>
     <StatusBar x:Name="status_bar" Dock="Fill">
       <StatusLabel x:Name="status_page" Text="{Binding PageText}"/>

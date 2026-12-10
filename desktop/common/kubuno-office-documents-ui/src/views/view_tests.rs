@@ -177,3 +177,38 @@ fn every_resource_the_views_name_exists_in_both_languages() {
         assert!(seen.insert(k), "`{k}` is defined twice");
     }
 }
+
+/// What a ribbon button shows as its label: its own `Label`, else its command's.
+fn ribbon_label(e: &Element, cmds: &[Element]) -> Option<String> {
+    attr(e, "Label").or_else(|| {
+        let command = attr(e, "Command")?;
+        cmds.iter().find(|k| attr(k, "x:Name").as_deref() == Some(command.as_str())).and_then(|k| attr(k, "Label"))
+    })
+}
+
+#[test]
+fn every_ribbon_button_is_labelled_and_icon_only_buttons_keep_to_their_groups() {
+    const BUTTONS: [&str; 4] = ["RibbonButton", "RibbonToggleButton", "RibbonSplitButton", "RibbonMenuButton"];
+    let cmds = commands();
+    let mut groups = 0;
+    for group in elements(WINDOW).into_iter().filter(|e| e.name().as_deref() == Some("RibbonGroup")) {
+        groups += 1;
+        let name = attr(&group, "x:Name").unwrap_or_default();
+        assert!(attr(&group, "Header").is_some_and(|h| !h.trim().is_empty()), "the group `{name}` has no header: folded, it would be a button without a name");
+        let buttons: Vec<Element> = group.syntax().descendants().filter_map(Element::cast).filter(|e| e.name().is_some_and(|n| BUTTONS.contains(&n.as_str()))).collect();
+        let icon_only = |e: &Element| attr(e, "ShowLabel").as_deref() == Some("false");
+        for b in &buttons {
+            let what = attr(b, "x:Name").or_else(|| attr(b, "Command")).unwrap_or_default();
+            // The label is what the button shows, or - icon only - what its tooltip says.
+            assert!(ribbon_label(b, &cmds).is_some_and(|l| !l.trim().is_empty()), "`{what}` of `{name}` has no label: nothing names it, on the button or in its tooltip");
+            if icon_only(b) {
+                assert_ne!(attr(b, "Size").as_deref(), Some("Large"), "`{what}` of `{name}` is a large button without its label");
+            }
+        }
+        // An icon alone reads in a grid of icons (the font and paragraph groups); stacked with
+        // labelled buttons it looks like a button that lost its label.
+        let bare = buttons.iter().filter(|b| icon_only(b)).count();
+        assert!(bare == 0 || bare == buttons.len(), "the group `{name}` mixes {bare} icon-only buttons with labelled ones");
+    }
+    assert!(groups > 20, "only {groups} ribbon groups were checked");
+}
