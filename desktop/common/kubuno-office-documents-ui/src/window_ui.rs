@@ -54,6 +54,8 @@ fn run_window(options: Options) -> kubuno_desktop::Result {
     // The `.kbres` set registers on its first accessor call: read the title before the view is built, else the
     // title bar of the portable window shows the executable's name.
     let _ = crate::Resources::app_title();
+    // The icon set registers the same way: before the view paints its `{Res …, Source=icons}` icons.
+    crate::Icons::register();
 
     // The window: the ribbon, the fonts of the document, the first layout of its pages.
     #[cfg(windows)]

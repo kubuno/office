@@ -17,7 +17,7 @@ common/icons/
   src/dsl.mjs          the drawing language: parser, SVG and JSX writers, lint
   src/parts.mjs        the shared keyline objects (sheet, board, calendar, badges...)
   src/sets/NN-*.mjs    the icons, one file per family
-  desktop.json         which icons each desktop crate embeds
+  desktop.json         the desktop crates that embed icons (which ones: read from their views)
   build.mjs            the generator
   svg/16, svg/32       generated: plain SVG files (light palette)
   manifest.json        generated: name, family, component, files
@@ -29,9 +29,9 @@ Nothing but `src/` and `desktop.json` is edited by hand. `node build.mjs`
 
 - `web/src/icons/generated.tsx` and `web/src/icons/tokens.css`: one React
   component per icon (`<PasteIcon size={16} />`), colours as CSS variables;
-- for each target of `desktop.json`: `assets/icons/{light,dark}/<name>.svg` and
-  `src/resources/icons.kbres` in the crate (`kbres:ico_<name>`,
-  `ico_<name>_dark`).
+- for each target of `desktop.json`: `assets/icons/{light,dark}/{16,32}/<name>.svg`
+  and `src/resources/icons.kbres` in the crate - the icons its views name
+  (`{Res paste, Source=icons}`), in every drawing they have (section 11).
 
 `node build.mjs --check` (`npm run icons:check`) fails when a generated file is
 not up to date. A component never carries its own SVG markup for a command icon.
@@ -261,7 +261,9 @@ A new icon first looks for its object in this table and in `parts.mjs`.
   host on the root element. A surface that is dark by design sets the attribute
   itself, or provides `IconThemeContext` (the Script workspace), which also
   reaches portalled menus.
-- Desktop: one SVG per theme (`ico_<name>` and `ico_<name>_dark`).
+- Desktop: one SVG file per theme, declared as the variants `<name>` and
+  `<name>.theme-dark` of one resource; the framework paints the one of the
+  current theme and follows a theme switch (section 11).
 
 ## 8. One-tone rendering
 
@@ -297,13 +299,53 @@ Geometry: `r x y w h [radius]`, `c cx cy r`, or a path starting with `M`.
 3. Add it to the family file in `src/sets/`, run `npm run icons` in `web/`.
 4. Check it in `preview/contact-sheet.html` at 16 px, light and dark, then in
    one-tone.
-5. To use it on the desktop, add its name to the target in `desktop.json`.
+5. To use it on the desktop, name it in the view (`SmallIcon="{Res <name>,
+   Source=icons}"`) and run `npm run icons`: the generator embeds what the
+   views name.
 
-## 11. Desktop status
+## 11. Desktop
 
-`desktop.json` lists no crate yet. The desktop framework draws an image icon
-(`kbres:` SVG) in the ribbon on Windows only: off Windows an icon read from a
-file draws nothing, and a resource has no per-theme variant. The Documents
-window therefore keeps the glyph names of the framework until the framework
-renders these SVG files on every system; the generator side is ready (add the
-crate and its icon names to `desktop.json`).
+The desktop apps show the same drawings as the web, from the same definitions.
+Nothing is copied by hand: `desktop.json` lists the crates, and for each one the
+generator reads the views (`.kbview`, `.kbcontrol`) and embeds the icons they
+name.
+
+```json
+{ "targets": [ { "crate": "desktop/common/kubuno-office-documents-ui", "set": "icons", "views": ["src/views", "src/pages"] } ] }
+```
+
+- `set` is the name of the resource file (`src/resources/icons.kbres`) and the
+  `Source` of the references: `SmallIcon="{Res paste, Source=icons}"`. The name
+  of an icon is the same on the web and on the desktop (`paste`, `align-left`).
+  An optional `icons` list adds icons that only code names.
+- For each icon the generator writes up to four files and declares them as the
+  **variants** of one resource (framework `desktop-v0.1.15-alpha`,
+  `kubuno_desktop::resources::variant`):
+
+  | Entry | File | Shown |
+  |---|---|---|
+  | `paste` | `assets/icons/light/16/paste.svg` | light theme, below 24 DIP |
+  | `paste.theme-dark` | `assets/icons/dark/16/paste.svg` | dark theme, below 24 DIP |
+  | `paste.size-32` | `assets/icons/light/32/paste.svg` | light theme, from 24 DIP (large ribbon buttons) |
+  | `paste.size-32.theme-dark` | `assets/icons/dark/32/paste.svg` | dark theme, from 24 DIP |
+
+  A dark file exists only where it differs from the light one, a 32 px file only
+  for the icons that have a 32 px drawing. The view never names a variant: the
+  framework picks the drawing for the theme and the size it paints at, and
+  repaints with the other one when the theme changes.
+- The files carry the literal colours of `palette.mjs` for their theme; `cur`
+  stays `currentColor`, which the framework resolves to the colour of the
+  control. The framework renders them with its own SVG renderer, identically on
+  Windows, Linux and macOS, at the device pixel size (100 %, 150 %, 200 %).
+- A small ribbon item shows its icon at 16 DIP, a large one at 32 DIP.
+- `npm run icons:check` fails when a view names an icon that does not exist,
+  when a `Size="Large"` ribbon element shows an icon without a 32 px drawing,
+  and when an asset or `icons.kbres` is not up to date (or is left over).
+- The resource file is generated, but it is an ordinary `.kbres`: the Visual
+  Studio resource editor opens it and shows every drawing; the designer's
+  resource picker writes the same `{Res name, Source=icons}` reference.
+
+Wired so far: Kubuno Documents (every ribbon command, the Backstage and the
+find bar). The quick access toolbar (Save, Undo, Redo) keeps the framework's
+one-tone glyphs: it sits on the accent band of the title bar, where the web
+renders its icons one-tone too (section 8).

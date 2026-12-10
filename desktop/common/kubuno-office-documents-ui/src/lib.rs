@@ -42,3 +42,9 @@ pub use window_ui::WindowUi;
 // `Resources::app_title()`, `Resources::status_page()`… - the strings of `resources/resources.kbres`
 // (neutral English) and `resources/resources.fr.kbres`, in the current UI culture; `{Res key}` in the views.
 kubuno_desktop::resources!(pub Resources, "resources/resources.kbres");
+
+// The command icons (`{Res paste, Source=icons}` in the views): the icon set of the module, the same drawings as
+// the web editor's. `resources/icons.kbres` and `assets/icons/` are generated from `office/common/icons` by
+// `npm run icons` in `web/` (which reads the views to know what to embed) - never edited by hand. Each icon has its
+// light and its dark drawing, and a 32 px one where a large button shows it: the framework picks the one to paint.
+kubuno_desktop::resources!(pub Icons, "resources/icons.kbres");

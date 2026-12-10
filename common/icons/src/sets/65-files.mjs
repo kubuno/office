@@ -8,7 +8,7 @@ export default {
   family: 'file',
   title: 'Files, storage, places',
   icons: {
-    'file-text': `${sheet('blue')}; ${sheetLines()}`,
+    'file-text': { s: `${sheet('blue')}; ${sheetLines()}`, l: 'paper-blue/2 M7 3h12l6 6v20H7z; #blue M19 3v6h6; sky r 11 13 10 1; sky r 11 16 10 1; sky r 11 19 10 1; sky r 11 22 10 1; sky r 11 25 5 1' },
     'file-add': { s: `${sheetCut('blue')}; ${badge.plus}`, l: 'paper-blue/2 M7 3h12l6 6v20H7z; #blue M19 3v6h6; sky r 11 13 10 1; sky r 11 16 10 1; sky r 11 19 5 1; cut r 21 17 7 15; cut r 17 21 15 7; green r 23 19 3 11; green r 19 23 11 3' },
     'file-check': `${sheetCut('blue')}; ${badge.check}`,
     'file-export': `${sheetCut('blue')}; ${badge.out}`,

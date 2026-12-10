@@ -1,1 +1,12 @@
-{ "targets": [] }
+{
+  "targets": [
+    {
+      "crate": "desktop/common/kubuno-office-documents-ui",
+      "set": "icons",
+      "views": [
+        "src/views",
+        "src/pages"
+      ]
+    }
+  ]
+}

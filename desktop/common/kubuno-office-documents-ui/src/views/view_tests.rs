@@ -10,6 +10,7 @@ const WINDOW: &str = include_str!("document_window.kbview");
 const BACKSTAGE: &str = include_str!("../pages/backstage_info.kbcontrol");
 const RES_EN: &str = include_str!("../resources/resources.kbres");
 const RES_FR: &str = include_str!("../resources/resources.fr.kbres");
+const ICONS: &str = include_str!("../resources/icons.kbres");
 
 fn elements(text: &str) -> Vec<Element> {
     let parsed = parse(text);
@@ -49,17 +50,64 @@ fn the_window_view_compiles() {
     assert!(ok, "{:#?}", rt.diagnostics());
 }
 
+/// The icon of the module's set a `{Res name, Source=icons}` value names.
+fn office_icon(value: &str) -> Option<String> {
+    let inner = value.trim().strip_prefix("{Res ")?.strip_suffix('}')?;
+    let (name, source) = inner.split_once(',')?;
+    (source.trim() == "Source=icons").then(|| name.trim().to_string())
+}
+
 #[test]
 fn every_declared_icon_exists_in_the_asset_files() {
-    // A name that is not embedded draws NOTHING, with no error anywhere.
-    let names = embedded_icon_names();
-    for e in elements(WINDOW) {
-        for a in ["SmallIcon", "LargeIcon", "Icon"] {
-            if let Some(icon) = attr(&e, a).filter(|i| !i.starts_with('{')) {
-                assert!(names.contains(&icon), "`{}` declares the icon `{icon}`, which is not embedded", e.name().unwrap_or_default());
+    // A name that is not embedded draws NOTHING, with no error anywhere: an icon is a glyph of the
+    // framework's set, or an image of the module's icon set (`icons.kbres`, generated).
+    let glyphs = embedded_icon_names();
+    let images = resource_keys(ICONS);
+    let mut from_the_set = 0;
+    for text in [WINDOW, BACKSTAGE] {
+        for e in elements(text) {
+            for a in ["SmallIcon", "LargeIcon", "Icon"] {
+                let Some(icon) = attr(&e, a) else { continue };
+                let element = e.name().unwrap_or_default();
+                // The window's own icon is the application's (`resources.kbres`).
+                if icon == "{Res app_icon}" {
+                    continue;
+                }
+                match office_icon(&icon) {
+                    Some(name) => {
+                        assert!(images.contains(&name), "`{element}` declares the icon `{name}`, which `icons.kbres` does not hold: run `npm run icons` in web/");
+                        from_the_set += 1;
+                    }
+                    None => assert!(glyphs.contains(&icon), "`{element}` declares the icon `{icon}`, which is not embedded"),
+                }
             }
         }
     }
+    assert!(from_the_set > 100, "only {from_the_set} icons come from the module's icon set");
+}
+
+#[test]
+fn the_icon_set_holds_a_drawing_per_theme_and_a_large_one_for_large_buttons() {
+    let images = resource_keys(ICONS);
+    let has = |name: &str| images.iter().any(|n| n == name);
+    // Every linked file is embedded (the `resources!` macro fails the build otherwise); here, the shape of the set.
+    for name in ["paste", "paste.theme-dark", "paste.size-32", "paste.size-32.theme-dark", "bold", "bold.theme-dark"] {
+        assert!(has(name), "`{name}` is missing from icons.kbres");
+    }
+    // A large ribbon button shows a 32 px drawing of its own (the web's rule, DESIGN.md).
+    let cmds = commands();
+    for e in elements(WINDOW) {
+        if attr(&e, "Size").as_deref() != Some("Large") {
+            continue;
+        }
+        let command = attr(&e, "Command").and_then(|c| cmds.iter().find(|k| attr(k, "x:Name").as_deref() == Some(c.as_str())).cloned());
+        let icon = attr(&e, "LargeIcon").or_else(|| attr(&e, "SmallIcon")).or_else(|| command.as_ref().and_then(|c| attr(c, "LargeIcon").or_else(|| attr(c, "SmallIcon"))));
+        if let Some(name) = icon.as_deref().and_then(office_icon) {
+            assert!(has(&format!("{name}.size-32")), "the large button showing `{name}` has no 32 px drawing");
+        }
+    }
+    // The accessors exist and name the resource the views paint.
+    assert_eq!(crate::Icons::paste().uri(), "kbres:icons/paste");
 }
 
 #[test]
@@ -116,6 +164,10 @@ fn every_resource_the_views_name_exists_in_both_languages() {
     for text in [WINDOW, BACKSTAGE] {
         for part in text.split("{Res ").skip(1) {
             let key = part.split('}').next().unwrap_or_default().trim();
+            // The icons of the module's set have no culture: `every_declared_icon_exists_in_the_asset_files`.
+            if key.ends_with("Source=icons") {
+                continue;
+            }
             assert!(en.iter().any(|k| k == key), "`{key}` is missing from resources.kbres");
             assert!(key == "app_icon" || fr.iter().any(|k| k == key), "`{key}` is missing from resources.fr.kbres");
         }

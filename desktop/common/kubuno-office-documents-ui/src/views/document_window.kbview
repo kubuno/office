@@ -18,24 +18,24 @@
   <Command x:Name="cmd_undo" Label="{Res cmd_undo}" SmallIcon="Undo2" Shortcut="Ctrl+Z" Enabled="{Binding CanUndo}" OnExecute="undo_execute"/>
   <Command x:Name="cmd_redo" Label="{Res cmd_redo}" SmallIcon="Redo2" Shortcut="Ctrl+Y" Enabled="{Binding CanRedo}" OnExecute="redo_execute"/>
   <!-- The commands (component tray): one per ribbon action, shared by the ribbon, the quick access toolbar and the shortcuts. -->
-  <Command x:Name="cmd_paste" Label="{Res cmd_paste}" SmallIcon="ClipboardPaste" Shortcut="Ctrl+V" OnExecute="paste_execute"/>
-  <Command x:Name="cmd_cut" Label="{Res cmd_cut}" SmallIcon="Scissors" Shortcut="Ctrl+X" OnExecute="cut_execute"/>
-  <Command x:Name="cmd_copy" Label="{Res cmd_copy}" SmallIcon="Copy" Shortcut="Ctrl+C" OnExecute="copy_execute"/>
-  <Command x:Name="cmd_paste_plain" Label="{Res cmd_paste_plain}" SmallIcon="ClipboardPaste" OnExecute="paste_plain_execute"/>
-  <Command x:Name="cmd_select_all" Label="{Res cmd_select_all}" SmallIcon="SelectAll" OnExecute="select_all_execute"/>
-  <Command x:Name="cmd_find" Label="{Res cmd_find}" SmallIcon="Search" Shortcut="Ctrl+F" OnExecute="find_execute"/>
-  <Command x:Name="cmd_replace" Label="{Res cmd_replace}" SmallIcon="Replace" Shortcut="Ctrl+H" OnExecute="replace_execute"/>
-  <Command x:Name="cmd_cliphist" Label="{Res cmd_cliphist}" SmallIcon="ClipboardList" ScreenTipTitle="{Res cmd_cliphist_tip}"/>
-  <Command x:Name="cmd_fmtpainter" Label="{Res cmd_fmtpainter}" SmallIcon="Paintbrush" Shortcut="Alt+Ctrl+C" ScreenTipTitle="{Res cmd_fmtpainter_tip}" IsCheckable="true" Checked="{Binding FormatPainter}" OnExecute="fmtpainter_execute"/>
-  <Command x:Name="cmd_clear" Label="{Res cmd_clear}" SmallIcon="Eraser" OnExecute="clear_execute"/>
-  <Command x:Name="cmd_bold" Label="{Res cmd_bold}" SmallIcon="Bold" Shortcut="Ctrl+B" IsCheckable="true" Checked="{Binding Bold}" OnExecute="bold_execute"/>
-  <Command x:Name="cmd_italic" Label="{Res cmd_italic}" SmallIcon="Italic" Shortcut="Ctrl+I" IsCheckable="true" Checked="{Binding Italic}" OnExecute="italic_execute"/>
-  <Command x:Name="cmd_underline" Label="{Res cmd_underline}" SmallIcon="Underline" Shortcut="Ctrl+U" IsCheckable="true" Checked="{Binding Underline}" OnExecute="underline_execute"/>
-  <Command x:Name="cmd_strike" Label="{Res cmd_strike}" SmallIcon="Strikethrough" IsCheckable="true" Checked="{Binding Strike}" OnExecute="strike_execute" Shortcut="Ctrl+Shift+S"/>
-  <Command x:Name="cmd_subscript" Label="{Res cmd_subscript}" SmallIcon="Subscript" IsCheckable="true" Checked="{Binding Subscript}" OnExecute="subscript_execute"/>
-  <Command x:Name="cmd_superscript" Label="{Res cmd_superscript}" SmallIcon="Superscript" IsCheckable="true" Checked="{Binding Superscript}" OnExecute="superscript_execute"/>
-  <Command x:Name="cmd_grow" Label="{Res cmd_grow}" SmallIcon="AArrowUp" OnExecute="grow_execute"/>
-  <Command x:Name="cmd_shrink" Label="{Res cmd_shrink}" SmallIcon="AArrowDown" OnExecute="shrink_execute"/>
+  <Command x:Name="cmd_paste" Label="{Res cmd_paste}" SmallIcon="{Res paste, Source=icons}" Shortcut="Ctrl+V" OnExecute="paste_execute"/>
+  <Command x:Name="cmd_cut" Label="{Res cmd_cut}" SmallIcon="{Res cut, Source=icons}" Shortcut="Ctrl+X" OnExecute="cut_execute"/>
+  <Command x:Name="cmd_copy" Label="{Res cmd_copy}" SmallIcon="{Res copy, Source=icons}" Shortcut="Ctrl+C" OnExecute="copy_execute"/>
+  <Command x:Name="cmd_paste_plain" Label="{Res cmd_paste_plain}" SmallIcon="{Res paste, Source=icons}" OnExecute="paste_plain_execute"/>
+  <Command x:Name="cmd_select_all" Label="{Res cmd_select_all}" SmallIcon="{Res select-all, Source=icons}" OnExecute="select_all_execute"/>
+  <Command x:Name="cmd_find" Label="{Res cmd_find}" SmallIcon="{Res find, Source=icons}" Shortcut="Ctrl+F" OnExecute="find_execute"/>
+  <Command x:Name="cmd_replace" Label="{Res cmd_replace}" SmallIcon="{Res replace, Source=icons}" Shortcut="Ctrl+H" OnExecute="replace_execute"/>
+  <Command x:Name="cmd_cliphist" Label="{Res cmd_cliphist}" SmallIcon="{Res clipboard-list, Source=icons}" ScreenTipTitle="{Res cmd_cliphist_tip}"/>
+  <Command x:Name="cmd_fmtpainter" Label="{Res cmd_fmtpainter}" SmallIcon="{Res format-painter, Source=icons}" Shortcut="Alt+Ctrl+C" ScreenTipTitle="{Res cmd_fmtpainter_tip}" IsCheckable="true" Checked="{Binding FormatPainter}" OnExecute="fmtpainter_execute"/>
+  <Command x:Name="cmd_clear" Label="{Res cmd_clear}" SmallIcon="{Res eraser, Source=icons}" OnExecute="clear_execute"/>
+  <Command x:Name="cmd_bold" Label="{Res cmd_bold}" SmallIcon="{Res bold, Source=icons}" Shortcut="Ctrl+B" IsCheckable="true" Checked="{Binding Bold}" OnExecute="bold_execute"/>
+  <Command x:Name="cmd_italic" Label="{Res cmd_italic}" SmallIcon="{Res italic, Source=icons}" Shortcut="Ctrl+I" IsCheckable="true" Checked="{Binding Italic}" OnExecute="italic_execute"/>
+  <Command x:Name="cmd_underline" Label="{Res cmd_underline}" SmallIcon="{Res underline, Source=icons}" Shortcut="Ctrl+U" IsCheckable="true" Checked="{Binding Underline}" OnExecute="underline_execute"/>
+  <Command x:Name="cmd_strike" Label="{Res cmd_strike}" SmallIcon="{Res strikethrough, Source=icons}" IsCheckable="true" Checked="{Binding Strike}" OnExecute="strike_execute" Shortcut="Ctrl+Shift+S"/>
+  <Command x:Name="cmd_subscript" Label="{Res cmd_subscript}" SmallIcon="{Res subscript, Source=icons}" IsCheckable="true" Checked="{Binding Subscript}" OnExecute="subscript_execute"/>
+  <Command x:Name="cmd_superscript" Label="{Res cmd_superscript}" SmallIcon="{Res superscript, Source=icons}" IsCheckable="true" Checked="{Binding Superscript}" OnExecute="superscript_execute"/>
+  <Command x:Name="cmd_grow" Label="{Res cmd_grow}" SmallIcon="{Res font-grow, Source=icons}" OnExecute="grow_execute"/>
+  <Command x:Name="cmd_shrink" Label="{Res cmd_shrink}" SmallIcon="{Res font-shrink, Source=icons}" OnExecute="shrink_execute"/>
   <Command x:Name="cmd_case_upper" Label="{Res cmd_case_upper}" OnExecute="case_upper_execute"/>
   <Command x:Name="cmd_case_lower" Label="{Res cmd_case_lower}" OnExecute="case_lower_execute"/>
   <Command x:Name="cmd_case_title" Label="{Res cmd_case_title}" OnExecute="case_title_execute"/>
@@ -43,26 +43,26 @@
   <Command x:Name="cmd_case_toggle" Label="{Res cmd_case_toggle}" OnExecute="case_toggle_execute"/>
   <Command x:Name="cmd_case_smallcaps" Label="{Res cmd_case_smallcaps}" OnExecute="case_smallcaps_execute"/>
   <Command x:Name="cmd_case_spacing" Label="{Res cmd_case_spacing}"/>
-  <Command x:Name="cmd_color" Label="{Res cmd_color}" SmallIcon="Baseline" OnExecute="color_execute"/>
+  <Command x:Name="cmd_color" Label="{Res cmd_color}" SmallIcon="{Res font-color, Source=icons}" OnExecute="color_execute"/>
   <Command x:Name="cmd_color_auto" Label="{Res cmd_color_auto}" OnExecute="color_auto_execute"/>
   <Command x:Name="cmd_color_red" Label="{Res cmd_color_red}" OnExecute="color_red_execute"/>
   <Command x:Name="cmd_color_blue" Label="{Res cmd_color_blue}" OnExecute="color_blue_execute"/>
   <Command x:Name="cmd_color_more" Label="{Res cmd_color_more}"/>
-  <Command x:Name="cmd_highlight" Label="{Res cmd_highlight}" SmallIcon="Highlighter" OnExecute="highlight_execute"/>
+  <Command x:Name="cmd_highlight" Label="{Res cmd_highlight}" SmallIcon="{Res highlight, Source=icons}" OnExecute="highlight_execute"/>
   <Command x:Name="cmd_hl_yellow" Label="{Res cmd_hl_yellow}" OnExecute="hl_yellow_execute"/>
   <Command x:Name="cmd_hl_green" Label="{Res cmd_hl_green}" OnExecute="hl_green_execute"/>
   <Command x:Name="cmd_hl_cyan" Label="{Res cmd_hl_cyan}" OnExecute="hl_cyan_execute"/>
   <Command x:Name="cmd_hl_none" Label="{Res cmd_hl_none}" OnExecute="hl_none_execute"/>
-  <Command x:Name="cmd_ul" Label="{Res cmd_ul}" SmallIcon="List" IsCheckable="true" Checked="{Binding ListBullet}" OnExecute="ul_execute" Shortcut="Ctrl+Shift+8"/>
-  <Command x:Name="cmd_ol" Label="{Res cmd_ol}" SmallIcon="ListOrdered" IsCheckable="true" Checked="{Binding ListOrdered}" OnExecute="ol_execute" Shortcut="Ctrl+Shift+7"/>
-  <Command x:Name="cmd_task" Label="{Res cmd_task}" SmallIcon="SquareCheck" IsCheckable="true" Checked="{Binding ListTask}" OnExecute="task_execute"/>
-  <Command x:Name="cmd_al_left" Label="{Res cmd_al_left}" SmallIcon="AlignLeft" IsCheckable="true" Checked="{Binding AlignLeft}" OnExecute="al_left_execute" Shortcut="Ctrl+L"/>
-  <Command x:Name="cmd_al_center" Label="{Res cmd_al_center}" SmallIcon="AlignCenter" IsCheckable="true" Checked="{Binding AlignCenter}" OnExecute="al_center_execute" Shortcut="Ctrl+E"/>
-  <Command x:Name="cmd_al_right" Label="{Res cmd_al_right}" SmallIcon="AlignRight" IsCheckable="true" Checked="{Binding AlignRight}" OnExecute="al_right_execute" Shortcut="Ctrl+R"/>
-  <Command x:Name="cmd_al_justify" Label="{Res cmd_al_justify}" SmallIcon="AlignJustify" IsCheckable="true" Checked="{Binding AlignJustify}" OnExecute="al_justify_execute" Shortcut="Ctrl+J"/>
-  <Command x:Name="cmd_ind_dec" Label="{Res cmd_ind_dec}" SmallIcon="IndentDecrease" OnExecute="ind_dec_execute"/>
-  <Command x:Name="cmd_ind_inc" Label="{Res cmd_ind_inc}" SmallIcon="IndentIncrease" OnExecute="ind_inc_execute"/>
-  <Command x:Name="cmd_ls" Label="{Res cmd_ls}" SmallIcon="SquareSplitVertical"/>
+  <Command x:Name="cmd_ul" Label="{Res cmd_ul}" SmallIcon="{Res list-bullets, Source=icons}" IsCheckable="true" Checked="{Binding ListBullet}" OnExecute="ul_execute" Shortcut="Ctrl+Shift+8"/>
+  <Command x:Name="cmd_ol" Label="{Res cmd_ol}" SmallIcon="{Res list-numbers, Source=icons}" IsCheckable="true" Checked="{Binding ListOrdered}" OnExecute="ol_execute" Shortcut="Ctrl+Shift+7"/>
+  <Command x:Name="cmd_task" Label="{Res cmd_task}" SmallIcon="{Res checkbox, Source=icons}" IsCheckable="true" Checked="{Binding ListTask}" OnExecute="task_execute"/>
+  <Command x:Name="cmd_al_left" Label="{Res cmd_al_left}" SmallIcon="{Res align-left, Source=icons}" IsCheckable="true" Checked="{Binding AlignLeft}" OnExecute="al_left_execute" Shortcut="Ctrl+L"/>
+  <Command x:Name="cmd_al_center" Label="{Res cmd_al_center}" SmallIcon="{Res align-center, Source=icons}" IsCheckable="true" Checked="{Binding AlignCenter}" OnExecute="al_center_execute" Shortcut="Ctrl+E"/>
+  <Command x:Name="cmd_al_right" Label="{Res cmd_al_right}" SmallIcon="{Res align-right, Source=icons}" IsCheckable="true" Checked="{Binding AlignRight}" OnExecute="al_right_execute" Shortcut="Ctrl+R"/>
+  <Command x:Name="cmd_al_justify" Label="{Res cmd_al_justify}" SmallIcon="{Res align-justify, Source=icons}" IsCheckable="true" Checked="{Binding AlignJustify}" OnExecute="al_justify_execute" Shortcut="Ctrl+J"/>
+  <Command x:Name="cmd_ind_dec" Label="{Res cmd_ind_dec}" SmallIcon="{Res indent-decrease, Source=icons}" OnExecute="ind_dec_execute"/>
+  <Command x:Name="cmd_ind_inc" Label="{Res cmd_ind_inc}" SmallIcon="{Res indent-increase, Source=icons}" OnExecute="ind_inc_execute"/>
+  <Command x:Name="cmd_ls" Label="{Res cmd_ls}" SmallIcon="{Res line-spacing, Source=icons}"/>
   <Command x:Name="cmd_ls1" Label="{Res cmd_ls1}" IsCheckable="true" Checked="{Binding Ls1}" OnExecute="ls1_execute"/>
   <Command x:Name="cmd_ls1_15" Label="{Res cmd_ls1_15}" IsCheckable="true" Checked="{Binding Ls115}" OnExecute="ls1_15_execute"/>
   <Command x:Name="cmd_ls1_5" Label="{Res cmd_ls1_5}" IsCheckable="true" Checked="{Binding Ls15}" OnExecute="ls1_5_execute"/>
@@ -71,12 +71,12 @@
   <Command x:Name="cmd_ls3" Label="{Res cmd_ls3}" IsCheckable="true" Checked="{Binding Ls3}" OnExecute="ls3_execute"/>
   <Command x:Name="cmd_sp_before" Label="{Res cmd_sp_before}" IsCheckable="true" Checked="{Binding SpaceBefore}" OnExecute="sp_before_execute"/>
   <Command x:Name="cmd_sp_after" Label="{Res cmd_sp_after}" IsCheckable="true" Checked="{Binding SpaceAfter}" OnExecute="sp_after_execute"/>
-  <Command x:Name="cmd_sortasc" Label="{Res cmd_sortasc}" SmallIcon="ArrowDownAZ" OnExecute="sortasc_execute"/>
-  <Command x:Name="cmd_sortdesc" Label="{Res cmd_sortdesc}" SmallIcon="ArrowUpAZ" OnExecute="sortdesc_execute"/>
-  <Command x:Name="cmd_hnum" Label="{Res cmd_hnum}" SmallIcon="ListTree" IsCheckable="true" Checked="{Binding HeadingNumbers}" OnExecute="hnum_execute"/>
-  <Command x:Name="cmd_firstline" Label="{Res cmd_firstline}" SmallIcon="Pilcrow" IsCheckable="true" Checked="{Binding FirstLine}" OnExecute="firstline_execute"/>
-  <Command x:Name="cmd_hanging" Label="{Res cmd_hanging}" SmallIcon="IndentDecrease" IsCheckable="true" Checked="{Binding Hanging}" OnExecute="hanging_execute"/>
-  <Command x:Name="cmd_parashade" Label="{Res cmd_parashade}" SmallIcon="PaintBucket" OnExecute="parashade_execute"/>
+  <Command x:Name="cmd_sortasc" Label="{Res cmd_sortasc}" SmallIcon="{Res sort-ascending, Source=icons}" OnExecute="sortasc_execute"/>
+  <Command x:Name="cmd_sortdesc" Label="{Res cmd_sortdesc}" SmallIcon="{Res sort-descending, Source=icons}" OnExecute="sortdesc_execute"/>
+  <Command x:Name="cmd_hnum" Label="{Res cmd_hnum}" SmallIcon="{Res heading-numbering, Source=icons}" IsCheckable="true" Checked="{Binding HeadingNumbers}" OnExecute="hnum_execute"/>
+  <Command x:Name="cmd_firstline" Label="{Res cmd_firstline}" SmallIcon="{Res indent-first-line, Source=icons}" IsCheckable="true" Checked="{Binding FirstLine}" OnExecute="firstline_execute"/>
+  <Command x:Name="cmd_hanging" Label="{Res cmd_hanging}" SmallIcon="{Res indent-hanging, Source=icons}" IsCheckable="true" Checked="{Binding Hanging}" OnExecute="hanging_execute"/>
+  <Command x:Name="cmd_parashade" Label="{Res cmd_parashade}" SmallIcon="{Res format-painter, Source=icons}" OnExecute="parashade_execute"/>
   <Command x:Name="cmd_shade_none" Label="{Res cmd_shade_none}" OnExecute="shade_none_execute"/>
   <Command x:Name="cmd_shade_grey" Label="{Res cmd_shade_grey}" OnExecute="shade_grey_execute"/>
   <Command x:Name="cmd_border_box" Label="{Res cmd_border_box}" OnExecute="border_box_execute"/>
@@ -85,14 +85,14 @@
   <Command x:Name="cmd_flow_keepnext" Label="{Res cmd_flow_keepnext}" IsCheckable="true" Checked="{Binding KeepNext}" OnExecute="flow_keepnext_execute"/>
   <Command x:Name="cmd_flow_keeplines" Label="{Res cmd_flow_keeplines}" IsCheckable="true" Checked="{Binding KeepLines}" OnExecute="flow_keeplines_execute"/>
   <Command x:Name="cmd_flow_pagebreak" Label="{Res cmd_flow_pagebreak}" IsCheckable="true" Checked="{Binding PageBreakBefore}" OnExecute="flow_pagebreak_execute"/>
-  <Command x:Name="cmd_link" Label="{Res cmd_link}" SmallIcon="Link" IsCheckable="true" Checked="{Binding OnLink}" OnExecute="link_execute" Shortcut="Ctrl+K"/>
+  <Command x:Name="cmd_link" Label="{Res cmd_link}" SmallIcon="{Res link, Source=icons}" IsCheckable="true" Checked="{Binding OnLink}" OnExecute="link_execute" Shortcut="Ctrl+K"/>
   <Command x:Name="cmd_link_web" Label="{Res cmd_link_web}" OnExecute="link_execute"/>
   <Command x:Name="cmd_link_mail" Label="{Res cmd_link_mail}" OnExecute="link_mail_execute"/>
   <Command x:Name="cmd_link_rm" Label="{Res cmd_link_rm}" OnExecute="link_rm_execute"/>
-  <Command x:Name="cmd_bookmark" Label="{Res cmd_bookmark}" SmallIcon="Bookmark" OnExecute="bookmark_execute"/>
-  <Command x:Name="cmd_goto" Label="{Res cmd_goto}" SmallIcon="CornerDownRight"/>
-  <Command x:Name="cmd_wordcount" Label="{Res cmd_wordcount}" SmallIcon="Hash" OnExecute="wordcount_execute"/>
-  <Command x:Name="cmd_texttools" Label="{Res cmd_texttools}" SmallIcon="Eraser"/>
+  <Command x:Name="cmd_bookmark" Label="{Res cmd_bookmark}" SmallIcon="{Res bookmark, Source=icons}" OnExecute="bookmark_execute"/>
+  <Command x:Name="cmd_goto" Label="{Res cmd_goto}" SmallIcon="{Res go-to, Source=icons}"/>
+  <Command x:Name="cmd_wordcount" Label="{Res cmd_wordcount}" SmallIcon="{Res word-count, Source=icons}" OnExecute="wordcount_execute"/>
+  <Command x:Name="cmd_texttools" Label="{Res cmd_texttools}" SmallIcon="{Res font-case, Source=icons}"/>
   <Command x:Name="cmd_tt_empties" Label="{Res cmd_tt_empties}" OnExecute="tt_empties_execute"/>
   <Command x:Name="cmd_tt_spaces" Label="{Res cmd_tt_spaces}" OnExecute="tt_spaces_execute"/>
   <Command x:Name="cmd_tt_tabs" Label="{Res cmd_tt_tabs}" OnExecute="tt_tabs_execute"/>
@@ -102,43 +102,43 @@
   <Command x:Name="cmd_tt_dedupe" Label="{Res cmd_tt_dedupe}" OnExecute="tt_dedupe_execute"/>
   <Command x:Name="cmd_tt_title" Label="{Res cmd_tt_title}" OnExecute="tt_title_execute"/>
   <Command x:Name="cmd_tt_clear" Label="{Res cmd_tt_clear}" OnExecute="tt_clear_execute"/>
-  <Command x:Name="cmd_details" Label="{Res cmd_details}" SmallIcon="FileText"/>
-  <Command x:Name="cmd_cover" Label="{Res cmd_cover}" SmallIcon="FileText" OnExecute="cover1_execute"/>
+  <Command x:Name="cmd_details" Label="{Res cmd_details}" SmallIcon="{Res file-text, Source=icons}"/>
+  <Command x:Name="cmd_cover" Label="{Res cmd_cover}" SmallIcon="{Res cover-page, Source=icons}" OnExecute="cover1_execute"/>
   <Command x:Name="cmd_cover1" Label="{Res cmd_cover1}" OnExecute="cover1_execute"/>
   <Command x:Name="cmd_cover2" Label="{Res cmd_cover2}" OnExecute="cover2_execute"/>
-  <Command x:Name="cmd_pb" Label="{Res cmd_pb}" SmallIcon="SeparatorHorizontal" OnExecute="pb_execute" Shortcut="Ctrl+Enter"/>
-  <Command x:Name="cmd_sb" Label="{Res cmd_sb}" SmallIcon="SquareSplitVertical" OnExecute="sb_execute"/>
+  <Command x:Name="cmd_pb" Label="{Res cmd_pb}" SmallIcon="{Res page-break, Source=icons}" OnExecute="pb_execute" Shortcut="Ctrl+Enter"/>
+  <Command x:Name="cmd_sb" Label="{Res cmd_sb}" SmallIcon="{Res section-break, Source=icons}" OnExecute="sb_execute"/>
   <Command x:Name="cmd_table_insert" Label="{Res cmd_table_insert}" OnExecute="table_insert_execute"/>
   <Command x:Name="cmd_table_from_text" Label="{Res cmd_table_from_text}" OnExecute="txt2tbl_execute"/>
-  <Command x:Name="cmd_txt2tbl" Label="{Res cmd_txt2tbl}" SmallIcon="Table" OnExecute="txt2tbl_execute"/>
-  <Command x:Name="cmd_tbl2txt" Label="{Res cmd_tbl2txt}" SmallIcon="WrapText" OnExecute="tbl2txt_execute"/>
-  <Command x:Name="cmd_img" Label="{Res cmd_img}" SmallIcon="Image" OnExecute="img_execute"/>
+  <Command x:Name="cmd_txt2tbl" Label="{Res cmd_txt2tbl}" SmallIcon="{Res text-to-table, Source=icons}" OnExecute="txt2tbl_execute"/>
+  <Command x:Name="cmd_tbl2txt" Label="{Res cmd_tbl2txt}" SmallIcon="{Res table-to-text, Source=icons}" OnExecute="tbl2txt_execute"/>
+  <Command x:Name="cmd_img" Label="{Res cmd_img}" SmallIcon="{Res image, Source=icons}" OnExecute="img_execute"/>
   <Command x:Name="cmd_shape_rect" Label="{Res cmd_shape_rect}"/>
   <Command x:Name="cmd_shape_ellipse" Label="{Res cmd_shape_ellipse}"/>
   <Command x:Name="cmd_shape_line" Label="{Res cmd_shape_line}"/>
   <Command x:Name="cmd_shape_arrow" Label="{Res cmd_shape_arrow}"/>
-  <Command x:Name="cmd_textbox" Label="{Res cmd_textbox}" SmallIcon="TextCursorInput"/>
-  <Command x:Name="cmd_header" Label="{Res cmd_header}" SmallIcon="PanelTop"/>
-  <Command x:Name="cmd_footer" Label="{Res cmd_footer}" SmallIcon="PanelBottom"/>
-  <Command x:Name="cmd_ins_toc" Label="{Res cmd_ins_toc}" SmallIcon="ListTree" OnExecute="toc_auto_execute"/>
+  <Command x:Name="cmd_textbox" Label="{Res cmd_textbox}" SmallIcon="{Res text-box, Source=icons}"/>
+  <Command x:Name="cmd_header" Label="{Res cmd_header}" SmallIcon="{Res header, Source=icons}"/>
+  <Command x:Name="cmd_footer" Label="{Res cmd_footer}" SmallIcon="{Res footer, Source=icons}"/>
+  <Command x:Name="cmd_ins_toc" Label="{Res cmd_ins_toc}" SmallIcon="{Res table-of-contents, Source=icons}" OnExecute="toc_auto_execute"/>
   <Command x:Name="cmd_toc_ins" Label="{Res cmd_toc_ins}" OnExecute="toc_auto_execute"/>
   <Command x:Name="cmd_ins_toc_upd" Label="{Res cmd_ins_toc_upd}" OnExecute="toc_update_execute"/>
-  <Command x:Name="cmd_fld_upd" Label="{Res cmd_fld_upd}" SmallIcon="RotateCw" OnExecute="toc_update_execute"/>
-  <Command x:Name="cmd_special" Label="{Res cmd_special}" SmallIcon="Omega"/>
-  <Command x:Name="cmd_datetime" Label="{Res cmd_datetime}" SmallIcon="CalendarClock" OnExecute="fld_date_execute"/>
+  <Command x:Name="cmd_fld_upd" Label="{Res cmd_fld_upd}" SmallIcon="{Res refresh, Source=icons}" OnExecute="toc_update_execute"/>
+  <Command x:Name="cmd_special" Label="{Res cmd_special}" SmallIcon="{Res symbol, Source=icons}"/>
+  <Command x:Name="cmd_datetime" Label="{Res cmd_datetime}" SmallIcon="{Res calendar-clock, Source=icons}" OnExecute="fld_date_execute"/>
   <Command x:Name="cmd_fld_date" Label="{Res cmd_fld_date}" OnExecute="fld_date_execute"/>
   <Command x:Name="cmd_fld_time" Label="{Res cmd_fld_time}" OnExecute="fld_time_execute"/>
   <Command x:Name="cmd_fld_datetime" Label="{Res cmd_fld_datetime}" OnExecute="fld_datetime_execute"/>
-  <Command x:Name="cmd_ins_caption" Label="{Res cmd_ins_caption}" SmallIcon="Captions" OnExecute="ins_caption_execute"/>
-  <Command x:Name="cmd_hr" Label="{Res cmd_hr}" SmallIcon="Minus" OnExecute="hr_execute"/>
-  <Command x:Name="cmd_quote" Label="{Res cmd_quote}" SmallIcon="Quote"/>
-  <Command x:Name="cmd_code" Label="{Res cmd_code}" SmallIcon="Code" IsCheckable="true" Checked="{Binding CodeBlock}" OnExecute="code_execute"/>
-  <Command x:Name="cmd_footnote" Label="{Res cmd_footnote}" SmallIcon="Superscript" OnExecute="footnote_execute"/>
-  <Command x:Name="cmd_endnote" Label="{Res cmd_endnote}" SmallIcon="BookOpen" OnExecute="endnote_execute"/>
-  <Command x:Name="cmd_dropcap" Label="{Res cmd_dropcap}" SmallIcon="Type"/>
-  <Command x:Name="cmd_sign" Label="{Res cmd_sign}" SmallIcon="Pencil" OnExecute="sign_execute"/>
-  <Command x:Name="cmd_pagexy" Label="{Res cmd_pagexy}" SmallIcon="Hash" OnExecute="pagexy_execute"/>
-  <Command x:Name="cmd_symbols" Label="{Res cmd_symbols}" SmallIcon="Omega"/>
+  <Command x:Name="cmd_ins_caption" Label="{Res cmd_ins_caption}" SmallIcon="{Res caption, Source=icons}" OnExecute="ins_caption_execute"/>
+  <Command x:Name="cmd_hr" Label="{Res cmd_hr}" SmallIcon="{Res horizontal-rule, Source=icons}" OnExecute="hr_execute"/>
+  <Command x:Name="cmd_quote" Label="{Res cmd_quote}" SmallIcon="{Res block-quote, Source=icons}"/>
+  <Command x:Name="cmd_code" Label="{Res cmd_code}" SmallIcon="{Res code-block, Source=icons}" IsCheckable="true" Checked="{Binding CodeBlock}" OnExecute="code_execute"/>
+  <Command x:Name="cmd_footnote" Label="{Res cmd_footnote}" SmallIcon="{Res footnote, Source=icons}" OnExecute="footnote_execute"/>
+  <Command x:Name="cmd_endnote" Label="{Res cmd_endnote}" SmallIcon="{Res endnote, Source=icons}" OnExecute="endnote_execute"/>
+  <Command x:Name="cmd_dropcap" Label="{Res cmd_dropcap}" SmallIcon="{Res drop-cap, Source=icons}"/>
+  <Command x:Name="cmd_sign" Label="{Res cmd_sign}" SmallIcon="{Res signature, Source=icons}" OnExecute="sign_execute"/>
+  <Command x:Name="cmd_pagexy" Label="{Res cmd_pagexy}" SmallIcon="{Res page-number, Source=icons}" OnExecute="pagexy_execute"/>
+  <Command x:Name="cmd_symbols" Label="{Res cmd_symbols}" SmallIcon="{Res omega, Source=icons}"/>
   <Command x:Name="cmd_sym_emdash" Label="{Res cmd_sym_emdash}" OnExecute="sym_emdash_execute"/>
   <Command x:Name="cmd_sym_endash" Label="{Res cmd_sym_endash}" OnExecute="sym_endash_execute"/>
   <Command x:Name="cmd_sym_ellipsis" Label="{Res cmd_sym_ellipsis}" OnExecute="sym_ellipsis_execute"/>
@@ -163,17 +163,17 @@
   <Command x:Name="cmd_sym_sum" Label="{Res cmd_sym_sum}" OnExecute="sym_sum_execute"/>
   <Command x:Name="cmd_sym_pi" Label="{Res cmd_sym_pi}" OnExecute="sym_pi_execute"/>
   <Command x:Name="cmd_sym_delta" Label="{Res cmd_sym_delta}" OnExecute="sym_delta_execute"/>
-  <Command x:Name="cmd_margins" Label="{Res cmd_margins}" SmallIcon="SquareDashed"/>
+  <Command x:Name="cmd_margins" Label="{Res cmd_margins}" SmallIcon="{Res margins, Source=icons}"/>
   <Command x:Name="cmd_mg_normal" Label="{Res cmd_mg_normal}" OnExecute="mg_normal_execute"/>
   <Command x:Name="cmd_mg_narrow" Label="{Res cmd_mg_narrow}" OnExecute="mg_narrow_execute"/>
   <Command x:Name="cmd_mg_moderate" Label="{Res cmd_mg_moderate}" OnExecute="mg_moderate_execute"/>
   <Command x:Name="cmd_mg_wide" Label="{Res cmd_mg_wide}" OnExecute="mg_wide_execute"/>
-  <Command x:Name="cmd_pagecolor" Label="{Res cmd_pagecolor}" SmallIcon="PaintBucket" OnExecute="pc_cream_execute"/>
+  <Command x:Name="cmd_pagecolor" Label="{Res cmd_pagecolor}" SmallIcon="{Res fill-color, Source=icons}" OnExecute="pc_cream_execute"/>
   <Command x:Name="cmd_pc_none" Label="{Res cmd_pc_none}" OnExecute="pc_none_execute"/>
   <Command x:Name="cmd_pc_cream" Label="{Res cmd_pc_cream}" OnExecute="pc_cream_execute"/>
   <Command x:Name="cmd_pc_grey" Label="{Res cmd_pc_grey}" OnExecute="pc_grey_execute"/>
   <!-- The watermark (the web's presets, its default colour, opacity and diagonal), the page border and the line numbers. -->
-  <Command x:Name="cmd_watermark" Label="{Res cmd_watermark}" SmallIcon="Droplet" OnExecute="watermark_execute"/>
+  <Command x:Name="cmd_watermark" Label="{Res cmd_watermark}" SmallIcon="{Res stamp, Source=icons}" OnExecute="watermark_execute"/>
   <Command x:Name="cmd_wm_confidential" Label="CONFIDENTIEL" OnExecute="wm_confidential_execute"/>
   <Command x:Name="cmd_wm_draft" Label="BROUILLON" OnExecute="wm_draft_execute"/>
   <Command x:Name="cmd_wm_urgent" Label="URGENT" OnExecute="wm_urgent_execute"/>
@@ -181,13 +181,13 @@
   <Command x:Name="cmd_wm_sample" Label="ÉCHANTILLON" OnExecute="wm_sample_execute"/>
   <Command x:Name="cmd_wm_original" Label="ORIGINAL" OnExecute="wm_original_execute"/>
   <Command x:Name="cmd_wm_remove" Label="{Res cmd_wm_remove}" OnExecute="wm_remove_execute"/>
-  <Command x:Name="cmd_pageborder" Label="{Res cmd_pageborder}" SmallIcon="Frame" OnExecute="pageborder_execute"/>
+  <Command x:Name="cmd_pageborder" Label="{Res cmd_pageborder}" SmallIcon="{Res selection, Source=icons}" OnExecute="pageborder_execute"/>
   <Command x:Name="cmd_pb_solid" Label="{Res cmd_pb_solid}" OnExecute="pb_solid_execute"/>
   <Command x:Name="cmd_pb_dashed" Label="{Res cmd_pb_dashed}" OnExecute="pb_dashed_execute"/>
   <Command x:Name="cmd_pb_dotted" Label="{Res cmd_pb_dotted}" OnExecute="pb_dotted_execute"/>
   <Command x:Name="cmd_pb_double" Label="{Res cmd_pb_double}" OnExecute="pb_double_execute"/>
   <Command x:Name="cmd_pb_remove" Label="{Res cmd_pb_remove}" OnExecute="pb_remove_execute"/>
-  <Command x:Name="cmd_linenum" Label="{Res cmd_linenum}" SmallIcon="ListOrdered" OnExecute="ln_continuous_execute"/>
+  <Command x:Name="cmd_linenum" Label="{Res cmd_linenum}" SmallIcon="{Res list-numbers, Source=icons}" OnExecute="ln_continuous_execute"/>
   <Command x:Name="cmd_ln_none" Label="{Res cmd_ln_none}" OnExecute="ln_none_execute"/>
   <Command x:Name="cmd_ln_continuous" Label="{Res cmd_ln_continuous}" OnExecute="ln_continuous_execute"/>
   <Command x:Name="cmd_ln_page" Label="{Res cmd_ln_page}" OnExecute="ln_page_execute"/>
@@ -206,53 +206,53 @@
   <Command x:Name="cmd_ol_1" Label="{Res cmd_ol_1}" OnExecute="ol_1_execute"/>
   <Command x:Name="cmd_ol_2" Label="{Res cmd_ol_2}" OnExecute="ol_2_execute"/>
   <Command x:Name="cmd_ol_3" Label="{Res cmd_ol_3}" OnExecute="ol_3_execute"/>
-  <Command x:Name="cmd_ref_toc_upd" Label="{Res cmd_ref_toc_upd}" SmallIcon="RotateCw" OnExecute="toc_update_execute"/>
-  <Command x:Name="cmd_fn" Label="{Res cmd_fn}" SmallIcon="Superscript" OnExecute="footnote_execute"/>
-  <Command x:Name="cmd_en" Label="{Res cmd_en}" SmallIcon="BookOpen" OnExecute="endnote_execute"/>
-  <Command x:Name="cmd_nextnote" Label="{Res cmd_nextnote}" SmallIcon="Superscript" OnExecute="note_footnote_next_execute"/>
+  <Command x:Name="cmd_ref_toc_upd" Label="{Res cmd_ref_toc_upd}" SmallIcon="{Res refresh, Source=icons}" OnExecute="toc_update_execute"/>
+  <Command x:Name="cmd_fn" Label="{Res cmd_fn}" SmallIcon="{Res superscript, Source=icons}" OnExecute="footnote_execute"/>
+  <Command x:Name="cmd_en" Label="{Res cmd_en}" SmallIcon="{Res book-open, Source=icons}" OnExecute="endnote_execute"/>
+  <Command x:Name="cmd_nextnote" Label="{Res cmd_nextnote}" SmallIcon="{Res superscript, Source=icons}" OnExecute="note_footnote_next_execute"/>
   <Command x:Name="cmd_note_footnote_next" Label="{Res cmd_note_footnote_next}" OnExecute="note_footnote_next_execute"/>
   <Command x:Name="cmd_note_footnote_prev" Label="{Res cmd_note_footnote_prev}" OnExecute="note_footnote_prev_execute"/>
   <Command x:Name="cmd_note_endnote_next" Label="{Res cmd_note_endnote_next}" OnExecute="note_endnote_next_execute"/>
   <Command x:Name="cmd_note_endnote_prev" Label="{Res cmd_note_endnote_prev}" OnExecute="note_endnote_prev_execute"/>
-  <Command x:Name="cmd_shownotes" Label="{Res cmd_shownotes}" SmallIcon="FileText" OnExecute="shownotes_execute"/>
+  <Command x:Name="cmd_shownotes" Label="{Res cmd_shownotes}" SmallIcon="{Res file-text, Source=icons}" OnExecute="shownotes_execute"/>
   <Command x:Name="cmd_cite_new" Label="{Res cmd_cite_new}"/>
   <Command x:Name="cmd_cite_pick" Label="{Res cmd_cite_pick}"/>
-  <Command x:Name="cmd_sources" Label="{Res cmd_sources}" SmallIcon="BookMarked"/>
+  <Command x:Name="cmd_sources" Label="{Res cmd_sources}" SmallIcon="{Res book, Source=icons}"/>
   <Command x:Name="cmd_biblio_bibliography" Label="{Res cmd_biblio_bibliography}"/>
   <Command x:Name="cmd_biblio_references" Label="{Res cmd_biblio_references}"/>
   <Command x:Name="cmd_biblio_works" Label="{Res cmd_biblio_works}"/>
-  <Command x:Name="cmd_ref_caption" Label="{Res cmd_ref_caption}" SmallIcon="Quote" OnExecute="ins_caption_execute"/>
-  <Command x:Name="cmd_tof" Label="{Res cmd_tof}" SmallIcon="ListTree"/>
-  <Command x:Name="cmd_tof_upd" Label="{Res cmd_tof_upd}" SmallIcon="RotateCw"/>
-  <Command x:Name="cmd_xref" Label="{Res cmd_xref}" SmallIcon="Hash"/>
-  <Command x:Name="cmd_xe" Label="{Res cmd_xe}" SmallIcon="Tag"/>
-  <Command x:Name="cmd_idx_ins" Label="{Res cmd_idx_ins}" SmallIcon="ListTree"/>
-  <Command x:Name="cmd_idx_upd" Label="{Res cmd_idx_upd}" SmallIcon="RotateCw" Enabled="false"/>
-  <Command x:Name="cmd_ta" Label="{Res cmd_ta}" SmallIcon="BookMarked"/>
-  <Command x:Name="cmd_toa_ins" Label="{Res cmd_toa_ins}" SmallIcon="ListTree"/>
-  <Command x:Name="cmd_toa_upd" Label="{Res cmd_toa_upd}" SmallIcon="RotateCw" Enabled="false"/>
-  <Command x:Name="cmd_edit" Label="{Res cmd_edit}" SmallIcon="FileText"/>
-  <Command x:Name="cmd_read" Label="{Res cmd_read}" SmallIcon="Eye" Checked="true"/>
-  <Command x:Name="cmd_ruler" Label="{Res cmd_ruler}" SmallIcon="Ruler" IsCheckable="true" Checked="{Binding ShowRuler, Mode=TwoWay}" OnExecute="ruler_execute"/>
-  <Command x:Name="cmd_nav" Label="{Res cmd_nav}" SmallIcon="PanelLeft"/>
-  <Command x:Name="cmd_bounds" Label="{Res cmd_bounds}" SmallIcon="Frame" IsCheckable="true" Checked="{Binding ShowBounds, Mode=TwoWay}" OnExecute="bounds_execute"/>
-  <Command x:Name="cmd_marks" Label="{Res cmd_marks}" SmallIcon="Pilcrow" IsCheckable="true" Checked="{Binding ShowMarks, Mode=TwoWay}" OnExecute="marks_execute"/>
-  <Command x:Name="cmd_outarrows" Label="{Res cmd_outarrows}" SmallIcon="ChevronRight"/>
-  <Command x:Name="cmd_zdlg" Label="{Res cmd_zdlg}" SmallIcon="ZoomIn" ScreenTipTitle="{Res cmd_zdlg_tip}"/>
-  <Command x:Name="cmd_z100" Label="{Res cmd_z100}" SmallIcon="FileText" OnExecute="zoom_100_execute"/>
-  <Command x:Name="cmd_z1p" Label="{Res cmd_z1p}" SmallIcon="FileText" OnExecute="zoom_one_page_execute"/>
-  <Command x:Name="cmd_zmp" Label="{Res cmd_zmp}" SmallIcon="Files"/>
-  <Command x:Name="cmd_zpw" Label="{Res cmd_zpw}" SmallIcon="MoveHorizontal" OnExecute="zoom_page_width_execute"/>
+  <Command x:Name="cmd_ref_caption" Label="{Res cmd_ref_caption}" SmallIcon="{Res quote, Source=icons}" OnExecute="ins_caption_execute"/>
+  <Command x:Name="cmd_tof" Label="{Res cmd_tof}" SmallIcon="{Res table-of-figures, Source=icons}"/>
+  <Command x:Name="cmd_tof_upd" Label="{Res cmd_tof_upd}" SmallIcon="{Res refresh, Source=icons}"/>
+  <Command x:Name="cmd_xref" Label="{Res cmd_xref}" SmallIcon="{Res cross-reference, Source=icons}"/>
+  <Command x:Name="cmd_xe" Label="{Res cmd_xe}" SmallIcon="{Res tag, Source=icons}"/>
+  <Command x:Name="cmd_idx_ins" Label="{Res cmd_idx_ins}" SmallIcon="{Res index, Source=icons}"/>
+  <Command x:Name="cmd_idx_upd" Label="{Res cmd_idx_upd}" SmallIcon="{Res refresh, Source=icons}" Enabled="false"/>
+  <Command x:Name="cmd_ta" Label="{Res cmd_ta}" SmallIcon="{Res book, Source=icons}"/>
+  <Command x:Name="cmd_toa_ins" Label="{Res cmd_toa_ins}" SmallIcon="{Res balance, Source=icons}"/>
+  <Command x:Name="cmd_toa_upd" Label="{Res cmd_toa_upd}" SmallIcon="{Res refresh, Source=icons}" Enabled="false"/>
+  <Command x:Name="cmd_edit" Label="{Res cmd_edit}" SmallIcon="{Res file-edit, Source=icons}"/>
+  <Command x:Name="cmd_read" Label="{Res cmd_read}" SmallIcon="{Res eye, Source=icons}" Checked="true"/>
+  <Command x:Name="cmd_ruler" Label="{Res cmd_ruler}" SmallIcon="{Res ruler, Source=icons}" IsCheckable="true" Checked="{Binding ShowRuler, Mode=TwoWay}" OnExecute="ruler_execute"/>
+  <Command x:Name="cmd_nav" Label="{Res cmd_nav}" SmallIcon="{Res panel-left, Source=icons}"/>
+  <Command x:Name="cmd_bounds" Label="{Res cmd_bounds}" SmallIcon="{Res artboard, Source=icons}" IsCheckable="true" Checked="{Binding ShowBounds, Mode=TwoWay}" OnExecute="bounds_execute"/>
+  <Command x:Name="cmd_marks" Label="{Res cmd_marks}" SmallIcon="{Res pilcrow, Source=icons}" IsCheckable="true" Checked="{Binding ShowMarks, Mode=TwoWay}" OnExecute="marks_execute"/>
+  <Command x:Name="cmd_outarrows" Label="{Res cmd_outarrows}" SmallIcon="{Res chevron-right, Source=icons}"/>
+  <Command x:Name="cmd_zdlg" Label="{Res cmd_zdlg}" SmallIcon="{Res zoom-in, Source=icons}" ScreenTipTitle="{Res cmd_zdlg_tip}"/>
+  <Command x:Name="cmd_z100" Label="{Res cmd_z100}" SmallIcon="{Res file-text, Source=icons}" OnExecute="zoom_100_execute"/>
+  <Command x:Name="cmd_z1p" Label="{Res cmd_z1p}" SmallIcon="{Res page-one, Source=icons}" OnExecute="zoom_one_page_execute"/>
+  <Command x:Name="cmd_zmp" Label="{Res cmd_zmp}" SmallIcon="{Res files, Source=icons}"/>
+  <Command x:Name="cmd_zpw" Label="{Res cmd_zpw}" SmallIcon="{Res page-width, Source=icons}" OnExecute="zoom_page_width_execute"/>
   <Command x:Name="cmd_mac_show" Label="{Res cmd_mac_show}"/>
   <Command x:Name="cmd_mac_rec" Label="{Res cmd_mac_rec}"/>
   <Command x:Name="cmd_mac_pause" Label="{Res cmd_mac_pause}" Enabled="false"/>
-  <Command x:Name="cmd_spell" Label="{Res cmd_spell}" SmallIcon="SpellCheck"/>
-  <Command x:Name="cmd_spelldict" Label="{Res cmd_spelldict}" SmallIcon="BookMarked"/>
-  <Command x:Name="cmd_trackchanges" Label="{Res cmd_trackchanges}" SmallIcon="PenLine" IsCheckable="true" Checked="{Binding Tracking}" OnExecute="trackchanges_execute"/>
-  <Command x:Name="cmd_reviewpane" Label="{Res cmd_reviewpane}" SmallIcon="ListChecks" OnExecute="reviewpane_execute"/>
-  <Command x:Name="cmd_revfinal" Label="{Res cmd_revfinal}" SmallIcon="Eye" IsCheckable="true" Checked="{Binding FinalView}" OnExecute="revfinal_execute"/>
-  <Command x:Name="cmd_addcomment" Label="{Res cmd_addcomment}" SmallIcon="MessageSquarePlus"/>
-  <Command x:Name="cmd_showcomments" Label="{Res cmd_showcomments}" SmallIcon="MessageSquare"/>
+  <Command x:Name="cmd_spell" Label="{Res cmd_spell}" SmallIcon="{Res spell-check, Source=icons}"/>
+  <Command x:Name="cmd_spelldict" Label="{Res cmd_spelldict}" SmallIcon="{Res book, Source=icons}"/>
+  <Command x:Name="cmd_trackchanges" Label="{Res cmd_trackchanges}" SmallIcon="{Res track-changes, Source=icons}" IsCheckable="true" Checked="{Binding Tracking}" OnExecute="trackchanges_execute"/>
+  <Command x:Name="cmd_reviewpane" Label="{Res cmd_reviewpane}" SmallIcon="{Res list-checks, Source=icons}" OnExecute="reviewpane_execute"/>
+  <Command x:Name="cmd_revfinal" Label="{Res cmd_revfinal}" SmallIcon="{Res file-check, Source=icons}" IsCheckable="true" Checked="{Binding FinalView}" OnExecute="revfinal_execute"/>
+  <Command x:Name="cmd_addcomment" Label="{Res cmd_addcomment}" SmallIcon="{Res comment, Source=icons}"/>
+  <Command x:Name="cmd_showcomments" Label="{Res cmd_showcomments}" SmallIcon="{Res comment, Source=icons}"/>
 
   <!-- The right-click menu of the page: the web's buildCtxItems, minus what the desktop does not have yet. -->
   <ContextMenu x:Name="page_menu">
@@ -290,11 +290,11 @@
       <RibbonButton x:Name="qat_redo" Command="cmd_redo"/>
     </RibbonQuickAccessToolbar>
     <RibbonBackstage x:Name="backstage" Header="{Res tab_file}" KeyTip="F">
-      <BackstageTab x:Name="bs_info" Header="{Res bs_info}" Icon="Info">
+      <BackstageTab x:Name="bs_info" Header="{Res bs_info}" Icon="{Res info, Source=icons}">
         <BackstageInfo x:Name="backstage_info" DocumentTitle="{Binding DocTitle}" Pages="{Binding PagesText}" ZoomText="{Binding ZoomText}" Hidden="{Binding HiddenText}"/>
       </BackstageTab>
       <BackstageSeparator/>
-      <BackstageButton x:Name="bs_close" Label="{Res bs_close}" SmallIcon="X" OnClick="bs_close_click"/>
+      <BackstageButton x:Name="bs_close" Label="{Res bs_close}" SmallIcon="{Res close, Source=icons}" OnClick="bs_close_click"/>
     </RibbonBackstage>
     <RibbonTab x:Name="tab_home" Header="{Res tab_home}" KeyTip="H" Visible="{Binding ShowContentTabs}">
       <RibbonGroup x:Name="grp_clip" Header="{Res grp_clip}">
@@ -332,7 +332,7 @@
         <RibbonToggleButton Command="cmd_superscript" ShowLabel="false"/>
         <RibbonButton Command="cmd_grow" ShowLabel="false"/>
         <RibbonButton Command="cmd_shrink" ShowLabel="false"/>
-        <RibbonMenuButton x:Name="menu_case" Label="{Res menu_case}" SmallIcon="CaseSensitive" ShowLabel="false">
+        <RibbonMenuButton x:Name="menu_case" Label="{Res menu_case}" SmallIcon="{Res font-case, Source=icons}" ShowLabel="false">
           <RibbonMenuItem Command="cmd_case_upper"/>
           <RibbonMenuItem Command="cmd_case_lower"/>
           <RibbonMenuItem Command="cmd_case_title"/>
@@ -386,7 +386,7 @@
           <RibbonMenuItem Command="cmd_border_box"/>
           <RibbonMenuItem Command="cmd_border_none"/>
         </RibbonSplitButton>
-        <RibbonMenuButton x:Name="menu_paraflow" Label="{Res menu_paraflow}" SmallIcon="WrapText" ShowLabel="false">
+        <RibbonMenuButton x:Name="menu_paraflow" Label="{Res menu_paraflow}" SmallIcon="{Res wrap-text, Source=icons}" ShowLabel="false">
           <RibbonMenuItem Command="cmd_flow_widow"/>
           <RibbonMenuItem Command="cmd_flow_keepnext"/>
           <RibbonMenuItem Command="cmd_flow_keeplines"/>
@@ -438,7 +438,7 @@
         <RibbonButton Command="cmd_sb"/>
       </RibbonGroup>
       <RibbonGroup x:Name="grp_tables" Header="{Res grp_tables}">
-        <RibbonMenuButton x:Name="menu_table" Label="{Res menu_table}" SmallIcon="Table" Size="Large">
+        <RibbonMenuButton x:Name="menu_table" Label="{Res menu_table}" SmallIcon="{Res table, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_table_insert"/>
           <RibbonMenuItem Command="cmd_table_from_text"/>
         </RibbonMenuButton>
@@ -447,7 +447,7 @@
       </RibbonGroup>
       <RibbonGroup x:Name="grp_illustrations" Header="{Res grp_illustrations}">
         <RibbonButton Command="cmd_img" Size="Large"/>
-        <RibbonMenuButton x:Name="menu_shapes" Label="{Res menu_shapes}" SmallIcon="Shapes" Size="Large">
+        <RibbonMenuButton x:Name="menu_shapes" Label="{Res menu_shapes}" SmallIcon="{Res shapes, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_shape_rect"/>
           <RibbonMenuItem Command="cmd_shape_ellipse"/>
           <RibbonMenuItem Command="cmd_shape_line"/>
@@ -465,7 +465,7 @@
           <Option Value="header-right" Label="{Res opt_pgnum_header_right}"/>
           <Option Value="header-center" Label="{Res opt_pgnum_header_center}"/>
         </RibbonComboBox>
-        <RibbonMenuButton x:Name="menu_pgfmt" Label="{Res menu_pgfmt}" SmallIcon="Hash">
+        <RibbonMenuButton x:Name="menu_pgfmt" Label="{Res menu_pgfmt}" SmallIcon="{Res hash, Source=icons}">
           <RibbonMenuItem Command="cmd_pgfmt_arabic"/>
           <RibbonMenuItem Command="cmd_pgfmt_roman_lower"/>
           <RibbonMenuItem Command="cmd_pgfmt_roman_upper"/>
@@ -578,7 +578,7 @@
     </RibbonTab>
     <RibbonTab x:Name="tab_references" Header="{Res tab_references}" KeyTip="S" Visible="{Binding ShowContentTabs}">
       <RibbonGroup x:Name="grp_ref_tocg" Header="{Res grp_ref_tocg}">
-        <RibbonMenuButton x:Name="menu_ref_toc" Label="{Res menu_ref_toc}" SmallIcon="ListTree" Size="Large">
+        <RibbonMenuButton x:Name="menu_ref_toc" Label="{Res menu_ref_toc}" SmallIcon="{Res table-of-contents, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_toc_auto1"/>
           <RibbonMenuItem Command="cmd_toc_auto2"/>
           <RibbonMenuItem Command="cmd_toc_manual"/>
@@ -586,7 +586,7 @@
           <RibbonMenuItem Command="cmd_toc_custom"/>
           <RibbonMenuItem Command="cmd_toc_remove"/>
         </RibbonMenuButton>
-        <RibbonMenuButton x:Name="menu_toc_addtext" Label="{Res menu_toc_addtext}" SmallIcon="Tag">
+        <RibbonMenuButton x:Name="menu_toc_addtext" Label="{Res menu_toc_addtext}" SmallIcon="{Res tag, Source=icons}">
           <RibbonMenuItem Command="cmd_ol_0"/>
           <RibbonMenuItem Command="cmd_ol_1"/>
           <RibbonMenuItem Command="cmd_ol_2"/>
@@ -606,7 +606,7 @@
         <RibbonButton Command="cmd_shownotes"/>
       </RibbonGroup>
       <RibbonGroup x:Name="grp_citations" Header="{Res grp_citations}">
-        <RibbonMenuButton x:Name="menu_cite" Label="{Res menu_cite}" SmallIcon="TextQuote" Size="Large">
+        <RibbonMenuButton x:Name="menu_cite" Label="{Res menu_cite}" SmallIcon="{Res block-quote, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_cite_new"/>
           <RibbonMenuItem Command="cmd_cite_pick"/>
         </RibbonMenuButton>
@@ -619,7 +619,7 @@
           <Option Value="IEEE"/>
           <Option Value="Harvard"/>
         </RibbonComboBox>
-        <RibbonMenuButton x:Name="menu_biblio" Label="{Res menu_biblio}" SmallIcon="BookOpen">
+        <RibbonMenuButton x:Name="menu_biblio" Label="{Res menu_biblio}" SmallIcon="{Res book-open, Source=icons}">
           <RibbonMenuItem Command="cmd_biblio_bibliography"/>
           <RibbonMenuItem Command="cmd_biblio_references"/>
           <RibbonMenuItem Command="cmd_biblio_works"/>
@@ -662,7 +662,7 @@
         <RibbonButton Command="cmd_zpw"/>
       </RibbonGroup>
       <RibbonGroup x:Name="grp_macros" Header="{Res grp_macros}">
-        <RibbonMenuButton x:Name="menu_macros_menu" Label="{Res menu_macros_menu}" SmallIcon="SquarePlay" Size="Large">
+        <RibbonMenuButton x:Name="menu_macros_menu" Label="{Res menu_macros_menu}" SmallIcon="{Res slideshow, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_mac_show"/>
           <RibbonMenuItem Command="cmd_mac_rec"/>
           <RibbonMenuItem Command="cmd_mac_pause"/>
@@ -698,7 +698,7 @@
     <Button x:Name="find_replace" Text="{Res find_replace}" Variant="Secondary" X="816" Y="6" Width="104" Height="32" Visible="{Binding ShowReplace}" OnClick="find_replace_click"/>
     <Button x:Name="find_replace_all" Text="{Res find_replace_all}" Variant="Secondary" X="924" Y="6" Width="128" Height="32" Visible="{Binding ShowReplace}" OnClick="find_replace_all_click"/>
     <Label x:Name="find_count" Text="{Binding FindStatus}" X="1060" Y="12" Width="120" Height="20"/>
-    <IconButton x:Name="find_close" Icon="X" Diameter="32" Glyph="16" AccessibleName="{Res find_close}" X="1236" Y="6" Width="32" Height="32" Anchor="Top, Right" OnClick="find_close_click"/>
+    <IconButton x:Name="find_close" Icon="{Res close, Source=icons}" Diameter="32" Glyph="16" AccessibleName="{Res find_close}" X="1236" Y="6" Width="32" Height="32" Anchor="Top, Right" OnClick="find_close_click"/>
   </Panel>
 
   <!-- The status bar: the page and what is not drawn on the left, the zoom on the right. -->

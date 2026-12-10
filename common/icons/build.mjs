@@ -5,14 +5,17 @@
 //   node common/icons/build.mjs --check    fail when a generated file is stale
 //
 // Source of truth: src/sets/*.mjs (drawings), src/palette.mjs (colours),
-// src/parts.mjs (shared objects), desktop.json (what the desktop embeds).
+// src/parts.mjs (shared objects), desktop.json (the desktop crates that embed
+// icons; which ones is read from their views).
 // Generated, committed, never edited by hand:
 //   svg/16/<name>.svg                      one document per icon (light theme)
 //   manifest.json                          names, families, masters, palette
 //   preview/contact-sheet.html             the whole set, light and dark, 16/24/32 px
 //   ../../web/src/icons/generated.tsx      the React components of the web editors
-//   <desktop crate>/assets/icons/**        the icons a desktop crate embeds, per theme
-//   <desktop crate>/src/resources/icons.kbres
+//   <desktop crate>/assets/icons/<theme>/<size>/<name>.svg
+//                                          the icons a desktop crate embeds: light and
+//                                          dark, 16 px and 32 px
+//   <desktop crate>/src/resources/icons.kbres   their resource declarations
 
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
@@ -139,38 +142,83 @@ outputs.set('common/icons/manifest.json', JSON.stringify({
   outputs.set('web/src/icons/tokens.css', css.join('\n'))
 }
 
-// Desktop: the icons each crate embeds, as files per theme and a resource set.
-// The neutral ink follows the colour of the control (the renderer resolves
-// currentColor), so the default file stays legible on a dark window too.
+// Desktop: the icons each crate embeds - one SVG file per drawing (16 px, and 32 px where the icon
+// has one) and per theme - and the resource file that declares them.
+//
+// A target of desktop.json names a crate, its resource set and the folders of its views. The icons
+// it embeds are the ones its views name: `{Res paste, Source=icons}` (plus the `icons` it lists,
+// for those only code names). The framework picks the drawing: an entry `paste` is the 16 px light
+// drawing, `paste.theme-dark` the dark one, `paste.size-32` the one shown from 24 DIP
+// (kubuno_desktop_resources::variant). A dark file is written only where it differs from the light
+// one; `cur` stays `currentColor`, which the renderer resolves to the colour of the control.
 {
-  const INK = { ink: 'currentColor' }
   const desktop = JSON.parse(readFileSync(join(HERE, 'desktop.json'), 'utf8'))
+  const desktopProblems = []
   for (const target of desktop.targets) {
-    const assets = `${target.crate}/assets/icons`
-    owned.add(`${assets}/light`)
-    owned.add(`${assets}/dark`)
-    const entries = []
-    for (const name of [...target.icons].sort()) {
-      const icon = icons.get(name)
-      if (!icon) {
-        console.error(`desktop.json: ${target.crate} asks for the unknown icon "${name}"`)
-        process.exit(1)
+    const set = target.set ?? 'icons'
+    const reference = new RegExp(`\\{Res\\s+([^,}\\s]+)\\s*,\\s*Source=${set}\\s*\\}`, 'g')
+    const names = new Set(target.icons ?? [])
+    const views = (target.views ?? []).flatMap(dir => {
+      const abs = join(REPO, target.crate, dir)
+      return readdirSync(abs).filter(f => /\.(kbview|kbcontrol)$/.test(f)).sort().map(f => join(abs, f))
+    })
+    for (const file of views) {
+      const where = relative(REPO, file).replace(/\\/g, '/')
+      const text = readFileSync(file, 'utf8')
+      const lineOf = index => text.slice(0, index).split('\n').length
+      // What each command shows, for the elements that take their icon from a command.
+      const commandIcon = new Map()
+      for (const m of text.matchAll(/<Command\b[^>]*>/g)) {
+        const name = /\bx:Name="([^"]+)"/.exec(m[0])
+        const icon = /\b(?:Large|Small)Icon="([^"]+)"/.exec(m[0])
+        if (name && icon) commandIcon.set(name[1], icon[1])
       }
-      const id = name.replace(/-/g, '_')
-      for (const theme of ['light', 'dark']) {
-        const suffix = theme === 'dark' ? '_dark' : ''
-        outputs.set(`${assets}/${theme}/${name}.svg`, toSvg(icon.small, 16, theme, INK))
-        entries.push(`  <Image Name="ico_${id}${suffix}" File="../../assets/icons/${theme}/${name}.svg"/>`)
+      for (const m of text.matchAll(reference)) {
+        if (icons.has(m[1])) names.add(m[1])
+        else desktopProblems.push(`${where}:${lineOf(m.index)}: unknown icon "${m[1]}"`)
+      }
+      // The rule of the large ribbon buttons holds on the desktop too: a 32 px drawing of its own.
+      for (const m of text.matchAll(/<Ribbon\w+\b[^>]*\bSize="Large"[^>]*>/g)) {
+        const own = /\bLargeIcon="([^"]+)"/.exec(m[0]) ?? /\bSmallIcon="([^"]+)"/.exec(m[0])
+        const command = /\bCommand="([^"]+)"/.exec(m[0])
+        const value = own ? own[1] : command ? commandIcon.get(command[1]) : undefined
+        const name = value === undefined ? undefined : new RegExp(reference.source).exec(value)?.[1]
+        if (name && icons.has(name) && !icons.get(name).large) {
+          desktopProblems.push(`${where}:${lineOf(m.index)}: "${name}" is shown by a large button but has no 32 px drawing (l: '...')`)
+        }
       }
     }
-    outputs.set(`${target.crate}/src/resources/icons.kbres`, [
+    for (const name of target.icons ?? []) {
+      if (!icons.has(name)) desktopProblems.push(`desktop.json: ${target.crate} asks for the unknown icon "${name}"`)
+    }
+    const assets = `${target.crate}/assets/icons`
+    const entries = []
+    for (const [theme, size] of [['light', 16], ['dark', 16], ['light', 32], ['dark', 32]]) owned.add(`${assets}/${theme}/${size}`)
+    for (const name of [...names].filter(n => icons.has(n)).sort()) {
+      const icon = icons.get(name)
+      for (const [shapes, size] of [[icon.small, 16], [icon.large, 32]]) {
+        if (!shapes) continue
+        const light = toSvg(shapes, size, 'light')
+        for (const [theme, svg] of [['light', light], ['dark', toSvg(shapes, size, 'dark')]]) {
+          if (theme === 'dark' && svg === light) continue
+          const qualifiers = (size === 32 ? '.size-32' : '') + (theme === 'dark' ? '.theme-dark' : '')
+          outputs.set(`${assets}/${theme}/${size}/${name}.svg`, svg)
+          entries.push(`  <Image Name="${name}${qualifiers}" File="../../assets/icons/${theme}/${size}/${name}.svg"/>`)
+        }
+      }
+    }
+    outputs.set(`${target.crate}/src/resources/${set}.kbres`, [
       '<?xml version="1.0" encoding="utf-8"?>',
-      '<!-- GENERATED by common/icons/build.mjs from common/icons/desktop.json - do not edit. -->',
       '<Resources Version="1">',
+      '  <!-- GENERATED by common/icons/build.mjs from common/icons/src and the views of this crate - do not edit. -->',
       ...entries,
       '</Resources>',
       '',
     ].join('\n'))
+  }
+  if (desktopProblems.length) {
+    console.error(desktopProblems.join('\n'))
+    process.exit(1)
   }
 }
 
