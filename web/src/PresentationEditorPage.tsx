@@ -16,21 +16,28 @@ import { useTranslation } from 'react-i18next'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { LayoutTemplate } from 'lucide-react'
 import {
-  AccessibilityIcon, AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, ArrowCornerIcon,
-  ArrowToTopIcon, ArrowUpRightIcon, BanIcon, BoldIcon, BringToFrontIcon, ChartColumnIcon,
+  AccessibilityIcon, AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, AnimationIcon,
+  ApplyAllIcon, ArrowCornerIcon, ArrowDownIcon, ArrowToTopIcon, ArrowUpIcon, ArrowUpRightIcon,
+  AutofitIcon, BanIcon, BoldIcon, BringForwardIcon, BringToFrontIcon, CalendarIcon, ChartColumnIcon,
   CheckboxEmptyIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ClearFormatIcon,
-  ClipboardRejectIcon, CloseIcon, CommentAddIcon, ConnectionIcon, CopyIcon, CropIcon, CurveIcon,
-  CutIcon, DeleteIcon, DistributeHorizontalIcon, DistributeVerticalIcon, DropletIcon, DuplicateIcon,
-  EditLineIcon, EyeIcon, EyeOffIcon, FileAddIcon, FileDownloadIcon, FillColorIcon, FilmIcon,
-  FlipHorizontalIcon, FlipVerticalIcon, FocusIcon, FontIcon, FormatPainterIcon, FullscreenIcon,
-  Grid3Icon, GroupIcon, HashIcon, ImageIcon, IndentDecreaseIcon, IndentIncreaseIcon, ItalicIcon,
-  LayersIcon, LayoutIcon, LinkIcon, ListBulletsIcon, ListChecksIcon, ListNumbersIcon, LockIcon,
-  MagicWandIcon, MagnetIcon, MaximizeIcon, MinimizeIcon, MinusIcon, MonitorIcon, ObjectAlignBottomIcon,
-  ObjectAlignCenterIcon, ObjectAlignLeftIcon, ObjectAlignMiddleIcon, ObjectAlignRightIcon,
-  ObjectAlignTopIcon, PasteIcon, PenNibIcon, PlayIcon, PlusIcon, PointerIcon, ReplaceIcon,
-  RotateRightIcon, SendToBackIcon, ShapesIcon, SlidersIcon, SparklesIcon, SquareIcon, StarToggleIcon,
-  StrikethroughIcon, SubscriptIcon, SuperscriptIcon, TableIcon, UnderlineIcon, UngroupIcon, UnlockIcon,
-  UserAddIcon, WaypointsIcon, WorkflowIcon, ZoomInIcon, ZoomOutIcon,
+  ClipboardRejectIcon, ClockIcon, CloseIcon, CommentAddIcon, ConnectionIcon, CopyIcon,
+  CornerRadiusIcon, CropIcon, CurveIcon, CutIcon, DeleteIcon, DistributeHorizontalIcon,
+  DistributeVerticalIcon, DropletIcon, DuplicateIcon, EditLineIcon, ExportAllIcon, EyeIcon, EyeOffIcon,
+  FileAddIcon, FileDownloadIcon, FillColorIcon, FlipHorizontalIcon, FlipVerticalIcon, FocusIcon,
+  FontCaseIcon, FontIcon, FormatPainterIcon, FullscreenIcon, Grid3Icon, GroupIcon, GuideHorizontalIcon,
+  GuideVerticalIcon, GuidesClearIcon, GuidesIcon, HorizontalRuleIcon, HourglassIcon, ImageExportIcon,
+  ImageFilterIcon, ImageIcon, ImageReplaceIcon, IndentDecreaseIcon, IndentIncreaseIcon, ItalicIcon,
+  LayoutIcon, LineIcon, LineSpacingIcon, LineStyleIcon, LineWeightIcon, LinkIcon, ListBulletsIcon,
+  ListChecksIcon, ListNumbersIcon, LockIcon, MagicWandIcon, MagnetIcon, MaximizeIcon, MinimizeIcon,
+  MinusIcon, MonitorIcon, ObjectAlignBottomIcon, ObjectAlignCenterIcon, ObjectAlignLeftIcon,
+  ObjectAlignMiddleIcon, ObjectAlignRightIcon, ObjectAlignTopIcon, OpacityIcon, OutlineIcon,
+  PaletteIcon, PasteIcon, PenNibIcon, PlayIcon, PlusIcon, PointerIcon, QuickStyleIcon, ReplaceIcon,
+  RotateRightIcon, SameHeightIcon, SameWidthIcon, SendBackwardIcon, SendToBackIcon, ShadowIcon,
+  ShapesIcon, SlideAddIcon, SlideBackgroundIcon, SlideNumberIcon, SlidersIcon, SquareIcon,
+  StarToggleIcon, StopwatchIcon, StretchHeightIcon, StretchWidthIcon, StrikethroughIcon, SubscriptIcon,
+  SuperscriptIcon, TableIcon, TextBoxIcon, TextColumnsIcon, TextEffectsIcon, TitleBoxIcon,
+  TransitionIcon, UnderlineIcon, UngroupIcon, UnlockIcon, UserAddIcon, WaypointsIcon, WorkflowIcon,
+  ZoomInIcon, ZoomOutIcon,
 } from './icons'
 import {
   docToParas, parasToDoc, parasToHtml, htmlToParas, parasToPlain, layoutRich,
@@ -1515,11 +1522,11 @@ function SlidePanel({
         { icon: <DeleteIcon size={15} />, label: t('common_delete'), danger: true, disabled: !hasTarget, onClick: onDeleteSelected },
       ],
       [
-        { icon: <PlusIcon size={15} />, label: t('pres_new_slide'), shortcut: 'Ctrl+M', onClick: () => onNewSlideAfter(sid) },
+        { icon: <SlideAddIcon size={15} />, label: t('pres_new_slide'), shortcut: 'Ctrl+M', onClick: () => onNewSlideAfter(sid) },
         {
-          icon: <FileAddIcon size={15} />, label: t('pres_ctx_create'), submenu: [
-            { icon: <FileAddIcon size={15} />, label: t('pres_ctx_create_editable'), onClick: () => onNewSlideAfter(sid) },
-            { icon: <ImageIcon size={15} />, label: `${t('pres_ctx_create_image')} 🍌`, disabled: !hasTarget, onClick: onCreateImageSelected },
+          icon: <SlideAddIcon size={15} />, label: t('pres_ctx_create'), submenu: [
+            { icon: <SlideAddIcon size={15} />, label: t('pres_ctx_create_editable'), onClick: () => onNewSlideAfter(sid) },
+            { icon: <ImageExportIcon size={15} />, label: `${t('pres_ctx_create_image')} 🍌`, disabled: !hasTarget, onClick: onCreateImageSelected },
           ],
         },
         { icon: <DuplicateIcon size={15} />, label: t('pres_ctx_dup_slide'), disabled: !hasTarget, onClick: onDuplicateSelected },
@@ -1528,16 +1535,16 @@ function SlidePanel({
           label: target?.is_hidden ? t('pres_show') : t('pres_hide'),
           disabled: !hasTarget, onClick: onToggleHiddenSelected,
         },
-        { icon: <ChevronLeftIcon size={15} />, label: t('pres_slide_move_up', { defaultValue: 'Monter' }), disabled: !hasTarget || slides.findIndex(s => s.id === sid) <= 0, onClick: () => { const i = slides.findIndex(s => s.id === sid); if (i > 0) onReorderSlide(i, i - 1) } },
-        { icon: <ChevronRightIcon size={15} />, label: t('pres_slide_move_down', { defaultValue: 'Descendre' }), disabled: !hasTarget || slides.findIndex(s => s.id === sid) >= slides.length - 1, onClick: () => { const i = slides.findIndex(s => s.id === sid); if (i < slides.length - 1) onReorderSlide(i, i + 1) } },
+        { icon: <ArrowUpIcon size={15} />, label: t('pres_slide_move_up', { defaultValue: 'Monter' }), disabled: !hasTarget || slides.findIndex(s => s.id === sid) <= 0, onClick: () => { const i = slides.findIndex(s => s.id === sid); if (i > 0) onReorderSlide(i, i - 1) } },
+        { icon: <ArrowDownIcon size={15} />, label: t('pres_slide_move_down', { defaultValue: 'Descendre' }), disabled: !hasTarget || slides.findIndex(s => s.id === sid) >= slides.length - 1, onClick: () => { const i = slides.findIndex(s => s.id === sid); if (i < slides.length - 1) onReorderSlide(i, i + 1) } },
       ],
       [
-        { icon: <DropletIcon size={15} />, label: t('pres_ctx_background'), disabled: !hasTarget, onClick: () => sid && onEditBackground(sid) },
+        { icon: <SlideBackgroundIcon size={15} />, label: t('pres_ctx_background'), disabled: !hasTarget, onClick: () => sid && onEditBackground(sid) },
         { icon: <LayoutIcon size={15} />, label: t('pres_ctx_layout'), disabled: true, submenu: [] },
-        { icon: <FormatPainterIcon size={15} />, label: t('pres_ctx_theme'), disabled: true },
+        { icon: <PaletteIcon size={15} />, label: t('pres_ctx_theme'), disabled: true },
       ],
       [
-        { icon: <ReplaceIcon size={15} />, label: t('pres_ctx_transition'), disabled: true },
+        { icon: <TransitionIcon size={15} />, label: t('pres_ctx_transition'), disabled: true },
       ],
       [
         { icon: <CommentAddIcon size={15} />, label: t('pres_ctx_comment'), shortcut: 'Ctrl+Alt+M', disabled: true },
@@ -3135,7 +3142,7 @@ function SlideCanvas({
         { label: t('pres_z_backward', { defaultValue: 'Reculer' }), onClick: () => arrangeZ('backward') },
         { label: t('pres_z_back', { defaultValue: "Mettre à l'arrière-plan" }), onClick: () => arrangeZ('back') },
       ] },
-      { icon: <DistributeHorizontalIcon size={15} />, label: t('pres_align', { defaultValue: 'Aligner' }), submenu: [
+      { icon: <ObjectAlignLeftIcon size={15} />, label: t('pres_align', { defaultValue: 'Aligner' }), submenu: [
         { label: t('pres_align_left', { defaultValue: 'Gauche' }), onClick: () => alignSel('left') },
         { label: t('pres_align_centerh', { defaultValue: 'Centrer (h)' }), onClick: () => alignSel('center') },
         { label: t('pres_align_right', { defaultValue: 'Droite' }), onClick: () => alignSel('right') },
@@ -3147,7 +3154,7 @@ function SlideCanvas({
       ] },
     ],
     [
-      { icon: <SparklesIcon size={15} />, label: t('pres_ctx_animate', { defaultValue: 'Animation' }), submenu: PRES_ANIMATIONS.map(a => (
+      { icon: <AnimationIcon size={15} />, label: t('pres_ctx_animate', { defaultValue: 'Animation' }), submenu: PRES_ANIMATIONS.map(a => (
         { label: t(a.nameKey, { defaultValue: a.label }), onClick: () => setAnimSel(a.type === 'none' ? null : { type: a.type }) }
       )) },
       { icon: <LinkIcon size={15} />, label: t('pres_ctx_link', { defaultValue: 'Lien' }), shortcut: 'Ctrl+K', onClick: () => linkEl(id) },
@@ -3155,10 +3162,10 @@ function SlideCanvas({
     [
       { icon: <FormatPainterIcon size={15} />, label: t('pres_ctx_copy_style', { defaultValue: 'Reproduire la mise en forme' }), onClick: () => copyStyle(id) },
       { icon: <FillColorIcon size={15} />, label: t('pres_ctx_paste_style', { defaultValue: 'Appliquer la mise en forme' }), disabled: !styleClipRef.current, onClick: () => pasteStyle() },
-      { icon: <DropletIcon size={15} />, label: t('pres_ctx_opacity', { defaultValue: 'Opacité' }), submenu: [100, 75, 50, 25].map(p => (
+      { icon: <OpacityIcon size={15} />, label: t('pres_ctx_opacity', { defaultValue: 'Opacité' }), submenu: [100, 75, 50, 25].map(p => (
         { label: `${p}%`, onClick: () => setOpacity(p / 100, id) }
       )) },
-      { icon: <SquareIcon size={15} />, label: t('pres_ctx_shadow', { defaultValue: 'Ombre portée' }), onClick: () => toggleShadow(id) },
+      { icon: <ShadowIcon size={15} />, label: t('pres_ctx_shadow', { defaultValue: 'Ombre portée' }), onClick: () => toggleShadow(id) },
       { icon: elc?.locked ? <UnlockIcon size={15} /> : <LockIcon size={15} />, label: elc?.locked ? t('pres_ctx_unlock', { defaultValue: 'Déverrouiller' }) : t('pres_ctx_lock', { defaultValue: 'Verrouiller' }), onClick: () => toggleLock(id) },
       { icon: <EyeOffIcon size={15} />, label: t('pres_ctx_hide', { defaultValue: 'Masquer' }), onClick: () => toggleHidden(id) },
     ],
@@ -3167,7 +3174,7 @@ function SlideCanvas({
         // Même galerie que le tableur / les documents : 144 géométries, groupées.
         <ShapeGallery current={(elc as ShapeElement | undefined)?.shape} t={t} onPick={k => { changeShape(k, id); close() }} />
       ) },
-      { icon: <FillColorIcon size={15} />, label: t('pres_ctx_shape_style', { defaultValue: 'Style rapide' }), customSubmenu: (close: () => void) => (
+      { icon: <QuickStyleIcon size={15} />, label: t('pres_ctx_shape_style', { defaultValue: 'Style rapide' }), customSubmenu: (close: () => void) => (
         <div className="grid grid-cols-4 gap-2 p-2 w-[200px] bg-white border border-border rounded-lg shadow-xl">
           {SHAPE_PRESETS.map((p, i) => (
             <button key={i} title={p.label} onClick={() => { applyShapeStyle(p, id); close() }}
@@ -3176,13 +3183,13 @@ function SlideCanvas({
         </div>
       ) },
       ...(elc?.type === 'shape' && (elc as ShapeElement).shape === 'roundRect' ? [
-        { icon: <SlidersIcon size={15} />, label: t('pres_ctx_corner', { defaultValue: "Rayon d'angle" }), submenu: [8, 16, 24, 40].map(r => (
+        { icon: <CornerRadiusIcon size={15} />, label: t('pres_ctx_corner', { defaultValue: "Rayon d'angle" }), submenu: [8, 16, 24, 40].map(r => (
           { label: `${r} px`, onClick: () => setCornerRadius(r, id) }
         )) },
       ] : []),
     ]] as CtxItem[][] : []),
     ...(elc?.type === 'image' ? [[
-      { icon: <ImageIcon size={15} />, label: t('pres_ctx_filters', { defaultValue: 'Filtres' }), submenu: [
+      { icon: <ImageFilterIcon size={15} />, label: t('pres_ctx_filters', { defaultValue: 'Filtres' }), submenu: [
         { label: t('pres_filter_none', { defaultValue: 'Aucun' }), onClick: () => setImgFilters(undefined, id) },
         { label: t('pres_filter_gray', { defaultValue: 'Niveaux de gris' }), onClick: () => setImgFilters({ grayscale: 1 }, id) },
         { label: t('pres_filter_sepia', { defaultValue: 'Sépia' }), onClick: () => setImgFilters({ sepia: 0.8 }, id) },
@@ -3193,13 +3200,13 @@ function SlideCanvas({
         { label: t('pres_filter_blur', { defaultValue: 'Flou' }), onClick: () => setImgFilters({ blur: 2 }, id) },
         { label: t('pres_filter_cool', { defaultValue: 'Froid (N&B doux)' }), onClick: () => setImgFilters({ grayscale: 0.6, brightness: 1.05 }, id) },
       ] },
-      { icon: <SquareIcon size={15} />, label: t('pres_ctx_img_border', { defaultValue: 'Bordure' }), submenu: [
+      { icon: <OutlineIcon size={15} />, label: t('pres_ctx_img_border', { defaultValue: 'Bordure' }), submenu: [
         { label: t('pres_border_none', { defaultValue: 'Aucune' }), onClick: () => setImgBorder(undefined, id) },
         { label: t('pres_border_thin', { defaultValue: 'Fine noire' }), onClick: () => setImgBorder({ color: '#202124', width: 2 }, id) },
         { label: t('pres_border_white', { defaultValue: 'Épaisse blanche' }), onClick: () => setImgBorder({ color: '#ffffff', width: 8 }, id) },
         { label: t('pres_border_accent', { defaultValue: 'Accent bleu' }), onClick: () => setImgBorder({ color: '#1a73e8', width: 4 }, id) },
       ] },
-      { icon: <SlidersIcon size={15} />, label: t('pres_ctx_corner', { defaultValue: "Rayon d'angle" }), submenu: [0, 8, 16, 32].map(r => (
+      { icon: <CornerRadiusIcon size={15} />, label: t('pres_ctx_corner', { defaultValue: "Rayon d'angle" }), submenu: [0, 8, 16, 32].map(r => (
         { label: `${r} px`, onClick: () => setImgRadius(r, id) }
       )) },
       { icon: <DropletIcon size={15} />, label: t('pres_ctx_tint', { defaultValue: 'Teinte' }), submenu: [
@@ -3210,23 +3217,23 @@ function SlideCanvas({
       ] },
     ]] as CtxItem[][] : []),
     ...(elc?.type === 'text' ? [[
-      { icon: <SparklesIcon size={15} />, label: t('pres_ctx_text_effects', { defaultValue: 'Effets de texte' }), submenu: [
+      { icon: <TextEffectsIcon size={15} />, label: t('pres_ctx_text_effects', { defaultValue: 'Effets de texte' }), submenu: [
         { label: t('pres_txt_shadow', { defaultValue: 'Ombre' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textShadow: (e as TextElement).textShadow ? undefined : true } as SlideElement : e, id) },
         { label: t('pres_txt_outline', { defaultValue: 'Contour' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textOutline: (e as TextElement).textOutline ? undefined : { color: '#202124', width: 1 } } as SlideElement : e, id) },
         { label: t('pres_txt_wordart_b', { defaultValue: 'WordArt bleu' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, wordArt: { from: '#4f9cff', to: '#1a56c4' } } as SlideElement : e, id) },
         { label: t('pres_txt_wordart_g', { defaultValue: 'WordArt or' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, wordArt: { from: '#ffd86b', to: '#c98a00' } } as SlideElement : e, id) },
         { label: t('pres_txt_wordart_off', { defaultValue: 'Sans WordArt' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, wordArt: undefined } as SlideElement : e, id) },
       ] },
-      { icon: <FontIcon size={15} />, label: t('pres_ctx_case', { defaultValue: 'Casse' }), submenu: [
+      { icon: <FontCaseIcon size={15} />, label: t('pres_ctx_case', { defaultValue: 'Casse' }), submenu: [
         { label: t('pres_case_normal', { defaultValue: 'Normale' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textTransform: undefined } as SlideElement : e, id) },
         { label: t('pres_case_upper', { defaultValue: 'MAJUSCULES' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textTransform: 'upper' } as SlideElement : e, id) },
         { label: t('pres_case_lower', { defaultValue: 'minuscules' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textTransform: 'lower' } as SlideElement : e, id) },
         { label: t('pres_case_cap', { defaultValue: 'Capitales' }), onClick: () => updateSel(e => e.type === 'text' ? { ...e, textTransform: 'capitalize' } as SlideElement : e, id) },
       ] },
-      { icon: <SlidersIcon size={15} />, label: t('pres_ctx_letter_spacing', { defaultValue: 'Espacement' }), submenu: [0, 1, 2, 4].map(s => (
+      { icon: <LineSpacingIcon size={15} />, label: t('pres_ctx_letter_spacing', { defaultValue: 'Espacement' }), submenu: [0, 1, 2, 4].map(s => (
         { label: `${s} px`, onClick: () => updateSel(e => e.type === 'text' ? { ...e, letterSpacing: s } as SlideElement : e, id) }
       )) },
-      { icon: <LayersIcon size={15} />, label: t('pres_ctx_columns', { defaultValue: 'Colonnes' }), submenu: [
+      { icon: <TextColumnsIcon size={15} />, label: t('pres_ctx_columns', { defaultValue: 'Colonnes' }), submenu: [
         { label: '1', onClick: () => updateSel(e => e.type === 'text' ? { ...e, columns: 1 } as SlideElement : e, id) },
         { label: '2', onClick: () => updateSel(e => e.type === 'text' ? { ...e, columns: 2 } as SlideElement : e, id) },
       ] },
@@ -3235,8 +3242,8 @@ function SlideCanvas({
       { icon: <ArrowUpRightIcon size={15} />, label: (elc as LineElement).arrowEnd ? t('pres_arrow_end_off', { defaultValue: 'Flèche fin : retirer' }) : t('pres_arrow_end_on', { defaultValue: 'Flèche à la fin' }), onClick: () => toggleArrowEnd(id) },
       { icon: <ArrowUpRightIcon size={15} />, label: (elc as LineElement).arrowStart ? t('pres_arrow_start_off', { defaultValue: 'Flèche début : retirer' }) : t('pres_arrow_start_on', { defaultValue: 'Flèche au début' }), onClick: () => toggleArrowStart(id) },
       { icon: <SlidersIcon size={15} />, label: t('pres_arrow_size', { defaultValue: 'Taille de flèche' }), submenu: [8, 12, 18, 26].map(n => ({ label: `${n} px`, onClick: () => setArrowSize(n, id) })) },
-      { icon: <MinusIcon size={15} />, label: t('pres_line_width', { defaultValue: 'Épaisseur' }), submenu: [1, 2, 4, 6, 10].map(n => ({ label: `${n} px`, onClick: () => setLineWidth(n, id) })) },
-      { icon: <MinusIcon size={15} />, label: t('pres_line_style', { defaultValue: 'Style de trait' }), submenu: [
+      { icon: <LineWeightIcon size={15} />, label: t('pres_line_width', { defaultValue: 'Épaisseur' }), submenu: [1, 2, 4, 6, 10].map(n => ({ label: `${n} px`, onClick: () => setLineWidth(n, id) })) },
+      { icon: <LineStyleIcon size={15} />, label: t('pres_line_style', { defaultValue: 'Style de trait' }), submenu: [
         { label: t('pres_dash_solid', { defaultValue: 'Plein' }), onClick: () => setLineDash('solid', id) },
         { label: t('pres_dash_dashed', { defaultValue: 'Tirets' }), onClick: () => setLineDash('dashed', id) },
         { label: t('pres_dash_dotted', { defaultValue: 'Pointillés' }), onClick: () => setLineDash('dotted', id) },
@@ -3253,19 +3260,19 @@ function SlideCanvas({
       { icon: <DeleteIcon size={15} />, label: t('common_delete'), disabled: true },
     ],
     [
-      { icon: <DropletIcon size={15} />, label: t('pres_ctx_background'), onClick: () => onEditBackground() },
+      { icon: <SlideBackgroundIcon size={15} />, label: t('pres_ctx_background'), onClick: () => onEditBackground() },
       { icon: <LayoutIcon size={15} />, label: t('pres_ctx_layout'), customSubmenu: layoutGrid },
-      { icon: <FormatPainterIcon size={15} />, label: t('pres_ctx_theme'), disabled: true },
+      { icon: <PaletteIcon size={15} />, label: t('pres_ctx_theme'), disabled: true },
     ],
-    [{ icon: <ReplaceIcon size={15} />, label: t('pres_ctx_transition'), disabled: true }],
+    [{ icon: <TransitionIcon size={15} />, label: t('pres_ctx_transition'), disabled: true }],
     [{ icon: <CommentAddIcon size={15} />, label: t('pres_ctx_comment'), shortcut: 'Ctrl+Alt+M', disabled: true }],
     [{
-      icon: <HashIcon size={15} />, label: t('pres_guides'), submenu: [
+      icon: <GuidesIcon size={15} />, label: t('pres_guides'), submenu: [
         { icon: <EyeIcon size={15} />, label: t('pres_guides_show'), onClick: () => setShowGuides(s => !s) },
-        { icon: <PlusIcon size={15} />, label: t('pres_guides_add_v'), onClick: () => addGuide('v') },
-        { icon: <PlusIcon size={15} />, label: t('pres_guides_add_h'), onClick: () => addGuide('h') },
-        { icon: <DistributeVerticalIcon size={15} />, label: t('pres_guides_edit'), onClick: () => setShowGuides(true) },
-        { icon: <DeleteIcon size={15} />, label: t('pres_guides_clear'), onClick: () => setGuides([]) },
+        { icon: <GuideVerticalIcon size={15} />, label: t('pres_guides_add_v'), onClick: () => addGuide('v') },
+        { icon: <GuideHorizontalIcon size={15} />, label: t('pres_guides_add_h'), onClick: () => addGuide('h') },
+        { icon: <GuidesIcon size={15} />, label: t('pres_guides_edit'), onClick: () => setShowGuides(true) },
+        { icon: <GuidesClearIcon size={15} />, label: t('pres_guides_clear'), onClick: () => setGuides([]) },
       ],
     }],
   ]
@@ -3595,7 +3602,7 @@ function SlideCanvas({
                         <div className="absolute left-0 top-9 z-50 w-[340px] bg-white border border-border rounded-lg shadow-xl py-1.5 text-sm">
                           {[
                             { m: 'none' as const, icon: <BanIcon size={15} />, label: t('pres_fit_none') },
-                            { m: 'shape' as const, icon: <DistributeVerticalIcon size={15} />, label: t('pres_fit_shape') },
+                            { m: 'shape' as const, icon: <AutofitIcon size={15} />, label: t('pres_fit_shape') },
                             { m: 'shrink' as const, icon: <MinimizeIcon size={15} />, label: t('pres_fit_text') },
                           ].map(opt => (
                             <button
@@ -4213,9 +4220,9 @@ function SlideToolbar({
       ) : isImage ? (
         <div className="flex items-center gap-0.5 flex-shrink-0">
           <button title={t('pres_crop')} onClick={onCrop} className="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:bg-surface-2"><CropIcon size={16} /></button>
-          <button title={t('pres_recolor')} className={phBtn}><ImageIcon size={16} /></button>
+          <button title={t('pres_recolor')} className={phBtn}><ImageReplaceIcon size={16} /></button>
           <div className="w-px h-5 bg-border mx-1" />
-          <button onClick={onReplaceImage} className={lbl}><ImageIcon size={14} /> {t('pres_img_replace')}</button>
+          <button onClick={onReplaceImage} className={lbl}><ImageReplaceIcon size={14} /> {t('pres_img_replace')}</button>
           <button className={lbl}>{t('pres_ctx_format')}</button>
           <button className={lbl}>{t('pres_ctx_animate')}</button>
         </div>
@@ -5559,7 +5566,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
           onChange: (v: string) => api()?.setOpacity(parseInt(v, 10) / 100),
         },
         {
-          id: 'shadow', kind: 'button', icon: <SquareIcon size={15} />,
+          id: 'shadow', kind: 'button', icon: <ShadowIcon size={15} />,
           label: t('pres_ctx_shadow', { defaultValue: 'Ombre portée' }),
           onClick: () => api()?.toggleShadow(),
         },
@@ -5601,9 +5608,9 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
         { id: 'new', kind: 'button', icon: <FileAddIcon size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => handleNewSlideAfter(null) },
         { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: handleDuplicateSelected },
         { id: 'pdf', kind: 'button', icon: <FileDownloadIcon size={15} />, label: t('pres_export_pdf', { defaultValue: 'Exporter en PDF' }), onClick: handleExportPdf },
-        { id: 'png', kind: 'button', icon: <ImageIcon size={15} />, label: t('pres_export_png', { defaultValue: 'Exporter la diapo (PNG)' }), onClick: exportSlidePng },
-        { id: 'jpg', kind: 'button', icon: <ImageIcon size={15} />, label: t('pres_export_jpg', { defaultValue: 'Exporter la diapo (JPG)' }), onClick: () => exportSlideImg('jpeg') },
-        { id: 'pngall', kind: 'button', icon: <ImageIcon size={15} />, label: t('pres_export_png_all', { defaultValue: 'Exporter tout (PNG)' }), onClick: exportAllPng },
+        { id: 'png', kind: 'button', icon: <ImageExportIcon size={15} />, label: t('pres_export_png', { defaultValue: 'Exporter la diapo (PNG)' }), onClick: exportSlidePng },
+        { id: 'jpg', kind: 'button', icon: <ImageExportIcon size={15} />, label: t('pres_export_jpg', { defaultValue: 'Exporter la diapo (JPG)' }), onClick: () => exportSlideImg('jpeg') },
+        { id: 'pngall', kind: 'button', icon: <ExportAllIcon size={15} />, label: t('pres_export_png_all', { defaultValue: 'Exporter tout (PNG)' }), onClick: exportAllPng },
       ] },
       { id: 'show', label: t('pres_grp_view', { defaultValue: 'Affichage' }), items: [
         { id: 'slideshow', kind: 'button', size: 'large', icon: <PlayIcon size={22} />, label: t('pres_slideshow'), onClick: () => setPresenterMode(true) },
@@ -5628,24 +5635,24 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
       { id: 'order', label: t('pres_arrange', { defaultValue: 'Ordre' }), items: [
         { id: 'zf', kind: 'button', size: 'large', icon: <BringToFrontIcon size={22} />, label: t('pres_z_front', { defaultValue: 'Premier plan' }), onClick: () => api()?.zorder('front') },
         { id: 'zb', kind: 'button', size: 'large', icon: <SendToBackIcon size={22} />, label: t('pres_z_back', { defaultValue: 'Arrière-plan' }), onClick: () => api()?.zorder('back') },
-        { id: 'zfw', kind: 'button', icon: <ChevronRightIcon size={15} />, label: t('pres_z_forward', { defaultValue: 'Avancer' }), onClick: () => api()?.zorder('forward') },
-        { id: 'zbw', kind: 'button', icon: <ChevronLeftIcon size={15} />, label: t('pres_z_backward', { defaultValue: 'Reculer' }), onClick: () => api()?.zorder('backward') },
+        { id: 'zfw', kind: 'button', icon: <BringForwardIcon size={15} />, label: t('pres_z_forward', { defaultValue: 'Avancer' }), onClick: () => api()?.zorder('forward') },
+        { id: 'zbw', kind: 'button', icon: <SendBackwardIcon size={15} />, label: t('pres_z_backward', { defaultValue: 'Reculer' }), onClick: () => api()?.zorder('backward') },
       ] },
       { id: 'group', label: t('pres_grp_group', { defaultValue: 'Grouper' }), items: [
         { id: 'grp', kind: 'button', icon: <GroupIcon size={15} />, label: t('pres_ctx_group', { defaultValue: 'Grouper' }), disabled: !(api()?.canGroup() ?? false), onClick: () => api()?.group() },
         { id: 'ungrp', kind: 'button', icon: <UngroupIcon size={15} />, label: t('pres_ctx_ungroup', { defaultValue: 'Dégrouper' }), disabled: !(api()?.canUngroup() ?? false), onClick: () => api()?.ungroup() },
       ] },
       { id: 'sizerot', label: t('pres_grp_sizerot', { defaultValue: 'Taille & rotation' }), items: [
-        { id: 'mw', kind: 'button', icon: <DistributeHorizontalIcon size={15} />, label: t('pres_match_w', { defaultValue: 'Même largeur' }), onClick: () => api()?.matchSize('w') },
-        { id: 'mh', kind: 'button', icon: <DistributeVerticalIcon size={15} />, label: t('pres_match_h', { defaultValue: 'Même hauteur' }), onClick: () => api()?.matchSize('h') },
+        { id: 'mw', kind: 'button', icon: <SameWidthIcon size={15} />, label: t('pres_match_w', { defaultValue: 'Même largeur' }), onClick: () => api()?.matchSize('w') },
+        { id: 'mh', kind: 'button', icon: <SameHeightIcon size={15} />, label: t('pres_match_h', { defaultValue: 'Même hauteur' }), onClick: () => api()?.matchSize('h') },
         { id: 'ms', kind: 'button', icon: <FullscreenIcon size={15} />, label: t('pres_match_size', { defaultValue: 'Même taille' }), onClick: () => api()?.matchSize('both') },
         { id: 'swap', kind: 'button', icon: <ReplaceIcon size={15} />, label: t('pres_swap', { defaultValue: 'Échanger' }), onClick: () => api()?.swapPositions() },
         { id: 'rot90', kind: 'button', icon: <RotateRightIcon size={15} />, label: t('pres_rotate90', { defaultValue: 'Pivoter 90°' }), onClick: () => api()?.rotateSelBy(90) },
         { id: 'fliph', kind: 'button', icon: <FlipHorizontalIcon size={15} />, label: t('pres_flip_h', { defaultValue: 'Miroir H' }), onClick: () => api()?.flipSel('h') },
         { id: 'flipv', kind: 'button', icon: <FlipVerticalIcon size={15} />, label: t('pres_flip_v', { defaultValue: 'Miroir V' }), onClick: () => api()?.flipSel('v') },
         { id: 'csld', kind: 'button', icon: <FocusIcon size={15} />, label: t('pres_center_slide', { defaultValue: 'Centrer sur la diapo' }), onClick: () => api()?.centerSelOnSlide() },
-        { id: 'strw', kind: 'button', icon: <DistributeHorizontalIcon size={15} />, label: t('pres_stretch_w', { defaultValue: 'Étirer en largeur' }), onClick: () => api()?.stretchToSlide('h') },
-        { id: 'strh', kind: 'button', icon: <DistributeVerticalIcon size={15} />, label: t('pres_stretch_h', { defaultValue: 'Étirer en hauteur' }), onClick: () => api()?.stretchToSlide('v') },
+        { id: 'strw', kind: 'button', icon: <StretchWidthIcon size={15} />, label: t('pres_stretch_w', { defaultValue: 'Étirer en largeur' }), onClick: () => api()?.stretchToSlide('h') },
+        { id: 'strh', kind: 'button', icon: <StretchHeightIcon size={15} />, label: t('pres_stretch_h', { defaultValue: 'Étirer en hauteur' }), onClick: () => api()?.stretchToSlide('v') },
       ] },
       { id: 'objops', label: t('pres_grp_object', { defaultValue: 'Objet' }), items: [
         { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('pres_ctx_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => api()?.duplicate() },
@@ -5662,20 +5669,20 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
           onChange: (v: string) => api()?.setAnimExit(v) },
       ] },
       { id: 'animtiming', label: t('pres_anim_timing', { defaultValue: 'Minutage' }), items: [
-        { id: 'andur', kind: 'dropdown', icon: <FilmIcon size={15} />, value: String(api()?.animMeta().duration ?? 450), width: 110,
+        { id: 'andur', kind: 'dropdown', icon: <StopwatchIcon size={15} />, value: String(api()?.animMeta().duration ?? 450), width: 110,
           options: [['250', '0,25 s'], ['450', '0,5 s'], ['1000', '1 s'], ['2000', '2 s']].map(([v, l]) => ({ value: v, label: l })),
           onChange: (v: string) => api()?.setAnimDuration(parseInt(v, 10)) },
-        { id: 'andelay', kind: 'dropdown', icon: <FilmIcon size={15} />, value: String(api()?.animMeta().delay ?? 0), width: 120,
+        { id: 'andelay', kind: 'dropdown', icon: <HourglassIcon size={15} />, value: String(api()?.animMeta().delay ?? 0), width: 120,
           options: [['0', 'Sans délai'], ['250', '0,25 s'], ['500', '0,5 s'], ['1000', '1 s']].map(([v, l]) => ({ value: v, label: l })),
           onChange: (v: string) => api()?.setAnimDelay(parseInt(v, 10)) },
       ] },
     ] },
     { id: 'transtab', label: t('pres_tab_transitions', { defaultValue: 'Transitions' }), groups: [
       { id: 'trans', label: t('pres_transition', { defaultValue: 'Transition' }), items: [
-        { id: 'tr', kind: 'dropdown', icon: <FilmIcon size={15} />, value: activeSlide?.transition?.type ?? 'none', width: 160,
+        { id: 'tr', kind: 'dropdown', icon: <TransitionIcon size={15} />, value: activeSlide?.transition?.type ?? 'none', width: 160,
           options: PRES_TRANSITIONS.map(x => ({ value: x.type, label: t(x.nameKey, { defaultValue: x.label }) })),
           onChange: (v: string) => setSlideTransition(v) },
-        { id: 'trdur', kind: 'dropdown', icon: <FilmIcon size={15} />, value: String(activeSlide?.transition?.duration ?? 500), width: 110,
+        { id: 'trdur', kind: 'dropdown', icon: <ClockIcon size={15} />, value: String(activeSlide?.transition?.duration ?? 500), width: 110,
           options: [['250', '0,25 s'], ['500', '0,5 s'], ['1000', '1 s'], ['1500', '1,5 s']].map(([v, l]) => ({ value: v, label: l })),
           onChange: (v: string) => setSlideTransition(activeSlide?.transition?.type ?? 'fade', parseInt(v, 10)) },
       ] },
@@ -5694,9 +5701,9 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
   const mobileTabs: RibbonTab[] = !isMobileView ? [] : [
     { id: 'insert', label: t('doc_tab_insert', { defaultValue: 'Insertion' }), groups: [
       { id: 'ins-text', label: t('pres_grp_text', { defaultValue: 'Texte' }), items: [
-        { id: 'i-title', kind: 'button', icon: <FontIcon size={15} />, label: t('pres_preset_title', { defaultValue: 'Zone de titre' }),
+        { id: 'i-title', kind: 'button', icon: <TitleBoxIcon size={15} />, label: t('pres_preset_title', { defaultValue: 'Zone de titre' }),
           onClick: () => insertTextBox(t('pres_title_sample', { defaultValue: 'Titre' }), { fontSize: 44, w: 0.7, h: 0.18, y: 0.18, bold: true }) },
-        { id: 'i-body', kind: 'button', icon: <AlignLeftIcon size={15} />, label: t('pres_preset_body', { defaultValue: 'Zone de texte' }),
+        { id: 'i-body', kind: 'button', icon: <TextBoxIcon size={15} />, label: t('pres_preset_body', { defaultValue: 'Zone de texte' }),
           onClick: () => insertTextBox(t('pres_body_sample', { defaultValue: 'Corps du texte' }), { fontSize: 20, w: 0.7, h: 0.3, y: 0.4, align: 'left' }) },
         { id: 'i-bullets', kind: 'button', icon: <ListBulletsIcon size={15} />, label: t('pres_preset_bullets', { defaultValue: 'Liste à puces' }),
           onClick: () => insertTextBox('• …\n• …\n• …', { fontSize: 22, w: 0.7, h: 0.3, y: 0.38, align: 'left' }) },
@@ -5706,17 +5713,17 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
         { id: 'i-rect', kind: 'button', icon: <SquareIcon size={15} />, label: t('pres_shape_rect', { defaultValue: 'Rectangle' }), onClick: () => insertShapeAt('rect') },
         { id: 'i-ellipse', kind: 'button', icon: <ShapeGlyph kind="ellipse" width={15} height={15} />, label: t('pres_shape_ellipse', { defaultValue: 'Ellipse' }), onClick: () => insertShapeAt('ellipse') },
         { id: 'i-arrowsh', kind: 'button', icon: <ShapeGlyph kind="arrow" width={15} height={15} />, label: t('pres_shape_block_arrow', { defaultValue: 'Bloc flèche' }), onClick: () => insertShapeAt('arrow') },
-        { id: 'i-line', kind: 'button', icon: <MinusIcon size={15} />, label: t('pres_line', { defaultValue: 'Trait' }), onClick: () => insertLineEl('straight') },
+        { id: 'i-line', kind: 'button', icon: <LineIcon size={15} />, label: t('pres_line', { defaultValue: 'Trait' }), onClick: () => insertLineEl('straight') },
         { id: 'i-arrow', kind: 'button', icon: <ArrowUpRightIcon size={15} />, label: t('pres_line_arrow', { defaultValue: 'Flèche' }), onClick: () => insertLineEl('arrow') },
         { id: 'i-table', kind: 'button', icon: <TableIcon size={15} />, label: t('pres_table', { defaultValue: 'Tableau' }), onClick: () => insertTable(3, 3) },
         { id: 'i-chart', kind: 'button', icon: <ChartColumnIcon size={15} />, label: t('pres_chart', { defaultValue: 'Graphique' }), onClick: () => insertChart('column') },
         { id: 'i-smart', kind: 'button', icon: <WorkflowIcon size={15} />, label: t('pres_smartart', { defaultValue: 'SmartArt' }), onClick: () => insertSmartArt('process') },
       ] },
       { id: 'ins-field', label: t('pres_grp_fields', { defaultValue: 'Champs' }), items: [
-        { id: 'f-num', kind: 'button', icon: <HashIcon size={15} />, label: t('pres_field_number', { defaultValue: 'Numéro' }), onClick: () => insertField('number') },
-        { id: 'f-date', kind: 'button', icon: <HashIcon size={15} />, label: t('pres_field_date', { defaultValue: 'Date' }), onClick: () => insertField('date') },
-        { id: 'f-time', kind: 'button', icon: <HashIcon size={15} />, label: t('pres_field_time', { defaultValue: 'Heure' }), onClick: () => insertField('time') },
-        { id: 'f-sep', kind: 'button', icon: <MinusIcon size={15} />, label: t('pres_preset_separator', { defaultValue: 'Trait séparateur' }), onClick: insertSeparator },
+        { id: 'f-num', kind: 'button', icon: <SlideNumberIcon size={15} />, label: t('pres_field_number', { defaultValue: 'Numéro' }), onClick: () => insertField('number') },
+        { id: 'f-date', kind: 'button', icon: <CalendarIcon size={15} />, label: t('pres_field_date', { defaultValue: 'Date' }), onClick: () => insertField('date') },
+        { id: 'f-time', kind: 'button', icon: <ClockIcon size={15} />, label: t('pres_field_time', { defaultValue: 'Heure' }), onClick: () => insertField('time') },
+        { id: 'f-sep', kind: 'button', icon: <HorizontalRuleIcon size={15} />, label: t('pres_preset_separator', { defaultValue: 'Trait séparateur' }), onClick: insertSeparator },
       ] },
     ] },
     // Onglet CONTEXTUEL : n'apparaît que lorsqu'un objet est sélectionné.
@@ -5744,7 +5751,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
         { id: 'clr', kind: 'button' as const, icon: <ClearFormatIcon size={15} />, tooltip: t('pres_clear_fmt'), onClick: () => txtFmt('clear') },
       ] }] : []),
       ...(selectedEl?.type === 'image' ? [{ id: 'fmt-img', label: t('pres_tool_image', { defaultValue: 'Image' }), items: [
-        { id: 'repl', kind: 'button' as const, icon: <ImageIcon size={15} />, label: t('pres_img_replace', { defaultValue: 'Remplacer' }), onClick: pickAndReplaceSelectedImage },
+        { id: 'repl', kind: 'button' as const, icon: <ImageReplaceIcon size={15} />, label: t('pres_img_replace', { defaultValue: 'Remplacer' }), onClick: pickAndReplaceSelectedImage },
         { id: 'crop', kind: 'button' as const, icon: <CropIcon size={15} />, label: t('pres_crop', { defaultValue: 'Rogner' }), onClick: () => setCropSignal(s => s + 1) },
       ] }] : []),
       { id: 'fmt-arr', label: t('pres_tab_arrange', { defaultValue: 'Disposition' }), items: [
@@ -6049,7 +6056,7 @@ function PresentationEditor({ onReplaced }: { onReplaced: (reason: ReplacedReaso
                     className="w-7 h-[22px] flex items-center justify-center rounded border border-border text-text-secondary hover:bg-surface-2"><ImageIcon size={14} /></button>
                 </div>
                 <button onClick={applyBgToAll} className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary hover:text-primary transition-colors">
-                  <LayersIcon size={12} /> {t('pres_bg_apply_all', { defaultValue: 'Appliquer à toutes les diapos' })}
+                  <ApplyAllIcon size={12} /> {t('pres_bg_apply_all', { defaultValue: 'Appliquer à toutes les diapos' })}
                 </button>
               </div>
               <div className="mb-3">

@@ -128,7 +128,7 @@ function WhiteboardStartContent({ onOpen }: { onOpen: (id: string) => void }) {
     onClick:  () => onOpen(b.id),
     actions: [
       { id: 'open',  label: t('common_open', { defaultValue: 'Ouvrir' }), icon: <OpenExternalIcon size={15} />, onClick: () => onOpen(b.id) },
-      { id: 'dup',   label: t('common_duplicate'),                        icon: <CopyIcon size={15} />,         onClick: () => dupMut.mutate(b.id) },
+      { id: 'dup',   label: t('common_duplicate'),                        icon: <DuplicateIcon size={15} />,         onClick: () => dupMut.mutate(b.id) },
       { id: 'trash', label: t('wb_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => trashMut.mutate(b.id) },
     ],
   }))
@@ -1669,7 +1669,7 @@ function WhiteboardEditor({ boardId, onBack, onOpen }: { boardId: string; onBack
           ] },
           { id: 'edit', label: t('wb_grp_edit', { defaultValue: 'Édition' }), items: [
             // No Undo/Redo here: they live in the tab-strip action block, above the ribbon.
-            { id: 'dup', kind: 'button', size: 'small', label: t('wb_ctx_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyIcon size={16} />, disabled: selectedIds.length === 0, onClick: () => duplicateMany(selectedIds) },
+            { id: 'dup', kind: 'button', size: 'small', label: t('wb_ctx_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={16} />, disabled: selectedIds.length === 0, onClick: () => duplicateMany(selectedIds) },
             { id: 'del', kind: 'button', size: 'small', label: t('common_delete', { defaultValue: 'Supprimer' }), icon: <DeleteIcon size={16} />, disabled: selectedIds.length === 0, onClick: deleteSelected },
             // Mobile : les propriétés de l'objet sélectionné à UN tap depuis l'onglet
             // par défaut (elles vivent aussi dans l'onglet « Outils »).

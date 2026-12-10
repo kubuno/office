@@ -7,8 +7,8 @@ import {
   ChartAreaIcon, ChartLineIcon, CheckIcon, ChevronDownIcon, CloseIcon, CodeIcon, CopyIcon, CurveIcon,
   DeleteIcon, DuplicateIcon, FileAddIcon, FindIcon, FontColorIcon, FontIcon, FullscreenIcon, Grid3Icon,
   Heading1Icon, Heading2Icon, ListNumbersIcon, MaximizeIcon, MinusIcon, OpenExternalIcon, PackageIcon,
-  PaletteIcon, ParenthesesIcon, PlusIcon, RotateRightIcon, SelectAreaIcon, SigmaIcon, SparklesIcon,
-  StarToggleIcon, TableIcon, TargetIcon, WaypointsIcon,
+  PaletteIcon, ParenthesesIcon, PilcrowIcon, PlusIcon, RotateRightIcon, SelectAreaIcon, SigmaIcon,
+  SparklesIcon, StarToggleIcon, TableIcon, TargetIcon, WaypointsIcon, ZoomInIcon,
 } from './icons'
 import type { RibbonTab, RibbonItem } from './ribbon/types'
 import katex from 'katex'
@@ -946,7 +946,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
     { kind: 'graph', icon: <ChartLineIcon size={18} />, label: t('math_add_graph', { defaultValue: 'Graphe' }) },
     { kind: 'h1', icon: <Heading1Icon size={18} />, label: t('math_text_h1', { defaultValue: 'Titre' }) },
     { kind: 'h2', icon: <Heading2Icon size={18} />, label: t('math_text_h2', { defaultValue: 'Sous-titre' }) },
-    { kind: 'p', icon: <FontIcon size={18} />, label: t('math_text_p', { defaultValue: 'Paragraphe' }) },
+    { kind: 'p', icon: <PilcrowIcon size={18} />, label: t('math_text_p', { defaultValue: 'Paragraphe' }) },
   ]
   const dockPanels: Record<string, DockPanel> = {
     objects: {
@@ -1221,7 +1221,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
     splitItems: [
       { id: 'ins-h1', kind: 'button', icon: <Heading1Icon size={15} />, label: t('math_style_title', { defaultValue: 'Titre' }), onClick: () => addBlockBottom('h1') },
       { id: 'ins-h2', kind: 'button', icon: <Heading2Icon size={15} />, label: t('math_style_subtitle', { defaultValue: 'Sous-titre' }), onClick: () => addBlockBottom('h2') },
-      { id: 'ins-p', kind: 'button', icon: <FontIcon size={15} />, label: t('math_style_paragraph', { defaultValue: 'Paragraphe' }), onClick: () => addBlockBottom('p') },
+      { id: 'ins-p', kind: 'button', icon: <PilcrowIcon size={15} />, label: t('math_style_paragraph', { defaultValue: 'Paragraphe' }), onClick: () => addBlockBottom('p') },
     ],
   }
   const insertBlocksGroup = {
@@ -1261,7 +1261,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
       { id: 'ins-struct', label: t('math_grp_structures', { defaultValue: 'Structures' }), items: [eqGal('g-struct', eqOpts.struct, EQ_STRUCTURES)] },
       { id: 'ins-sym', label: t('math_grp_symbols', { defaultValue: 'Symboles' }), items: [symGal('g-greek0', eqOpts.greek)] },
       { id: 'ins-page', label: t('math_grp_page', { defaultValue: 'Page' }), items: [
-        { id: 'add-page', kind: 'button', size: 'large', icon: <PlusIcon size={20} />, label: t('math_add_page', { defaultValue: 'Ajouter une page' }), onClick: addPage },
+        { id: 'add-page', kind: 'button', size: 'large', icon: <FileAddIcon size={20} />, label: t('math_add_page', { defaultValue: 'Ajouter une page' }), onClick: addPage },
       ] },
     ] },
     // Équation : galleries complètes de structures et symboles (façon onglet Équation de Word).
@@ -1290,7 +1290,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
       { id: 'calc-solve', label: t('math_grp_solve', { defaultValue: 'Équations & séries' }), items: [
         { id: 'c-solve', kind: 'button', icon: <TargetIcon size={15} />, label: t('math_cas_solve', { defaultValue: 'Résoudre' }), tooltip: t('math_cas_solve_tip', { defaultValue: 'Racines réelles de f(x)=0 sur [-10, 10]' }), onClick: doSolve },
         { id: 'c-exact', kind: 'button', icon: texIcon('\\sqrt{\\Delta}'), label: t('math_cas_exact', { defaultValue: 'Racines exactes' }), tooltip: t('math_cas_exact_tip', { defaultValue: 'Racines exactes (radicaux/complexes, degré ≤ 2)' }), onClick: doSolveExact },
-        { id: 'c-taylor', kind: 'button', icon: <CurveIcon size={15} />, label: t('math_cas_taylor', { defaultValue: 'Taylor' }), tooltip: t('math_cas_taylor_tip', { defaultValue: 'Développement de Taylor (ordre ; centre)' }), onClick: doTaylor },
+        { id: 'c-taylor', kind: 'button', icon: <SigmaIcon size={15} />, label: t('math_cas_taylor', { defaultValue: 'Taylor' }), tooltip: t('math_cas_taylor_tip', { defaultValue: 'Développement de Taylor (ordre ; centre)' }), onClick: doTaylor },
       ] },
       { id: 'calc-series', label: t('math_grp_sums', { defaultValue: 'Sommation' }), items: [
         { id: 'c-sum', kind: 'button', icon: texIcon('\\sum'), label: t('math_cas_sum', { defaultValue: 'Somme' }), tooltip: t('math_cas_sum_tip', { defaultValue: 'Somme finie Σ sur x de a à b' }), onClick: () => doAccumulate(sumLatex, t('math_cas_sum_done', { defaultValue: 'Somme calculée' })) },
@@ -1385,7 +1385,7 @@ function FormulaEditorView({ formula, onUpdate, formulaCount, saveRef, printRef,
       { id: 'disp-zoom', label: t('math_grp_zoom', { defaultValue: 'Zoom' }), items: [
         { id: 'z-out', kind: 'button', icon: <MinusIcon size={15} />, tooltip: t('math_zoom_out', { defaultValue: 'Zoom arrière' }), onClick: () => applyZoom(zoom - 10) },
         { id: 'z-lvl', kind: 'dropdown', width: 90, value: String(zoom), options: zoomLevels, onChange: (v) => applyZoom(Number(v)) },
-        { id: 'z-in', kind: 'button', icon: <PlusIcon size={15} />, tooltip: t('math_zoom_in', { defaultValue: 'Zoom avant' }), onClick: () => applyZoom(zoom + 10) },
+        { id: 'z-in', kind: 'button', icon: <ZoomInIcon size={15} />, tooltip: t('math_zoom_in', { defaultValue: 'Zoom avant' }), onClick: () => applyZoom(zoom + 10) },
         { id: 'z-fit', kind: 'button', icon: <MaximizeIcon size={15} />, label: t('math_fit_width', { defaultValue: 'Ajuster' }), onClick: fitToWidth },
       ] },
       { id: 'disp-show', label: t('math_grp_show', { defaultValue: 'Afficher' }), items: [

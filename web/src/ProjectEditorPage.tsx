@@ -1,15 +1,17 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
-  AlertTriangleIcon, ArrowDownIcon, ArrowUpIcon, BadgeCheckIcon, BoardIcon, BookOpenIcon, CalendarIcon,
-  CalendarRangeIcon, ChangeRequestIcon, ChartColumnIcon, CheckCircleIcon, ChevronsCollapseIcon,
-  ChevronsExpandIcon, ChevronsLeftIcon, ChevronsRightIcon, CircleOutlineIcon, ClipboardListIcon,
-  CopyIcon, DeleteIcon, DownloadIcon, DuplicateIcon, EditLineIcon, EyeIcon, FileAddIcon,
-  FileExportIcon, FilterIcon, FlagIcon, FlagPennantIcon, FolderBoardIcon, GanttIcon, GavelIcon,
-  Grid3Icon, HandshakeIcon, IndentDecreaseIcon, IndentIncreaseIcon, InfoIcon, LinkIcon, ListChecksIcon,
-  ListTreeIcon, MegaphoneIcon, MilestoneIcon, OrgChartIcon, PackageIcon, PlusIcon, ReceiptIcon,
-  RotateLeftIcon, ScrollIcon, ShareIcon, ShieldAlertIcon, SlidersIcon, SpinnerIcon, StarIcon,
-  StarToggleIcon, TrendUpIcon, UnlinkIcon, UsersIcon, WaypointsIcon, ZoomInIcon, ZoomOutIcon,
+  AlertTriangleIcon, ArrowDownIcon, ArrowUpIcon, BadgeCheckIcon, BoardIcon, BookOpenIcon,
+  CalendarClockIcon, CalendarIcon, CalendarRangeIcon, ChangeRequestIcon, ChartColumnIcon,
+  CheckCircleIcon, ChevronsCollapseIcon, ChevronsExpandIcon, ChevronsLeftIcon, ChevronsRightIcon,
+  CircleOutlineIcon, ClipboardListIcon, CopyIcon, DeleteIcon, DownloadIcon, DuplicateIcon,
+  EditLineIcon, EyeIcon, FileAddIcon, FileExportIcon, FilterIcon, FlagIcon, FlagPennantIcon,
+  FolderBoardIcon, GanttIcon, GavelIcon, Grid3Icon, HandshakeIcon, IndentDecreaseIcon,
+  IndentIncreaseIcon, InfoIcon, LinkIcon, ListChecksIcon, ListTreeIcon, MegaphoneIcon, MilestoneIcon,
+  OrgChartIcon, PackageIcon, PlusIcon, ReceiptIcon, RotateLeftIcon, RowInsertAboveIcon,
+  RowInsertBelowIcon, ScrollIcon, ShareIcon, ShieldAlertIcon, SlidersIcon, SpinnerIcon, StarIcon,
+  StarToggleIcon, SubtaskAddIcon, TargetIcon, TaskAddIcon, TrendUpIcon, UnlinkIcon, UsersIcon,
+  WaypointsIcon, ZoomInIcon, ZoomOutIcon,
 } from './icons'
 import { Dropdown, Button, Input, Textarea, Checkbox, MenuDropdown, useMenuDropdown, RangeSlider, useIsMobile, Tabs, type TabDef, type MenuItem } from '@ui'
 import { DockArea, prompt, type DockPanel, type DockController } from '@kubuno/sdk'
@@ -1792,18 +1794,18 @@ export default function ProjectEditorPage() {
         { id: 'exp-png', kind: 'button', icon: <DownloadIcon size={15} />, label: t('proj_export_png', { defaultValue: 'Export PNG' }), onClick: exportGanttPng },
       ] },
       { id: 'tasks', label: t('proj_grp_tasks', { defaultValue: 'Tâches' }), items: [
-        { id: 'it', kind: 'button', size: 'large', icon: <PlusIcon size={18} />, label: t('proj_insert_task', { defaultValue: 'Tâche' }), onClick: () => insertTask('task') },
+        { id: 'it', kind: 'button', size: 'large', icon: <TaskAddIcon size={18} />, label: t('proj_insert_task', { defaultValue: 'Tâche' }), onClick: () => insertTask('task') },
         { id: 'ms', kind: 'button', icon: <MilestoneIcon size={15} />, label: t('proj_type_milestone'), onClick: () => insertTask('milestone') },
         { id: 'sum', kind: 'button', icon: <FolderBoardIcon size={15} />, label: t('proj_type_summary'), onClick: () => insertTask('summary') },
         { id: 'del', kind: 'button', icon: <DeleteIcon size={15} />, label: t('common_delete'), disabled: !selectedTask, onClick: () => { if (selId) void deleteTaskCmd(selId) } },
       ] },
       { id: 'progress', label: t('proj_grp_progress', { defaultValue: 'Avancement' }), items: [
         ...[0, 25, 50, 75, 100].map(p => ({ id: 'p' + p, kind: 'button' as const, icon: <span className="text-[10px] font-bold">{p}</span>, tooltip: p + '%', disabled: !selectedTask || isParent(selId), onClick: () => setProgress(p) })),
-        { id: 'cpm', kind: 'button', icon: computeCpmMut.isPending ? <SpinnerIcon size={15} className="animate-spin" /> : <ListChecksIcon size={15} />, label: t('proj_respect_links', { defaultValue: 'Replanifier' }), disabled: computeCpmMut.isPending, onClick: () => computeCpmMut.mutate() },
+        { id: 'cpm', kind: 'button', icon: computeCpmMut.isPending ? <CalendarClockIcon size={15} className="animate-spin" /> : <ListChecksIcon size={15} />, label: t('proj_respect_links', { defaultValue: 'Replanifier' }), disabled: computeCpmMut.isPending, onClick: () => computeCpmMut.mutate() },
       ] },
       // Hidden entirely when the project does not use baselines.
       ...(uses('baselines') ? ([{ id: 'baseline', label: t('proj_grp_baseline', { defaultValue: 'Plan de référence' }), items: [
-        { id: 'bl-capture', kind: 'button', icon: captureBaselineMut.isPending ? <SpinnerIcon size={15} className="animate-spin" /> : <FlagIcon size={15} />, label: t('proj_baseline_capture', { defaultValue: 'Définir' }), disabled: captureBaselineMut.isPending, onClick: () => captureBaselineMut.mutate(undefined) },
+        { id: 'bl-capture', kind: 'button', icon: captureBaselineMut.isPending ? <TargetIcon size={15} className="animate-spin" /> : <FlagIcon size={15} />, label: t('proj_baseline_capture', { defaultValue: 'Définir' }), disabled: captureBaselineMut.isPending, onClick: () => captureBaselineMut.mutate(undefined) },
         ...((baselines?.length ?? 0) > 0 ? [
           { id: 'bl-select', kind: 'dropdown' as const, width: 160, value: activeBaselineId ?? '',
             options: [{ value: '', label: t('proj_baseline_none', { defaultValue: 'Comparer : aucun' }) }, ...(baselines ?? []).map(b => ({ value: b.id, label: b.is_primary ? `★ ${b.name}` : b.name }))],
@@ -1874,7 +1876,7 @@ export default function ProjectEditorPage() {
         uses('issues') && { id: 'issues', kind: 'toggle' as const, paletteTile: true, icon: <AlertTriangleIcon size={15} />, label: t('proj_issues', { defaultValue: 'Incidents' }), active: activeTab === 'issues', onClick: () => setActiveTab('issues') },
       ].filter(Boolean) as RibbonItem[] },
       { id: 'people', label: t('proj_grp_people', { defaultValue: 'Parties prenantes' }), items: [
-        uses('stakeholders') && { id: 'stakeholders', kind: 'toggle' as const, paletteTile: true, icon: <UsersIcon size={15} />, label: t('proj_stakeholders', { defaultValue: 'Registre' }), active: activeTab === 'stakeholders', onClick: () => setActiveTab('stakeholders') },
+        uses('stakeholders') && { id: 'stakeholders', kind: 'toggle' as const, paletteTile: true, icon: <ClipboardListIcon size={15} />, label: t('proj_stakeholders', { defaultValue: 'Registre' }), active: activeTab === 'stakeholders', onClick: () => setActiveTab('stakeholders') },
         uses('stakeholders') && { id: 'raci', kind: 'toggle' as const, paletteTile: true, icon: <Grid3Icon size={15} />, label: t('proj_raci', { defaultValue: 'RACI' }), active: activeTab === 'raci', onClick: () => setActiveTab('raci') },
       ].filter(Boolean) as RibbonItem[] },
       { id: 'conformance', label: t('proj_grp_conformance', { defaultValue: 'Qualité' }), items: [
@@ -2442,9 +2444,9 @@ export default function ProjectEditorPage() {
         const taskId = ctxMenu.taskId
         const i = allTasks.findIndex(x => x.id === taskId)
         const items: MenuItem[] = [
-          { type: 'action', label: t('proj_ctx_insert_above', { defaultValue: 'Insérer au-dessus' }), icon: <PlusIcon size={14} />, onClick: () => { void createTaskCmd({ position: Math.max(0, i) }) } },
-          { type: 'action', label: t('proj_ctx_insert_below', { defaultValue: 'Insérer en dessous' }), icon: <PlusIcon size={14} />, onClick: () => { void createTaskCmd({ position: i + 1 }) } },
-          { type: 'action', label: t('proj_add_subtask'), icon: <IndentIncreaseIcon size={14} />, onClick: () => { void createTaskCmd({ parent_id: taskId }) } },
+          { type: 'action', label: t('proj_ctx_insert_above', { defaultValue: 'Insérer au-dessus' }), icon: <RowInsertAboveIcon size={14} />, onClick: () => { void createTaskCmd({ position: Math.max(0, i) }) } },
+          { type: 'action', label: t('proj_ctx_insert_below', { defaultValue: 'Insérer en dessous' }), icon: <RowInsertBelowIcon size={14} />, onClick: () => { void createTaskCmd({ position: i + 1 }) } },
+          { type: 'action', label: t('proj_add_subtask'), icon: <SubtaskAddIcon size={14} />, onClick: () => { void createTaskCmd({ parent_id: taskId }) } },
           { type: 'action', label: t('proj_duplicate_task', { defaultValue: 'Dupliquer' }), icon: <CopyIcon size={14} />, onClick: () => { void duplicateTask(taskId) } },
           { type: 'separator' },
           { type: 'submenu', label: t('proj_grp_hier', { defaultValue: 'Hiérarchie' }), items: [

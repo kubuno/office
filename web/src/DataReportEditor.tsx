@@ -8,11 +8,12 @@ import { useState, useRef, useCallback, useEffect, useMemo, type ReactNode } fro
 import { useTranslation } from 'react-i18next'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
-  BringToFrontIcon, ChevronDownIcon, CloseIcon, CopyIcon, DashboardIcon, DatabaseIcon, DeleteIcon,
-  DistributeHorizontalIcon, DuplicateIcon, FilterIcon, FilterLinesIcon, FindIcon, FontIcon, Grid2Icon,
-  GripVerticalIcon, ImageIcon, LockIcon, MagnetIcon, MaximizeIcon, ObjectAlignCenterIcon,
-  ObjectAlignLeftIcon, ObjectAlignRightIcon, OrgChartIcon, PaletteIcon, PlusIcon, RefreshIcon,
-  SendToBackIcon, SigmaIcon, SquareIcon, UnlockIcon,
+  BringToFrontIcon, ChevronDownIcon, CloseIcon, ColumnFormulaIcon, ConnectionIcon, CopyIcon,
+  DashboardIcon, DatabaseIcon, DeleteIcon, DistributeHorizontalIcon, DuplicateIcon, FilterIcon,
+  FilterLinesIcon, FindIcon, FontIcon, Grid2Icon, GripVerticalIcon, ImageIcon, LockIcon, MagnetIcon,
+  MaximizeIcon, ObjectAlignCenterIcon, ObjectAlignLeftIcon, ObjectAlignRightIcon, OrgChartIcon,
+  PaletteIcon, PlusIcon, RefreshIcon, SendToBackIcon, SigmaIcon, SquareIcon, TablePropertiesIcon,
+  UnlockIcon, WorkflowIcon,
 } from './icons'
 import clsx from 'clsx'
 import { Button, Input, Dropdown, MenuDropdown, Checkbox } from '@ui'
@@ -1318,7 +1319,7 @@ function useDataRibbon(a: {
       ] },
       { id: 'data', label: t('data_tab_data', { defaultValue: 'Données' }), items: [
         { id: 'refresh', kind: 'button', size: 'large', icon: <RefreshIcon size={20} />, label: t('data_refresh', { defaultValue: 'Actualiser' }), onClick: a.onRefresh },
-        { id: 'transform', kind: 'button', icon: <DatabaseIcon size={15} />, label: t('data_transform', { defaultValue: 'Transformer' }), onClick: () => a.onSwitchView?.('query') },
+        { id: 'transform', kind: 'button', icon: <WorkflowIcon size={15} />, label: t('data_transform', { defaultValue: 'Transformer' }), onClick: () => a.onSwitchView?.('query') },
         { id: 'model', kind: 'button', icon: <OrgChartIcon size={15} />, label: t('data_tab_model', { defaultValue: 'Modèle' }), onClick: () => a.onSwitchView?.('model') },
       ] },
       { id: 'themes', label: t('data_grp_theme', { defaultValue: 'Thème' }), items: [
@@ -1340,10 +1341,10 @@ function useDataRibbon(a: {
     groups: [
       { id: 'calc', label: t('data_grp_calc', { defaultValue: 'Calculs' }), items: [
         { id: 'measure', kind: 'button', size: 'large', icon: <SigmaIcon size={20} />, label: t('data_new_measure', { defaultValue: 'Nouvelle mesure' }), onClick: () => a.onSwitchView?.('model') },
-        { id: 'column', kind: 'button', icon: <PlusIcon size={15} />, label: t('data_new_column', { defaultValue: 'Colonne calculée' }), onClick: () => a.onSwitchView?.('query') },
+        { id: 'column', kind: 'button', icon: <ColumnFormulaIcon size={15} />, label: t('data_new_column', { defaultValue: 'Colonne calculée' }), onClick: () => a.onSwitchView?.('query') },
       ] },
       { id: 'rel', label: t('data_grp_relations', { defaultValue: 'Relations' }), items: [
-        { id: 'manage', kind: 'button', size: 'large', icon: <OrgChartIcon size={20} />, label: t('data_manage_relations', { defaultValue: 'Gérer les relations' }), onClick: () => a.onSwitchView?.('model') },
+        { id: 'manage', kind: 'button', size: 'large', icon: <ConnectionIcon size={20} />, label: t('data_manage_relations', { defaultValue: 'Gérer les relations' }), onClick: () => a.onSwitchView?.('model') },
       ] },
       { id: 'src', label: t('data_grp_sources', { defaultValue: 'Sources' }), items: [
         { id: 'newtable', kind: 'button', size: 'large', icon: <DatabaseIcon size={20} />, label: t('data_new_dataset', { defaultValue: 'Nouvelle table' }), onClick: () => a.onSwitchView?.('query') },
@@ -1359,7 +1360,7 @@ function useDataRibbon(a: {
         { id: 'snap', kind: 'toggle', icon: <MagnetIcon size={15} />, label: t('data_view_snap', { defaultValue: 'Aligner' }), active: ed.snapGrid, onClick: () => patch({ snapGrid: !ed.snapGrid }) },
       ] },
       { id: 'panes', label: t('data_grp_panes', { defaultValue: 'Volets' }), items: [
-        { id: 'fields', kind: 'button', icon: <DatabaseIcon size={15} />, label: t('data_pane_fields', { defaultValue: 'Champs' }), onClick: () => openPane('fields') },
+        { id: 'fields', kind: 'button', icon: <TablePropertiesIcon size={15} />, label: t('data_pane_fields', { defaultValue: 'Champs' }), onClick: () => openPane('fields') },
         { id: 'viz', kind: 'button', icon: <DashboardIcon size={15} />, label: t('data_pane_viz', { defaultValue: 'Visualisations' }), onClick: () => openPane('visual') },
         { id: 'filters', kind: 'button', icon: <FilterLinesIcon size={15} />, label: t('data_pane_filters', { defaultValue: 'Filtres' }), onClick: () => openPane('filter') },
         { id: 'fmt', kind: 'button', icon: <PaletteIcon size={15} />, label: t('data_format', { defaultValue: 'Format' }), onClick: () => openPane('format') },

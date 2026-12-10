@@ -104,21 +104,22 @@ import {
   ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, CloseIcon, CloudOffIcon, CodeBlockIcon,
   ColumnDeleteIcon, ColumnInsertLeftIcon, ColumnInsertRightIcon, CommentAddIcon, CommentIcon, CopyIcon,
   CoverPageIcon, CutIcon, DeleteIcon, DistributeColumnsIcon, DistributeRowsIcon, DropCapIcon,
-  EditLineIcon, EndnoteIcon, EraserIcon, EyeIcon, FileEditIcon, FileTextIcon, FilesIcon, FontCaseIcon,
-  FontIcon, FooterIcon, FootnoteIcon, FormatPainterIcon, GoToIcon, GripHorizontalIcon, HashIcon,
-  HeaderIcon, HeadingNumberingIcon, HighlightIcon, HorizontalRuleIcon, ImageIcon, IndentDecreaseIcon,
-  IndentFirstLineIcon, IndentHangingIcon, IndentIncreaseIcon, InfoIcon, ItalicIcon, KeyboardIcon,
-  LayoutIcon, LineSpacingIcon, LinkIcon, ListBulletsIcon, ListChecksIcon, ListNumbersIcon, MarginsIcon,
-  MergeCellsIcon, MicrophoneIcon, MinusIcon, MoveIcon, ObjectAlignBottomIcon, ObjectAlignMiddleIcon,
-  ObjectAlignTopIcon, OmegaIcon, PageBreakIcon, PageFirstIcon, PageNumberIcon, PageWidthIcon,
-  PanelLeftIcon, PasteIcon, PencilIcon, PilcrowIcon, PinIcon, PlusIcon, RefreshIcon, RotateLeftIcon,
-  RotateRightIcon, RowDeleteIcon, RowInsertAboveIcon, RowInsertBelowIcon, RulerIcon, SectionBreakIcon,
-  SelectionIcon, SendIcon, SettingsIcon, SigmaIcon, SignatureIcon, SlidersIcon, SlideshowIcon,
-  SortAscendingIcon, SortBySizeIcon, SortDescendingIcon, SpellCheckIcon, SplitCellsIcon,
-  SplitTableIcon, SplitViewIcon, StampIcon, StarToggleIcon, StrikethroughIcon, SubscriptIcon,
-  SuperscriptIcon, SymbolIcon, TableDeleteIcon, TableIcon, TableOfContentsIcon, TableToTextIcon,
-  TextBoxIcon, TextToTableIcon, TranslateIcon, UnderlineIcon, UserAddIcon, VolumeIcon, WordCountIcon,
-  WrapTextIcon, ZoomInIcon,
+  EditLineIcon, EndnoteIcon, EraserIcon, EyeIcon, FileCheckIcon, FileEditIcon, FileTextIcon, FilesIcon,
+  FontCaseIcon, FontIcon, FooterIcon, FootnoteIcon, FormatPainterIcon, GoToIcon, GripHorizontalIcon,
+  HashIcon, HeaderFooterCloseIcon, HeaderIcon, HeadingNumberingIcon, HighlightIcon, HorizontalRuleIcon,
+  ImageIcon, IndentDecreaseIcon, IndentFirstLineIcon, IndentHangingIcon, IndentIncreaseIcon, InfoIcon,
+  ItalicIcon, KeyboardIcon, LayoutIcon, LineSpacingIcon, LinkIcon, LinkPreviousIcon, ListBulletsIcon,
+  ListChecksIcon, ListNumbersIcon, MarginsIcon, MergeCellsIcon, MicrophoneIcon, MinusIcon, MoveIcon,
+  ObjectAlignBottomIcon, ObjectAlignMiddleIcon, ObjectAlignTopIcon, OmegaIcon, PageBreakIcon,
+  PageCountIcon, PageFirstIcon, PageNumberIcon, PageOneIcon, PageWidthIcon, PanelLeftIcon, PasteIcon,
+  PencilIcon, PilcrowIcon, PinIcon, PlusIcon, RefreshIcon, RotateLeftIcon, RotateRightIcon,
+  RowDeleteIcon, RowInsertAboveIcon, RowInsertBelowIcon, RulerIcon, SectionBreakIcon, SelectionIcon,
+  SendIcon, SettingsIcon, SigmaIcon, SignatureIcon, SlidersIcon, SlideshowIcon, SortAscendingIcon,
+  SortBySizeIcon, SortDescendingIcon, SpellCheckIcon, SplitCellsIcon, SplitTableIcon, SplitViewIcon,
+  StampIcon, StarToggleIcon, StrikethroughIcon, SubscriptIcon, SuperscriptIcon, SymbolIcon,
+  TableDeleteIcon, TableIcon, TableOfContentsIcon, TableToTextIcon, TextBoxIcon, TextToTableIcon,
+  TrackChangesIcon, TranslateIcon, UnderlineIcon, UserAddIcon, VolumeIcon, WordCountIcon, WrapTextIcon,
+  ZoomInIcon,
 } from './icons'
 import { Dropdown, MenuDropdown, Button, Checkbox, Radio, Toggle, NumberInput, ColorField, GradientField, gradientToCss, DEFAULT_GRADIENT, ColorSwatchPicker, AnchoredPopover, RangeSlider, FontPicker, FontSizeField, FloatingWindow, Tabs, useAppPickerTheme, useIsMobile, useSaveShortcut } from '@ui'
 import type { MenuItem, Gradient } from '@ui'
@@ -12146,7 +12147,7 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
                 </button>
                 <button type="button" className="flex items-center gap-2 px-2 py-1.5 text-xs text-text-primary hover:bg-surface-hover text-left"
                   onMouseDown={e => e.preventDefault()} onClick={() => { close(); c.onConvertTextTable() }}>
-                  <TableIcon size={14} /> {t('doc_text_to_table_dots', { defaultValue: 'Convertir le texte en tableau…' })}
+                  <TextToTableIcon size={14} /> {t('doc_text_to_table_dots', { defaultValue: 'Convertir le texte en tableau…' })}
                 </button>
               </div>
             </div>
@@ -12256,7 +12257,7 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
             </span>
           ),
           onClick: () => c.onZoom(1) },
-        { id: 'z1p', kind: 'button', icon: <FileTextIcon size={15} />, label: t('doc_zoom_one_page', { defaultValue: 'Une page' }), onClick: () => c.onZoomFit('page') },
+        { id: 'z1p', kind: 'button', icon: <PageOneIcon size={15} />, label: t('doc_zoom_one_page', { defaultValue: 'Une page' }), onClick: () => c.onZoomFit('page') },
         { id: 'zmp', kind: 'button', icon: <FilesIcon size={15} />, label: t('doc_zoom_multi_page', { defaultValue: 'Plusieurs pages' }), onClick: () => c.onZoomFit('multi') },
         { id: 'zpw', kind: 'button', icon: <PageWidthIcon size={15} />, label: t('doc_zoom_page_width', { defaultValue: 'Largeur de la page' }), onClick: () => c.onZoomFit('width') },
       ] },
@@ -12336,17 +12337,17 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
     groups: [
       { id: 'hffields', label: t('doc_grp_fields', { defaultValue: 'Champs' }), items: [
         { id: 'fp', kind: 'button', icon: <PageNumberIcon size={15} />, label: t('doc_field_page', { defaultValue: 'N° de page' }), onClick: () => c.onHFField('{page}') },
-        { id: 'fpp', kind: 'button', icon: <HashIcon size={15} />, label: t('doc_field_pages', { defaultValue: 'Nb pages' }), onClick: () => c.onHFField('{pages}') },
+        { id: 'fpp', kind: 'button', icon: <PageCountIcon size={15} />, label: t('doc_field_pages', { defaultValue: 'Nb pages' }), onClick: () => c.onHFField('{pages}') },
         { id: 'fd', kind: 'button', icon: <CalendarIcon size={15} />, label: t('doc_field_date', { defaultValue: 'Date' }), onClick: () => c.onHFField('{date}') },
         { id: 'ft', kind: 'button', icon: <FontIcon size={15} />, label: t('doc_field_title', { defaultValue: 'Titre' }), onClick: () => c.onHFField('{titre}') },
       ] },
       { id: 'hfnav', label: t('doc_grp_navigation', { defaultValue: 'Navigation' }), items: [
         { id: 'hfswitch', kind: 'button', size: 'large', icon: <SplitViewIcon size={32} />, label: c.hf?.band === 'header' ? t('doc_goto_footer', { defaultValue: 'Aller au pied' }) : t('doc_goto_header', { defaultValue: "Aller à l'en-tête" }), onClick: c.onHFSwitch },
         { id: 'hffirst', kind: 'toggle', icon: <PageFirstIcon size={15} />, label: t('doc_first_page_diff', { defaultValue: '1ʳᵉ page différente' }), active: !!c.hf?.firstPage, onClick: () => c.onHFFirstPage(!c.hf?.firstPage) },
-        { id: 'hflink', kind: 'toggle', icon: <LinkIcon size={15} />, label: t('doc_link_previous', { defaultValue: 'Lier au précédent' }), disabled: !c.hf?.canLink, active: !!c.hf?.linked, onClick: () => c.onHFLinked(!c.hf?.linked) },
+        { id: 'hflink', kind: 'toggle', icon: <LinkPreviousIcon size={15} />, label: t('doc_link_previous', { defaultValue: 'Lier au précédent' }), disabled: !c.hf?.canLink, active: !!c.hf?.linked, onClick: () => c.onHFLinked(!c.hf?.linked) },
       ] },
       { id: 'hfclose', label: t('doc_grp_close', { defaultValue: 'Fermer' }), items: [
-        { id: 'hfx', kind: 'button', size: 'large', icon: <CloseIcon size={32} />, label: t('doc_close_hf', { defaultValue: 'Fermer' }), onClick: c.onHFClose },
+        { id: 'hfx', kind: 'button', size: 'large', icon: <HeaderFooterCloseIcon size={32} />, label: t('doc_close_hf', { defaultValue: 'Fermer' }), onClick: c.onHFClose },
       ] },
     ],
   }
@@ -12361,9 +12362,9 @@ function buildDocumentRibbon(c: DocRibbonCtx): RibbonTab[] {
         { id: 'spelldict', kind: 'button', icon: <BookIcon size={15} />, label: t('doc_spell_dictionary', { defaultValue: 'Dictionnaire personnel' }), onClick: c.onSpellDictionary },
       ] },
       { id: 'tracking', label: t('doc_grp_tracking', { defaultValue: 'Suivi' }), items: [
-        { id: 'trackchanges', kind: 'toggle', size: 'large', icon: <EditLineIcon size={32} />, label: t('doc_track_changes', { defaultValue: 'Suivi des modifications' }), active: c.trackChanges, onClick: c.onToggleTrackChanges },
+        { id: 'trackchanges', kind: 'toggle', size: 'large', icon: <TrackChangesIcon size={32} />, label: t('doc_track_changes', { defaultValue: 'Suivi des modifications' }), active: c.trackChanges, onClick: c.onToggleTrackChanges },
         { id: 'reviewpane', kind: 'toggle', icon: <ListChecksIcon size={15} />, label: t('doc_review_pane', { defaultValue: 'Volet Vérifications' }), active: c.reviewOpen, onClick: c.onToggleReview },
-        { id: 'revfinal', kind: 'toggle', icon: <EyeIcon size={15} />, label: t('doc_review_show_final', { defaultValue: 'Afficher le document final' }), active: c.revFinal, onClick: c.onToggleRevFinal },
+        { id: 'revfinal', kind: 'toggle', icon: <FileCheckIcon size={15} />, label: t('doc_review_show_final', { defaultValue: 'Afficher le document final' }), active: c.revFinal, onClick: c.onToggleRevFinal },
       ] },
       { id: 'comments', label: t('doc_grp_comments', { defaultValue: 'Commentaires' }), items: [
         { id: 'addcomment', kind: 'button', size: 'large', icon: <CommentIcon size={32} />, label: t('doc_new_comment', { defaultValue: 'Nouveau commentaire' }), onClick: c.onAddComment },

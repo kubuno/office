@@ -3,8 +3,8 @@
 // références.
 import type { ReactNode } from 'react'
 import {
-  BlockQuoteIcon, BookIcon, BookOpenIcon, FileTextIcon, HashIcon, ListTreeIcon, QuoteIcon,
-  RotateRightIcon, SuperscriptIcon, TagIcon,
+  BalanceIcon, BlockQuoteIcon, BookIcon, BookOpenIcon, CrossReferenceIcon, FileTextIcon, IndexIcon,
+  QuoteIcon, RefreshIcon, SuperscriptIcon, TableOfContentsIcon, TableOfFiguresIcon, TagIcon,
 } from '../../icons'
 
 import type { RibbonItem, RibbonTab } from '../../ribbon/types'
@@ -60,7 +60,7 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
   const label = (k: string, d: string) => t(k, { defaultValue: d })
 
   const tocMenu: RibbonItem = {
-    id: 'toc', kind: 'menu', size: 'large', icon: <ListTreeIcon size={22} />,
+    id: 'toc', kind: 'menu', size: 'large', icon: <TableOfContentsIcon size={22} />,
     label: label('doc_toc', 'Table des matières'),
     menuRender: close => (
       <TocGallery t={t} close={close} hasToc={c.hasToc}
@@ -91,7 +91,7 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
       { id: 'toc', label: label('doc_toc', 'Table des matières'), items: [
         tocMenu,
         addTextMenu,
-        { id: 'toc-upd', kind: 'button', icon: <RotateRightIcon size={15} />, disabled: !c.hasToc,
+        { id: 'toc-upd', kind: 'button', icon: <RefreshIcon size={15} />, disabled: !c.hasToc,
           label: label('doc_toc_update', 'Mettre à jour la table'), onClick: c.onTocUpdate },
       ] },
 
@@ -140,29 +140,29 @@ export function buildReferencesTab(c: ReferencesRibbonCtx): RibbonTab {
       { id: 'captions', label: label('doc_grp_captions', 'Légendes'), items: [
         { id: 'caption', kind: 'button', size: 'large', icon: <QuoteIcon size={22} />,
           label: label('doc_caption_insert', 'Insérer une légende'), onClick: c.onInsertCaption },
-        { id: 'tof', kind: 'button', icon: <ListTreeIcon size={15} />,
+        { id: 'tof', kind: 'button', icon: <TableOfFiguresIcon size={15} />,
           label: label('doc_tof_insert', 'Insérer une table des illustrations'), onClick: c.onInsertFigures },
-        { id: 'tof-upd', kind: 'button', icon: <RotateRightIcon size={15} />,
+        { id: 'tof-upd', kind: 'button', icon: <RefreshIcon size={15} />,
           label: label('doc_toc_update', 'Mettre à jour la table'), onClick: c.onUpdateFigures },
-        { id: 'xref', kind: 'button', icon: <HashIcon size={15} />,
+        { id: 'xref', kind: 'button', icon: <CrossReferenceIcon size={15} />,
           label: label('doc_crossref', 'Renvoi'), onClick: c.onCrossRef },
       ] },
 
       { id: 'index', label: label('doc_grp_index', 'Index'), items: [
         { id: 'xe', kind: 'button', size: 'large', icon: <TagIcon size={22} />,
           label: label('doc_index_mark', 'Marquer entrée'), onClick: c.onMarkIndex },
-        { id: 'idx-ins', kind: 'button', icon: <ListTreeIcon size={15} />,
+        { id: 'idx-ins', kind: 'button', icon: <IndexIcon size={15} />,
           label: label('doc_index_insert', "Insérer l'index"), onClick: c.onInsertIndex },
-        { id: 'idx-upd', kind: 'button', icon: <RotateRightIcon size={15} />, disabled: !c.hasIndex,
+        { id: 'idx-upd', kind: 'button', icon: <RefreshIcon size={15} />, disabled: !c.hasIndex,
           label: label('doc_index_update', "Mettre à jour l'index"), onClick: c.onUpdateIndex },
       ] },
 
       { id: 'authorities', label: label('doc_grp_authorities', 'Table des références'), items: [
         { id: 'ta', kind: 'button', size: 'large', icon: <BookIcon size={22} />,
           label: label('doc_toa_mark', 'Marquer citation'), onClick: c.onMarkCitation },
-        { id: 'toa-ins', kind: 'button', icon: <ListTreeIcon size={15} />,
+        { id: 'toa-ins', kind: 'button', icon: <BalanceIcon size={15} />,
           label: label('doc_toa_insert', 'Insérer une table des références'), onClick: c.onInsertAuthorities },
-        { id: 'toa-upd', kind: 'button', icon: <RotateRightIcon size={15} />, disabled: !c.hasAuthorities,
+        { id: 'toa-upd', kind: 'button', icon: <RefreshIcon size={15} />, disabled: !c.hasAuthorities,
           label: label('doc_toc_update', 'Mettre à jour la table'), onClick: c.onUpdateAuthorities },
       ] },
     ],

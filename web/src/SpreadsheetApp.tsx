@@ -12,14 +12,17 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Grid2x2, TableProperties } from 'lucide-react'
 import {
   AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, ArrowsVerticalIcon, BoldIcon,
-  BringToFrontIcon, ChartColumnIcon, CheckIcon, ChevronDownIcon, CloseIcon, ColumnsIcon, CommentIcon,
-  CopyIcon, CopyRemoveIcon, CutIcon, DeleteIcon, EraserIcon, EuroIcon, FileSpreadsheetIcon,
-  FillColorIcon, FilterIcon, FindIcon, FontIcon, FormatPainterIcon, Grid2Icon, Grid3Icon, HashIcon,
-  ImageAddIcon, ImageOffIcon, ItalicIcon, ListChecksIcon, LockIcon, MergeCellsIcon, MoreVerticalIcon,
-  OpenExternalIcon, PaletteIcon, PasteIcon, PercentIcon, PlusIcon, PrintIcon, PulseIcon, RefreshIcon,
-  RotateRightIcon, RowsIcon, SendToBackIcon, ShieldCheckIcon, ShieldOffIcon, SigmaIcon, SmileIcon,
-  SnowflakeIcon, SortAscendingIcon, SortDescendingIcon, StarIcon, StarToggleIcon, TableIcon, TagIcon,
-  TargetIcon, UnderlineIcon, UnlockIcon, WorkflowIcon, WrapTextIcon,
+  BordersIcon, BringToFrontIcon, CellsDeleteIcon, CellsInsertIcon, ChartColumnIcon, CheckIcon,
+  ChevronDownIcon, ChipIcon, CloseIcon, ColumnDeleteIcon, ColumnInsertLeftIcon, ColumnInsertRightIcon,
+  ColumnWidthIcon, CommentRemoveIcon, CopyIcon, CopyRemoveIcon, CutIcon, DeleteIcon, DuplicateIcon,
+  EraserIcon, EuroIcon, FileSpreadsheetIcon, FillColorIcon, FilterIcon, FindIcon, FontIcon,
+  FormatPainterIcon, Grid2Icon, Grid3Icon, GroupCollapseIcon, GroupColumnsIcon, GroupExpandIcon,
+  GroupRowsIcon, HashIcon, ImageAddIcon, ImageOffIcon, ItalicIcon, LinkIcon, ListChecksIcon, LockIcon,
+  MergeCellsIcon, MoreVerticalIcon, OpenExternalIcon, PaletteIcon, PasteIcon, PasteSpecialIcon,
+  PercentIcon, PivotIcon, PlusIcon, PrintIcon, PulseIcon, RefreshIcon, RotateRightIcon, RowDeleteIcon,
+  RowInsertAboveIcon, RowInsertBelowIcon, SendToBackIcon, ShieldCheckIcon, ShieldOffIcon, SigmaIcon,
+  SmileIcon, SnowflakeIcon, SortAscendingIcon, SortDescendingIcon, SplitCellsIcon, StarIcon,
+  StarToggleIcon, TagIcon, TargetIcon, UnderlineIcon, UnlockIcon, WorkflowIcon, WrapTextIcon,
 } from './icons'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { spreadsheetsApi, officeApi, SheetData, SheetImage, SheetEquation, SheetChart, CellData, SpreadsheetSheet, SheetMeta , type PivotDef, type SheetProtection, type SheetShape, type SheetShapeKind } from './api'
@@ -6422,14 +6425,14 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
     { type: 'action', icon: <CutIcon size={15} />, label: t('common_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', onClick: () => copySelection(true) },
     { type: 'action', icon: <CopyIcon size={15} />, label: t('common_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', onClick: () => copySelection(false) },
     { type: 'action', icon: <PasteIcon size={15} />, label: t('common_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', onClick: () => pasteSelection() },
-    { type: 'submenu', icon: <PasteIcon size={15} />, label: t('sheet_paste_special', { defaultValue: 'Effectuer un collage spécial' }), items: pasteSpecialItems },
+    { type: 'submenu', icon: <PasteSpecialIcon size={15} />, label: t('sheet_paste_special', { defaultValue: 'Effectuer un collage spécial' }), items: pasteSpecialItems },
     { type: 'separator' },
-    { type: 'action', icon: <PlusIcon size={15} />, label: t('sheet_insert_col_left', { defaultValue: 'Insérer une colonne à gauche' }), onClick: () => insertColsAction() },
-    { type: 'action', icon: <PlusIcon size={15} />, label: t('sheet_insert_col_right', { defaultValue: 'Insérer une colonne à droite' }), onClick: () => { const b = bounds(); if (b) structuralEdit('col', b.c2 + 1, b.c2 - b.c1 + 1) } },
-    { type: 'action', icon: <DeleteIcon size={15} />, label: t('sheet_delete_col', { defaultValue: 'Supprimer la colonne' }), onClick: () => deleteColsAction() },
+    { type: 'action', icon: <ColumnInsertLeftIcon size={15} />, label: t('sheet_insert_col_left', { defaultValue: 'Insérer une colonne à gauche' }), onClick: () => insertColsAction() },
+    { type: 'action', icon: <ColumnInsertRightIcon size={15} />, label: t('sheet_insert_col_right', { defaultValue: 'Insérer une colonne à droite' }), onClick: () => { const b = bounds(); if (b) structuralEdit('col', b.c2 + 1, b.c2 - b.c1 + 1) } },
+    { type: 'action', icon: <ColumnDeleteIcon size={15} />, label: t('sheet_delete_col', { defaultValue: 'Supprimer la colonne' }), onClick: () => deleteColsAction() },
     { type: 'action', icon: <CloseIcon size={15} />, label: t('sheet_clear_col', { defaultValue: 'Effacer la colonne' }), onClick: () => clearSelection() },
     { type: 'action', icon: <ImageOffIcon size={15} />, label: t('sheet_hide_col', { defaultValue: 'Masquer la colonne' }), onClick: () => hideCols() },
-    { type: 'action', icon: <ColumnsIcon size={15} />, label: t('sheet_resize_col', { defaultValue: 'Redimensionner la colonne' }), onClick: () => promptColWidth() },
+    { type: 'action', icon: <ColumnWidthIcon size={15} />, label: t('sheet_resize_col', { defaultValue: 'Redimensionner la colonne' }), onClick: () => promptColWidth() },
     { type: 'separator' },
     { type: 'action', icon: <FilterIcon size={15} />, label: t('sheet_create_filter', { defaultValue: 'Créer un filtre' }), onClick: () => setFilterMode(true) },
     { type: 'separator' },
@@ -6441,11 +6444,11 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
     { type: 'action', icon: <ListChecksIcon size={15} />, label: t('sheet_data_validation', { defaultValue: 'Validation des données' }), onClick: () => setDvDialogOpen(true) },
     { type: 'action', label: t('sheet_col_stats', { defaultValue: 'Statistiques de colonne' }), onClick: menuSoon },
     { type: 'action', icon: <ChevronDownIcon size={15} />, label: t('sheet_dropdown', { defaultValue: 'Menu déroulant' }), onClick: () => setDvDialogOpen(true) },
-    { type: 'submenu', icon: <SmileIcon size={15} />, label: t('sheet_smart_chips', { defaultValue: 'Chips intelligents' }), items: smartChipsItems },
+    { type: 'submenu', icon: <ChipIcon size={15} />, label: t('sheet_smart_chips', { defaultValue: 'Chips intelligents' }), items: smartChipsItems },
     { type: 'separator' },
     { type: 'submenu', icon: <MoreVerticalIcon size={15} />, label: t('sheet_more_actions_cols', { defaultValue: 'Afficher plus d’actions sur les colonnes' }), items: [
       { type: 'action', label: t('sheet_freeze_to_col', { defaultValue: 'Figer jusqu’à la colonne {{c}}', c: COLS[selColIdx] }), onClick: () => applyFreeze(frozenRows, selColIdx + 1) },
-      { type: 'action', icon: <RowsIcon size={15} className="rotate-90" />, label: t('sheet_group_cols', { defaultValue: 'Grouper les colonnes' }), onClick: () => groupCols() },
+      { type: 'action', icon: <GroupColumnsIcon size={15} className="rotate-90" />, label: t('sheet_group_cols', { defaultValue: 'Grouper les colonnes' }), onClick: () => groupCols() },
       ...(selInColGroup ? [
         { type: 'action' as const, label: t('sheet_collapse_group', { defaultValue: 'Réduire le groupe' }), onClick: () => toggleColGroup(true) },
         { type: 'action' as const, label: t('sheet_expand_group', { defaultValue: 'Développer le groupe' }), onClick: () => toggleColGroup(false) },
@@ -6472,7 +6475,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
     { type: 'action', icon: <SnowflakeIcon size={15} />, label: t('sheet_freeze_to_row', { defaultValue: 'Figer jusqu’à la ligne {{n}}', n: selectedCell?.row ?? 1 }), onClick: () => applyFreeze(selectedCell?.row ?? 1, frozenCols) },
     ...(frozenRows > 0 ? [{ type: 'action' as const, label: t('sheet_freeze_unrows', { defaultValue: 'Libérer les lignes' }), onClick: () => applyFreeze(0, frozenCols) }] : []),
     { type: 'separator' },
-    { type: 'action', icon: <RowsIcon size={15} />, label: t('sheet_group_rows', { defaultValue: 'Grouper les lignes' }), onClick: () => groupRows() },
+    { type: 'action', icon: <GroupRowsIcon size={15} />, label: t('sheet_group_rows', { defaultValue: 'Grouper les lignes' }), onClick: () => groupRows() },
     ...(selInRowGroup ? [
       { type: 'action' as const, label: t('sheet_collapse_group', { defaultValue: 'Réduire le groupe' }), onClick: () => toggleRowGroup(true) },
       { type: 'action' as const, label: t('sheet_expand_group', { defaultValue: 'Développer le groupe' }), onClick: () => toggleRowGroup(false) },
@@ -6482,40 +6485,40 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
     { type: 'action', icon: <CutIcon size={15} />, label: t('common_cut', { defaultValue: 'Couper' }), shortcut: 'Ctrl+X', onClick: () => copySelection(true) },
     { type: 'action', icon: <CopyIcon size={15} />, label: t('common_copy', { defaultValue: 'Copier' }), shortcut: 'Ctrl+C', onClick: () => copySelection(false) },
     { type: 'action', icon: <PasteIcon size={15} />, label: t('common_paste', { defaultValue: 'Coller' }), shortcut: 'Ctrl+V', onClick: () => pasteSelection() },
-    { type: 'submenu', icon: <PasteIcon size={15} />, label: t('sheet_paste_special', { defaultValue: 'Effectuer un collage spécial' }), items: pasteSpecialItems },
+    { type: 'submenu', icon: <PasteSpecialIcon size={15} />, label: t('sheet_paste_special', { defaultValue: 'Effectuer un collage spécial' }), items: pasteSpecialItems },
     { type: 'separator' },
-    { type: 'action', icon: <PlusIcon size={15} />, label: t('sheet_insert_row_above', { defaultValue: 'Insérer une ligne au-dessus' }), onClick: () => insertRowsAction() },
-    { type: 'action', icon: <PlusIcon size={15} />, label: t('sheet_insert_col_left', { defaultValue: 'Insérer une colonne à gauche' }), onClick: () => insertColsAction() },
-    { type: 'submenu', icon: <PlusIcon size={15} />, label: t('sheet_insert_cells', { defaultValue: 'Insérer des cellules' }), items: [
+    { type: 'action', icon: <RowInsertAboveIcon size={15} />, label: t('sheet_insert_row_above', { defaultValue: 'Insérer une ligne au-dessus' }), onClick: () => insertRowsAction() },
+    { type: 'action', icon: <ColumnInsertLeftIcon size={15} />, label: t('sheet_insert_col_left', { defaultValue: 'Insérer une colonne à gauche' }), onClick: () => insertColsAction() },
+    { type: 'submenu', icon: <CellsInsertIcon size={15} />, label: t('sheet_insert_cells', { defaultValue: 'Insérer des cellules' }), items: [
       { type: 'action', label: t('sheet_insert_cells_right', { defaultValue: 'Insérer des cellules et décaler vers la droite' }), onClick: () => insertCellsShift('right') },
       { type: 'action', label: t('sheet_insert_cells_down', { defaultValue: 'Insérer des cellules et décaler vers le bas' }), onClick: () => insertCellsShift('down') },
     ] },
     { type: 'separator' },
-    { type: 'action', icon: <DeleteIcon size={15} />, label: t('sheet_delete_row', { defaultValue: 'Supprimer la ligne' }), onClick: () => deleteRowsAction() },
-    { type: 'action', icon: <DeleteIcon size={15} />, label: t('sheet_delete_col', { defaultValue: 'Supprimer la colonne' }), onClick: () => deleteColsAction() },
-    { type: 'submenu', icon: <DeleteIcon size={15} />, label: t('sheet_delete_cells', { defaultValue: 'Supprimer des cellules' }), items: [
+    { type: 'action', icon: <RowDeleteIcon size={15} />, label: t('sheet_delete_row', { defaultValue: 'Supprimer la ligne' }), onClick: () => deleteRowsAction() },
+    { type: 'action', icon: <ColumnDeleteIcon size={15} />, label: t('sheet_delete_col', { defaultValue: 'Supprimer la colonne' }), onClick: () => deleteColsAction() },
+    { type: 'submenu', icon: <CellsDeleteIcon size={15} />, label: t('sheet_delete_cells', { defaultValue: 'Supprimer des cellules' }), items: [
       { type: 'action', label: t('sheet_delete_cells_left', { defaultValue: 'Supprimer des cellules et décaler vers la gauche' }), onClick: () => deleteCellsShift('left') },
       { type: 'action', label: t('sheet_delete_cells_up', { defaultValue: 'Supprimer des cellules et décaler vers le haut' }), onClick: () => deleteCellsShift('up') },
     ] },
     { type: 'separator' },
     // Delete/Backspace on a cell selection does exactly this (Excel behaviour):
     // the row/column deletions above keep no shortcut, the key never triggers them.
-    { type: 'action', icon: <TableIcon size={15} />, label: t('sheet_clear_contents', { defaultValue: 'Effacer le contenu' }), shortcut: 'Suppr', onClick: () => clearSelection() },
+    { type: 'action', icon: <EraserIcon size={15} />, label: t('sheet_clear_contents', { defaultValue: 'Effacer le contenu' }), shortcut: 'Suppr', onClick: () => clearSelection() },
     { type: 'action', icon: <FilterIcon size={15} />, label: t('sheet_create_filter', { defaultValue: 'Créer un filtre' }), onClick: () => setFilterMode(true) },
     { type: 'separator' },
     selectionHasMerge
-      ? { type: 'action', icon: <MergeCellsIcon size={15} />, label: t('sheet_unmerge', { defaultValue: 'Dissocier les cellules' }), onClick: () => unmergeSelection() }
+      ? { type: 'action', icon: <SplitCellsIcon size={15} />, label: t('sheet_unmerge', { defaultValue: 'Dissocier les cellules' }), onClick: () => unmergeSelection() }
       : { type: 'action', icon: <MergeCellsIcon size={15} />, label: t('sheet_merge', { defaultValue: 'Fusionner les cellules' }), onClick: () => mergeSelection() },
-    { type: 'action', icon: <OpenExternalIcon size={15} />, label: t('sheet_insert_link', { defaultValue: 'Insérer un lien' }), onClick: menuSoon },
-    { type: 'action', icon: <CommentIcon size={15} />, label: selNote ? t('sheet_comment_edit', { defaultValue: 'Modifier le commentaire' }) : t('sheet_comment_add', { defaultValue: 'Insérer un commentaire' }), onClick: () => openCommentEditor() },
-    ...(selNote ? [{ type: 'action', icon: <CommentIcon size={15} />, label: t('sheet_comment_delete', { defaultValue: 'Effacer le commentaire' }), onClick: () => { if (selectedCell) setCellComment(selectedCell.col, selectedCell.row, null) } } as MenuItem] : []),
+    { type: 'action', icon: <LinkIcon size={15} />, label: t('sheet_insert_link', { defaultValue: 'Insérer un lien' }), onClick: menuSoon },
+    { type: 'action', icon: <CommentRemoveIcon size={15} />, label: selNote ? t('sheet_comment_edit', { defaultValue: 'Modifier le commentaire' }) : t('sheet_comment_add', { defaultValue: 'Insérer un commentaire' }), onClick: () => openCommentEditor() },
+    ...(selNote ? [{ type: 'action', icon: <CommentRemoveIcon size={15} />, label: t('sheet_comment_delete', { defaultValue: 'Effacer le commentaire' }), onClick: () => { if (selectedCell) setCellComment(selectedCell.col, selectedCell.row, null) } } as MenuItem] : []),
     ...(pivotAtSel ? [
       { type: 'separator' },
-      { type: 'action', icon: <TableIcon size={15} />, label: t('pv_edit', { defaultValue: 'Modifier le tableau croisé…' }), onClick: () => openPivotEditor(pivotAtSel) },
+      { type: 'action', icon: <PivotIcon size={15} />, label: t('pv_edit', { defaultValue: 'Modifier le tableau croisé…' }), onClick: () => openPivotEditor(pivotAtSel) },
       { type: 'action', icon: <RefreshIcon size={15} />, label: t('pv_refresh', { defaultValue: 'Actualiser le tableau croisé' }), onClick: () => refreshPivot(pivotAtSel) },
       { type: 'action', icon: <DeleteIcon size={15} />, label: t('pv_delete', { defaultValue: 'Supprimer le tableau croisé' }), danger: true, onClick: () => deletePivot(pivotAtSel) },
     ] as MenuItem[] : []),
-    { type: 'submenu', icon: <SmileIcon size={15} />, label: t('sheet_smart_chips', { defaultValue: 'Chips intelligents' }), items: smartChipsItems },
+    { type: 'submenu', icon: <ChipIcon size={15} />, label: t('sheet_smart_chips', { defaultValue: 'Chips intelligents' }), items: smartChipsItems },
     { type: 'separator' },
     { type: 'submenu', icon: <MoreVerticalIcon size={15} />, label: t('sheet_more_actions', { defaultValue: 'Afficher plus d’actions sur les cellules' }), items: [
       { type: 'action', icon: <PaletteIcon size={15} />, label: t('sheet_cond_format', { defaultValue: 'Mise en forme conditionnelle' }), onClick: () => setCfDialogOpen(true) },
@@ -6725,7 +6728,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
   const bordersRender = (
     <div key="borders">
       <button ref={bordersBtnRef} onClick={() => setBordersOpen(o => !o)} title={t('sheet_borders')} className={`h-[52px] px-2 flex flex-col items-center justify-center gap-1 rounded hover:bg-[#e8eaed] ${bordersOpen ? 'bg-[#e8f0fe] text-primary' : ''}`}>
-        <Grid2Icon size={16} /><span className="text-[10px] flex items-center">{t('sheet_borders')} <ChevronDownIcon size={9} /></span>
+        <BordersIcon size={16} /><span className="text-[10px] flex items-center">{t('sheet_borders')} <ChevronDownIcon size={9} /></span>
       </button>
       <AnchoredPopover anchorRef={bordersBtnRef} open={bordersOpen} onClose={() => setBordersOpen(false)}>
         <div className="bg-white border border-[#dadce0] rounded-lg shadow-lg p-1.5" style={{ width: 168 }}>
@@ -7000,8 +7003,8 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       </button>
       <AnchoredPopover anchorRef={insertBtnRef} open={insertCellsOpen} onClose={() => setInsertCellsOpen(false)}>
         <div className="bg-white border border-[#dadce0] rounded-lg shadow-lg py-1 text-xs" style={{ width: 220 }}>
-          <button onClick={() => { insertRowsAction(); setInsertCellsOpen(false) }} className="w-full text-left px-3 py-1.5 hover:bg-[#f1f3f4] flex items-center gap-2"><RowsIcon size={14} /> {t('sheet_insert_rows', { defaultValue: 'Insérer des lignes' })}</button>
-          <button onClick={() => { insertColsAction(); setInsertCellsOpen(false) }} className="w-full text-left px-3 py-1.5 hover:bg-[#f1f3f4] flex items-center gap-2"><ColumnsIcon size={14} /> {t('sheet_insert_cols', { defaultValue: 'Insérer des colonnes' })}</button>
+          <button onClick={() => { insertRowsAction(); setInsertCellsOpen(false) }} className="w-full text-left px-3 py-1.5 hover:bg-[#f1f3f4] flex items-center gap-2"><RowInsertBelowIcon size={14} /> {t('sheet_insert_rows', { defaultValue: 'Insérer des lignes' })}</button>
+          <button onClick={() => { insertColsAction(); setInsertCellsOpen(false) }} className="w-full text-left px-3 py-1.5 hover:bg-[#f1f3f4] flex items-center gap-2"><ColumnInsertRightIcon size={14} /> {t('sheet_insert_cols', { defaultValue: 'Insérer des colonnes' })}</button>
         </div>
       </AnchoredPopover>
     </div>
@@ -7013,8 +7016,8 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       </button>
       <AnchoredPopover anchorRef={deleteBtnRef} open={deleteCellsOpen} onClose={() => setDeleteCellsOpen(false)}>
         <div className="bg-white border border-[#dadce0] rounded-lg shadow-lg py-1 text-xs" style={{ width: 220 }}>
-          <button onClick={() => { deleteRowsAction(); setDeleteCellsOpen(false) }} className="w-full text-left px-3 py-1.5 hover:bg-[#f1f3f4] flex items-center gap-2"><RowsIcon size={14} /> {t('sheet_delete_rows', { defaultValue: 'Supprimer des lignes' })}</button>
-          <button onClick={() => { deleteColsAction(); setDeleteCellsOpen(false) }} className="w-full text-left px-3 py-1.5 hover:bg-[#f1f3f4] flex items-center gap-2"><ColumnsIcon size={14} /> {t('sheet_delete_cols', { defaultValue: 'Supprimer des colonnes' })}</button>
+          <button onClick={() => { deleteRowsAction(); setDeleteCellsOpen(false) }} className="w-full text-left px-3 py-1.5 hover:bg-[#f1f3f4] flex items-center gap-2"><RowDeleteIcon size={14} /> {t('sheet_delete_rows', { defaultValue: 'Supprimer des lignes' })}</button>
+          <button onClick={() => { deleteColsAction(); setDeleteCellsOpen(false) }} className="w-full text-left px-3 py-1.5 hover:bg-[#f1f3f4] flex items-center gap-2"><ColumnDeleteIcon size={14} /> {t('sheet_delete_cols', { defaultValue: 'Supprimer des colonnes' })}</button>
         </div>
       </AnchoredPopover>
     </div>
@@ -7162,7 +7165,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
         // now live in the backstage (Fichier tab).
         { id: 'workbook', label: t('sheet_grp_workbook', { defaultValue: 'Classeur' }), items: [
           { id: 'new', kind: 'button', icon: <PlusIcon size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: onNew },
-          { id: 'dup', kind: 'button', icon: <CopyIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: onDuplicate },
+          { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: onDuplicate },
         ] },
         fontGroup, alignGroup, numberGroup,
         { id: 'styles', label: t('sheet_grp_styles', { defaultValue: 'Styles' }), items: [
@@ -7185,7 +7188,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
       id: 'insert', label: t('sheet_tab_insert', { defaultValue: 'Insertion' }),
       groups: [
         { id: 'tables', label: t('sheet_grp_tables', { defaultValue: 'Tableaux' }), items: [
-          { id: 'pivot', kind: 'button', icon: <TableIcon size={18} />, label: t('sheet_pivot', { defaultValue: 'Tableau croisé dynamique' }), size: 'large', onClick: openPivotDialog },
+          { id: 'pivot', kind: 'button', icon: <PivotIcon size={18} />, label: t('sheet_pivot', { defaultValue: 'Tableau croisé dynamique' }), size: 'large', onClick: openPivotDialog },
           { id: 'table', kind: 'button', icon: <Grid2Icon size={18} />, label: t('sheet_table', { defaultValue: 'Tableau' }), size: 'large', onClick: soon },
         ] },
         // « Illustrations » : groupe PARTAGÉ (shapes/) pour le bouton Formes ; le
@@ -7209,7 +7212,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
           { id: 'spcol', kind: 'button', icon: <ChartColumnIcon size={15} />, label: t('sheet_spark_col', { defaultValue: 'Histogramme' }), onClick: soon },
         ] },
         { id: 'links', label: t('sheet_grp_links', { defaultValue: 'Liens' }), items: [
-          { id: 'link', kind: 'button', icon: <OpenExternalIcon size={18} />, label: t('sheet_link', { defaultValue: 'Lien' }), size: 'large', onClick: soon },
+          { id: 'link', kind: 'button', icon: <LinkIcon size={18} />, label: t('sheet_link', { defaultValue: 'Lien' }), size: 'large', onClick: soon },
         ] },
         { id: 'text', label: t('sheet_grp_text', { defaultValue: 'Texte' }), items: [
           { id: 'textbox', kind: 'button', icon: <FontIcon size={15} />, label: t('sheet_textbox', { defaultValue: 'Zone de texte' }), onClick: soon },
@@ -7256,10 +7259,10 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
           { id: 'datavalidation', kind: 'button', icon: <ListChecksIcon size={18} />, label: t('sheet_data_validation', { defaultValue: 'Validation des données' }), size: 'large', onClick: () => setDvDialogOpen(true) },
         ] },
         { id: 'outline', label: t('sheet_grp_outline', { defaultValue: 'Plan' }), items: [
-          { id: 'grouprows', kind: 'button', icon: <RowsIcon size={15} />, label: t('sheet_group_rows', { defaultValue: 'Grouper les lignes' }), onClick: () => groupRows() },
-          { id: 'groupcols', kind: 'button', icon: <ColumnsIcon size={15} />, label: t('sheet_group_cols', { defaultValue: 'Grouper les colonnes' }), onClick: () => groupCols() },
-          { id: 'collapse', kind: 'button', icon: <CopyRemoveIcon size={15} />, label: t('sheet_collapse_group', { defaultValue: 'Réduire le groupe' }), onClick: () => { toggleRowGroup(true); toggleColGroup(true) } },
-          { id: 'expand', kind: 'button', icon: <PlusIcon size={15} />, label: t('sheet_expand_group', { defaultValue: 'Développer le groupe' }), onClick: () => { toggleRowGroup(false); toggleColGroup(false) } },
+          { id: 'grouprows', kind: 'button', icon: <GroupRowsIcon size={15} />, label: t('sheet_group_rows', { defaultValue: 'Grouper les lignes' }), onClick: () => groupRows() },
+          { id: 'groupcols', kind: 'button', icon: <GroupColumnsIcon size={15} />, label: t('sheet_group_cols', { defaultValue: 'Grouper les colonnes' }), onClick: () => groupCols() },
+          { id: 'collapse', kind: 'button', icon: <GroupCollapseIcon size={15} />, label: t('sheet_collapse_group', { defaultValue: 'Réduire le groupe' }), onClick: () => { toggleRowGroup(true); toggleColGroup(true) } },
+          { id: 'expand', kind: 'button', icon: <GroupExpandIcon size={15} />, label: t('sheet_expand_group', { defaultValue: 'Développer le groupe' }), onClick: () => { toggleRowGroup(false); toggleColGroup(false) } },
         ] },
         { id: 'datatools', label: t('sheet_grp_data_tools', { defaultValue: 'Outils de données' }), items: [
           { id: 'dedup', kind: 'button', icon: <CopyRemoveIcon size={18} />, size: 'large', label: t('sheet_remove_dup', { defaultValue: 'Supprimer les doublons' }), onClick: removeDuplicates },
@@ -7284,7 +7287,7 @@ function SpreadsheetEditor({ ssId, sheetMetas, onSheetMetasChange, onSavingChang
         ] },
         { id: 'changes', label: t('sheet_grp_changes', { defaultValue: 'Modifications' }), items: [
           { id: 'clearfmt2', kind: 'button', icon: <EraserIcon size={15} />, label: t('sheet_clear_formats', { defaultValue: 'Effacer format' }), onClick: clearFormats },
-          { id: 'clearall', kind: 'button', icon: <DeleteIcon size={15} />, label: t('sheet_clear_contents', { defaultValue: 'Effacer contenu' }), onClick: clearSelection },
+          { id: 'clearall', kind: 'button', icon: <EraserIcon size={15} />, label: t('sheet_clear_contents', { defaultValue: 'Effacer contenu' }), onClick: clearSelection },
         ] },
       ],
     },
@@ -8635,7 +8638,7 @@ export default function SpreadsheetApp({ recent, starred, trashed }: {
       onClick:  () => navigate(`/office/spreadsheets/${ss.id}`),
       actions: [
         { id: 'open',  label: t('sheet_open_in_editor'), icon: <OpenExternalIcon size={15} />, onClick: () => navigate(`/office/spreadsheets/${ss.id}`) },
-        { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }),         icon: <CopyIcon size={15} />,         onClick: () => duplicateMut.mutate(ss.id) },
+        { id: 'dup',   label: t('common_duplicate', { defaultValue: 'Dupliquer' }),         icon: <DuplicateIcon size={15} />,         onClick: () => duplicateMut.mutate(ss.id) },
         { id: 'trash', label: t('common_move_to_trash', { defaultValue: 'Mettre à la corbeille' }), icon: <DeleteIcon size={15} />, danger: true, onClick: () => { spreadsheetsApi.trash(ss.id).then(() => qc.invalidateQueries({ queryKey: ['spreadsheets'] })) } },
       ],
     }))
@@ -8770,7 +8773,7 @@ export default function SpreadsheetApp({ recent, starred, trashed }: {
         ribbon={[fileTab, ...(editorRibbon.length ? editorRibbon : [{ id: 'home', label: t('doc_tab_home', { defaultValue: 'Accueil' }),
           groups: [{ id: 'workbook', label: t('sheet_grp_workbook', { defaultValue: 'Classeur' }), items: [
             { id: 'new', kind: 'button' as const, icon: <PlusIcon size={15} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => createMut.mutate() },
-            { id: 'dup', kind: 'button' as const, icon: <CopyIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => duplicateMut.mutate(id) },
+            { id: 'dup', kind: 'button' as const, icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => duplicateMut.mutate(id) },
           ] }] }])]}
         activeTabId={activeTabId}
         onTabChange={onTabChange}
@@ -8987,7 +8990,7 @@ export default function SpreadsheetApp({ recent, starred, trashed }: {
                               className="flex items-center gap-2 px-3 py-2 text-sm text-text-primary hover:bg-surface-1 cursor-pointer outline-none"
                               onSelect={() => duplicateMut.mutate(ss.id)}
                             >
-                              <CopyIcon size={14} /> {t('common_duplicate')}
+                              <DuplicateIcon size={14} /> {t('common_duplicate')}
                             </DropdownMenu.Item>
                             <DropdownMenu.Separator className="my-1 h-px bg-border" />
                             <DropdownMenu.Item

@@ -7,14 +7,16 @@ import { useConfirm, DockArea, formatDate, type DockPanel, type DockController }
 import { ConfirmDialog, Checkbox } from '@ui'
 import { Network } from 'lucide-react'
 import {
-  AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowDownIcon, ArrowToBottomIcon, ArrowToTopIcon,
-  ArrowUpIcon, ArrowsHorizontalIcon, BranchIcon, ChevronDownIcon, ChevronRightIcon, ChevronUpIcon,
-  CopyIcon, CurveIcon, CutIcon, DeleteIcon, DistributeHorizontalIcon, DistributeVerticalIcon,
-  DownloadIcon, EditLineIcon, EyeIcon, EyeOffIcon, FindIcon, FlipHorizontalIcon, FlipVerticalIcon,
-  FontIcon, Grid3Icon, GroupIcon, LayersIcon, LockIcon, MagnetIcon, MapIcon, MaximizeIcon, MinusIcon,
-  ObjectAlignCenterIcon, ObjectAlignLeftIcon, ObjectAlignRightIcon, OrgChartIcon, PaletteIcon,
-  PasteIcon, PencilIcon, PlusIcon, RadioIcon, RotateLeftIcon, RulerIcon, ShapesIcon, StarToggleIcon,
-  TilesIcon, UngroupIcon, UnlockIcon, UploadIcon, WorkflowIcon, ZoomInIcon, ZoomOutIcon,
+  AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowDownIcon, ArrowEndIcon, ArrowToBottomIcon,
+  ArrowToTopIcon, ArrowUpIcon, ArrowsHorizontalIcon, BranchIcon, ChevronDownIcon, ChevronRightIcon,
+  ChevronUpIcon, ConnectorElbowIcon, ConnectorStraightIcon, CopyIcon, CurveIcon, CutIcon, DeleteIcon,
+  DistributeHorizontalIcon, DistributeVerticalIcon, DownloadIcon, DuplicateIcon, EditLineIcon,
+  EraserIcon, EyeIcon, EyeOffIcon, FileAddIcon, FindIcon, FlipHorizontalIcon, FlipVerticalIcon,
+  FontIcon, Grid3Icon, GroupIcon, LayersIcon, LineDashedIcon, LineDottedIcon, LineSolidIcon, LockIcon,
+  MagnetIcon, MapIcon, MaximizeIcon, MinusIcon, ObjectAlignCenterIcon, ObjectAlignLeftIcon,
+  ObjectAlignRightIcon, PaletteIcon, PasteIcon, PencilIcon, PlusIcon, PropertiesIcon, RadioIcon,
+  RotateLeftIcon, RulerIcon, ShapesIcon, StarToggleIcon, TemplateIcon, UngroupIcon, UnlockIcon,
+  UploadIcon, WorkflowIcon, ZoomInIcon, ZoomOutIcon,
 } from './icons'
 import { Dropdown, Button, Spinner, MenuDropdown, RangeSlider, FontPicker, FontSizeField, useIsMobile, type MenuItem } from '@ui'
 import { diagramsApi } from './api'
@@ -3051,12 +3053,12 @@ export default function DiagramEditorPage() {
         onCopy: copySelection,
         copyDisabled: !hasSel,
         extraItems: [
-          { id: 'dup', kind: 'button', icon: <CopyIcon size={15} />, label: t('diag_ctx_duplicate', { defaultValue: 'Dupliquer' }), shortcut: 'Ctrl+D', disabled: nSel < 1, onClick: duplicateSelection },
+          { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('diag_ctx_duplicate', { defaultValue: 'Dupliquer' }), shortcut: 'Ctrl+D', disabled: nSel < 1, onClick: duplicateSelection },
         ],
       }),
       { id: 'diagram', label: t('diagrams_title', { defaultValue: 'Diagramme' }), items: [
-        { id: 'new', kind: 'button', size: 'large', icon: <PlusIcon size={18} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => createDiagMut.mutate() },
-        { id: 'dup', kind: 'button', icon: <CopyIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => duplicateDiagMut.mutate() },
+        { id: 'new', kind: 'button', size: 'large', icon: <FileAddIcon size={18} />, label: t('doc_new', { defaultValue: 'Nouveau' }), onClick: () => createDiagMut.mutate() },
+        { id: 'dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('doc_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => duplicateDiagMut.mutate() },
         { id: 'import',   kind: 'button', icon: <UploadIcon size={15} />, label: t('diag_import', { defaultValue: 'Importer' }), tooltip: t('diag_import_tip', { defaultValue: 'Importer .drawio / .csv' }), onClick: () => importFileRef.current?.click() },
         { id: 'exp-png',  kind: 'button', icon: <DownloadIcon size={15} />, label: t('diag_export_png', { defaultValue: 'Export PNG' }), onClick: () => exportImage('png') },
         { id: 'exp-jpg',  kind: 'button', icon: <DownloadIcon size={15} />, label: t('diag_export_jpg', { defaultValue: 'Export JPEG' }), onClick: () => exportImage('jpeg') },
@@ -3068,7 +3070,7 @@ export default function DiagramEditorPage() {
       // purpose, they belong to the tab-strip action block (UndoRedoButtons) only.
       { id: 'edit', label: t('doc_grp_editing', { defaultValue: 'Édition' }), items: [
         { id: 'del', kind: 'button', icon: <DeleteIcon size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), shortcut: 'Suppr', disabled: !hasSel, onClick: deleteSelected },
-        { id: 'props', kind: 'button', icon: <OrgChartIcon size={15} />, label: t('diag_properties'), onClick: () => openPanel('format') },
+        { id: 'props', kind: 'button', icon: <PropertiesIcon size={15} />, label: t('diag_properties'), onClick: () => openPanel('format') },
       ] },
     ] },
     // ── Insertion ──
@@ -3088,7 +3090,7 @@ export default function DiagramEditorPage() {
           label: t('diag_panel_shapes', { defaultValue: 'Bibliothèque' }), onClick: () => openPanel('shapes') },
       ] }] : []),
       { id: 'ins-templates', label: t('diag_templates', { defaultValue: 'Modèles' }), items: [
-        { id: 'templates', kind: 'button', size: 'large', icon: <TilesIcon size={18} />, label: t('diag_templates', { defaultValue: 'Modèles' }), onClick: () => setShowTemplates(true) },
+        { id: 'templates', kind: 'button', size: 'large', icon: <TemplateIcon size={18} />, label: t('diag_templates', { defaultValue: 'Modèles' }), onClick: () => setShowTemplates(true) },
       ] },
     ] },
     // ── Disposition ──
@@ -3116,7 +3118,7 @@ export default function DiagramEditorPage() {
         { id: 'lay-tb',     kind: 'button', icon: <WorkflowIcon size={15} />,   label: t('diag_layout_tb', { defaultValue: 'Hiérarchique ↓' }),   disabled: data.shapes.length < 2, onClick: () => applyLayout('hier_tb') },
         { id: 'lay-lr',     kind: 'button', icon: <BranchIcon size={15} />,  label: t('diag_layout_lr', { defaultValue: 'Hiérarchique →' }),   disabled: data.shapes.length < 2, onClick: () => applyLayout('hier_lr') },
         { id: 'lay-circle', kind: 'button', icon: <RadioIcon size={15} />,  label: t('diag_layout_circle', { defaultValue: 'Circulaire' }),   disabled: data.shapes.length < 2, onClick: () => applyLayout('circle') },
-        { id: 'lay-grid',   kind: 'button', icon: <TilesIcon size={15} />, label: t('diag_layout_grid', { defaultValue: 'Grille' }),         disabled: data.shapes.length < 2, onClick: () => applyLayout('grid') },
+        { id: 'lay-grid',   kind: 'button', icon: <Grid3Icon size={15} />, label: t('diag_layout_grid', { defaultValue: 'Grille' }),         disabled: data.shapes.length < 2, onClick: () => applyLayout('grid') },
       ] },
     ] },
     // ── Affichage ──
@@ -3133,7 +3135,7 @@ export default function DiagramEditorPage() {
         { id: 'minimap', kind: 'toggle', icon: <MapIcon size={15} />, label: t('diag_minimap', { defaultValue: 'Minimap' }), active: showMinimap, onClick: () => setShowMinimap(v => !v) },
         { id: 'layers', kind: 'button', icon: <LayersIcon size={15} />, label: t('diag_layers', { defaultValue: 'Calques' }), onClick: () => openPanel('layers') },
         { id: 'rulers', kind: 'toggle', icon: <RulerIcon size={15} />, label: t('diag_rulers', { defaultValue: 'Règles' }), active: showRulers, onClick: () => setShowRulers(v => !v) },
-        { id: 'props2', kind: 'button', icon: <OrgChartIcon size={15} />, label: t('diag_properties'), onClick: () => openPanel('format') },
+        { id: 'props2', kind: 'button', icon: <PropertiesIcon size={15} />, label: t('diag_properties'), onClick: () => openPanel('format') },
       ] },
       { id: 'themes', label: t('diag_grp_themes', { defaultValue: 'Thèmes' }), items: [
         { id: 'th-blue', kind: 'button', icon: <PaletteIcon size={15} className="text-[#6c8ebf]" />, label: t('diag_theme_blue', { defaultValue: 'Bleu' }), onClick: () => applyTheme('#dae8fc', '#6c8ebf', '#000000', '#6c8ebf') },
@@ -3146,21 +3148,21 @@ export default function DiagramEditorPage() {
     // ── Contextuel : connecteur ──
     { id: 'ctx-conn', label: t('diag_connector', { defaultValue: 'Connecteur' }), contextual: { accent: OFFICE_TONE.diagrams }, visible: !!selectedConn, groups: selectedConn ? [
       { id: 'conn-route', label: t('diag_grp_routing', { defaultValue: 'Routage' }), items: [
-        { id: 'r-straight', kind: 'toggle', icon: <ArrowsHorizontalIcon size={15} />, label: t('diag_route_straight', { defaultValue: 'Direct' }), active: connRouting(selectedConn) === 'straight', onClick: () => updateConnStyle(selectedConn.id, { routing: 'straight' }) },
-        { id: 'r-ortho', kind: 'toggle', icon: <OrgChartIcon size={15} />, label: t('diag_route_orthogonal', { defaultValue: 'Orthogonal' }), active: connRouting(selectedConn) === 'orthogonal', onClick: () => updateConnStyle(selectedConn.id, { routing: 'orthogonal' }) },
+        { id: 'r-straight', kind: 'toggle', icon: <ConnectorStraightIcon size={15} />, label: t('diag_route_straight', { defaultValue: 'Direct' }), active: connRouting(selectedConn) === 'straight', onClick: () => updateConnStyle(selectedConn.id, { routing: 'straight' }) },
+        { id: 'r-ortho', kind: 'toggle', icon: <ConnectorElbowIcon size={15} />, label: t('diag_route_orthogonal', { defaultValue: 'Orthogonal' }), active: connRouting(selectedConn) === 'orthogonal', onClick: () => updateConnStyle(selectedConn.id, { routing: 'orthogonal' }) },
         { id: 'r-curved', kind: 'toggle', icon: <CurveIcon size={15} />, label: t('diag_route_curved', { defaultValue: 'Courbe' }), active: connRouting(selectedConn) === 'curved', onClick: () => updateConnStyle(selectedConn.id, { routing: 'curved' }) },
       ] },
       { id: 'conn-line', label: t('diag_ctx_line', { defaultValue: 'Trait' }), items: [
-        { id: 'l-solid', kind: 'toggle', icon: <MinusIcon size={15} />, label: t('diag_line_solid'), active: selectedConn.style.strokeStyle === 'solid', onClick: () => updateConnStyle(selectedConn.id, { strokeStyle: 'solid' }) },
-        { id: 'l-dashed', kind: 'toggle', icon: <MinusIcon size={15} />, label: t('diag_line_dashed'), active: selectedConn.style.strokeStyle === 'dashed', onClick: () => updateConnStyle(selectedConn.id, { strokeStyle: 'dashed' }) },
-        { id: 'l-dotted', kind: 'toggle', icon: <MinusIcon size={15} />, label: t('diag_line_dotted'), active: selectedConn.style.strokeStyle === 'dotted', onClick: () => updateConnStyle(selectedConn.id, { strokeStyle: 'dotted' }) },
+        { id: 'l-solid', kind: 'toggle', icon: <LineSolidIcon size={15} />, label: t('diag_line_solid'), active: selectedConn.style.strokeStyle === 'solid', onClick: () => updateConnStyle(selectedConn.id, { strokeStyle: 'solid' }) },
+        { id: 'l-dashed', kind: 'toggle', icon: <LineDashedIcon size={15} />, label: t('diag_line_dashed'), active: selectedConn.style.strokeStyle === 'dashed', onClick: () => updateConnStyle(selectedConn.id, { strokeStyle: 'dashed' }) },
+        { id: 'l-dotted', kind: 'toggle', icon: <LineDottedIcon size={15} />, label: t('diag_line_dotted'), active: selectedConn.style.strokeStyle === 'dotted', onClick: () => updateConnStyle(selectedConn.id, { strokeStyle: 'dotted' }) },
       ] },
       { id: 'conn-arrow', label: t('diag_ctx_arrow_end', { defaultValue: 'Flèche' }), items: [
-        { id: 'arrow-end', kind: 'toggle', icon: <ArrowsHorizontalIcon size={15} />, label: t('diag_ctx_arrow_end', { defaultValue: 'Flèche de fin' }), active: selectedConn.style.arrowEnd !== 'none', onClick: () => updateConnStyle(selectedConn.id, { arrowEnd: selectedConn.style.arrowEnd === 'none' ? 'block' : 'none' }) },
+        { id: 'arrow-end', kind: 'toggle', icon: <ArrowEndIcon size={15} />, label: t('diag_ctx_arrow_end', { defaultValue: 'Flèche de fin' }), active: selectedConn.style.arrowEnd !== 'none', onClick: () => updateConnStyle(selectedConn.id, { arrowEnd: selectedConn.style.arrowEnd === 'none' ? 'block' : 'none' }) },
         { id: 'reverse', kind: 'button', icon: <ArrowsHorizontalIcon size={15} />, label: t('diag_ctx_reverse', { defaultValue: 'Inverser' }), onClick: () => connReverse(selectedConn.id) },
       ] },
       { id: 'conn-edit', label: t('doc_grp_editing', { defaultValue: 'Édition' }), items: [
-        { id: 'conn-dup', kind: 'button', icon: <CopyIcon size={15} />, label: t('diag_ctx_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => connDuplicate(selectedConn.id) },
+        { id: 'conn-dup', kind: 'button', icon: <DuplicateIcon size={15} />, label: t('diag_ctx_duplicate', { defaultValue: 'Dupliquer' }), onClick: () => connDuplicate(selectedConn.id) },
         { id: 'conn-del', kind: 'button', icon: <DeleteIcon size={15} />, label: t('common_delete', { defaultValue: 'Supprimer' }), onClick: () => deleteConnector(selectedConn.id) },
       ] },
     ] : [] },
@@ -3727,7 +3729,7 @@ export default function DiagramEditorPage() {
               items.push(
                 { type: 'action', label: t('diag_ctx_edit_label', { defaultValue: 'Modifier le label' }), icon: <PencilIcon size={14} />, onClick: () => startLabelEdit(conn.id, true, conn.label) },
                 { type: 'action', label: t('diag_ctx_add_node', { defaultValue: 'Ajouter un nœud ici' }), icon: <PlusIcon size={14} />, onClick: () => connAddNode(conn.id, ctxMenu.seg, ctxMenu.worldX, ctxMenu.worldY) },
-                { type: 'action', label: t('diag_ctx_clear_nodes', { defaultValue: 'Effacer les nœuds' }), icon: <MinusIcon size={14} />, disabled: !conn.waypoints?.length, onClick: () => connClearNodes(conn.id) },
+                { type: 'action', label: t('diag_ctx_clear_nodes', { defaultValue: 'Effacer les nœuds' }), icon: <EraserIcon size={14} />, disabled: !conn.waypoints?.length, onClick: () => connClearNodes(conn.id) },
                 { type: 'action', label: t('diag_ctx_reverse', { defaultValue: 'Inverser le sens' }), icon: <ArrowsHorizontalIcon size={14} />, onClick: () => connReverse(conn.id) },
                 { type: 'separator' },
                 { type: 'submenu', label: t('diag_grp_routing', { defaultValue: 'Routage' }), items: [
@@ -3744,7 +3746,7 @@ export default function DiagramEditorPage() {
                 { type: 'action', label: t('diag_ctx_arrow_start', { defaultValue: 'Flèche de début' }), checked: conn.style.arrowStart !== 'none', onClick: () => updateConnStyle(conn.id, { arrowStart: conn.style.arrowStart === 'none' ? 'block' : 'none' }) },
                 { type: 'submenu', label: t('diag_stroke_width', { defaultValue: 'Épaisseur' }), items: [1, 2, 3, 4].map((wd) => ({ type: 'action' as const, label: `${wd} px`, checked: Math.round(conn.style.strokeWidth) === wd, onClick: () => updateConnStyle(conn.id, { strokeWidth: wd }) })) },
                 { type: 'separator' },
-                { type: 'action', label: t('diag_ctx_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyIcon size={14} />, onClick: () => connDuplicate(conn.id) },
+                { type: 'action', label: t('diag_ctx_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={14} />, onClick: () => connDuplicate(conn.id) },
                 { type: 'action', label: t('diag_ctx_to_front', { defaultValue: 'Mettre au premier plan' }), icon: <ArrowUpIcon size={14} />, onClick: () => connReorder(conn.id, true) },
                 { type: 'action', label: t('diag_ctx_to_back', { defaultValue: 'Mettre à l’arrière-plan' }), icon: <ArrowDownIcon size={14} />, onClick: () => connReorder(conn.id, false) },
                 { type: 'separator' },
@@ -3760,7 +3762,7 @@ export default function DiagramEditorPage() {
                 { type: 'separator' },
                 { type: 'action', label: t('diag_copy', { defaultValue: 'Copier' }), icon: <CopyIcon size={14} />, onClick: copySelection },
                 { type: 'action', label: t('diag_cut', { defaultValue: 'Couper' }), icon: <CutIcon size={14} />, onClick: cutSelection },
-                { type: 'action', label: t('diag_ctx_duplicate', { defaultValue: 'Dupliquer' }), icon: <CopyIcon size={14} />, onClick: duplicateSelection },
+                { type: 'action', label: t('diag_ctx_duplicate', { defaultValue: 'Dupliquer' }), icon: <DuplicateIcon size={14} />, onClick: duplicateSelection },
                 { type: 'separator' },
                 { type: 'submenu', label: t('diag_ctx_arrange', { defaultValue: 'Disposition' }), items: [
                   { type: 'action', label: t('diag_ctx_to_front', { defaultValue: 'Mettre au premier plan' }), icon: <ArrowToTopIcon size={14} />, onClick: () => reorderSelection('front') },
@@ -3816,7 +3818,7 @@ export default function DiagramEditorPage() {
                   { type: 'action', label: t('diag_layout_tb', { defaultValue: 'Hiérarchique ↓' }), icon: <WorkflowIcon size={14} />, disabled: data.shapes.length < 2, onClick: () => applyLayout('hier_tb') },
                   { type: 'action', label: t('diag_layout_lr', { defaultValue: 'Hiérarchique →' }), icon: <BranchIcon size={14} />, disabled: data.shapes.length < 2, onClick: () => applyLayout('hier_lr') },
                   { type: 'action', label: t('diag_layout_circle', { defaultValue: 'Circulaire' }), icon: <RadioIcon size={14} />, disabled: data.shapes.length < 2, onClick: () => applyLayout('circle') },
-                  { type: 'action', label: t('diag_layout_grid', { defaultValue: 'Grille' }), icon: <TilesIcon size={14} />, disabled: data.shapes.length < 2, onClick: () => applyLayout('grid') },
+                  { type: 'action', label: t('diag_layout_grid', { defaultValue: 'Grille' }), icon: <Grid3Icon size={14} />, disabled: data.shapes.length < 2, onClick: () => applyLayout('grid') },
                 ] },
                 { type: 'separator' },
                 { type: 'action', label: t('diag_zoom_fit', { defaultValue: 'Ajuster' }), icon: <MaximizeIcon size={14} />, onClick: zoomToFit },
