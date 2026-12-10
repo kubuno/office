@@ -24,6 +24,7 @@ number at release time, and CI publishes that section as the GitHub Release note
 - Desktop: Kubuno Documents is built on the desktop framework 0.1.13-alpha, and its window (views, ribbon, page canvas, rulers, document painter, resources) moved from the Windows crate to the portable `kubuno-office-documents-ui` crate, so the Linux and macOS apps run the same code as Windows. The Windows app is unchanged (it keeps its splash screen, manifest and icon).
 
 ### Fixed
+- Web: icons with a badge (plus, minus, cross, export arrow) no longer show a light square behind the badge in the dark theme or on a hovered button; the icon is cut out around the badge instead.
 - Web: arrowheads of curved arrows (undo, redo, rotate, reset, refresh, history, replace picture) sat beside their arc; they are now centred on it and point along it. Every arrow has one colour, shaft and head alike (sort, compare, replace, workflow arrows are blue instead of grey). The icon check now fails on a misplaced or two-tone arrowhead.
 - `build_kbpkg.sh` no longer fails on Windows (Git Bash) with "Système non pris en charge : Windows_NT": the `OS` environment variable that Windows sets is now recognised (as are MINGW/MSYS/Cygwin `uname` values) and maps to the `windows` target.
 
