@@ -9,6 +9,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-10
+
 ### Added
 - Mobile: the reader and the editor now draw the formatting inside a paragraph (bold, italic, underline, strikethrough, text colour, highlight, links) as inline runs, in paragraphs, list items and quotes, instead of one look per block. Up to 10 runs per block keep their own look; the text of any further run is appended to the tenth.
 - Mobile: the block editor's text is a multiline field (it was a single line with a preview below): Enter inserts a line break, the text is written into the paragraph as you type, and a "Rétablir" button (with the new RotateCcw icon) puts back the text the block was opened with. Paragraphs that hold line breaks can now be edited.
@@ -1271,7 +1273,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 - Default application background token aligned with the core (`--body-bg` `#f8fafd`). Only
   visible when the module runs standalone: inside the shell the active theme sets it.
 
-[Unreleased]: https://github.com/kubuno/office/compare/v0.1.8...HEAD
+[Unreleased]: https://github.com/kubuno/office/compare/v0.1.9...HEAD
+[0.1.9]: https://github.com/kubuno/office/releases/tag/v0.1.9
 [0.1.8]: https://github.com/kubuno/office/releases/tag/v0.1.8
 [0.1.7]: https://github.com/kubuno/office/releases/tag/v0.1.7
 [0.1.6]: https://github.com/kubuno/office/releases/tag/v0.1.6
