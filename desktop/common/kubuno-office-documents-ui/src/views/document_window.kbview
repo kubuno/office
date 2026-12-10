@@ -297,7 +297,15 @@
       <BackstageButton x:Name="bs_close" Label="{Res bs_close}" SmallIcon="{Res close, Source=icons}" OnClick="bs_close_click"/>
     </RibbonBackstage>
     <RibbonTab x:Name="tab_home" Header="{Res tab_home}" KeyTip="H" Visible="{Binding ShowContentTabs}">
-      <RibbonGroup x:Name="grp_clip" Header="{Res grp_clip}">
+      <!-- How the tab gives room back before a group folds into its button, one step at a time: a group first
+           hides the labels of its small buttons (Medium), then makes its large buttons small (Small). -->
+      <RibbonTab.ScalingPolicy>
+        <Scale Group="grp_edit" Size="Medium"/>
+        <Scale Group="grp_clip" Size="Medium"/>
+        <Scale Group="grp_edit" Size="Small"/>
+        <Scale Group="grp_clip" Size="Small"/>
+      </RibbonTab.ScalingPolicy>
+      <RibbonGroup x:Name="grp_clip" Header="{Res grp_clip}" Icon="{Res paste, Source=icons}">
         <RibbonButton Command="cmd_paste" Size="Large"/>
         <RibbonButton Command="cmd_cut"/>
         <RibbonButton Command="cmd_copy"/>
@@ -305,7 +313,7 @@
         <RibbonToggleButton Command="cmd_fmtpainter"/>
         <RibbonButton Command="cmd_clear"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_font" Header="{Res grp_font}">
+      <RibbonGroup x:Name="grp_font" Header="{Res grp_font}" Icon="{Res font, Source=icons}">
         <RibbonComboBox x:Name="fontfamily" Width="105" SelectedValue="{Binding FontFamily}" ItemsSource="{Binding FontFamilies}" OnSelectedValueChanged="font_family_changed"/>
         <RibbonComboBox x:Name="fontsize" Width="54" SelectedValue="{Binding FontSize}" OnSelectedValueChanged="font_size_changed">
           <Option Value="8"/>
@@ -354,7 +362,7 @@
           <RibbonMenuItem Command="cmd_hl_none"/>
         </RibbonSplitButton>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_para" Header="{Res grp_para}">
+      <RibbonGroup x:Name="grp_para" Header="{Res grp_para}" Icon="{Res pilcrow, Source=icons}">
         <RibbonToggleButton Command="cmd_ul" ShowLabel="false"/>
         <RibbonToggleButton Command="cmd_ol" ShowLabel="false"/>
         <RibbonToggleButton Command="cmd_task" ShowLabel="false"/>
@@ -393,7 +401,7 @@
           <RibbonMenuItem Command="cmd_flow_pagebreak"/>
         </RibbonMenuButton>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_styles" Header="{Res grp_styles}">
+      <RibbonGroup x:Name="grp_styles" Header="{Res grp_styles}" Icon="{Res quick-style, Source=icons}">
         <RibbonGallery x:Name="stylegallery" Display="Inline" SelectedValue="{Binding StyleValue}" OnItemClick="style_gallery_item_click">
           <RibbonGalleryItem Value="normal" Label="{Res style_normal}"/>
           <RibbonGalleryItem Value="h1" Label="{Res style_h1}"/>
@@ -403,7 +411,7 @@
           <RibbonGalleryItem Value="quote" Label="{Res style_quote}"/>
         </RibbonGallery>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_edit" Header="{Res grp_edit}">
+      <RibbonGroup x:Name="grp_edit" Header="{Res grp_edit}" Icon="{Res find, Source=icons}">
         <RibbonSplitButton Command="cmd_link">
           <RibbonMenuItem Command="cmd_link_web"/>
           <RibbonMenuItem Command="cmd_link_mail"/>
@@ -429,7 +437,16 @@
       </RibbonGroup>
     </RibbonTab>
     <RibbonTab x:Name="tab_insert" Header="{Res tab_insert}" KeyTip="N" Visible="{Binding ShowContentTabs}">
-      <RibbonGroup x:Name="grp_pages" Header="{Res grp_pages}">
+      <RibbonTab.ScalingPolicy>
+        <Scale Group="grp_text" Size="Medium"/>
+        <Scale Group="grp_hf" Size="Medium"/>
+        <Scale Group="grp_pages" Size="Medium"/>
+        <Scale Group="grp_tables" Size="Medium"/>
+        <Scale Group="grp_illustrations" Size="Medium"/>
+        <Scale Group="grp_tables" Size="Small"/>
+        <Scale Group="grp_illustrations" Size="Small"/>
+      </RibbonTab.ScalingPolicy>
+      <RibbonGroup x:Name="grp_pages" Header="{Res grp_pages}" Icon="{Res file-add, Source=icons}">
         <RibbonSplitButton Command="cmd_cover">
           <RibbonMenuItem Command="cmd_cover1"/>
           <RibbonMenuItem Command="cmd_cover2"/>
@@ -437,7 +454,7 @@
         <RibbonButton Command="cmd_pb"/>
         <RibbonButton Command="cmd_sb"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_tables" Header="{Res grp_tables}">
+      <RibbonGroup x:Name="grp_tables" Header="{Res grp_tables}" Icon="{Res table, Source=icons}">
         <RibbonMenuButton x:Name="menu_table" Label="{Res menu_table}" SmallIcon="{Res table, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_table_insert"/>
           <RibbonMenuItem Command="cmd_table_from_text"/>
@@ -445,7 +462,7 @@
         <RibbonButton Command="cmd_txt2tbl"/>
         <RibbonButton Command="cmd_tbl2txt"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_illustrations" Header="{Res grp_illustrations}">
+      <RibbonGroup x:Name="grp_illustrations" Header="{Res grp_illustrations}" Icon="{Res image, Source=icons}">
         <RibbonButton Command="cmd_img" Size="Large"/>
         <RibbonMenuButton x:Name="menu_shapes" Label="{Res menu_shapes}" SmallIcon="{Res shapes, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_shape_rect"/>
@@ -455,7 +472,7 @@
         </RibbonMenuButton>
         <RibbonButton Command="cmd_textbox"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_hf" Header="{Res grp_hf}">
+      <RibbonGroup x:Name="grp_hf" Header="{Res grp_hf}" Icon="{Res header, Source=icons}">
         <RibbonButton Command="cmd_header"/>
         <RibbonButton Command="cmd_footer"/>
         <RibbonComboBox x:Name="pgnum" Width="120" SelectedValue="{Binding PageNumberPosition}" OnSelectedValueChanged="page_numbers_changed">
@@ -473,7 +490,7 @@
           <RibbonMenuItem Command="cmd_pgfmt_alpha_upper"/>
         </RibbonMenuButton>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_text" Header="{Res grp_text}">
+      <RibbonGroup x:Name="grp_text" Header="{Res grp_text}" Icon="{Res text-box, Source=icons}">
         <RibbonSplitButton Command="cmd_ins_toc">
           <RibbonMenuItem Command="cmd_toc_ins"/>
           <RibbonMenuItem Command="cmd_ins_toc_upd"/>
@@ -523,7 +540,11 @@
       </RibbonGroup>
     </RibbonTab>
     <RibbonTab x:Name="tab_layout" Header="{Res tab_layout}" KeyTip="P" Visible="{Binding ShowContentTabs}">
-      <RibbonGroup x:Name="grp_setup" Header="{Res grp_setup}">
+      <RibbonTab.ScalingPolicy>
+        <Scale Group="grp_bg" Size="Medium"/>
+        <Scale Group="grp_setup" Size="Medium"/>
+      </RibbonTab.ScalingPolicy>
+      <RibbonGroup x:Name="grp_setup" Header="{Res grp_setup}" Icon="{Res margins, Source=icons}">
         <RibbonSplitButton Command="cmd_margins">
           <RibbonMenuItem Command="cmd_mg_normal"/>
           <RibbonMenuItem Command="cmd_mg_narrow"/>
@@ -552,7 +573,7 @@
           <RibbonMenuItem Command="cmd_ln_page"/>
         </RibbonSplitButton>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_bg" Header="{Res grp_bg}">
+      <RibbonGroup x:Name="grp_bg" Header="{Res grp_bg}" Icon="{Res palette, Source=icons}">
         <RibbonSplitButton Command="cmd_pagecolor">
           <RibbonMenuItem Command="cmd_pc_none"/>
           <RibbonMenuItem Command="cmd_pc_cream"/>
@@ -577,7 +598,21 @@
       </RibbonGroup>
     </RibbonTab>
     <RibbonTab x:Name="tab_references" Header="{Res tab_references}" KeyTip="S" Visible="{Binding ShowContentTabs}">
-      <RibbonGroup x:Name="grp_ref_tocg" Header="{Res grp_ref_tocg}">
+      <RibbonTab.ScalingPolicy>
+        <Scale Group="grp_authorities" Size="Medium"/>
+        <Scale Group="grp_index" Size="Medium"/>
+        <Scale Group="grp_captions" Size="Medium"/>
+        <Scale Group="grp_citations" Size="Medium"/>
+        <Scale Group="grp_notes" Size="Medium"/>
+        <Scale Group="grp_ref_tocg" Size="Medium"/>
+        <Scale Group="grp_authorities" Size="Small"/>
+        <Scale Group="grp_index" Size="Small"/>
+        <Scale Group="grp_captions" Size="Small"/>
+        <Scale Group="grp_citations" Size="Small"/>
+        <Scale Group="grp_notes" Size="Small"/>
+        <Scale Group="grp_ref_tocg" Size="Small"/>
+      </RibbonTab.ScalingPolicy>
+      <RibbonGroup x:Name="grp_ref_tocg" Header="{Res grp_ref_tocg}" Icon="{Res table-of-contents, Source=icons}">
         <RibbonMenuButton x:Name="menu_ref_toc" Label="{Res menu_ref_toc}" SmallIcon="{Res table-of-contents, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_toc_auto1"/>
           <RibbonMenuItem Command="cmd_toc_auto2"/>
@@ -594,7 +629,7 @@
         </RibbonMenuButton>
         <RibbonButton Command="cmd_ref_toc_upd"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_notes" Header="{Res grp_notes}">
+      <RibbonGroup x:Name="grp_notes" Header="{Res grp_notes}" Icon="{Res footnote, Source=icons}">
         <RibbonButton Command="cmd_fn" Size="Large"/>
         <RibbonButton Command="cmd_en"/>
         <RibbonSplitButton Command="cmd_nextnote">
@@ -605,7 +640,7 @@
         </RibbonSplitButton>
         <RibbonButton Command="cmd_shownotes"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_citations" Header="{Res grp_citations}">
+      <RibbonGroup x:Name="grp_citations" Header="{Res grp_citations}" Icon="{Res book, Source=icons}">
         <RibbonMenuButton x:Name="menu_cite" Label="{Res menu_cite}" SmallIcon="{Res block-quote, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_cite_new"/>
           <RibbonMenuItem Command="cmd_cite_pick"/>
@@ -625,43 +660,50 @@
           <RibbonMenuItem Command="cmd_biblio_works"/>
         </RibbonMenuButton>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_captions" Header="{Res grp_captions}">
+      <RibbonGroup x:Name="grp_captions" Header="{Res grp_captions}" Icon="{Res caption, Source=icons}">
         <RibbonButton Command="cmd_ref_caption" Size="Large"/>
         <RibbonButton Command="cmd_tof"/>
         <RibbonButton Command="cmd_tof_upd"/>
         <RibbonButton Command="cmd_xref"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_index" Header="{Res grp_index}">
+      <RibbonGroup x:Name="grp_index" Header="{Res grp_index}" Icon="{Res index, Source=icons}">
         <RibbonButton Command="cmd_xe" Size="Large"/>
         <RibbonButton Command="cmd_idx_ins"/>
         <RibbonButton Command="cmd_idx_upd"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_authorities" Header="{Res grp_authorities}">
+      <RibbonGroup x:Name="grp_authorities" Header="{Res grp_authorities}" Icon="{Res balance, Source=icons}">
         <RibbonButton Command="cmd_ta" Size="Large"/>
         <RibbonButton Command="cmd_toa_ins"/>
         <RibbonButton Command="cmd_toa_upd"/>
       </RibbonGroup>
     </RibbonTab>
     <RibbonTab x:Name="tab_view" Header="{Res tab_view}" KeyTip="W" Visible="{Binding ShowContentTabs}">
-      <RibbonGroup x:Name="grp_modes" Header="{Res grp_modes}">
+      <RibbonTab.ScalingPolicy>
+        <Scale Group="grp_show" Size="Medium"/>
+        <Scale Group="grp_zoom" Size="Medium"/>
+        <Scale Group="grp_macros" Size="Small"/>
+        <Scale Group="grp_zoom" Size="Small"/>
+        <Scale Group="grp_modes" Size="Small"/>
+      </RibbonTab.ScalingPolicy>
+      <RibbonGroup x:Name="grp_modes" Header="{Res grp_modes}" Icon="{Res file-edit, Source=icons}">
         <RibbonToggleButton Command="cmd_edit" Size="Large"/>
         <RibbonToggleButton Command="cmd_read" Size="Large"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_show" Header="{Res grp_show}">
+      <RibbonGroup x:Name="grp_show" Header="{Res grp_show}" Icon="{Res eye, Source=icons}">
         <RibbonToggleButton Command="cmd_ruler"/>
         <RibbonToggleButton Command="cmd_nav"/>
         <RibbonToggleButton Command="cmd_bounds"/>
         <RibbonToggleButton Command="cmd_marks"/>
         <RibbonToggleButton Command="cmd_outarrows"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_zoom" Header="{Res grp_zoom}">
+      <RibbonGroup x:Name="grp_zoom" Header="{Res grp_zoom}" Icon="{Res zoom-in, Source=icons}">
         <RibbonButton Command="cmd_zdlg" Size="Large"/>
         <RibbonButton Command="cmd_z100" Size="Large"/>
         <RibbonButton Command="cmd_z1p"/>
         <RibbonButton Command="cmd_zmp"/>
         <RibbonButton Command="cmd_zpw"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_macros" Header="{Res grp_macros}">
+      <RibbonGroup x:Name="grp_macros" Header="{Res grp_macros}" Icon="{Res play, Source=icons}">
         <RibbonMenuButton x:Name="menu_macros_menu" Label="{Res menu_macros_menu}" SmallIcon="{Res slideshow, Source=icons}" Size="Large">
           <RibbonMenuItem Command="cmd_mac_show"/>
           <RibbonMenuItem Command="cmd_mac_rec"/>
@@ -670,16 +712,24 @@
       </RibbonGroup>
     </RibbonTab>
     <RibbonTab x:Name="tab_review" Header="{Res tab_review}" KeyTip="R" Visible="{Binding ShowContentTabs}">
-      <RibbonGroup x:Name="grp_proofing" Header="{Res grp_proofing}">
+      <RibbonTab.ScalingPolicy>
+        <Scale Group="grp_tracking" Size="Medium"/>
+        <Scale Group="grp_comments" Size="Medium"/>
+        <Scale Group="grp_proofing" Size="Medium"/>
+        <Scale Group="grp_comments" Size="Small"/>
+        <Scale Group="grp_tracking" Size="Small"/>
+        <Scale Group="grp_proofing" Size="Small"/>
+      </RibbonTab.ScalingPolicy>
+      <RibbonGroup x:Name="grp_proofing" Header="{Res grp_proofing}" Icon="{Res spell-check, Source=icons}">
         <RibbonToggleButton Command="cmd_spell" Size="Large"/>
         <RibbonButton Command="cmd_spelldict"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_tracking" Header="{Res grp_tracking}">
+      <RibbonGroup x:Name="grp_tracking" Header="{Res grp_tracking}" Icon="{Res track-changes, Source=icons}">
         <RibbonToggleButton Command="cmd_trackchanges" Size="Large"/>
         <RibbonButton Command="cmd_reviewpane"/>
         <RibbonToggleButton Command="cmd_revfinal"/>
       </RibbonGroup>
-      <RibbonGroup x:Name="grp_comments" Header="{Res grp_comments}">
+      <RibbonGroup x:Name="grp_comments" Header="{Res grp_comments}" Icon="{Res comment, Source=icons}">
         <RibbonButton Command="cmd_addcomment" Size="Large"/>
         <RibbonToggleButton Command="cmd_showcomments"/>
       </RibbonGroup>

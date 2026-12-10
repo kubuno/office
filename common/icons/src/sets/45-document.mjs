@@ -20,7 +20,7 @@ export default {
     'go-to': 'blue M1 7h6V4l5 4-5 4V9H1z; ink r 13 2 2 12',
     'drop-cap': 'blue! M1 9l3-8h2l3 8H7.3l-.6-1.8H3.3L2.7 9zM3.8 5.7h2.4L5 2.5z; |ink M11 2.5h4M11 5.5h4M11 8.5h4M1 11.5h14M1 14.5h9',
     'signature': '|ink M1 13.5h14; -ink M2 9l2 2M4 9l-2 2; -blue/1.5 M6.5 11c1-4.5 2.5-8 3.5-7s-1.5 5.5-.5 6.5 2-2 3-2 .5 1.5 2 1.5',
-    'margins': 'paper-edge r 2.5 1.5 11 13 1; |blue:1,1 M5.5 2v12M10.5 2v12M3 4.5h10M3 11.5h10',
+    'margins': { s: 'paper-edge r 2.5 1.5 11 13 1; |blue:1,1 M5.5 2v12M10.5 2v12M3 4.5h10M3 11.5h10', l: 'paper-edge/2 r 5 3 22 26 2; |blue:2,2 M10.5 4v24M21.5 4v24M6 9.5h20M6 22.5h20' },
     'page-width': 'paper-edge r 2.5 1.5 11 13 1; -blue M4.5 7.5h7M6 6L4.5 7.5 6 9M10 6l1.5 1.5L10 9',
     'file-edit': { s: `${sheetCut('blue')}; |sky M4.5 7.5h3M4.5 9.5h2; amber M12.5 8.5l2 2-3.5 3.5-2-2z; ink M9 12l2 2-2.8.8z`, l: 'paper-blue/2 M7 3h12l6 6v20H7z; #blue M19 3v6h6; sky r 11 13 10 1; sky r 11 16 10 1; sky r 11 19 5 1; cut-cut/4 M25.5 12.5l5 5L20 28l-6.5 1.5L15 23z; red M25.5 12.5l5 5-2 2-5-5z; amber M23.5 14.5l5 5L20 28l-5-5z; ink M15 23l5 5-6.5 1.5z' },
     'page-first': `${sheet('blue')}; blue r 5 6 6 3; |sky M5.5 11.5h5`,

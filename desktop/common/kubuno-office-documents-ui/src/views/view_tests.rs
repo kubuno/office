@@ -143,7 +143,7 @@ fn tabs_follow_the_web_order() {
 fn clipboard_is_the_first_group_of_home() {
     let all = elements(WINDOW);
     let home = all.iter().find(|e| attr(e, "x:Name").as_deref() == Some("tab_home")).expect("an Accueil tab");
-    let first = home.syntax().children().filter_map(Element::cast).next().expect("a group");
+    let first = home.syntax().children().filter_map(Element::cast).find(|e| e.name().as_deref() == Some("RibbonGroup")).expect("a group");
     assert_eq!(attr(&first, "x:Name").as_deref(), Some("grp_clip"));
 }
 
@@ -211,4 +211,36 @@ fn every_ribbon_button_is_labelled_and_icon_only_buttons_keep_to_their_groups() 
         assert!(bare == 0 || bare == buttons.len(), "the group `{name}` mixes {bare} icon-only buttons with labelled ones");
     }
     assert!(groups > 20, "only {groups} ribbon groups were checked");
+}
+
+#[test]
+fn every_ribbon_group_has_its_own_icon_and_every_tab_its_scaling_steps() {
+    let images = resource_keys(ICONS);
+    let all = elements(WINDOW);
+    let mut seen = std::collections::HashSet::new();
+    for tab in all.iter().filter(|e| e.name().as_deref() == Some("RibbonTab")) {
+        let tab_name = attr(tab, "x:Name").unwrap_or_default();
+        let inside: Vec<Element> = tab.syntax().descendants().filter_map(Element::cast).collect();
+        let groups: Vec<String> = inside.iter().filter(|e| e.name().as_deref() == Some("RibbonGroup")).filter_map(|g| attr(g, "x:Name")).collect();
+        // Folded, a group is a button: it shows an icon that stands for the group (not its first
+        // command's), drawn for 32 px.
+        for g in inside.iter().filter(|e| e.name().as_deref() == Some("RibbonGroup")) {
+            let name = attr(g, "x:Name").unwrap_or_default();
+            let icon = attr(g, "Icon").as_deref().and_then(office_icon).unwrap_or_else(|| panic!("the group `{name}` has no icon of the module's set"));
+            assert!(images.contains(&format!("{icon}.size-32")), "the icon `{icon}` of the group `{name}` has no 32 px drawing");
+            assert!(seen.insert((tab_name.clone(), icon.clone())), "two groups of `{tab_name}` fold into the same icon `{icon}`");
+        }
+        // Before a group folds, the tab gives room back step by step: every step names a group of
+        // the tab, and never makes one larger again.
+        let steps: Vec<(String, String)> = inside.iter().filter(|e| e.name().as_deref() == Some("Scale")).map(|s| (attr(s, "Group").unwrap_or_default(), attr(s, "Size").unwrap_or_default())).collect();
+        assert!(!steps.is_empty(), "the tab `{tab_name}` has no scaling policy: its groups would fold at once");
+        let rank = |size: &str| ["Large", "Medium", "Small", "Collapsed"].iter().position(|s| *s == size).unwrap_or_else(|| panic!("`{size}` is not a size"));
+        let mut reached = std::collections::HashMap::new();
+        for (group, size) in &steps {
+            assert!(groups.contains(group), "the scaling policy of `{tab_name}` names `{group}`, which is not one of its groups");
+            let before = reached.insert(group.clone(), rank(size)).unwrap_or(0);
+            assert!(rank(size) > before, "the scaling policy of `{tab_name}` does not shrink `{group}` at the step `{size}`");
+        }
+    }
+    assert!(seen.len() > 20, "only {} groups were checked", seen.len());
 }

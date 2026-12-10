@@ -21,7 +21,7 @@ export default {
     'page-count': 'paper-edge r 5.5 1.5 9 11 1; paper-blue r 1.5 4.5 9 10 1; blue M5 7h2v5H6V8H5z',
     'track-changes': { s: `${sheet('edge')}; purple r 1 6 1 6; |text M5.5 6.5h5M5.5 11.5h3; |red M5.5 9.5h5`, l: 'paper-edge/2 M9 3h12l6 6v20H9z; #edge M21 3v6h6; purple r 3 11 2 15; text r 13 13 10 1; red r 13 17 10 2; text r 13 22 10 1; sky r 13 25 6 1' },
     'table-of-figures': 'paper-blue r 1.5 2.5 5 4; |ink M8 3.5h7M8 5.5h5; paper-blue r 1.5 9.5 5 4; |ink M8 10.5h7M8 12.5h5',
-    'index': '|ink M1 3.5h5M1 7.5h7M1 11.5h4; |rule:1,1 M7 3.5h5M9 7.5h3M6 11.5h6; blue r 13 3 2 1; blue r 13 7 2 1; blue r 13 11 2 1',
+    'index': { s: '|ink M1 3.5h5M1 7.5h7M1 11.5h4; |rule:1,1 M7 3.5h5M9 7.5h3M6 11.5h6; blue r 13 3 2 1; blue r 13 7 2 1; blue r 13 11 2 1', l: 'ink r 3 7 10 2; ink r 3 15 14 2; ink r 3 23 8 2; |rule:2,2 M15 8.5h8M19 16.5h4M13 24.5h10; blue r 25 6 4 4; blue r 25 14 4 4; blue r 25 22 4 4' },
     'cross-reference': '|ink M2 2.5h12M2 5.5h5; paper-blue r 1.5 9.5 6 4; -blue M12.5 5.5v6H9M10.5 10l-1.5 1.5 1.5 1.5',
 
     // Cells
@@ -65,7 +65,7 @@ export default {
     'same-height': 'blue r 2 3 4 10; sky r 8 3 4 10; |ink M14.5 3v10M13 3.5h3M13 12.5h3',
     'stretch-width': '|ink M1.5 2v12M14.5 2v12; sky r 3 5 10 6',
     'stretch-height': '|ink M2 1.5h12M2 14.5h12; sky r 5 3 6 10',
-    'quick-style': 'paper-blue r 1.5 1.5 6 6 1; sky r 9 1 6 7 1; amber r 1 9 7 6 1; paper-purple r 9.5 9.5 5 5 1',
+    'quick-style': { s: 'paper-blue r 1.5 1.5 6 6 1; sky r 9 1 6 7 1; amber r 1 9 7 6 1; paper-purple r 9.5 9.5 5 5 1', l: 'paper-blue/2 r 3 3 12 12 2; sky r 18 2 12 14 2; amber r 2 18 14 12 2; paper-purple/2 r 19 19 10 10 2' },
     'shadow': 'rule r 5 5 10 10 1; paper-blue r 1.5 1.5 10 10 1',
     'outline': 'paper r 3 3 10 10; #blue M3 3h10v10H3z',
     'opacity': 'rule r 2 2 4 4; rule r 10 2 4 4; rule r 6 6 4 4; rule r 2 10 4 4; rule r 10 10 4 4; |blue r 1.5 1.5 13 13 1',

@@ -23,7 +23,7 @@ export default {
     'droplet': 'sky-blue M8 1.5S3.5 6.5 3.5 10a4.5 4.5 0 0 0 9 0C12.5 6.5 8 1.5 8 1.5z',
     'heading-1': '#ink M2 3v10M8 3v10M2 8h6; -blue/1.5 M11.5 8.5l2-1.5v6.5',
     'heading-2': '#ink M2 3v10M8 3v10M2 8h6; -blue/1.5 M11 8.3a1.6 1.6 0 1 1 2.8 1L11 13.5h3.5',
-    'pilcrow': 'ink M6.5 2H13v1.5h-1.5V14H10V3.5H8.5V14H7V8.5h-.5a3.25 3.25 0 0 1 0-6.5z',
+    'pilcrow': { s: 'ink M6.5 2H13v1.5h-1.5V14H10V3.5H8.5V14H7V8.5h-.5a3.25 3.25 0 0 1 0-6.5z', l: 'ink M13 4h13v3h-3v21h-3V7h-3v21h-3V17h-1a6.5 6.5 0 0 1 0-13z' },
     'align-left': '|ink M2 3.5h12M2 9.5h12; |blue M2 6.5h8M2 12.5h8',
     'align-center': '|ink M2 3.5h12M2 9.5h12; |blue M4 6.5h8M4 12.5h8',
     'align-right': '|ink M2 3.5h12M2 9.5h12; |blue M6 6.5h8M6 12.5h8',

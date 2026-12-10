@@ -34,7 +34,7 @@ export default {
     'graduation': 'blue M8 2l7.5 4L8 10 .5 6z; -blue/1.5 M4 8.5v3c0 1 1.8 2 4 2s4-1 4-2v-3; |amber M14.5 6v4.5',
     'handshake': 'blue M1 5h3.5L8 7.5V11H5l-1.5-1H1z; purple M15 5h-3.5L8 7.5V11h3l1.5-1H15z; |paper M8 8v3',
     'gavel': 'ink M8.5 1.5l5 5-2 2-5-5z; =ink M8 7l-6 6; amber r 8 13 7 2',
-    'balance': '-ink/1.5 M8 2v12M3 4h10M5 14.5h6; -ink M3 4L1 9.5M3 4l2 5.5M13 4l-2 5.5M13 4l2 5.5; amber M.5 9.5h5a2.5 2.5 0 0 1-5 0z; amber M10.5 9.5h5a2.5 2.5 0 0 1-5 0z',
+    'balance': { s: '-ink/1.5 M8 2v12M3 4h10M5 14.5h6; -ink M3 4L1 9.5M3 4l2 5.5M13 4l-2 5.5M13 4l2 5.5; amber M.5 9.5h5a2.5 2.5 0 0 1-5 0z; amber M10.5 9.5h5a2.5 2.5 0 0 1-5 0z', l: '-ink/2 M16 4v24M6 8h20M10 29h12; -ink/1.5 M6 8L2 19M6 8l4 11M26 8l-4 11M26 8l4 11; amber M1 19h10a5 5 0 0 1-10 0z; amber M21 19h10a5 5 0 0 1-10 0z' },
     'megaphone': 'purple M12 2v11L6 10.5H3A1.5 1.5 0 0 1 1.5 9V7A1.5 1.5 0 0 1 3 5.5h3z; ink r 4 10 2 4; -ink/1.5 M14.5 6v3',
     'truck': 'blue r 1 4 8 7; sky M9 6h3l3 3v2H9z; ink c 4.5 12 2; ink c 11.5 12 2',
     'cart': 'blue M3.8 4.5h10.7l-1.7 5.5H5.3z; -ink/1.5 M1 2h2l2.5 9.5H13; ink c 6 13.75 1.25; ink c 12 13.75 1.25',

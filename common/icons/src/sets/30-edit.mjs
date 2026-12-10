@@ -25,7 +25,7 @@ export default {
     'history': `${arcArrow(8, 8.5, 5.5, 160, -130, { length: 3, half: 2 })}; -blue M8 5.5v3.5l2 1.5`,
     'delete': 'red r 2 3 12 2 1; red r 6 1 4 3 1; paper-ink M3.5 6.5h9l-.7 8H4.2z; |ink M6.5 8.5v4M9.5 8.5v4',
     'backspace': 'ink M5.5 3H14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5.5L1 8z; -paper/1.5 M7.5 6l4 4M11.5 6l-4 4',
-    'find': '-blue/1.5 c 6.5 6.5 4.75; =ink M10.5 10.5L14 14',
+    'find': { s: '-blue/1.5 c 6.5 6.5 4.75; =ink M10.5 10.5L14 14', l: 'paper-blue/2 c 13 13 10; -ink/4 M21.5 21.5L28 28' },
     'zoom-in': { s: '-blue/1.5 c 6.5 6.5 4.75; |blue M6.5 4v5M4 6.5h5; =ink M10.5 10.5L14 14', l: 'paper-blue/2 c 13 13 10; blue r 12 8 2 10; blue r 8 12 10 2; -ink/4 M21.5 21.5L28 28' },
     'zoom-out': '-blue/1.5 c 6.5 6.5 4.75; |blue M4 6.5h5; =ink M10.5 10.5L14 14',
     'replace': 'paper-ink r 1.5 1.5 6 6 1; blue r 8 8 7 7 1; -blue M9.5 3.5h2a1 1 0 0 1 1 1V6.5M10.5 5l2 2 2-2',

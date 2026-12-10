@@ -338,9 +338,16 @@ name.
   control. The framework renders them with its own SVG renderer, identically on
   Windows, Linux and macOS, at the device pixel size (100 %, 150 %, 200 %).
 - A small ribbon item shows its icon at 16 DIP, a large one at 32 DIP.
+- A ribbon group names the icon that stands for the group (`<RibbonGroup
+  Icon="{Res caption, Source=icons}">`): it is what the group shows, at 32 DIP,
+  once folded into a button for lack of room. It is the metaphor of the group,
+  not its first command's (Captions: a captioned picture; Index: entries and
+  their pages; Citations: the book; Table of authorities: the scales), and it
+  needs a 32 px drawing.
 - `npm run icons:check` fails when a view names an icon that does not exist,
-  when a `Size="Large"` ribbon element shows an icon without a 32 px drawing,
-  and when an asset or `icons.kbres` is not up to date (or is left over).
+  when a `Size="Large"` ribbon element or a ribbon group shows an icon without
+  a 32 px drawing, and when an asset or `icons.kbres` is not up to date (or is
+  left over).
 - The resource file is generated, but it is an ordinary `.kbres`: the Visual
   Studio resource editor opens it and shows every drawing; the designer's
   resource picker writes the same `{Res name, Source=icons}` reference.

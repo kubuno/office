@@ -187,6 +187,13 @@ outputs.set('common/icons/manifest.json', JSON.stringify({
           desktopProblems.push(`${where}:${lineOf(m.index)}: "${name}" is shown by a large button but has no 32 px drawing (l: '...')`)
         }
       }
+      // A group folded for lack of room is a button of the size of a large one: its icon too.
+      for (const m of text.matchAll(/<RibbonGroup\b[^>]*\bIcon="([^"]+)"[^>]*>/g)) {
+        const name = new RegExp(reference.source).exec(m[1])?.[1]
+        if (name && icons.has(name) && !icons.get(name).large) {
+          desktopProblems.push(`${where}:${lineOf(m.index)}: "${name}" is the icon of a ribbon group but has no 32 px drawing (l: '...')`)
+        }
+      }
     }
     for (const name of target.icons ?? []) {
       if (!icons.has(name)) desktopProblems.push(`desktop.json: ${target.crate} asks for the unknown icon "${name}"`)

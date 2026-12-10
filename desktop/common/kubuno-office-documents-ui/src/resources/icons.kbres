@@ -15,6 +15,8 @@
   <Image Name="artboard.size-32.theme-dark" File="../../assets/icons/dark/32/artboard.svg"/>
   <Image Name="balance" File="../../assets/icons/light/16/balance.svg"/>
   <Image Name="balance.theme-dark" File="../../assets/icons/dark/16/balance.svg"/>
+  <Image Name="balance.size-32" File="../../assets/icons/light/32/balance.svg"/>
+  <Image Name="balance.size-32.theme-dark" File="../../assets/icons/dark/32/balance.svg"/>
   <Image Name="block-quote" File="../../assets/icons/light/16/block-quote.svg"/>
   <Image Name="block-quote.theme-dark" File="../../assets/icons/dark/16/block-quote.svg"/>
   <Image Name="block-quote.size-32" File="../../assets/icons/light/32/block-quote.svg"/>
@@ -33,6 +35,8 @@
   <Image Name="calendar-clock.theme-dark" File="../../assets/icons/dark/16/calendar-clock.svg"/>
   <Image Name="caption" File="../../assets/icons/light/16/caption.svg"/>
   <Image Name="caption.theme-dark" File="../../assets/icons/dark/16/caption.svg"/>
+  <Image Name="caption.size-32" File="../../assets/icons/light/32/caption.svg"/>
+  <Image Name="caption.size-32.theme-dark" File="../../assets/icons/dark/32/caption.svg"/>
   <Image Name="checkbox" File="../../assets/icons/light/16/checkbox.svg"/>
   <Image Name="checkbox.theme-dark" File="../../assets/icons/dark/16/checkbox.svg"/>
   <Image Name="chevron-right" File="../../assets/icons/light/16/chevron-right.svg"/>
@@ -63,6 +67,10 @@
   <Image Name="eye.theme-dark" File="../../assets/icons/dark/16/eye.svg"/>
   <Image Name="eye.size-32" File="../../assets/icons/light/32/eye.svg"/>
   <Image Name="eye.size-32.theme-dark" File="../../assets/icons/dark/32/eye.svg"/>
+  <Image Name="file-add" File="../../assets/icons/light/16/file-add.svg"/>
+  <Image Name="file-add.theme-dark" File="../../assets/icons/dark/16/file-add.svg"/>
+  <Image Name="file-add.size-32" File="../../assets/icons/light/32/file-add.svg"/>
+  <Image Name="file-add.size-32.theme-dark" File="../../assets/icons/dark/32/file-add.svg"/>
   <Image Name="file-check" File="../../assets/icons/light/16/file-check.svg"/>
   <Image Name="file-check.theme-dark" File="../../assets/icons/dark/16/file-check.svg"/>
   <Image Name="file-edit" File="../../assets/icons/light/16/file-edit.svg"/>
@@ -79,6 +87,12 @@
   <Image Name="fill-color.theme-dark" File="../../assets/icons/dark/16/fill-color.svg"/>
   <Image Name="find" File="../../assets/icons/light/16/find.svg"/>
   <Image Name="find.theme-dark" File="../../assets/icons/dark/16/find.svg"/>
+  <Image Name="find.size-32" File="../../assets/icons/light/32/find.svg"/>
+  <Image Name="find.size-32.theme-dark" File="../../assets/icons/dark/32/find.svg"/>
+  <Image Name="font" File="../../assets/icons/light/16/font.svg"/>
+  <Image Name="font.theme-dark" File="../../assets/icons/dark/16/font.svg"/>
+  <Image Name="font.size-32" File="../../assets/icons/light/32/font.svg"/>
+  <Image Name="font.size-32.theme-dark" File="../../assets/icons/dark/32/font.svg"/>
   <Image Name="font-case" File="../../assets/icons/light/16/font-case.svg"/>
   <Image Name="font-case.theme-dark" File="../../assets/icons/dark/16/font-case.svg"/>
   <Image Name="font-color" File="../../assets/icons/light/16/font-color.svg"/>
@@ -93,6 +107,8 @@
   <Image Name="footer.theme-dark" File="../../assets/icons/dark/16/footer.svg"/>
   <Image Name="footnote" File="../../assets/icons/light/16/footnote.svg"/>
   <Image Name="footnote.theme-dark" File="../../assets/icons/dark/16/footnote.svg"/>
+  <Image Name="footnote.size-32" File="../../assets/icons/light/32/footnote.svg"/>
+  <Image Name="footnote.size-32.theme-dark" File="../../assets/icons/dark/32/footnote.svg"/>
   <Image Name="format-painter" File="../../assets/icons/light/16/format-painter.svg"/>
   <Image Name="format-painter.theme-dark" File="../../assets/icons/dark/16/format-painter.svg"/>
   <Image Name="format-painter.size-32" File="../../assets/icons/light/32/format-painter.svg"/>
@@ -103,6 +119,8 @@
   <Image Name="hash.theme-dark" File="../../assets/icons/dark/16/hash.svg"/>
   <Image Name="header" File="../../assets/icons/light/16/header.svg"/>
   <Image Name="header.theme-dark" File="../../assets/icons/dark/16/header.svg"/>
+  <Image Name="header.size-32" File="../../assets/icons/light/32/header.svg"/>
+  <Image Name="header.size-32.theme-dark" File="../../assets/icons/dark/32/header.svg"/>
   <Image Name="heading-numbering" File="../../assets/icons/light/16/heading-numbering.svg"/>
   <Image Name="heading-numbering.theme-dark" File="../../assets/icons/dark/16/heading-numbering.svg"/>
   <Image Name="highlight" File="../../assets/icons/light/16/highlight.svg"/>
@@ -123,6 +141,8 @@
   <Image Name="indent-increase.theme-dark" File="../../assets/icons/dark/16/indent-increase.svg"/>
   <Image Name="index" File="../../assets/icons/light/16/index.svg"/>
   <Image Name="index.theme-dark" File="../../assets/icons/dark/16/index.svg"/>
+  <Image Name="index.size-32" File="../../assets/icons/light/32/index.svg"/>
+  <Image Name="index.size-32.theme-dark" File="../../assets/icons/dark/32/index.svg"/>
   <Image Name="info" File="../../assets/icons/light/16/info.svg"/>
   <Image Name="info.theme-dark" File="../../assets/icons/dark/16/info.svg"/>
   <Image Name="italic" File="../../assets/icons/light/16/italic.svg"/>
@@ -143,6 +163,8 @@
   <Image Name="list-numbers.theme-dark" File="../../assets/icons/dark/16/list-numbers.svg"/>
   <Image Name="margins" File="../../assets/icons/light/16/margins.svg"/>
   <Image Name="margins.theme-dark" File="../../assets/icons/dark/16/margins.svg"/>
+  <Image Name="margins.size-32" File="../../assets/icons/light/32/margins.svg"/>
+  <Image Name="margins.size-32.theme-dark" File="../../assets/icons/dark/32/margins.svg"/>
   <Image Name="omega" File="../../assets/icons/light/16/omega.svg"/>
   <Image Name="omega.theme-dark" File="../../assets/icons/dark/16/omega.svg"/>
   <Image Name="page-break" File="../../assets/icons/light/16/page-break.svg"/>
@@ -153,6 +175,10 @@
   <Image Name="page-one.theme-dark" File="../../assets/icons/dark/16/page-one.svg"/>
   <Image Name="page-width" File="../../assets/icons/light/16/page-width.svg"/>
   <Image Name="page-width.theme-dark" File="../../assets/icons/dark/16/page-width.svg"/>
+  <Image Name="palette" File="../../assets/icons/light/16/palette.svg"/>
+  <Image Name="palette.theme-dark" File="../../assets/icons/dark/16/palette.svg"/>
+  <Image Name="palette.size-32" File="../../assets/icons/light/32/palette.svg"/>
+  <Image Name="palette.size-32.theme-dark" File="../../assets/icons/dark/32/palette.svg"/>
   <Image Name="panel-left" File="../../assets/icons/light/16/panel-left.svg"/>
   <Image Name="panel-left.theme-dark" File="../../assets/icons/dark/16/panel-left.svg"/>
   <Image Name="paste" File="../../assets/icons/light/16/paste.svg"/>
@@ -161,6 +187,16 @@
   <Image Name="paste.size-32.theme-dark" File="../../assets/icons/dark/32/paste.svg"/>
   <Image Name="pilcrow" File="../../assets/icons/light/16/pilcrow.svg"/>
   <Image Name="pilcrow.theme-dark" File="../../assets/icons/dark/16/pilcrow.svg"/>
+  <Image Name="pilcrow.size-32" File="../../assets/icons/light/32/pilcrow.svg"/>
+  <Image Name="pilcrow.size-32.theme-dark" File="../../assets/icons/dark/32/pilcrow.svg"/>
+  <Image Name="play" File="../../assets/icons/light/16/play.svg"/>
+  <Image Name="play.theme-dark" File="../../assets/icons/dark/16/play.svg"/>
+  <Image Name="play.size-32" File="../../assets/icons/light/32/play.svg"/>
+  <Image Name="play.size-32.theme-dark" File="../../assets/icons/dark/32/play.svg"/>
+  <Image Name="quick-style" File="../../assets/icons/light/16/quick-style.svg"/>
+  <Image Name="quick-style.theme-dark" File="../../assets/icons/dark/16/quick-style.svg"/>
+  <Image Name="quick-style.size-32" File="../../assets/icons/light/32/quick-style.svg"/>
+  <Image Name="quick-style.size-32.theme-dark" File="../../assets/icons/dark/32/quick-style.svg"/>
   <Image Name="quote" File="../../assets/icons/light/16/quote.svg"/>
   <Image Name="quote.theme-dark" File="../../assets/icons/dark/16/quote.svg"/>
   <Image Name="quote.size-32" File="../../assets/icons/light/32/quote.svg"/>
@@ -230,6 +266,8 @@
   <Image Name="tag.size-32.theme-dark" File="../../assets/icons/dark/32/tag.svg"/>
   <Image Name="text-box" File="../../assets/icons/light/16/text-box.svg"/>
   <Image Name="text-box.theme-dark" File="../../assets/icons/dark/16/text-box.svg"/>
+  <Image Name="text-box.size-32" File="../../assets/icons/light/32/text-box.svg"/>
+  <Image Name="text-box.size-32.theme-dark" File="../../assets/icons/dark/32/text-box.svg"/>
   <Image Name="text-to-table" File="../../assets/icons/light/16/text-to-table.svg"/>
   <Image Name="text-to-table.theme-dark" File="../../assets/icons/dark/16/text-to-table.svg"/>
   <Image Name="track-changes" File="../../assets/icons/light/16/track-changes.svg"/>
